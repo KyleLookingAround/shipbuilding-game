@@ -1,6 +1,8 @@
 /* Slipway: the simulation. No drawing in here, so it can be run and tested on its own.
    Positions are metres in the world: x along the shore, z inland, the road runs down x = 0. */
-import { TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES } from './content.js';
+import { TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES, AGES, CHAIN } from './content.js';
+import { LAYOUT } from './layout.js';
+export { LAYOUT };
 export * from './content.js';
 export const perkCost = k => 2 ** (S.perks[k] || 0);
 const R = Math.random, pick = a => a[R() * a.length | 0];
@@ -12,9 +14,13 @@ export const systems = [];
 export const VERSION = 6, migrations = { /* 6: s => { ...; s.v = 7; } */ };
 export function upgrade(s) { while (s.v < VERSION && migrations[s.v]) migrations[s.v](s); const d = fresh(); for (const k in d) s[k] ??= d[k]; for (const k of ORDER) s.st[k] ??= d.st[k]; for (const l in LINKS) s.exp[l] ??= 0; SHIPS.forEach((_, i) => s.built[i] ??= 0); s.cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => CARDS[k])); s.hand = s.hand.filter(k => CARDS[k]); if (s.job && !SHIPS[s.job.ship]) s.job = null; for (const y of systems) s.sys[y.id] ??= y.fresh(); return s.v == VERSION ? s : null; }
 export const has = k => !!S.cards[k], lv = k => S.cards[k] || 0, perk = k => S.perks[k] || 0;
+/* names move with the times */
+export const label = k => { let n = (TRADES[k] || PLACES[k]).n; for (let i = 1; i <= S.age; i++) n = AGES[i].names?.[k] ?? n; return n; };
+/* is this thing of our time yet? */
+export const known = x => !x?.age || x.age <= S.age;
 export const owned = k => TRADES[k] ? S.st[k].own : !!S.pl[k];
 export function fresh(old) {
-  const s = { v: VERSION, sys: {}, cash: 80, ins: 0, clk: 14, st: {}, pl: {}, cards: {}, picks: 0, hand: [], road: 0, crane: 0, rail: 0, men: 0, moor: 0, ashore: [], built: SHIPS.map(() => 0), log: [], n: 0, book: 0, mk: 0, big: 0, job: null, dock: null, exp: {}, fleet: [], keep: false, want: null, earned: 0, auto: true, perks: old ? old.perks : {}, plans: old ? old.plans : 0, yard: old ? old.yard + 1 : 1, bank: old ? old.bank : 0, seen: old ? old.seen : {} };
+  const s = { v: VERSION, sys: {}, cash: 80, ins: 0, clk: 14, st: {}, pl: {}, cards: {}, picks: 0, hand: [], road: 0, crane: 0, rail: 0, men: 0, moor: 0, ashore: [], built: SHIPS.map(() => 0), log: [], n: 0, book: 0, mk: 0, big: 0, job: null, dock: null, exp: {}, age: 0, fleet: [], keep: false, want: null, earned: 0, auto: true, perks: old ? old.perks : {}, plans: old ? old.plans : 0, yard: old ? old.yard + 1 : 1, bank: old ? old.bank : 0, seen: old ? old.seen : {} };
   for (const k of ORDER) s.st[k] = { own: !TRADES[k].cost, w: 0, t: 0 };
   const p = s.perks; for (const l in LINKS) s.exp[l] = p.book ? STAGES[Math.min(STAGES.length, p.book) - 1] : 0;
   if (p.start) { s.cash += 400 * 4 ** p.start; s.road = Math.min(4, p.start); s.crane = Math.min(4, p.start); } if (p.folk) for (const k of ORDER) s.st[k].w = p.folk;
@@ -28,12 +34,14 @@ export function load(s) { S = s; AG.length = 0; EV.length = 0; TR.s = 'away'; TR
 /* ---- prices and buying ---- */
 export const price = {
   hire: k => Math.round(45 * TRADES[k].k * 1.7 ** S.st[k].w), tool: k => Math.round(70 * TRADES[k].k * 2.3 ** S.st[k].t),
-  shop: k => TRADES[k].cost, place: k => PLACES[k].cost, road: () => ROADS[S.road + 1]?.c, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
+  shop: k => TRADES[k].cost, place: k => PLACES[k].cost, road: () => known(ROADS[S.road + 1]) ? ROADS[S.road + 1]?.c : null, age: () => ageReady() ? AGES[S.age + 1].cost : null, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
 export function canBuy(a) { const [t, k] = a.split(':'), c = price[t]?.(k); if (c == null || S.cash < c) return false;
-  return t == 'hire' ? S.st[k].own && S.st[k].w < 8 : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] : true; }
+  return t == 'hire' ? S.st[k].own && S.st[k].w < 8 : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] && known(PLACES[k]) : true; }
 export function buy(a) { if (!canBuy(a)) return false; const [t, k] = a.split(':'); S.cash -= price[t](k);
-  if (t == 'hire') S.st[k].w++; if (t == 'tool') S.st[k].t++; if (t == 'shop') S.st[k].own = true; if (t == 'place') S.pl[k] = 1; if (t == 'road') S.road++; if (t == 'crane') S.crane++; if (t == 'rail') S.rail++; if (t == 'men') S.men++; if (t == 'moor') S.moor++;
+  if (t == 'hire') S.st[k].w++; if (t == 'tool') S.st[k].t++; if (t == 'shop') S.st[k].own = true; if (t == 'place') S.pl[k] = 1; if (t == 'road') S.road++; if (t == 'crane') S.crane++; if (t == 'rail') S.rail++; if (t == 'men') S.men++; if (t == 'moor') S.moor++; if (t == 'age') { S.age++; EV.push(['age', S.age]); }
   EV.push(['buy', a]); return true; }
+/* the next age opens once you have launched the newest ship of this one */
+export const ageReady = () => { const a = AGES[S.age + 1]; if (!a) return false; const i = SHIPS.findLastIndex(s => (s.age || 0) <= S.age); return S.built[i] >= 1; };
 /* which trades finish their work on the ground: limited by what the crane can lift */
 export const lifts = () => Math.max(0, S.crane - 1);
 export function setAshore(k, on) { S.ashore = S.ashore.filter(x => x != k); if (on) { S.ashore.push(k); while (S.ashore.length > lifts()) S.ashore.shift(); } }
@@ -48,41 +56,60 @@ export function plan(ship) { const n = SHIPS[ship].need, has_ = k => n.includes(
   if (has_('check')) P.push({ t: 'check', at: 'ship' }); if (has_('trial')) P.push({ t: 'trial', at: 'ship' });
   return P; }
 export const pads = () => S.crane ? Math.min(4, S.crane + 2) : 0;
-export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if (SHIPS[i].need.every(k => S.st[k].own) && (i < 2 || S.built[i - 1] >= 1)) t = i; return t; };
+export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if (SHIPS[i].need.every(k => S.st[k].own) && known(SHIPS[i]) && (i < 2 || S.built[i - 1] >= (SHIPS[i].after || 1))) t = i; return t; };
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
-export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1) * 1.08 ** lv('name') * 1.3 ** perk('purse'));
+/* the supply chain. A link that nobody here makes is bought in, and comes off the price */
+export const uses = (l, ship) => { const c = CHAIN[l]; return !!c.by && known(c) && ship >= (c.min || 0); }, ours = l => !CHAIN[l].by || !!S.pl[CHAIN[l].by];
+export const bought = ship => Object.keys(CHAIN).reduce((n, l) => n + (uses(l, ship) && !ours(l) ? CHAIN[l].share : 0), 0);
+export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.1 * (1 - bought(ship)) * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
 export function take(o) { const s = SHIPS[o.ship], t = TRAITS[o.tr]; S.n++;
   S.job = { ...o, id: S.n, name: NAMES[(S.n * 7 + S.yard * 3) % NAMES.length], ch: plan(o.ship), t0: S.clk, due: Math.max(1, s.due + t.due), back: 0, missed: 0, saved: 0, extra: 0, asks: o.tr == 'fickle' ? 2 : 0, ask: null, use: {}, lead: [], fixT: [], w: s.w * mkW(o.mk) * (o.tr == 'navy' ? 1.33 : 1), keep: S.keep,
     bl: Array.from({ length: s.bl }, (_, i) => ({ i, s: 0, p: 0, c: 0, hid: [], tr: [] })) };
   EV.push(['start']); }
 export const highs = t => Math.floor(t / TIDE), tideNow = () => Math.cos(S.clk / TIDE * 2 * Math.PI);
-export const slack = () => { const f = S.clk % TIDE, w = Math.min(30, (has('tugs') ? 20 : 11) + 3 * perk('tide')); return f < w || f > TIDE - w; };
-export const toHigh = () => { const f = S.clk % TIDE, w = (has('tugs') ? 20 : 11) + 3 * Math.min(4, perk('tide')); return f < w || f > TIDE - w ? 0 : TIDE - w - f; };
+export const slack = () => { const f = S.clk % TIDE, w = Math.min(34, (has('tugs') ? 20 : 11) * (S.pl.radar ? 1.5 : 1) + 3 * perk('tide')); return f < w || f > TIDE - w; };
+export const toHigh = () => { const f = S.clk % TIDE, w = Math.min(34, (has('tugs') ? 20 : 11) * (S.pl.radar ? 1.5 : 1) + 3 * perk('tide')); return f < w || f > TIDE - w ? 0 : TIDE - w - f; };
 export const tidesLeft = j => j.due - (highs(S.clk + 12) - highs(j.t0 + 12));
 
-/* ---- where things are ---- */
-export const ROOM = { w: 22, d: 12.3 }, rowZ = r => 8.5 + 13.44 * r;
-export const room = k => ({ x: SPOT[k][0] * 15.8, z: rowZ(SPOT[k][1]), s: SPOT[k][0] });
-const seat = (k, n) => { const r = room(k); return [r.x - 7.7 + (n % 4) * 5, r.z + (n % 8 > 3 ? 5 : 1.8)]; };
-const tray = k => { const r = room(k); return [r.x - r.s * 9, r.z + 2]; };
+/* ---- where things are: all of it comes from layout.js ---- */
+const L = LAYOUT, turn = (x, z, r) => { const c = Math.cos(r), n = Math.sin(r); return { x, z, r, at: (u, v) => [x + u * c + v * n, z - u * n + v * c], of: (px, pz) => [(px - x) * c - (pz - z) * n, (px - x) * n + (pz - z) * c] }; };
+export const ROOM = { w: 22, d: 12.3 }, ROOMS = Object.fromEntries(Object.entries(L.rooms).map(([k, [x, z, r]]) => [k, { ...turn(x, z, r), s: SPOT[k][0], k }]));
+export const room = k => ROOMS[k];
+/* where a place stands, workshop or not */
+export const placeAt = k => ROOMS[k] || { ...turn(...L.sites[k]), s: 0 };
+const seat = (k, n) => { n %= 8; return room(k).at(-7.7 + (n % 4) * 5, n > 3 ? 5 : 1.8); };
+const tray = k => room(k).at(-room(k).s * 9, 2);
 export const berth = ship => { const s = SHIPS[ship], front = ship < 2 ? -7.4 : -14; return { z: front - s.B / 2, front, y: .95 }; };
-export const PAD = i => ({ x: -78 - i * 18, z: -24 });
-export const DOCK = { z: 102, y: -8.05, deep: -9 };
+export const PAD = i => ({ x: -86.5 - i * 17.5, z: -24 });
+/* the dry dock has its own axes: u runs inland from the gate, v towards the yard */
+export const DOCK = { ...turn(L.dock.x, L.dock.z, -L.dock.a), L: L.dock.L, W: L.dock.W, y: -8.05, deep: -9 };
 export const secX = (ship, i) => { const s = SHIPS[ship]; return ((i + .5) / s.bl - .5) * s.L; };
 /* the exact place to stand for a step: x, z and height */
 function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship), side = a.id % 2 ? .9 : -.9;
   if (at == 'shop') return [...seat(t, a.role == t ? a.n : 7 - a.id % 4), 0];
   if (at == 'pad') { const p = PAD(b.pad ?? 0), up = t == 'paint' || t == 'build' && b.i % 2 ? s.H * .4 : t == 'build' ? 0 : s.H + .1; return [p.x + side, t == 'build' || t == 'paint' ? p.z + s.B / 2 + 1.2 : p.z + s.B * .15, up]; }
-  if (j == S.dock) return [secX(j.ship, b.i) + side, DOCK.z + s.B / 2 + 1.2, DOCK.deep + (b.i % 2 ? s.H * .4 : 0)];
+  if (j == S.dock) return [...DOCK.at(secX(j.ship, b.i) + side, s.B / 2 + 1.2), DOCK.deep + (b.i % 2 ? s.H * .4 : 0)];
   const x = secX(j.ship, b.i) + (s.L < 10 ? side * .4 : side); if (j.ship < 2) return [x, q.front + .9, 0];
   if (t == 'build') return [x, q.front + 1.2, b.i % 2 ? s.H * .42 + .9 : 0]; if (t == 'paint') return [x, q.front + 1.2, s.H * .36 + .9]; return [x, q.front - 1.2 - s.B * .15, s.H + 1]; }
-const zone = p => p[1] < -4.4 ? 0 : p[1] > 83 ? 1 : 2, QZ = [-4.7, 83.4];
-function route(p, q, l) { const o = [], a = zone(p), b = zone(q), row = z => Math.round((z - 8.5) / 13.44), same = a == b && (a < 2 || row(p[1]) == row(q[1]) && (p[0] > 4.5) == (q[0] > 4.5) && (p[0] < -4.5) == (q[0] < -4.5));
-  if (!same) { if (a < 2) o.push([p[0], QZ[a], 0], [l, QZ[a], 0]); else if (Math.abs(p[0]) > 4.5) o.push([l, p[1], 0]); if (b < 2) o.push([l, QZ[b], 0], [q[0], QZ[b], 0]); else o.push([l, q[1], 0]); }
-  else if (a < 2 && Math.abs(p[0] - q[0]) > 2) o.push([p[0], QZ[a], 0], [q[0], QZ[a], 0]);
-  o.push(q.length > 2 ? q : [...q, 0]); return o; }
+/* streets: nodes joined by edges, with each workshop door on the nearest corner. People step out to the street, follow it, and step in */
+const N = {}, E = [], QUAY = -4.7, DV = L.dock.W / 2 + 2.5; for (const k in L.nodes) N[k] = L.nodes[k];
+{ const a = DOCK.at(-58, DV), b = DOCK.at(58, DV), [p, q] = L.dockway; N.d0 = a; N.d1 = b; E.push(['d0', 'd1', 'dock'], [p, 'd0'], ['d1', q]); for (const e of L.edges) { const [a, b] = e.split(' '); E.push([a, b, a[0] == 'q' && b[0] == 'q' ? 'quay' : '']); } for (const k in ROOMS) { const r = ROOMS[k]; N['in_' + k] = r.at(-r.s * 12.6, 0); E.push(['in_' + k, L.doors[k], 'door']); } }
+const NK = Object.keys(N), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), DIST = {}, VIA = {};
+for (const a of NK) { DIST[a] = {}; VIA[a] = {}; for (const b of NK) DIST[a][b] = a == b ? 0 : 1e9; } for (const [a, b] of E) { DIST[a][b] = DIST[b][a] = len(N[a], N[b]); VIA[a][b] = b; VIA[b][a] = a; }
+for (const k of NK) for (const a of NK) for (const b of NK) if (DIST[a][k] + DIST[k][b] < DIST[a][b] - 1e-6) { DIST[a][b] = DIST[a][k] + DIST[k][b]; VIA[a][b] = VIA[a][k]; }
+const onto = (p, e) => { const a = N[e[0]], b = N[e[1]], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz))); return [a[0] + dx * t, a[1] + dz * t]; };
+const inside = (r, p, m = 0) => { const [u, v] = r.of(p[0], p[1]); return Math.abs(u) < 11.4 + m && Math.abs(v) < 6.4 + m; };
+/* how someone at p gets on to the network: the points to pass, then the edge they join and where */
+function join(p) { for (const k in ROOMS) if (inside(ROOMS[k], p)) { const r = ROOMS[k], [, v] = r.of(p[0], p[1]); return { id: k, pre: [r.at(-r.s * 12.6, v)], e: E.find(e => e[0] == 'in_' + k), q: N['in_' + k] }; }
+  const [du, dv] = DOCK.of(p[0], p[1]); let kind = null; if (Math.abs(du) < DOCK.L / 2 + 3 && Math.abs(dv) < DV + 1) kind = 'dock'; else if (p[1] < -4.4 && p[0] < 84) kind = 'quay';
+  let best = null, bd = 1e9, bq; for (const e of E) { if (kind ? e[2] != kind : e[2] == 'door') continue; const q = onto(p, e), d = len(p, q); if (d < bd) { bd = d; best = e; bq = q; } } return { id: kind, pre: [], e: best, q: bq }; }
+export function route(p, q, l) { const A = join(p), B = join(q), o = [], end = q.length > 2 ? q : [...q, 0], add = ([x, z], w = 0) => o.push([x + l * .55 * w, z + l * .45 * w, 0]);
+  if (A.id && A.id == B.id && ROOMS[A.id]) return [end];
+  for (const c of A.pre) add(c); if (A.e == B.e) { if (len(A.q, B.q) > 2 || A.id == 'dock') { add(A.q); add(B.q); } }
+  else { let bd = 1e9, bi, bj; for (const i of [0, 1]) for (const j of [0, 1]) { const d = len(A.q, N[A.e[i]]) + DIST[A.e[i]][B.e[j]] + len(N[B.e[j]], B.q); if (d < bd) { bd = d; bi = A.e[i]; bj = B.e[j]; } } if (A.e[2] != 'door') add(A.q); let k = bi; add(N[k], 1); while (k != bj) { k = VIA[k][bj]; add(N[k], 1); } if (B.e[2] != 'door') add(B.q); }
+  for (const c of B.pre.reverse()) add(c); o.push(end); return o; }
 function go(a, to, dt, v) { if (!a.to || Math.hypot(a.to[0] - to[0], a.to[1] - to[1]) > 1.6) { a.to = to; a.path = route([a.x, a.z], to, a.lane); }
   let d = dt * v; while (d > 0 && a.path.length) { const [x, z, h] = a.path[0], m = Math.hypot(x - a.x, z - a.z, (h - a.h) * .7); if (m <= d) { a.x = x; a.z = z; a.h = h; d -= m; a.path.shift(); } else { const f = d / m; a.x += (x - a.x) * f; a.z += (z - a.z) * f; a.h += (h - a.h) * f; d = 0; } }
   if (!a.path.length) { a.to = null; return true; } return false; }
@@ -94,9 +121,10 @@ const say = (a, t, s) => { a.say = t; a.st = s; };
 export const you = () => AG.find(a => a.role == 'you');
 function crew() { const W = [['you', 0]]; for (let n = 0; n < S.men; n++) W.push(['man', n]);
   for (const k of ORDER) if (S.st[k].own) for (let n = 0; n < S.st[k].w + (has('appr') ? 1 : 0); n++) W.push([k, n, n >= S.st[k].w]);
-  for (const [k, n, half] of W) { let a = AG.find(a => a.role == k && a.n == n); if (!a) { const p = TRADES[k] ? [ -60, -4.7] : [2, 4]; a = { id: ++id, role: k, n, x: p[0], z: p[1], h: 0, q: [], hold: 0, lane: (id * 7 % 5) - 2, look: id * 5 % 4, say: null, st: 0 }; AG.push(a); } a.half = half; }
+  if (S.pl.bots) for (const k of ORDER) if (S.st[k].own) W.push([k, 20, false, 1]);
+  for (const [k, n, half, bot] of W) { let a = AG.find(a => a.role == k && a.n == n); if (!a) { const p = TRADES[k] ? [ -60, -4.7] : [2, 4]; a = { id: ++id, role: k, n, x: p[0], z: p[1], h: 0, q: [], hold: 0, lane: (id * 7 % 5) - 2, look: id * 5 % 4, say: null, st: 0 }; AG.push(a); } a.half = half; a.bot = bot; }
 }
-const fault = l => { const k = LINKS[l]; return Math.min(.9, k.p * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('rates') ? 1.4 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes') * .8 ** stage(l) * (1 + .1 * (S.job ? S.job.mk : 0))); };
+const fault = l => { const k = LINKS[l]; return Math.min(.9, k.p * (S.pl.twin ? .67 : 1) * (has('yellow') ? .8 : 1) * (has('predict') ? .75 : 1) * (k.b == 'draw' && has('cad') ? .7 : 1) * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('rates') ? 1.4 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes') * .8 ** stage(l) * (1 + .1 * (S.job ? S.job.mk : 0))); };
 const log = (b, e) => { b.tr.push(e); if (b.tr.length > 40) b.tr.shift(); }, shut = b => { const e = b.tr[b.tr.length - 1]; if (e && e.t1 == null) e.t1 = S.clk; };
 const close = a => { if (a.ev) a.ev.t1 = S.clk; a.ev = null; };
 const drop = a => { if (a.fx) a.fx.c = 0; else if (a.part) a.part.c = 0; else if (a.b) a.b.c = 0; close(a); a.b = a.j = a.fx = a.stp = a.part = a.carry = null; a.tool = false; a.q = []; };
@@ -119,12 +147,12 @@ function find(a) { const J = [S.job, S.dock].filter(j => j && j.gone == null), f
   const at = fx ? (t == 'draw' ? 'shop' : where(j, b)) : st.at; if (st && st.at == 'pad' && b.pad == null) { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; b.pad = i; }
   a.at = at; const src = t == 'cut' ? 'draw' : t == 'build' && !st?.join && !fx ? (b.rail ? 'rail' : S.st.cut.own && j.ship > 1 ? 'cut' : S.st.draw.own ? 'draw' : 'build') : t;
   const item = { cut: 'plan', build: 'plate', fit: 'pipe', wire: 'reel', paint: 'tin', check: 'clip', trial: 'clip' }[t]; a.q = [];
-  if (item && at != 'crane' && !(at == 'pad' && t != 'build') && !(has('carts') && R() < .7)) /* on the ground, parts are laid out ready */ a.q.push({ t: 'go', to: src == 'rail' ? [-14 - b.i % 3 * 7.9, -3.6] : src == 'draw' || src == 'cut' ? tray(src) : seat(src, a.id % 4) }, { t: 'take', item });
+  if (item && at != 'crane' && !(at == 'pad' && t != 'build') && !(has('carts') && R() < .7) && !(S.pl.drones && R() < .85)) /* on the ground, parts are laid out ready */ a.q.push({ t: 'go', to: src == 'rail' ? [-14 - b.i % 3 * 7.9, -3.6] : src == 'draw' || src == 'cut' ? tray(src) : seat(src, a.id % 4) }, { t: 'take', item });
   a.q.push({ t: 'go', to: site(j, b, at, t, a) }, { t: 'work' }); return true; }
 export const where = (j, b) => { if (j == S.dock) return 'ship'; let p = 'shop'; for (let i = 0; i <= Math.min(b.s, j.ch.length - 1); i++) { const q = j.ch[i].at; if (q == 'pad') p = 'pad'; if (q == 'ship') p = 'ship'; if (i == b.s && q == 'shop') p = 'shop'; } return p; };
-const speed = (a, t, at) => 1.25 ** S.st[t].t * 1.06 ** lv('knack') * 1.25 ** perk('hands') * (S.pl.power ? 1.2 : 1) * (has('rates') ? 1.35 : 1) * (has('slack') ? .9 : 1) * (at == 'ship' && has('lights') ? 1.4 : 1) * (t == 'fit' && has('bender') ? 1.7 : t == 'paint' && has('spray') ? 1.7 : t == 'check' && has('xray') ? 2 : 1) * (a.half ? .5 : 1) * (a.role != t && a.role != 'you' ? .8 : 1);
+const speed = (a, t, at) => 1.25 ** S.st[t].t * 1.06 ** lv('knack') * 1.25 ** perk('hands') * (S.pl.power ? 1.2 : 1) * (S.pl.rope && t == 'fit' ? 1.15 : 1) * (S.pl.steel && t == 'cut' ? 1.4 : 1) * (S.pl.kelp && t == 'paint' ? 1.4 : 1) * (S.pl.wind ? 1.2 : 1) * (S.pl.fusion ? 1.4 : 1) * (has('print') ? 1.25 : 1) * (t == 'draw' && has('cad') ? 2 : 1) * (has('cobots') && (t == 'build' || t == 'cut') ? 1.5 : 1) * (at == 'ship' && has('swarm') ? 1.6 : 1) * (has('rates') ? 1.35 : 1) * (has('slack') ? .9 : 1) * (at == 'ship' && has('lights') ? 1.4 : 1) * (t == 'fit' && has('bender') ? 1.7 : t == 'paint' && has('spray') ? 1.7 : t == 'check' && has('xray') ? 2 : 1) * (a.half ? .5 : 1) * (a.role != t && a.role != 'you' ? .8 : 1);
 export const sets = k => 1 + 2 * S.st[k].t;
-function done(a) { const { b, j, t, fx, part } = a; close(a); if (!part) b.p = 0; a.part = null; a.carry = null; a.tool = false; if (R() < (has('whistle') ? .05 : .26)) a.tired = true;
+function done(a) { const { b, j, t, fx, part } = a; close(a); if (!part) b.p = 0; a.part = null; a.carry = null; a.tool = false; if (R() < (has('whistle') ? .05 : .26)) a.tired = !a.bot;
   if (fx) { j.fixT.push(S.clk - fx.t0); if (fx.l && !fx.more) learn(fx.l); if (fx.more && fx.more != t) { b.fix = { ...fx, t: fx.more, more: null, p: 0, c: 0 }; } else { b.fix = null; next(j, b); } a.b = a.j = a.fx = null; a.q = []; return; }
   if (part) delete b.todo[t]; else b.c = 0; let F = null; const st = a.stp, B = [b]; if (part) ; else if (t == 'cut' && has('twin') || t == 'wire' && has('winch')) { const o = j.bl.find(o => o != b && !o.c && !o.fix && !o.told && o.s == b.s); if (o) { log(o, { k: t, w: 'machine', t0: S.clk, t1: S.clk, at: st.at }); B.push(o); } }
   if (j != S.dock) for (const q of B) { /* mistakes are made here, and found later by whoever they get in the way of */
@@ -145,19 +173,19 @@ function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt
   const run = (a.role == 'you' && has('bike') || a.role == 'man' ? 1.6 : a.role == 'you' ? 1.35 : 1) * (has('lamps') && (a.fx || a.q[0]?.t == 'tell') ? 1.7 : 1), v = ROADS[S.road].v * run;
   if (a.hold > 0) { a.hold -= dt; a.use = a.why || 'talk'; if (a.hold <= 0) { a.why = null; a.cup = false; } return; }
   if (a.role == 'owner') { const j = S.job; if (a.bye) { if (go(a, [-60, -4.7], dt, 6)) a.dead = 1; } else if (go(a, [6, -4.7], dt, 6)) say(a, j?.ask ? `Could we have ${j.ask.w}?` : 'Splendid', 1); return; }
-  if (a.role == 'man' && !a.q.length) { const busy = new Set(AG.filter(o => o.q[0]?.t == 'help').map(o => o.q[0].who)), o = AG.filter(o => o.q[0]?.t == 'tell' && !busy.has(o.id)).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (o) a.q = [{ t: 'help', who: o.id }]; else go(a, [[3, -4.7], [-3, -4.7], [3, 30], [-3, 45], [-70, -4.7], [3, 70]][a.n % 6], dt, v * .5); return; }
-  if (!a.q.length && a.tired) { a.use = 'idle'; if (S.pl.canteen) { const r = room('canteen'); if (!go(a, [r.x - 8 + (a.id * 7 % 6) * 3.3, r.z + (a.id % 2 ? 1.6 : 5)], dt, v)) return; a.tired = false; a.hold = 2.2; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role); if (o && R() < .4) { S.ins++; say(a, "Here's an idea…", 2.2); EV.push(['idea']); } else say(a, pick(['Pass the milk', 'Two sugars', 'Seen the tide?']), 2); return; }
+  if (a.role == 'man' && !a.q.length) { const busy = new Set(AG.filter(o => o.q[0]?.t == 'help').map(o => o.q[0].who)), o = AG.filter(o => o.q[0]?.t == 'tell' && !busy.has(o.id)).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (o) a.q = [{ t: 'help', who: o.id }]; else go(a, [[3, -4.7], [-20, -4.7], [15, 20], [-14, 48], [-70, -4.7], [30, 90]][a.n % 6], dt, v * .5); return; }
+  if (!a.q.length && a.tired) { a.use = 'idle'; if (S.pl.canteen) { if (!go(a, room('canteen').at(-8 + (a.id * 7 % 6) * 3.3, a.id % 2 ? 1.6 : 5), dt, v)) return; a.tired = false; a.hold = S.pl.fish ? 1.4 : 2.2; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role); if (o && R() < .4) { S.ins++; say(a, "Here's an idea…", 2.2); EV.push(['idea']); } else say(a, pick(['Pass the milk', 'Two sugars', 'Seen the tide?']), 2); return; }
     a.tired = false; a.hold = 3.5 + R() * 3; a.why = 'idle'; say(a, pick(['Tea break', 'What was next?', 'Lovely day', 'Back in a minute']), 2.4); return; }
-  if (!a.q.length && !find(a)) { const p = a.role == 'you' ? [2, 1.2] : seat(a.role, a.n); a.carry = null; if (go(a, p, dt, v * .7) && R() < dt * .02) say(a, pick(['Tea?', 'Quiet today', 'Nice boat', '…']), 2); return; }
+  if (!a.q.length && !find(a)) { const p = a.role == 'you' ? [3, 5] : seat(a.role, a.n); a.carry = null; if (go(a, p, dt, v * .7) && R() < dt * .02) say(a, pick(['Tea?', 'Quiet today', 'Nice boat', '…']), 2); return; }
   const s = a.q[0]; if (!s) return; a.use = 'walk';
   if (s.t == 'go') { if (go(a, s.to, dt, v)) a.q.shift(); }
-  else if (s.t == 'take') { a.carry = s.item; a.q.shift(); a.hold = (has('boards') ? .4 : 2.3) * (.6 + R() * .8); a.why = 'hunt'; if (a.hold > 1.8) say(a, pick(['Where did I put it?', 'It was here…', 'Not that one']), a.hold); }
+  else if (s.t == 'take') { a.carry = s.item; a.q.shift(); a.hold = (has('pallets') ? .1 : has('boards') ? .4 : 2.3) * (.6 + R() * .8); a.why = 'hunt'; if (a.hold > 1.8) say(a, pick(['Where did I put it?', 'It was here…', 'Not that one']), a.hold); }
   else if (s.t == 'work') { const { b, j, t, at, fx } = a, need = ['cut', 'build', 'fit', 'wire', 'paint'].includes(t);
     if (need && !a.tool) { if (AG.filter(o => o.tool && o.t == t).length >= sets(t)) { a.use = 'wait'; if (!a.say && R() < dt * .3) say(a, pick(["Who's got the tools?", 'Still waiting', 'After you, then']), 2); return; } a.tool = true; }
     a.work = true; a.use = fx ? 'redo' : 'work'; if (!a.ev) log(b, a.ev = { k: t, w: a.role, r: fx ? 1 : 0, t0: S.clk, at });
     const W = TRADES[t].sec * j.w * (fx ? 1.1 * (has('small') ? .34 : 1) : a.stp.join ? .22 : 1) * (at == 'ship' && (j.ship < 2 || j == S.dock) ? 1 : LOC[at] ?? 1), o = fx || a.part || b; o.p += dt * speed(a, t, at) / W; a.p = o.p; if (o.p >= 1) done(a); }
   else if (s.t == 'help') { const o = AG.find(o => o.id == s.who); if (!o || o.q[0]?.t != 'tell') { a.q = []; return; } if (go(a, [o.x + .8, o.z, o.h], dt, v) || Math.hypot(a.x - o.x, a.z - o.z) < 2.4) { a.to = null; a.hold = .7; say(a, 'Try it like this', 1.6); settle(o); a.q = []; } }
-  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0) { a.use = 'wait'; return; } s.left = s.d = 6; s.ph = ph && o != a; if (o != a) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
+  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
     a.use = 'talk'; s.left -= dt; if (!s.r && s.left < 1.9) { s.r = 1; a.say = null; say(o, LINKS[s.l].s[1], 1.9); }
     if (s.left <= 0) { const b = a.b, T = LINKS[s.l].b; shut(b); b.told = null; b.c = 0; b.fix = { t: T, l: s.l, p: 0, c: 0, t0: b.t2, more: T == 'draw' ? a.t : null }; a.carry = null; a.b = a.j = null; a.q = []; } } }
 function train(dt) { if (!S.rail) return; const T = TR, j = S.job; if (T.s == 'away') { if ((T.t -= dt) <= 0) { T.s = 'in'; T.x = -300; T.load = 3; T.eng = S.rail > 1 ? 3 : 0; T.w = 0; EV.push(['toot']); } }
@@ -170,10 +198,12 @@ function crane(dt) { const j = S.job; if (!j || j.gone != null) return; if (!j.l
 function dock() { if (!S.pl.dock) return; const d = S.dock; if (!d) { if (slack()) { const top = Math.max(2, S.built.findLastIndex(n => n)), ship = Math.min(5, 2 + (R() * (top - 1) | 0)), n = SHIPS[ship].bl, T = ['build', 'paint', 'fit', 'wire'].filter(k => S.st[k].own); S.dock = { ship, mk: S.mk, w: SHIPS[ship].w * mkW(S.mk), ch: [{ t: 'any', at: 'ship' }], pay: Math.round(quote(ship) * .3), fixT: [], lead: [], repair: 1, bl: Array.from({ length: n }, (_, i) => ({ i, s: 0, p: 0, c: 0, hid: [], tr: [], fix: R() < .55 ? { t: pick(T), p: 0, c: 0, t0: S.clk } : null })) }; S.dock.bl.forEach(b => { if (!b.fix) b.s = 1; }); EV.push(['arrive']); } }
   else if (d.gone == null && d.bl.every(b => b.s >= 1) && slack()) { d.gone = 0; S.cash += d.pay; S.earned += d.pay; EV.push(['repaired', d.pay]); } }
 /* ships you keep sail for you and pay by the minute */
-export const berths = () => 2 + S.moor, rate = f => quote(f.ship, f.mk) / 900, income = () => S.fleet.reduce((a, f) => a + rate(f), 0);
+export const berths = () => 2 + S.moor, rate = f => quote(f.ship, f.mk) / 900, income = () => S.fleet.reduce((a, f) => a + rate(f), 0) + harbour();
+/* harbour businesses grow with the ships you can build */
+export const earns = k => quote(top()) * (PLACES[k].earn || 0) / 60, harbour = () => { let n = 0; for (const k in S.pl) if (S.pl[k] && PLACES[k]?.earn) n += earns(k); return n; };
 let shop = 0;
 function office(dt) { if (!S.pl.office || !S.auto || (shop += dt) < 3) return; shop = 0; const A = []; for (const k of ORDER) if (S.st[k].own) A.push('hire:' + k, 'tool:' + k); A.push('road:', 'men:', 'rail:'); const c = a => { const [t, k] = a.split(':'); return price[t](k) ?? 1e99; }, b = A.filter(a => canBuy(a) && c(a) < S.cash * .3).sort((a, b) => c(a) - c(b))[0]; if (b) buy(b); }
-export function step(dt) { S.clk += dt; const inc = income() * dt; S.cash += inc; S.earned += inc; crew(); office(dt); for (const y of systems) y.step?.(dt, S.sys[y.id]); const j = S.job;
+export function step(dt) { S.clk += dt; const inc = income() * dt; S.cash += inc; S.earned += inc; crew(); office(dt); if (S.pl.pub && R() < dt / 60) { S.ins++; EV.push(['idea']); } for (const y of systems) y.step?.(dt, S.sys[y.id]); const j = S.job;
   if (S.dock?.gone != null) { S.dock.gone += dt; if (S.dock.gone > 6) S.dock = null; } train(dt); crane(dt); dock();
   for (const a of AG) { tick(a, dt); if (a.use && j && a.role != 'owner') j.use[a.use] = (j.use[a.use] || 0) + dt; } for (let i = AG.length; i--;) if (AG[i].dead) AG.splice(i, 1);
   if (!j) return; if (j.gone != null) { j.gone += dt; if (j.gone > 5.5) { S.job = null; take(offer()); } return; }
@@ -194,11 +224,11 @@ function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100
 /* ---- changes: bought with lessons, whenever you like ---- */
 export const worst = r => Object.entries(r.use).filter(([k]) => k != 'work').sort((a, b) => b[1] - a[1])[0]?.[0] || 'walk';
 export const cardCost = () => Math.round(4 + S.picks * 1.6 + S.picks ** 2 * .1);
-export function deal(n = 3) { const r = S.log[S.log.length - 1], w = r ? worst(r) : 'walk', own = Object.fromEntries(ORDER.map(k => [k, S.st[k].own])), P = Object.keys(CARDS).filter(k => { const c = CARDS[k]; return (c.many ? S.picks > 7 : !has(k)) && (!c.book || S.book) && (!c.need || c.need(own)) && (!c.rare || S.picks > 2); }), H = [];
+export function deal(n = 3) { const r = S.log[S.log.length - 1], w = r ? worst(r) : 'walk', own = Object.fromEntries(ORDER.map(k => [k, S.st[k].own])), P = Object.keys(CARDS).filter(k => { const c = CARDS[k]; return (c.many ? S.picks > 7 : !has(k)) && (!c.book || S.book) && (!c.need || c.need(own)) && (!c.rare || S.picks > 2) && known(c); }), H = [];
   const t = P.filter(k => CARDS[k].w == w); if (t.length) H.push(pick(t)); while (H.length < Math.min(n, P.length)) { const c = pick(P); if (!H.includes(c)) H.push(c); } return H; }
 export function choose(k) { const c = cardCost(); if (!S.hand.includes(k) || S.ins < c) return false; S.ins -= c; S.picks++; S.cards[k] = lv(k) + 1; S.hand = deal(); EV.push(['card', k]); return true; }
 export function reroll() { if (S.ins < 2) return; S.ins -= 2; S.hand = deal(); }
 /* ---- a new yard ---- */
-export const plansFor = () => S.mk ? Math.floor((S.earned / 200000) ** .32) : 0;
+export const plansFor = () => S.mk || S.built[6] ? Math.floor((S.earned / 200000) ** .32) : 0;
 export function move() { const n = plansFor(); if (!n) return false; const o = { ...S, plans: S.plans + n }; load(fresh(o)); return true; }
 export function learnPerk(k) { const c = perkCost(k); if (S.plans < c) return false; S.plans -= c; S.perks[k] = perk(k) + 1; return true; }

@@ -1,0 +1,158 @@
+# The harbour round the yard: cottages, trees, side businesses, the later ages, and the skyline over the river. Loaded by models.py.
+rn = random.Random(11); STONE = (.8, .76, .66); GLOW = (.55, .95, 1)
+def done(a, sub=2.4, reach=3, **k): export(a, sub=sub, reach=reach, **k)
+def leafy(name, balls, trunk, col=WHITE, jit=.3, sm=180, m='leaf'):
+    a = Asset(name); trunk(a)
+    for x, y, z, r, sz in balls: a.ball(m, x, y, z, r, col, (1, 1, sz), 2)
+    for (mm, c), b in a.bm.items():
+        if mm == m:
+            for v in b.verts: v.co += Vector((rn.uniform(-jit, jit), rn.uniform(-jit, jit), rn.uniform(-jit, jit) * .8))
+    export(a, reach=3, smooth=sm)
+OUT.pop('tree', None)
+def oak(a):
+    a.cyl('plank', 0, 0, -.5, .42, 3.6, (.5, .43, .36), 9, r2=.26)
+    for q in ((1.9, .4, 5), (-1.7, .9, 5.2), (.2, -1.8, 5.1), (.4, 1.6, 5.8), (0, 0, 6)): a.rod('plank', (0, 0, 2.6), q, .12, (.5, .43, .36), 5)
+# only the wood is modelled: src/world.js hangs the leaves
+for name, f in (('tree', oak), ('bush', lambda a: a.rod('plank', (0, 0, -.2), (0, 0, .6), .06, OAK, 4)), ('fir', lambda a: a.cyl('plank', 0, 0, -.4, .2, 7, (.45, .36, .3), 7, r2=.04)), ('poplar', lambda a: a.cyl('plank', 0, 0, -.4, .2, 5, (.55, .5, .42), 7, r2=.06))): a = Asset(name); f(a); export(a, ao=False)
+# ---- cottages, none quite alike
+def cottage(name, w, d, h, m, c, rm, rc, door, extra=None, rh=2.6, up=True):
+    a = Asset(name); a.box(m, 0, 0, -.6, w, d, h + .6, c); gable(a, rm, -w / 2, w / 2, -d / 2, d / 2, h, rh, rc, m, c)
+    n = max(2, int(w / 2.7))
+    for sg in (-1, 1):
+        for i in range(n):
+            x = -w / 2 + w * (i + .5) / n
+            if i == n // 2: a.box('paint', x, sg * d / 2, 0, 1.05, .16, 2.1, door).box('concrete', x, sg * (d / 2 + .3), -.1, 1.4, .7, .2, STONE).box('slate', x, sg * (d / 2 + .35), 2.3, 1.7, .9, .1, WHITE)
+            else: sash(a, x, sg * d / 2, .85, 1.1, 1.25)
+            if up: sash(a, x, sg * d / 2, h - 1.65, 1, 1.2)
+    for x in (-w / 2 + .6, w / 2 - .6): stackpot(a, x, 0, h + rh - .9, 1.9, c if m == 'brick' else (.85, .6, .5), 2)
+    if extra: extra(a)
+    done(a)
+cottage('cot1', 9, 6.5, 4.9, 'wash', WHITE, 'slate', (.8, .84, .9), (.12, .3, .5)); cottage('cot2', 8, 6.2, 4.7, 'wash', (.98, .82, .62), 'tile', WHITE, (.1, .4, .32), rh=3)
+cottage('cot3', 11, 6.6, 5.2, 'brick', (1, .74, .62), 'slate', (.75, .75, .78), (.6, .12, .1), lambda a: (a.box('brick', 6.6, .4, -.6, 3, 4.6, 3.2, (1, .74, .62)), a.poly('slate', [(5.2, -2.2, 3.4), (8.3, -2.2, 2.5), (8.3, 3, 2.5), (5.2, 3, 3.4)], [(0, 1, 2, 3)])))
+cottage('cot4', 7, 6, 3, 'wash', (.72, .84, .9), 'slate', (.7, .74, .8), (.9, .75, .3), rh=3.2, up=False); cottage('cot5', 13, 7, 5.4, 'wash', (.86, .72, .7), 'tile', WHITE, (.95, .93, .86), rh=2.8)
+a = Asset('netshed'); a.box('plank', 0, 0, -.4, 3.4, 3.2, 8, (.2, .18, .17)); gable(a, 'plank', -1.7, 1.7, -1.6, 1.6, 7.6, 1.9, (.25, .22, .2), 'plank', (.2, .18, .17)); [a.box('paint', 1.75, 0, .2 + i * 2.6, .1, 1.1, 1.9, (.55, .5, .4)) for i in range(3)]; done(a)
+a = Asset('gasholder'); a.cyl('steel', 0, 0, 0, 10, 9, (.36, .46, .44), 32).cyl('steel', 0, 0, 9, 10, 1.4, (.32, .42, .4), 32, r2=2)
+for i in range(12): t = i * math.pi / 6; a.rod('steel', (math.cos(t) * 11, math.sin(t) * 11, 0), (math.cos(t) * 11, math.sin(t) * 11, 16), .22, (.3, .4, .38), 6)
+for z in (8, 15.8): a.ring('steel', 0, 0, z, 11, .16, (.3, .4, .38), 'Z', 24)
+done(a)
+a = Asset('watertower'); [a.rod('steel', (x * 3, y * 3, 0), (x * 2.2, y * 2.2, 12), .2, IRON) for x in (-1, 1) for y in (-1, 1)]; [a.rod('steel', (x * 2.8, y * 2.8, 2), (-x * 2.4, y * 2.4, 10), .08, IRON) for x in (-1, 1) for y in (-1, 1)]; a.cyl('steel', 0, 0, 12, 3.6, 4, (.5, .3, .22), 20).cyl('steel', 0, 0, 16, 3.8, 1.5, (.36, .38, .4), 20, r2=.2); done(a)
+# ---- things left about the yard
+a = Asset('p_logs')
+for i, k in enumerate((4, 3, 2)):
+    for j in range(k): a.cyl('plank', rn.uniform(-.3, .3), (j - (k - 1) / 2) * .66, .32 + i * .56, .31, 6.5, (.62, .5, .36), 10, 'X')
+done(a, 1.4)
+a = Asset('p_boards'); [stack(a, 'plank', 0, y, 5, 1.1, n, .1, c) for y, n, c in ((0, 9, PINE), (1.5, 5, OAK))]; done(a, 1.4)
+a = Asset('p_plates'); stack(a, 'steel', 0, 0, 5, 2.2, 8, .05, (.5, .42, .38)); [a.box('steel', 3.6 + i * .16, 0, 0, .06, 2.4, 2.2, (.45, .38, .35), tilt=('Y', .16)) for i in range(5)]; done(a, 1.4)
+a = Asset('p_pipes'); [a.cyl('paint', 0, (j - (3 - i) / 2) * .6, .3 + i * .52, .28, 6, (.62, .4, .26), 14, 'X') for i in range(4) for j in range(4 - i)]; done(a, 1.4)
+a = Asset('p_crates'); [a.box('plank', x, y, z, s, s, s, c, rot=t, bev=.03) for x, y, z, s, t, c in ((0, 0, 0, 1.2, .1, PINE), (1.4, .2, 0, 1.1, .4, OAK), (.6, .1, 1.2, 1, .2, PINE), (.2, 1.5, 0, 1.3, .7, OAK), (-1.5, .5, 0, .8, .3, PINE))]; done(a, 1)
+a = Asset('p_barrels'); [barrel(a, x, y, c) for x, y, c in ((0, 0, OAK), (.8, .1, PINE), (.4, .8, OAK), (1.5, .7, (.5, .3, .2)), (-.6, .7, OAK))]; done(a, 1)
+a = Asset('p_anchor'); a.rod('steel', (0, 0, .25), (3, 0, .5), .16, IRON, 8).rod('steel', (2.7, -1, .45), (2.7, 1, .45), .1, IRON, 8).ring('steel', 3.3, 0, .55, .3, .06, IRON, 'Y', 12); [a.rod('steel', (.1, 0, .25), (.7, s * 1.3, .3), .14, IRON, 7).box('steel', .8, s * 1.35, .15, .6, .5, .2, IRON) for s in (-1, 1)]; [a.ring('steel', -1 - i * .3, .3 * math.sin(i), .2, .22, .06, (.4, .3, .25), 'XY'[i % 2], 8) for i in range(9)]; done(a, 1)
+a = Asset('p_screw'); a.cyl('steel', 0, 0, 1.6, .4, .8, (.75, .58, .28), 18, 'Y')
+for i in range(4): t = i * math.pi / 2 + .4; a.ball('steel', math.cos(t) * 1.1, 0, 1.6 + math.sin(t) * 1.1, .72, (.78, .6, .3), (.5 + abs(math.cos(t)) * .8, .16, .5 + abs(math.sin(t)) * .8), 2)
+a.box('plank', 0, 0, 0, 2, 1, .3, OAK); done(a, 0)
+a = Asset('p_boiler'); a.cyl('steel', 0, 0, 1.5, 1.35, 4, (.42, .3, .26), 22, 'X'); [a.cyl('steel', x, 0, 1.5, 1.39, .12, IRON, 22, 'X') for x in (-1.6, 0, 1.6)]; [a.box('plank', x, 0, 0, .5, 2.4, .4, OAK) for x in (-1.2, 1.2)]; a.cyl('steel', .5, 0, 2.8, .35, .6, IRON, 12); done(a, 1.4)
+a = Asset('p_dinghy'); a.ball('plank', 0, 0, .15, 1, (.3, .5, .55), (2.2, .8, .6), 2).box('plank', 0, 0, .7, 4.2, .1, .12, OAK); [a.box('plank', x, 0, 0, .25, 1.4, .2, OAK) for x in (-1.2, 1.2)]; done(a, 0)
+a = Asset('p_buoys'); [(a.ball('paint', x, y, .55, .55, c, (1, 1, 1.1), 2), a.cyl('steel', x, y, 1.1, .05, .5, IRON, 6)) for x, y, c in ((0, 0, RED), (1.3, .3, (.9, .7, .15)), (.6, 1.2, RED), (2.3, 1, (.15, .45, .3)))]; done(a, 0)
+a = Asset('p_ropes'); [[a.ring('plank', x, y, .08 + i * .13, r, .07, (.85, .74, .5), 'Z', 16) for i in range(n)] for x, y, r, n in ((0, 0, .8, 5), (1.9, .3, .6, 7), (.8, 1.7, .7, 3))]; done(a, 0)
+a = Asset('p_coal'); [a.ball('coal', rn.gauss(0, 1.5), rn.gauss(0, 1.2), .25, .5 + rn.random() * .5, WHITE, (1, 1, .8), 1) for i in range(46)]; a.cyl('coal', 0, 0, 0, 3, 1.7, WHITE, 12, r2=.3); done(a, 0)
+a = Asset('p_nets'); [a.rod('plank', (x, 0, 0), (x, 0, 2.2), .07, OAK) for x in (-2.5, 0, 2.5)]; a.rod('plank', (-2.8, 0, 2.1), (2.8, 0, 2.1), .06, OAK); [a.poly('sail', [(x, -.4, .3), (x + 2.2, -.5, .25), (x + 2.2, 0, 2.1), (x, 0, 2.1)], [(0, 1, 2, 3)], (.25, .42, .4)) for x in (-2.4, .1)]; done(a, 0)
+a = Asset('bench'); a.box('plank', 0, 0, .45, 1.8, .5, .07, OAK).box('plank', 0, .28, .6, 1.8, .06, .5, OAK, tilt=('X', -.15)); [a.box('steel', x, 0, 0, .08, .45, .45, IRON) for x in (-.7, .7)]; done(a, 0)
+# ---- carts of three ages
+a = Asset('v0'); a.box('plank', 0, 0, .8, 3, 1.5, .12, OAK); [a.box('plank', 0, y, .9, 3, .08, .5, OAK) for y in (-.72, .72)]; [(a.ring('plank', x, y, .55, .5, .05, OAK, 'Y', 16), a.box('plank', x, y, .52, .9, .05, .06, OAK), a.box('plank', x, y, .1, .06, .05, .9, OAK)) for x in (-1, 1) for y in (-.85, .85)]
+a.ball('plank', 3.3, 0, 1.45, .55, (.42, .28, .18), (1.7, .75, .9)).ball('plank', 4.4, 0, 2.05, .28, (.42, .28, .18), (1.4, .7, .9)).rod('plank', (4, 0, 1.6), (4.3, 0, 2.1), .2, (.42, .28, .18), 8); [a.rod('plank', (x, y, 0), (x, y, 1.3), .09, (.36, .24, .16), 6) for x in (2.6, 3.9) for y in (-.25, .25)]; [a.cyl('plank', 0, y, 1.1, .24, 2.8, PINE, 9, 'X') for y in (-.4, .1, .5)]; a.ball('cloth', 1.3, 0, 1.6, .3, (.3, .32, .4), (1, 1, 1.6)).ball('skin', 1.3, 0, 2.2, .17, (.85, .65, .5)); done(a, 0)
+a = Asset('v1'); a.box('steel', 0, 0, .7, 7, 2.2, .25, IRON).box('paint', 3, 0, .8, 1.9, 2.3, 2.1, (.75, .2, .12), bev=.12).box('glass', 3.7, 0, 1.9, .7, 2.1, .8).box('corr', -.9, 0, .95, 5.4, 2.3, 2.3, (.2, .42, .5)); [a.cyl('dark', x, y, .5, .5, .35, WHITE, 16, 'Y') for x in (-2.6, -1.5, 2.9) for y in (-1, 1)]; [a.cyl('lamp', 4, y, 1.1, .16, .1, WHITE, 10, 'X') for y in (-.8, .8)]; done(a, 0)
+a = Asset('v2'); a.box('paint', 0, 0, .5, 5.5, 2.1, 2, (.95, .96, .97), bev=.5).box('glass', 0, 0, 1.35, 5.6, 1.7, .6).box('glow', 0, 0, .35, 4.6, 1.8, .1, GLOW).box('glow', 2.72, 0, .9, .06, 1.2, .1, GLOW); done(a, 0)
+# ---- side businesses and the supply chain
+def shed2(a, x, y, w, d, h, m, c, rm, rc, rh=2.4, ax='x', n=4):
+    a.box(m, x, y, -.4, w, d, h + .4, c); gable(a, rm, x - w / 2, x + w / 2, y - d / 2, y + d / 2, h, rh, rc, m, c, ax)
+    for i in range(n):
+        for sg in (-1, 1): sash(a, x - w / 2 + w * (i + .5) / n, y + sg * d / 2, h * .35, 1.2, h * .35)
+a = Asset('pl_fish'); [a.box('plank', x, y, 0, .25, .25, 4, OAK) for x in (-9, -4.5, 0, 4.5, 9) for y in (-4, 4)]; hip(a, 'tile', -9.5, 9.5, -4.5, 4.5, 4, 2.8); a.box('concrete', 0, 0, 0, 20, 9.6, .16, STONE)
+for i in range(5):
+    a.box('plank', -7.5 + i * 3.7, 0, .16, 2.6, 1.6, .8, PINE); [a.ball('paint', -8.4 + i * 3.7 + j * .36, (j % 3 - 1) * .4, 1.02, .16, (.75, .8, .85), (1.8, .6, .6), 1) for j in range(6)]
+[a.box('sail', -8 + i * 2, -5.4, 3, 1.9, 1.6, .06, (.2, .45, .6) if i % 2 else CREAM, tilt=('X', .4)) for i in range(9)]; shed2(a, 13.5, 0, 6, 7, 4.4, 'wash', (.9, .95, .95), 'slate', WHITE, n=2); [a.cyl('brick', 13.5, 2, 6, .45, 4, (.7, .5, .42), 10)]; done(a)
+a = Asset('pl_pub'); a.box('wash', 0, 0, -.5, 14, 8, 3.6, (.95, .93, .85)).box('plank', 0, 0, 3.1, 14.4, 8.5, 2.7, (.93, .9, .82))
+for i in range(9):
+    for y in (-4.27, 4.27): a.box('plank', -7 + i * 1.75, y, 3.1, .2, .1, 2.7, (.2, .16, .13)); 
+[a.box('plank', 0, y, z, 14.4, .12, .2, (.2, .16, .13)) for y in (-4.28, 4.28) for z in (3.1, 5.6)]; gable(a, 'tile', -7.2, 7.2, -4.2, 4.2, 5.8, 3.4, WHITE, 'plank', (.93, .9, .82)); gable(a, 'tile', -4, -.2, -5, 0, 5.8, 2.6, WHITE, 'plank', (.93, .9, .82), 'y')
+for x in (-5, -2, 2.2, 5): sash(a, x, -4.05, .8, 1.5, 1.5); sash(a, x, -4.3, 3.7, 1.3, 1.3); sash(a, x, 4.05, .8, 1.5, 1.5); sash(a, x, 4.3, 3.7, 1.3, 1.3)
+a.box('paint', 0, -4.1, 0, 1.3, .2, 2.3, (.1, .3, .22)); [stackpot(a, x, 0, 8, 2.6, (.85, .58, .48), 3) for x in (-6, 6)]; a.rod('plank', (8.6, -5, 0), (8.6, -5, 4.6), .1, OAK).box('paint', 8.6, -5.6, 3.1, .12, 1.3, 1.2, (.1, .28, .4)).box('paint', 8.6, -5.6, 3.4, .16, .8, .4, (.9, .75, .35))
+for x, y in ((-5, -7), (-1.5, -7.6), (3, -7)): a.box('plank', x, y, .72, 1.8, .9, .07, PINE).box('plank', x, y - .8, .42, 1.8, .3, .06, OAK).box('plank', x, y + .8, .42, 1.8, .3, .06, OAK).box('plank', x, y, 0, .12, 1.4, .72, OAK)
+done(a)
+a = Asset('pl_rope'); a.box('brick', 0, 0, -.4, 62, 5.4, 4, (.92, .72, .6)); gable(a, 'tile', -31, 31, -2.7, 2.7, 3.6, 2.1, (.92, .92, .92), 'brick', (.92, .72, .6)); [sash(a, -29 + i * 3.4, y, 1, 1.3, 1.6) for i in range(18) for y in (-2.7, 2.7)]; a.box('brick', -34, 0, -.4, 7, 8, 9, (.85, .64, .54)); hip(a, 'slate', -37.5, -30.5, -4, 4, 8.6, 2.2); [sash(a, -34 + x, -4, z, 1.2, 1.8) for x in (-2, 0, 2) for z in (1, 5)]
+[a.ring('plank', -34 + x, -6, .4, .9, .12, (.85, .72, .48), 'Z', 14) for x in (-2, 1, 3.4)]; done(a, 3.4)
+a = Asset('pl_steel')
+for x, hh in ((-16, 21), (-6, 24)): a.cyl('steel', x, 4, 0, 3.6, hh * .55, (.42, .27, .22), 20, r2=2.8).cyl('steel', x, 4, hh * .55, 2.8, hh * .45, (.38, .26, .22), 20, r2=1.9).cyl('ember', x, 4, hh, 1.3, .5, WHITE, 14); [a.ring('steel', x, 4, z, 3.5 - z * .06, .12, IRON, 'Z', 18) for z in (5, 10, 15)]; a.rod('steel', (x + 1, 4, hh - 1), (x + 5.5, -2, 9), .5, (.4, .3, .27), 10); a.box('ember', x, .6, .6, 1.4, .3, 1.2)
+[a.cyl('steel', 2 + i * 4, 5, 0, 1.6, 15, (.48, .32, .26), 18).ball('steel', 2 + i * 4, 5, 15, 1.6, (.48, .32, .26), (1, 1, .7)) for i in range(3)]; a.box('corr', 20, 0, -.3, 26, 16, 9, (.45, .36, .32)); sawtooth(a, 'corr', 7, 33, -8, 8, 8.7, 5, 2.4, (.42, .36, .34), 'corr', (.45, .36, .32)); a.box('ember', 20, -8.05, .2, 7, .2, 3.4)
+for x in (30, 36): a.cyl('brick', x, 11, 0, 1.7, 32, (.75, .5, .42), 18, r2=1).cyl('brick', x, 11, 31, 1.3, 1, (.4, .34, .32), 18)
+[a.box('steel', 14 + i * 3, -11, .1, 2.4, 1.3, 1, (.55, .3, .18)) for i in range(4)]; done(a, 3.6)
+a = Asset('pl_forest'); shed2(a, 0, 0, 16, 8, 4, 'plank', (.6, .46, .32), 'corr', (.55, .4, .32), 2.4); a.cyl('steel', 4, -5.6, 1, 1.1, .08, (.8, .82, .84), 28, 'Y').box('plank', 4, -5.6, .6, 6, .5, .2, OAK)
+[[a.cyl('plank', -12, 3 - j * .75 - i * .37, .36 + i * .62, .35, 8, (.55, .42, .3), 9, 'X') for j in range(6 - i)] for i in range(5)]; [stack(a, 'plank', 12 + i * 6, 0, 5, 2, 8, .12, PINE) for i in range(2)]; [a.cyl('plank', rn.uniform(-24, 24), rn.uniform(8, 20), 0, .4, .5, (.7, .56, .4), 9) for i in range(24)]; done(a)
+a = Asset('pl_mine'); [a.rod('steel', (x, y, 0), (x * .35, y * .5, 17), .3, (.5, .22, .16), 6) for x in (-4, 4) for y in (-3, 3)]; [a.ring('steel', x, 0, 17.6, 1.7, .12, IRON, 'Y', 20) for x in (-1.2, 1.2)]; a.rod('steel', (0, 0, 19), (18, 0, 5), .06, IRON, 4); [a.box('steel', 0, 0, z, 8 - z * .3, 6 - z * .2, .2, (.5, .22, .16)) for z in (5, 10, 15)]
+shed2(a, 20, 0, 9, 7, 5, 'brick', (.85, .62, .52), 'slate', WHITE, n=3); a.box('corr', -14, 0, 5, 12, 5, 6, (.5, .36, .28)); [a.box('steel', x, y, 0, .4, .4, 5, IRON) for x in (-19, -9) for y in (-2, 2)]; a.box('steel', -7, 0, 6, 12, 1.4, .3, IRON, tilt=('Y', -.25)); a.cyl('coal', -26, 4, -.5, 10, 7.5, (.95, .6, .45), 14, r2=.6).cyl('coal', -34, -7, -.5, 7, 5, (.95, .55, .4), 12, r2=.4); done(a, 3)
+a = Asset('pl_foundry'); shed2(a, 0, 0, 24, 13, 7, 'brick', (.78, .55, .47), 'slate', (.75, .75, .78), 3.6, 'x', 7); shed2(a, -6, 11, 10, 9, 5, 'brick', (.82, .6, .5), 'corr', (.5, .4, .36), 2.4, 'y', 3); [a.cyl('brick', x, 3, 5, 1.2, 15, (.74, .5, .42), 16, r2=.85) for x in (7, 10.4)]; a.box('ember', 0, -6.6, .2, 4.4, .2, 3.4)
+for i in range(3): a.box('steel', -8 + i * 5, -10, .4, 3.4, 1.6, 1.4, (.2, .36, .33), bev=.08); [a.cyl('steel', -9.2 + i * 5 + j * .8, -10, 1.8, .28, .8, RED, 10) for j in range(4)]
+done(a)
+a = Asset('pl_breaker'); a.box('steel', 0, 0, .1, .1, .1, .1, IRON)
+for i in range(9): x = -14 + i * 3.4; hh = 6.4 - abs(i - 6) * .5; [a.rod('steel', (x, s * 4.6, 5.8 if i < 7 else 4), (x, s * 2, .4), .16, (.5, .27, .17), 5) for s in (-1, 1)]
+for s in (-1, 1): a.poly('steel', [(4, s * 4.7, 0), (17, s * 1.4, .4), (18, s * 1.6, 7.4), (4, s * 5, 6.4)], [(0, 1, 2, 3)], (.52, .28, .18)).poly('steel', [(-14, s * 3, 0), (4, s * 4.4, 0), (4, s * 4.8, 2.6), (-14, s * 4, 2.2)], [(0, 1, 2, 3)], (.45, .3, .24))
+[a.box('steel', rn.uniform(-20, 20), rn.uniform(7, 14), 0, rn.uniform(1, 3.4), rn.uniform(1, 2.4), rn.uniform(.2, 1.4), rn.choice([(.5, .28, .18), (.42, .3, .25), (.3, .36, .4), (.6, .55, .5)]), rot=rn.random() * 3) for i in range(30)]; lattice(a, (-10, 11, 0), (-10, 11, 12), 1.2, (.85, .6, .15), 7); a.rod('steel', (-10, 11, 12), (2, 4, 17), .25, (.85, .6, .15), 6).rod('steel', (2, 4, 17), (2, 4, 8), .05, IRON, 4); done(a, 3)
+a = Asset('pl_museum'); a.box('plank', 0, 0, -.2, 5, 16, .3, OAK); [a.box('sail', x, 6 + y, 2.1, 1.9, 1.9, .08, (.9, .3, .2)) for x in (-1.2, 1.4) for y in (0, 2.4)]; [a.rod('paint', (x, 6 + y, 0), (x, 6 + y, 2.2), .04, CREAM) for x in (-1.2, 1.4) for y in (0, 2.4)]; a.box('glass', 0, -5, 0, 4, 4, 3).box('paint', 0, -5, 3, 4.6, 4.6, .25, CREAM).box('paint', 0, -7.2, 3.3, 4, .1, 1, (.1, .3, .45)); done(a)
+a = Asset('pl_kelp')
+for i in range(6):
+    y = -20 + i * 8; a.rod('plank', (-34, y, .1), (34, y, .1), .09, (.7, .65, .4), 5); [a.ball('paint', -34 + j * 4.5, y, .15, .5, (.95, .55, .12) if (i + j) % 3 else (.95, .95, .9), n=1) for j in range(16)]
+a.box('plank', 40, 0, .3, 8, 10, .4, OAK).box('wash', 41, 1, .7, 4, 5, 3, (.8, .92, .9)); gable(a, 'copper', 39, 43, -1.5, 3.5, 3.7, 1.2); export(a, ao=False)
+# ---- the container age
+a = Asset('sts'); BL = (.12, .3, .52)
+for y in (-9, 9):
+    for x in (-8, 8): a.box('steel', x, y, 0, 1.3, 1.3, 34, BL).box('steel', x, y, 0, 3, 1.6, 1.2, IRON)
+    a.box('steel', 0, y, 12, 16, 1.2, 1.4, BL).box('steel', 0, y, 32, 16, 1.2, 1.4, BL)
+for x in (-3, 3): a.box('steel', x, 8, 33.4, 1, 84, 1.5, BL); 
+[a.box('steel', 0, -30 + i * 8, 34, 6, .5, .5, BL) for i in range(11)]; [a.rod('steel', (x, 9, 34), (0, 9, 48), .4, BL, 6) for x in (-6, 6)]; [a.rod('steel', (0, 9, 48), (x, y, 35), .12, BL, 5) for x in (-3, 3) for y in (46, 28, -28)]; a.rod('steel', (0, -9, 34), (0, 9, 48), .35, BL, 6).box('paint', 3.4, -4, 29, 2.6, 3.6, 3, CREAM).box('glass', 3.4, -2.4, 29.8, 2.7, 1, 1.4).box('paint', 0, -20, 35, 6, 9, 4, CREAM); done(a, 0, ao=False)
+CC = [(.68, .16, .1), (.12, .36, .46), (.8, .5, .14), (.32, .42, .38), (.72, .72, .68), (.2, .28, .5), (.5, .22, .14)]
+a = Asset('boxes')
+for bx in range(3):
+    for by in range(6):
+        for z in range(rn.choice([1, 2, 3, 4, 4])): c = rn.choice(CC); a.box('corr', (bx - 1) * 12.8, (by - 2.5) * 2.56, z * 2.6, 12.2, 2.44, 2.55, c).box('steel', (bx - 1) * 12.8 + 6.12, (by - 2.5) * 2.56, z * 2.6 + .1, .06, .06, 2.3, IRON)
+done(a, 0, ao=False)
+a = Asset('p_box'); a.box('corr', 0, 0, 0, 12.2, 2.44, 2.55, (.8, .5, .14)); export(a, ao=False)
+a = Asset('pl_boxes'); a.box('concrete', 26, 26, 0, 14, 9, 7, (.9, .92, .92)).box('glass', 26, 26, 4, 14.1, 9.1, 1.6).box('glass', 26, 26, 1.2, 14.1, 9.1, 1.4); [a.cyl('steel', x, 30, 0, .4, 30, (.75, .77, .78), 10, r2=.2).box('lamp', x, 30, 29.4, 4, 1, .5) for x in (-48, 0, 50)]; done(a, 4)
+a = Asset('pl_radar'); a.cyl('wash', 0, 0, 0, 2.4, 24, WHITE, 20, r2=1.7).cyl('glass', 0, 0, 24, 4, 2.6, WHITE, 20, r2=4.6).cyl('wash', 0, 0, 26.6, 4.8, .5, WHITE, 20).cyl('wash', 0, 0, 23.6, 4, .4, WHITE, 20).cyl('steel', 0, 0, 27, .3, 2.4, IRON, 10); a.box('wash', -5, 1, 0, 8, 6, 3.6, (.9, .92, .92)).box('glass', -5, -2.05, 1.2, 7, .1, 1.4); done(a)
+a = Asset('dish'); a.box('paint', 0, 0, 0, 7, .5, 1.1, (.9, .35, .15)).box('steel', 0, .4, .2, 6, .3, .6, IRON); export(a, ao=False)
+# ---- clean and connected
+a = Asset('pl_wind'); a.cyl('steel', 0, 0, -10, 2.2, 14, (.95, .75, .1), 18).cyl('wash', 0, 0, 4, 1.8, 52, WHITE, 18, r2=1.1).box('wash', 0, 1, 55, 2.6, 7, 2.8, WHITE, bev=.4); [a.ring('steel', 0, 0, z, 2.6, .08, (.95, .75, .1), 'Z', 16) for z in (4.2, 5.2)]; done(a, 6, ground=False)
+a = Asset('blades'); a.ball('wash', 0, 0, 0, 1.5, WHITE, (1, 1.2, 1))
+for i in range(3):
+    t = i * 2.0944; M = Matrix.Rotation(t, 4, 'Y'); b = a.get('wash'); q = [b.verts.new(M @ Vector(p)) for p in ((-.7, -.25, .8), (.9, .25, .8), (1.5, .2, 6), (-.5, -.15, 6), (.35, .05, 27), (-.1, -.05, 27))]; [b.faces.new([q[k] for k in f]) for f in ((0, 1, 2, 3), (3, 2, 4, 5), (3, 2, 1, 0), (5, 4, 2, 3))] if 0 else [b.faces.new([q[k] for k in f]) for f in ((0, 1, 2, 3), (3, 2, 4, 5))]
+export(a, ao=False)
+a = Asset('pl_drones'); a.cyl('concrete', 0, 0, 0, 7, .5, (.9, .92, .94), 28).ring('glow', 0, 0, .55, 6, .12, GLOW, 'Z', 32).ring('glow', 0, 0, .55, 3, .08, GLOW, 'Z', 24); [a.cyl('concrete', math.cos(t) * 4.4, math.sin(t) * 4.4, .5, 1.1, .2, (.25, .3, .33), 18) for t in (0, 1.57, 3.14, 4.71)]; a.box('glass', 0, 0, .5, 2.4, 2.4, 3.4).box('wash', 0, 0, 3.9, 3, 3, .3); done(a, 0)
+a = Asset('drone'); a.box('paint', 0, 0, 0, .8, .8, .3, (.95, .96, .97), bev=.1); [(a.rod('steel', (0, 0, .15), (x * .9, y * .9, .2), .05, IRON), a.ring('steel', x * .9, y * .9, .25, .5, .04, IRON, 'Z', 12)) for x in (-1, 1) for y in (-1, 1)]; a.box('plank', 0, 0, -.9, .8, .8, .6, PINE).box('glow', 0, 0, .3, .3, .3, .05, GLOW); export(a, ao=False)
+a = Asset('pl_twin'); a.cyl('wash', 0, 0, 0, 10, 1, WHITE, 32).ball('glass', 0, 0, 1, 9.4, WHITE, (1, 1, .72), 3); [a.ring('wash', 0, 0, 1 + 6.6 * math.sin(t), 9.5 * math.cos(t), .12, WHITE, 'Z', 28) for t in (.02, .4, .8, 1.2)]
+for i in range(8):
+    t = i * math.pi / 8; P = [(9.5 * math.cos(u) * math.cos(t), 9.5 * math.cos(u) * math.sin(t), 1 + 6.8 * math.sin(u)) for u in [k * math.pi / 12 for k in range(13)]]; [a.rod('wash', p, q, .1, WHITE, 5) for p, q in zip(P, P[1:])]
+a.box('wash', 0, -10.5, 0, 5, 4, 3.4, WHITE).box('glow', 0, -12.55, 2.6, 4, .1, .2, GLOW); done(a, 0, ground=True)
+a = Asset('pl_chips'); a.box('wash', 0, 0, -.3, 40, 22, 9, (.93, .95, .97), bev=.3).box('glass', 0, 0, 3, 40.1, 22.1, 1.6).box('glow', 0, 0, 7.4, 40.12, 22.12, .18, (.6, 1, .75)); [a.box('steel', -14 + i * 7, 4, 8.7, 4, 8, 1.6, (.8, .82, .84)) for i in range(5)]; [a.cyl('steel', 24, -6 + i * 5, 0, 1.6, 9, (.88, .9, .92), 18) for i in range(3)]; done(a, 5)
+a = Asset('solar'); [(a.box('panel', 0, y, 1.2, 9, 2.4, .1, WHITE, tilt=('X', .4)), a.box('steel', -3, y, 0, .15, .15, 1.3, IRON), a.box('steel', 3, y, 0, .15, .15, 1.3, IRON)) for y in (-3.4, 0, 3.4)]; export(a, ao=False)
+# ---- the far shore
+a = Asset('pl_bots'); a.box('wash', 0, 0, -.2, 22, 12, 6, (.95, .97, 1), bev=1.2).box('glow', 0, 0, 4.5, 22.1, 12.1, .2, GLOW); [a.box('dark', -7.5 + i * 5, -6.02, .2, 3.4, .2, 3.6).box('glow', -7.5 + i * 5, -6.14, 3.9, 3.4, .06, .12, GLOW) for i in range(4)]; done(a, 0)
+a = Asset('pl_fusion'); a.cyl('wash', 0, 0, 0, 16, 3, (.93, .95, .98), 40)
+for i in range(16):
+    t = i * math.pi / 8; a.ring('steel', math.cos(t) * 10, math.sin(t) * 10, 6, 3.4, .5, (.75, .8, .86), 'X' if abs(math.sin(t)) > .7 else 'Y', 14)
+a.ring('glow', 0, 0, 6, 10, 1.5, (.75, .7, 1), 'Z', 40); a.cyl('steel', 0, 0, 3, 2.6, 11, (.8, .84, .9), 24, r2=1.6).ball('glow', 0, 0, 15, 2.4, (.8, .75, 1), n=3); done(a, 0, ao=False)
+a = Asset('pl_space'); a.cyl('concrete', 0, 0, 0, 20, 1.6, (.85, .87, .9), 36).ring('glow', 0, 0, 1.7, 17, .2, GLOW, 'Z', 40).box('steel', 0, 0, 1.6, 8, 8, 1, IRON); lattice(a, (-9, 0, 1), (-9, 0, 46), 3.4, (.85, .87, .9), 14); [a.rod('steel', (-8, 0, z), (-2.4, 0, z), .3, (.85, .87, .9), 6) for z in (14, 28, 40)]; done(a, 0, ao=False)
+a = Asset('rocket'); a.cyl('wash', 0, 0, 0, 2.1, 30, WHITE, 24).cyl('wash', 0, 0, 30, 2.1, 6, WHITE, 24, r2=.3).cyl('dark', 0, 0, 14, 2.14, 1, WHITE, 24).cyl('steel', 0, 0, -1.4, 1.2, 1.4, IRON, 18, r2=.7); [a.box('paint', x * 2.6, y * 2.6, 0, 1.8 if x else .2, 1.8 if y else .2, 4, (.95, .45, .15)) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]; a.box('glass', 0, -2.05, 26, 1, .2, 1); export(a, ao=False)
+# extra fittings a workshop picks up as the ages pass
+a = Asset('kit1'); a.box('steel', 0, 0, 0, 2.6, 1.8, 1.8, (.78, .8, .8), bev=.05).cyl('dark', -.6, -.92, 1, .55, .1, WHITE, 16, 'Y').cyl('dark', .7, -.92, 1, .55, .1, WHITE, 16, 'Y').cyl('steel', 1.9, 0, 0, .08, 9, IRON, 6); [a.box('steel', 1.9, 0, 6.6 + i * .5, 1.6 - i * .2, .05, .05, IRON) for i in range(5)]; a.cyl('steel', -2.6, 0, 0, .6, 3.4, (.6, .64, .66), 14); done(a, 0)
+a = Asset('kit2'); [(a.box('panel', 0, y, 2.9, 7, 2.2, .1, WHITE, tilt=('X', .3))) for y in (-1.2, 1.2)]; [a.box('wash', x, 0, 0, .25, .25, 3, WHITE) for x in (-3, 3)]; [a.box('wash', x, 0, 0, .7, .5, 1.7, WHITE, bev=.1).box('glow', x, -.27, 1.1, .4, .04, .3, (.5, 1, .7)) for x in (-1.2, 1.2)]; export(a, ao=False)
+a = Asset('kit3'); a.cyl('wash', 0, 0, 0, 1.8, .4, WHITE, 24).ball('wash', 0, 0, 2.4, 1.9, WHITE, (1, 1, 1.05), 3).ring('glow', 0, 0, 2.4, 1.96, .1, GLOW, 'Z', 28).ring('glow', 0, 0, 5.4, 1.2, .09, GLOW, 'Z', 24).cyl('steel', 0, 0, 4.2, .1, 2.6, IRON, 8); export(a, ao=False)
+# ---- the skyline: instanced across the river, so each one stays light
+def tower(name, w, d, h, m, c, f=3.6, top=None):
+    a = Asset(name); a.box(m, 0, 0, 0, w, d, h, c)
+    for i in range(int(h / f)): a.box('glass', 0, 0, 1 + i * f, w + .3, d + .3, f * .52)
+    if top: top(a, h)
+    export(a, ao=False)
+tower('city1a', 22, 14, 48, 'wash', (.82, .8, .74)); tower('city1b', 46, 13, 30, 'wash', (.74, .72, .68)); tower('city1c', 16, 16, 66, 'wash', (.68, .7, .72), top=lambda a, h: a.box('steel', 0, 0, h, 5, 5, 4, IRON).cyl('steel', 0, 0, h + 4, .3, 14, RED, 6))
+a = Asset('city2a'); a.cyl('glass', 0, 0, 0, 14, 120, WHITE, 6, r2=7); [a.cyl('wash', 0, 0, 4 + i * 8, 14.3 - (4 + i * 8) * .058, .8, WHITE, 6) for i in range(15)]; export(a, ao=False)
+a = Asset('city2b'); [a.box('glass', 0, 0, i * 9, 24 - i * .8, 18 - i * .5, 8.4, WHITE, rot=i * .11).box('wash', 0, 0, i * 9 + 8.4, 24.6 - i * .8, 18.6 - i * .5, .6, WHITE, rot=i * .11) for i in range(11)]; export(a, ao=False)
+a = Asset('city3a'); a.cyl('wash', 0, 0, 0, 20, 230, (.92, .95, 1), 18, r2=2); [a.ring('glow', 0, 0, 20 + i * 22, 19.6 - (20 + i * 22) * .078, .8, GLOW, 'Z', 28) for i in range(10)]; [a.ball('wash', math.cos(i * 1.3) * (17 - i), math.sin(i * 1.3) * (17 - i), 40 + i * 22, 9 - i * .5, WHITE, (1, 1, .4)) for i in range(7)]; export(a, ao=False)
+a = Asset('city3b'); [(a.ring('wash', 0, 0, 80, 46 - k * 1.5, 3 - k, WHITE, 'Y', 40), a.ring('glow', 0, 0, 80, 42.6, .5, GLOW, 'Y', 40)) for k in (0, 1)]; a.box('wash', 0, 0, 0, 40, 16, 34, WHITE, bev=4); export(a, ao=False)

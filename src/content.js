@@ -15,7 +15,47 @@ export const PLACES = {
   power: { n: 'Power house', cost: 1800, d: 'Machines everywhere. Everyone works 20% faster.' },
   school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
-  dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' } };
+  dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
+  /* the harbour. age = when it can be built, earn = pounds a minute, as a share of what your best ship is worth */
+  /* the supply chain: each link you own keeps its share of what ships cost to make. See CHAIN */
+  forest: { n: 'Forest', cost: 450, earn: .03, side: 1, d: 'Timber for every deck and mould, felled up the hill and carted down.' },
+  mine: { n: 'Iron mine', cost: 24000, earn: .03, side: 1, d: 'Ore for the steelworks, dug out of the hill behind the town.' },
+  foundry: { n: 'Engine foundry', cost: 15000, earn: .04, side: 1, d: 'Engines cast down the road, not bought from someone else.' },
+  chips: { n: 'Chip works', cost: 2e7, age: 2, earn: .05, side: 1, d: 'The brains of every new ship, made next door.' },
+  /* side businesses round the harbour: each earns a little and lends the yard a hand */
+  fish: { n: 'Fish market', cost: 700, earn: .06, side: 1, d: 'Boats land their catch at the old harbour. It earns money, and fish suppers cut tea breaks short.' },
+  pub: { n: 'The Launching Arms', cost: 2400, earn: .04, side: 1, d: 'A pub for the yard. People talk in here, so now and then you get a lesson for nothing.' },
+  rope: { n: 'Ropeworks', cost: 5200, earn: .05, side: 1, d: 'One long shed that makes rope for every ship on the river. Fitters work 15% faster.' },
+  steel: { n: 'Steelworks', cost: 65000, earn: .07, side: 1, d: 'It lights up the night sky. Your own plate, so cutters work 40% faster.' },
+  breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: 1, earn: .05, side: 1, d: 'Old ships end here and go back to the steelworks as scrap.' },
+  museum: { n: 'Museum ship', cost: 5e6, age: 2, earn: .05, side: 1, d: 'An old steamer with a café. Visitors pay to see how it was done.' },
+  kelp: { n: 'Sea farm', cost: 1.1e7, age: 2, earn: .06, side: 1, d: 'Seaweed and mussels on lines in the river. Food, and hulls coated in something that never fouls.' },
+  boxes: { n: 'Container terminal', cost: 900000, age: 1, earn: .035, d: 'Cranes, stacks of boxes and ships calling day and night. It earns money all the time.' },
+  radar: { n: 'Harbour radar', cost: 400000, age: 1, d: 'You can see the river in the dark and in fog. The launch window is half as long again.' },
+  wind: { n: 'Wind farm', cost: 2.5e7, age: 2, earn: .04, d: 'Turbines out in the river. Everyone works 20% faster, and you sell the spare power.' },
+  drones: { n: 'Drone deck', cost: 1.6e7, age: 2, d: 'Drones fly parts to the job, so people hardly walk for them.' },
+  twin: { n: 'Digital twin lab', cost: 4e7, age: 2, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
+  bots: { n: 'Robot house', cost: 2e9, age: 3, d: 'One robot joins every trade. They don’t drink tea.' },
+  fusion: { n: 'Fusion plant', cost: 8e9, age: 3, earn: .06, d: 'A small star in a box. Everyone works 40% faster and the town runs on it too.' },
+  space: { n: 'Sea spaceport', cost: 3e10, age: 3, earn: .12, d: 'Rockets lift off from the east quay. The yard builds for space as well now.' } };
+/* where a ship comes from and where it goes. share = the part of each ship's price that link costs when you have to buy it in.
+   by = the place that supplies it once you own it, from = the links before it, xy = where it sits on the chart */
+export const CHAIN = {
+  timber: { n: 'Timber', by: 'forest', share: .05, xy: [0, 0] },
+  ore: { n: 'Iron ore', by: 'mine', share: .06, xy: [0, 1], min: 2 },
+  plate: { n: 'Steel plate', by: 'steel', share: .08, from: ['ore', 'scrap'], xy: [1, 1], min: 2 },
+  rope: { n: 'Rope', by: 'rope', share: .03, xy: [0, 2] },
+  engines: { n: 'Engines', by: 'foundry', share: .07, from: ['ore'], xy: [1, 2], min: 2 },
+  chips: { n: 'Chips', by: 'chips', share: .06, xy: [0, 3], min: 9, age: 2 },
+  scrap: { n: 'Old steel', by: 'breaker', share: .04, from: ['fleet'], xy: [1, 3], min: 7, age: 1 },
+  yard: { n: 'Your yard', xy: [2, 1], from: ['timber', 'plate', 'rope', 'engines', 'chips'] },
+  fleet: { n: 'Ships at work', xy: [2, 2.5], from: ['yard'] } };
+/* the ages of the yard. need = how many of the newest ship you must have launched first */
+export const AGES = [
+  { n: 'The age of steam', y: 1890, d: 'Timber, rivets and coal.' },
+  { n: 'The container age', y: 1968, cost: 900000, d: 'Diesel, welding and boxes. New ships, a new quay, and a skyline across the river.', names: { draw: 'Design office', cut: 'Plate shop', wire: 'Electronics shop', paint: 'Coatings shop', build: 'Fabrication shed' } },
+  { n: 'Clean and connected', y: 2028, cost: 6e7, d: 'Hydrogen, wind and data. Ships that make no smoke, built from a digital copy.', names: { draw: 'Design studio', cut: 'Laser hall', fit: 'Fuel cell shop', wire: 'Systems lab', paint: 'Coatings lab', build: 'Assembly hall', check: 'Scanning lab', power: 'Battery house' } },
+  { n: 'The far shore', y: 2090, cost: 6e9, d: 'Robots, fusion and towns that float. Nobody has done this before.', names: { draw: 'Imagining room', cut: 'Printing hall', fit: 'Drive lab', wire: 'Mind lab', paint: 'Skin lab', build: 'Growing hall', check: 'Proving lab', power: 'Battery house', trial: 'Horizon quay' } }];
 /* who works where on the fixed site plan: [side, row] */
 export const SPOT = { build: [-1, 0], paint: [1, 0], draw: [-1, 1], cut: [1, 1], canteen: [-1, 2], fit: [1, 2], power: [-1, 3], wire: [1, 3], school: [-1, 4], check: [1, 4], office: [-1, 5], trial: [1, 5] };
 export const NEXT = ['draw', 'cut', 'fit', 'wire', 'check', 'trial'];
@@ -29,6 +69,7 @@ export const LINKS = {
   cb: { a: 'check', b: 'build', n: 'A weld fails', s: ['This weld failed', 'I’ll redo it'], p: .45 },
   cp: { a: 'check', b: 'paint', n: 'Paint too thin', s: ['Paint is too thin', 'Another coat, then'], p: .4 },
   tf: { a: 'trial', b: 'fit', n: 'Engine runs hot', s: ['Engine runs hot', 'I’ll take a look'], p: .5 } };
+/* age = when it can be ordered, after = how many of the ship before it must be launched first */
 export const SHIPS = [
   { n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, need: ['build', 'paint'] },
   { n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, need: ['draw', 'build', 'paint'] },
@@ -36,7 +77,13 @@ export const SHIPS = [
   { n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
   { n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
   { n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, need: ORDER },
-  { n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, need: ORDER }];
+  { n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, need: ORDER },
+  { n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 4.6, pay: 420000, due: 8, need: ORDER, age: 1 },
+  { n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 7, pay: 1.2e6, due: 8, need: ORDER, age: 1, after: 3 },
+  { n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 12, pay: 3.6e6, due: 8, need: ORDER, age: 2, after: 4 },
+  { n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 19, pay: 1.1e7, due: 8, need: ORDER, age: 2, after: 5 },
+  { n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 32, pay: 3.6e7, due: 9, need: ORDER, age: 3, after: 6 },
+  { n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 50, pay: 1.3e8, due: 9, need: ORDER, age: 3, after: 8 }];
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },
   hurry: { n: 'In a hurry', d: 'One tide less to do it in.', pay: 1.35, due: -1 },
@@ -44,7 +91,7 @@ export const TRAITS = {
   fussy: { n: 'Hard to please', d: 'Pays 60% more for a perfect ship, a third less for anything else.', pay: 1, due: 0 },
   fickle: { n: 'Changes their mind', d: 'Will ask for changes. Each one pays 25% extra.', pay: 1.05, due: 0 },
   navy: { n: 'The Navy', d: 'Tougher build: a third more work in every section.', pay: 1.55, due: 1 } };
-export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }];
+export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: 1 }, { n: 'Moving walkway', v: 15.5, c: 8e6, age: 2 }];
 export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Derrick', c: 380, d: 'Build bare sections on the ground and lift them on.' },
   { n: 'Tower crane', c: 3200, d: 'One trade can finish its work on the ground before the lift.' },
@@ -82,6 +129,14 @@ export const CARDS = {
   knack: { n: 'A bit quicker', d: 'Everyone works 6% faster. Can be chosen again and again.', w: 'work', many: 1 },
   eyes: { n: 'A sharper eye', d: 'Six in a hundred fewer mistakes. Can be chosen again and again.', w: 'redo', many: 1 },
   name: { n: 'A better name', d: 'Every ship pays 8% more. Can be chosen again and again.', w: 'pay', many: 1 },
+  cad: { n: 'Computer drawing', d: 'Designers work twice as fast and check as they draw.', w: 'work', age: 1 },
+  yellow: { n: 'Hard hats for all', d: 'Safer work is steadier work. A fifth fewer mistakes.', w: 'redo', age: 1 },
+  pallets: { n: 'Forklifts and pallets', d: 'Parts are where they should be. Nobody hunts for anything.', w: 'hunt', age: 1 },
+  cobots: { n: 'Robot arms', d: 'Building and cutting go 50% faster.', w: 'work', age: 2 },
+  headset: { n: 'Smart glasses', d: 'You see what they see. Problems take half as long to talk through.', w: 'talk', age: 2 },
+  predict: { n: 'Spot it early', d: 'Sensors warn you before things go wrong. A quarter fewer mistakes.', w: 'redo', age: 2 },
+  print: { n: 'Printed parts', d: 'Parts are made at the job, one by one. Everyone works 25% faster.', w: 'work', age: 3 },
+  swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. Work on the ship goes 60% faster.', w: 'work', age: 3 },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
 export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks' };
 /* seconds between high waters */

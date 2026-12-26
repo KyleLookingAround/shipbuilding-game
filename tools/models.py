@@ -115,8 +115,8 @@ W, D, Hh = 158 * U, 88 * U, 4.2
 lx = lambda x: (x - 79) * U
 ly = lambda y: -(y - 44) * U
 OAK, PINE, IRON, RED, TEAL, CREAM = (.62, .45, .3), (.9, .72, .5), (.36, .38, .4), (.72, .16, .1), (.1, .36, .38), (.95, .9, .78)
-SKIN = {'build': 'plank', 'paint': 'corr', 'draw': 'brick', 'cut': 'corr', 'canteen': 'brick', 'fit': 'brick', 'power': 'brick', 'wire': 'corr', 'school': 'brick', 'check': 'brick', 'office': 'brick', 'trial': 'plank'}
-TINT = {'build': (.55, .4, .3), 'paint': (.55, .62, .6), 'cut': (.42, .55, .58), 'wire': (.6, .5, .42), 'trial': (.8, .84, .84), 'draw': (1, .93, .88), 'canteen': (.95, .85, .8), 'fit': (.85, .75, .7), 'power': (.8, .66, .6), 'school': (1, .9, .82), 'check': (.9, .85, .85), 'office': (1, .95, .9)}
+SKIN = {'build': 'plank', 'paint': 'corr', 'draw': 'brick', 'cut': 'corr', 'canteen': 'wash', 'fit': 'brick', 'power': 'brick', 'wire': 'wash', 'school': 'wash', 'check': 'wash', 'office': 'wash', 'trial': 'plank'}
+TINT = {'build': (.42, .33, .27), 'paint': (.5, .66, .66), 'cut': (.42, .55, .58), 'wire': (.86, .9, .88), 'trial': (.93, .95, .94), 'draw': (1, .8, .68), 'canteen': (1, .98, .92), 'fit': (.8, .56, .48), 'power': (.72, .56, .5), 'school': (.8, .74, .62), 'check': (.74, .76, .76), 'office': (.96, .88, .7)}
 def window(a, x, y, z, w, h, along='x', bars=3):
     dx, dy = (w, .12) if along == 'x' else (.12, w)
     a.box('glass', x, y, z, dx * (1 if along == 'x' else 1.6), dy * (1.6 if along == 'x' else 1), h)
@@ -132,6 +132,15 @@ def stack(a, m, x, y, w, d, n, t, c, gap=.03):
     for i in range(n): a.box(m, x + random.uniform(-.1, .1), y + random.uniform(-.06, .06), .15 + i * (t + gap), w, d, t, c, rot=random.uniform(-.03, .03))
     for o in (-.35, .35): a.box('plank', x + o * w, y, 0, .15, d, .15, OAK)
 def barrel(a, x, y, c=OAK, r=.32, h=.9): a.cyl('plank', x, y, 0, r * .9, h, c, 12).cyl('steel', x, y, .18, r * .95, .06, IRON, 12).cyl('steel', x, y, h - .25, r * .95, .06, IRON, 12)
+def lattice(a, p, q, w, c, n):
+    p, q = Vector(p), Vector(q); d = (q - p); L = d.length; d.normalize(); s = d.orthogonal().normalized(); t = d.cross(s)
+    if abs(d.z) < .5: s, t = Vector((0, 1, 0)) if abs(d.x) > .5 else Vector((1, 0, 0)), Vector((0, 0, 1))
+    C = [s * w / 2 * i + t * w / 2 * j for i, j in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    for o in C: a.rod('steel', p + o, q + o, .11, c, 5)
+    for i in range(n):
+        u, v = p + d * L * i / n, p + d * L * (i + 1) / n
+        for j in range(4): a.rod('steel', u + C[j], v + C[(j + 1) % 4], .055, c, 4)
+exec(open(__file__.replace('models.py', 'roofs.py')).read())
 def shed(k, side):
     """side -1: west of the road, open to the east. +1: the other way round"""
     a = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3
@@ -221,27 +230,7 @@ def shed(k, side):
         for i in range(7): a.ring('paint', X(100 + i * 7), Y(5), 1.7, .36, .08, (.9, .35, .15), 'Y', 14)
         for i in range(4): bench(a, X(24 + i * 36), Y(50), 2.2, .9, .8)
     export(a, sub=1.6)
-    r = Asset('roof_' + k); slate = 'slate' if m == 'brick' else 'corr'; rc = {'build': (.5, .52, .5), 'paint': (.55, .42, .36), 'cut': (.5, .55, .56), 'wire': (.6, .45, .38), 'trial': (.5, .6, .62)}.get(k, WHITE)
-    e = .5
-    if k in ('cut', 'fit', 'wire'):                       # saw-tooth roof with north lights
-        n = 4; w = W / n
-        for i in range(n):
-            x0 = -W / 2 + i * w; P = [(x0, -D / 2 - e, Hh), (x0 + w, -D / 2 - e, Hh + 2.1), (x0 + w, D / 2 + e, Hh + 2.1), (x0, D / 2 + e, Hh), (x0 + w, -D / 2 - e, Hh), (x0 + w, D / 2 + e, Hh)]
-            r.poly(slate, P[:4], [(0, 1, 2, 3)], rc).poly('glass', [P[4], P[5], P[2], P[1]], [(0, 1, 2, 3)]).poly(m, [P[0], P[4], P[1]], [(0, 1, 2)], c).poly(m, [P[3], P[2], P[5]], [(0, 1, 2)], c)
-            for j in range(7): r.box('paint', x0 + w + .03, -D / 2 + j * D / 6, Hh, .08, .1, 2.1, CREAM)
-    else:
-        h = 3.1 if m == 'brick' else 2.4
-        P = [(-W / 2 - .3, -D / 2 - e, Hh - .1), (W / 2 + .3, -D / 2 - e, Hh - .1), (W / 2 + .3, 0, Hh + h), (-W / 2 - .3, 0, Hh + h), (W / 2 + .3, D / 2 + e, Hh - .1), (-W / 2 - .3, D / 2 + e, Hh - .1)]
-        r.poly(slate, P, [(0, 1, 2, 3), (3, 2, 4, 5)], rc)
-        for x in (-W / 2, W / 2): r.poly(m, [(x, -D / 2, Hh), (x, D / 2, Hh), (x, 0, Hh + h - .1)], [(0, 1, 2)], c)
-        r.box('slate' if m == 'brick' else 'steel', 0, 0, Hh + h - .06, W + .6, .3, .16, (.6, .6, .6))
-        for i in range(4):
-            x = -W / 2 + W * (i + .5) / 4
-            for s in (-1, 1): r.box('glass', x, s * D * .24, Hh + h * .47, 2.2, 1.8, .16, tilt=('X', -s * math.atan2(h, D / 2 + e)))
-        if k in ('canteen', 'office', 'school', 'draw'):
-            for x in (-W * .32, W * .32): r.box('brick', x, 1, Hh + h - 1, .9, .7, 2.1, c).cyl('paint', x - .2, 1, Hh + h + 1.1, .14, .4, (.7, .4, .3), 8).cyl('paint', x + .2, 1, Hh + h + 1.1, .14, .4, (.7, .4, .3), 8)
-        if k == 'power': r.cyl('brick', lx(35), ly(20), 0, 1.5, 24, (.85, .66, .58), 20, r2=1).cyl('brick', lx(35), ly(20), 23.6, 1.25, .9, (.6, .5, .45), 20)
-    export(r, sub=2.4, ground=False, reach=3)
+    roof(k, m, c, side)
 import itertools
 SPOT = dict(build=0, paint=1, draw=0, cut=1, canteen=0, fit=1, power=0, wire=1, school=0, check=1, office=0, trial=1)
 for k, s in SPOT.items(): shed(k, 1 if s else -1)
@@ -259,14 +248,6 @@ machine('check', lambda a: a.box('paint', 0, .3, 0, 2.6, 1.2, 1.9, CREAM, bev=.0
 machine('trial', lambda a: [a.box('steel', 0, 0, 0, 4, 1.8, .45, IRON), a.box('steel', -.3, 0, .45, 2.6, 1.2, 1.2, RED, bev=.08), a.cyl('steel', 1.5, 0, 1, .8, .25, IRON, 24, 'X')] + [a.cyl('steel', -1.2 + i * .6, 0, 1.65, .2, .5, IRON, 12) for i in range(4)])
 
 # ---------------------------------------------------------------- the yard: gantry crane, train, clutter, fences
-def lattice(a, p, q, w, c, n):
-    p, q = Vector(p), Vector(q); d = (q - p); L = d.length; d.normalize(); s = d.orthogonal().normalized(); t = d.cross(s)
-    if abs(d.z) < .5: s, t = Vector((0, 1, 0)) if abs(d.x) > .5 else Vector((1, 0, 0)), Vector((0, 0, 1))
-    C = [s * w / 2 * i + t * w / 2 * j for i, j in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
-    for o in C: a.rod('steel', p + o, q + o, .11, c, 5)
-    for i in range(n):
-        u, v = p + d * L * i / n, p + d * L * (i + 1) / n
-        for j in range(4): a.rod('steel', u + C[j], v + C[(j + 1) % 4], .055, c, 4)
 CR = (.16, .42, .44)
 a = Asset('crane')                       # portal gantry spanning the berth north to south, runs along x
 for y in (-17, 17):
@@ -390,6 +371,9 @@ part('i_clip', lambda a: a.box('plank', 0, 0, 0, .28, .38, .02, OAK).box('paper'
 part('i_bad', lambda a: a.box('paper', 0, 0, 0, .5, .36, .03, (.95, .2, .12)))
 part('gull', lambda a: a.ball('paint', 0, 0, 0, .16, WHITE, (.8, 2.2, .8), 1).poly('paint', [(0, .15, .05), (0, -.15, .05), (.9, -.12, .2), (.9, .05, .2), (1.6, -.3, .05)], [(0, 1, 2, 3), (3, 2, 4)], (.85, .87, .9)).poly('paint', [(0, .15, .05), (0, -.15, .05), (-.9, -.12, .2), (-.9, .05, .2), (-1.6, -.3, .05)], [(3, 2, 1, 0), (4, 2, 3)], (.85, .87, .9)))
 
-exec(open(__file__.replace('models.py', 'ships.py')).read())
-json.dump(OUT, open(__file__.replace('models.py', '../assets/models.json'), 'w'), separators=(',', ':'))
-import os; print('MB', os.path.getsize(__file__.replace('models.py', '../assets/models.json')) / 1e6)
+if 'noships' not in sys.argv: exec(open(__file__.replace('models.py', 'ships.py')).read())
+exec(open(__file__.replace('models.py', 'harbour.py')).read())
+# the first age ships with the game; everything later is fetched quietly while you play
+def late(k): return k[0] in 'ht' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE
+LATE = 'v1 v2 pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city1a city1b city1c city2a city2b city3a city3b'.split()
+for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): json.dump(D, open(__file__.replace('models.py', '../assets/%s.json' % name), 'w'), separators=(',', ':')); print(name, len(json.dumps(D)) / 1e6)
