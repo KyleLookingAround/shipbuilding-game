@@ -52,13 +52,34 @@ Nobody should put a hundred hours into a yard they can lose.
 
 *Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-### 3. The whole job (L, in three parts)
+### 3. The working day and the whole job (L, in four parts)
 
-Kyle asked to see people going to different places for what they need, talking to different people, and everything that goes into building a ship.
+Kyle asked for two things that belong together: a proper day with shifts, meetings and journeys to work, and people going to different places for what they need, talking to different people, through everything that goes into building a ship.
 
-Today a worker makes one stop, then works, and only talks when something is wrong. This gives everyone a round to make.
+Today nobody goes home. A worker makes one stop, then works, and only talks when something is wrong. This gives everyone a day to live and a round to make.
 
-**How it works**
+**Part 1, the working day.** One clock for the light, the people and the yard. A day lasts about 12 minutes.
+
+| Time | What you'd see |
+|---|---|
+| 05:00 | Fishing boats go out. Lights come on in the cottages |
+| 06:15 | People walk down to the yard. Later ages bring a works ferry, bicycles, a bus, a tram and pods |
+| 07:00 | The hooter. Each trade meets outside its workshop: what went wrong, what's next |
+| 10:00 | The tea trolley goes round |
+| 12:00 | Dinner in two sittings, in the canteen or on the quay wall |
+| 14:00 | One person from each trade meets in the drawing office about the problem that keeps coming back. The yard gets better at it |
+| 16:00 | The foreman walks round the ship. An owner might be with them |
+| 19:00 | The hooter again. Home, the pub, or football on the green |
+| 19:00 | The night shift comes on, a smaller crew under the lamps. Until you have one, the night goes by quickly |
+
+Later, if the day works well:
+
+- **Choose the hours.** One long shift, two shifts or three. Long hours build faster, but tired people make more mistakes. The far shore can have a four-day week.
+- **Overtime** for a ship that's going to be late.
+- **A week.** Payday fills the shops on Friday, there's a match on Saturday, and Sunday is quiet.
+- **A year.** Snow on the roofs, a summer fair, lights along the quay at Christmas.
+
+**Part 2, stores and errands.** **Part 3, asking first.** **Part 4, the missing stages.** These work like this:
 
 - **A list for each job.** Before starting, a worker collects two or three things from different places. You see each one in their hands.
 - **Things come from people.** Each stop has someone behind the counter or at the bench, and they talk. If nobody's there, the foreman helps.
@@ -76,8 +97,6 @@ Today a worker makes one stop, then works, and only talks when something is wron
 | Painter | Tins from the paint store. Brushes from the stores | The surveyor: has this been passed? |
 | Surveyor | The drawing. A lamp and hammer from the stores | The boatbuilder: can you open this tank? |
 | Captain | A chart and the tide from the harbour master | The fitter: is the engine ready? |
-
-**Part 1, stores and errands.** A stores building with a storekeeper, the lists, and spare hands who fetch. **Part 2, asking first.** Questions between trades, and what they prevent. **Part 3, the missing stages,** marked "New" below.
 
 **Everything that goes into a ship, from first letter to last voyage**
 
@@ -109,7 +128,7 @@ Today a worker makes one stop, then works, and only talks when something is wron
 
 New people: storekeeper, crane driver, rigger, stager, joiner, buyer, signwriter, harbour master. They turn up as the yard grows and each has one place to be found.
 
-*Done when* you can follow one section from the drawing to the sea through eight pairs of hands, and no more than three in ten people are standing about.
+*Done when* you can tell the time by looking at the yard, you can follow one section from the drawing to the sea through eight pairs of hands, and no more than three in ten people at work are standing about.
 
 ### 4. A deeper yard (M)
 
@@ -162,7 +181,7 @@ Uses the marketing-to-sales handoff chart Kyle shared.
 
 ### 8. The town (M)
 
-- **People live somewhere.** They walk down from the cottages in the morning and home at night. Sit-down tea, a full pub, ladders and tools in hand belong here too.
+- **People have names and lives.** The same person keeps the same cottage, friends and seat in the pub. Sit-down tea, ladders and tools in hand belong here too.
 - **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
 - **More town, more hands.** New cottages lift the limit of eight to a trade. Today the yard stops growing at about 79 people.
 - **Send a cart yourself.** Tap a pile, then tap where it should go.
