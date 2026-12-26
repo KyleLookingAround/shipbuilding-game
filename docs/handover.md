@@ -32,7 +32,7 @@ Written 26 December 2026.
 1. Play it on a phone. Fix what is slow or fiddly. If it's slow, start by merging the small meshes in `ground.js`.
 2. **Better people.** They are still simple figures. The free Quaternius Universal Animation Library (CC0) has walking, carrying and working movements. There can be about 90 people, so bake the movements and keep drawing them as instances.
 3. **More that depends on something else.** Second furnaces, a cart you can send yourself, weather that stops the boats, cargo your own ships bring home, a town whose people need things.
-4. **Smaller download.** About 9.5 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
+4. **Smaller download.** About 12 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
 5. **Recorded sound.** Rivets, steam, gulls and horns from Freesound. Check each clip's licence.
 6. **A chart for winning work.** The marketing-to-sales handoff chart Kyle shared would suit how contracts arrive.
 
