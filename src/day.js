@@ -44,7 +44,7 @@ function table(a, k) { const i = spot(a, k), r = G.placeAt(k); let u, v, c = nul
 /* on the way there, then sat down with something to drink */
 const settle = (a, k, dt, v, go) => { if (!go(a, table(a, k), dt, v)) return false; a.sit = a.seat; return a.cup = true; };
 /* when she's finished and waiting for the tide, everyone comes to watch her go */
-const watch = (a, dt, v, go) => { const j = S().job; if (!j || j.gone == null && !j.ready) { if (a.sk == 'quay') a.sk = null; return false; } if (a.role == 'you' || a.bot || j.ship < 2) return false; const i = spot(a, 'quay'), r = i / 22 | 0; if (go(a, [(i % 22 >> 1) * (i % 2 ? 2.1 : -2.1) + (i % 2 ? 1.05 : -1.05) + r % 2, G.berth(j.ship).front + 4.4 + r * 1.7], dt, v) && !a.say && R() < dt * .05) chat(a, pick(['Isn’t she lovely', 'I painted that bit', 'Will she float?', 'Any minute now', 'Biggest one yet']), 2.4); return true; };
+const watch = (a, dt, v, go) => { const j = S().job; if (!j || j.gone == null && !j.ready && !j.bare) { if (a.sk == 'quay') a.sk = null; return false; } if (a.role == 'you' || a.bot || j.ship < 2) return false; const i = spot(a, 'quay'), r = i / 22 | 0; if (go(a, [(i % 22 >> 1) * (i % 2 ? 2.1 : -2.1) + (i % 2 ? 1.05 : -1.05) + r % 2, G.berth(j.ship).front + 4.4 + r * 1.7], dt, v) && !a.say && R() < dt * .05) chat(a, pick(['Isn’t she lovely', 'I painted that bit', 'Will she float?', 'Any minute now', 'Biggest one yet']), 2.4); return true; };
 const worst = m => Object.keys(m.bad).filter(l => LINKS[l]).sort((a, b) => m.bad[b] - m.bad[a])[0];
 const day = { id: 'day', fresh: () => ({ h: .2, n: 1, bad: {}, talk: null }), step(dt, m) { const was = clock(); let t = was;
     /* with nobody on nights, the dark hours go by quickly */

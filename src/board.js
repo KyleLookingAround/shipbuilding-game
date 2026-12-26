@@ -12,11 +12,11 @@ function seen(j) { const L = [], full = G.AG.filter(a => a.j == j && a.at == 'sh
     else if (st.set) { const K = Object.keys(b.todo || {}); for (const k of K) b.todo[k].c ? who(k, b.todo[k].c, 1 / K.length) : none(k, { at: 'pad' }, { pad: 0, mat: b.todo[k].mat }, 1 / K.length); } else if (b.c) who(st.t, b.c); else if (b.s || b.p || busy < 3) none(st.t, st, b); }
   return L; }
 let gap = 0;
-G.systems.push({ id: 'board', fresh, step(dt, m) { const j = S().job; if (!j || j.gone != null || (gap += dt) < .3) return; const f = .5 ** (gap / HALF); m.on = m.on * f + gap; for (const t in m.at) for (const k in m.at[t]) if ((m.at[t][k] *= f) < 1e-3) delete m.at[t][k]; for (const [t, k, n] of seen(j)) { const o = m.at[t] ??= {}; o[k] = (o[k] || 0) + gap * n; } gap = 0; } });
+G.systems.push({ id: 'board', fresh, step(dt, m) { const j = S().job; if (!j || j.gone != null || (gap += dt) < .3) return; const f = .5 ** (gap / HALF); m.on = m.on * f + gap; for (const t in m.at) for (const k in m.at[t]) if ((m.at[t][k] *= f) < 1e-3) delete m.at[t][k]; for (const [t, k, n] of G.jobs().flatMap(seen)) { const o = m.at[t] ??= {}; o[k] = (o[k] || 0) + gap * n; } gap = 0; } });
 /* each step, busiest first: how many sections are there on average, and what they're doing. Then the slowest, and why */
 export function look() { const j = S().job, m = S().sys.board; if (!j || !m || j.gone != null || m.on < 5) return null; const L = [];
   for (const t in m.at) { const p = {}; let n = 0; for (const k in m.at[t]) n += p[k] = m.at[t][k] / m.on; if (n > .04) L.push({ t, n, p }); }
-  if (j.bl.every(b => b.s >= j.ch.length && !b.fix && !b.told)) return { L: [], w: null, why: null, done: 1 };
+  if (G.jobs().length < 2 && j.bl.every(b => b.s >= j.ch.length && !b.fix && !b.told)) return { L: [], w: null, why: null, done: 1 };
   L.sort((a, b) => b.n - a.n); const old = L.find(o => o.t == m.worst); if (L[0] && (!old || L[0].n > old.n * 1.2)) m.worst = L[0].t; const w = L.find(o => o.t == m.worst) || null; return { L, w, why: w && why(w, j) }; }
 const got = a => { const [k, v] = a.split(':'); return G.price[k]?.(v) != null; };
 /* why sections stop at this step, in a sentence, and what to press about it: something to buy, or a panel to open */

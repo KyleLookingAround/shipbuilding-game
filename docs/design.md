@@ -42,6 +42,10 @@ Nobody drops a job to go home or to eat: they finish what's in their hands first
 
 Anyone with nothing to build fetches for the next job. More people then means less waiting, not a bigger crowd at the bench.
 
+## Two ships at once
+
+`S.job` is the ship on the slip and `S.quay` is the one at the pier. With a fitting-out quay, the plan paints the hull first, and `wet` marks the first step that can be done afloat. Those steps wait for the water, which is what frees the slip early. If there's a ship at the pier already, or this one is nearly finished, they're done on the slip as before, so nothing can jam. `jobs()` lists the ships people can work on, nearly finished first.
+
 ## The ages
 
 | Age | Ships | What changes |

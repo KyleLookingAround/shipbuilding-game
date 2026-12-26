@@ -266,3 +266,19 @@ part('i_lamp', lambda a: a.cyl('lamp', 0, 0, -.12, .13, .26, WHITE, 10).cyl('ste
 part('i_brush', lambda a: a.cyl('steel', 0, 0, -.2, .17, .3, (.72, .74, .74), 12).rod('plank', (.05, 0, 0), (.16, .02, .42), .03, PINE, 6).rod('plank', (-.05, .03, 0), (-.13, .05, .38), .03, PINE, 6))
 part('i_bed', lambda a: a.box('plank', 0, 0, -.1, 1.5, .62, .1, OAK).box('cloth', .08, 0, .02, 1.3, .56, .14, (.86, .84, .76)).box('cloth', -.52, 0, .12, .3, .5, .1, WHITE).box('plank', -.74, 0, .1, .06, .62, .5, OAK).box('plank', .74, 0, .04, .06, .62, .36, OAK))
 part('i_door', lambda a: a.box('plank', 0, 0, .1, .78, .07, 1.5, (.72, .48, .3)).box('plank', 0, .045, .42, .5, .03, .5, PINE).box('plank', 0, .045, -.24, .5, .03, .5, PINE).cyl('steel', .3, .07, .08, .04, .06, (.8, .66, .3), 8))
+# the fitting-out quay: a timber pier from the river wall, origin at its root, running out along +Y
+a = Asset('pl_quay'); TM = (.62, .52, .4); IR = (.26, .3, .32); a.box('planks', 0, 66, -.5, 6.4, 132, .48, (.86, .8, .7))
+[a.box('plank', s * 3.15, 66, -.7, .4, 132, .92, TM) for s in (-1, 1)]
+for i in range(15):
+    y = 4 + i * 9; a.box('plank', 0, y, -1.25, 6.8, .5, .6, TM); [a.cyl('plank', s * 2.8, y, -10, .38, 9.6, TM, 9) for s in (-1, 1)]; a.cyl('steel', 3.62, y + 4, -1.3, .55, .36, (.17, .19, .2), 12, 'X')
+[a.cyl('steel', 2.55, 6 + i * 12, -.02, .2, .5, IR, 10).cyl('steel', 2.55, 6 + i * 12, .46, .3, .16, IR, 10) for i in range(11)]
+for y in (22, 58, 94, 128): a.cyl('steel', -2.8, y, 0, .1, 4.6, (.2, .3, .28), 8).cyl('steel', -2.8, y, 4.5, .34, .12, IR, 10).cyl('lamp', -2.8, y, 4.62, .26, .5, WHITE, 10).cyl('steel', -2.8, y, 5.12, .36, .2, IR, 10, r2=.05)
+# a hut, two small cranes with their arms up, and what's waiting to go aboard
+a.box('plank', -1.95, 8, 0, 2.2, 4.2, 2.5, (.3, .5, .48)).box('plank', -1.95, 8, 2.5, 2.7, 4.8, .16, (.82, .78, .7)).box('glass', -.83, 8.9, 1.1, .06, 1.1, .9, WHITE).box('plank', -.83, 7.1, 0, .08, .9, 2, (.86, .8, .66))
+for y, t in ((40, .5), (104, -.5)):
+    a.box('steel', -1.7, y, 0, 2.2, 2.2, .5, IR).cyl('steel', -1.7, y, .5, .5, 3.6, (.84, .62, .22), 10).box('steel', -1.7, y, 4.1, 2, 2.6, 1.9, (.84, .62, .22)).box('glass', -.68, y, 4.8, .06, 1.6, .8, WHITE)
+    tip = (-1.1, y + t * 15, 15.5); [a.rod('steel', (-1.7 + d, y + t * 2.2, 5), tip, .13, (.84, .62, .22)) for d in (-.6, .6)]; a.rod('steel', (-1.7, y - t * 2.4, 6), tip, .05, IR); a.rod('steel', tip, (tip[0], tip[1], 6), .04, IR); a.box('steel', tip[0], tip[1], 5.5, .4, .4, .6, IR)
+[a.cyl('steel', -2.5 + i % 3 * .5 + i // 3 * .25, 27, .27 + i // 3 * .44, .24, 6, (.72, .52, .34), 9, 'Y') for i in range(5)]
+for i, (x, y, c) in enumerate([(-2, 52, OAK), (-2.2, 54, PINE), (-1.2, 53, PINE), (-2, 83, PINE), (-2.1, 116, OAK), (-1.3, 117.4, PINE)]): a.box('plank', x, y, 0, 1.1, 1.3, .9 + i % 2 * .3, c)
+[a.cyl('plank', -2, y, .9, .9, .9, PINE, 16, 'X').cyl('steel', -2, y, .9, .62, .7, (.2, .22, .24), 14, 'X') for y in (70, 72.4)]
+a.cyl('paint', -1.9, 89, 0, .95, 2.6, (.8, .27, .15), 18); done(a)

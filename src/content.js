@@ -21,6 +21,7 @@ export const PLACES = {
   /* things that help one step of building a ship. What the board says comes from board.js */
   board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
+  quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
   bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
   /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside.
