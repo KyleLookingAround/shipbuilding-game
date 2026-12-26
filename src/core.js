@@ -72,6 +72,8 @@ export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Ma
 export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {} };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
+/* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
+export const hue = o => o?.name ? [...o.name].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 9 : (o?.ship || 0) % 9;
 /* the next name on the list that isn't on a ship already */
 function christen() { const used = new Set([...S.fleet, S.dock].map(f => f?.name)); let i = S.n * 7 + S.yard * 3; while (used.has(NAMES[i % NAMES.length]) && i < 1e6) i += 7; return NAMES[i % NAMES.length]; }
 export function take(o) { const s = SHIPS[o.ship], t = TRAITS[o.tr]; S.n++;

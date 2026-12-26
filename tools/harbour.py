@@ -164,8 +164,8 @@ def tower(name, w, d, h, m, c, f=3.6, top=None):
     if top: top(a, h)
     export(a, ao=False)
 tower('city1a', 22, 14, 48, 'wash', (.82, .8, .74)); tower('city1b', 46, 13, 30, 'wash', (.74, .72, .68)); tower('city1c', 16, 16, 66, 'wash', (.68, .7, .72), top=lambda a, h: a.box('steel', 0, 0, h, 5, 5, 4, IRON).cyl('steel', 0, 0, h + 4, .3, 14, RED, 6))
-a = Asset('city2a'); a.cyl('glass', 0, 0, 0, 14, 120, WHITE, 6, r2=7); [a.cyl('wash', 0, 0, 4 + i * 8, 14.3 - (4 + i * 8) * .058, .8, WHITE, 6) for i in range(15)]; export(a, ao=False)
-a = Asset('city2b'); [a.box('glass', 0, 0, i * 9, 24 - i * .8, 18 - i * .5, 8.4, WHITE, rot=i * .11).box('wash', 0, 0, i * 9 + 8.4, 24.6 - i * .8, 18.6 - i * .5, .6, WHITE, rot=i * .11) for i in range(11)]; export(a, ao=False)
+a = Asset('city2a'); a.cyl('pane', 0, 0, 0, 14, 120, WHITE, 6, r2=7); [a.cyl('wash', 0, 0, 4 + i * 8, 14.3 - (4 + i * 8) * .058, .8, WHITE, 6) for i in range(15)]; export(a, ao=False)
+a = Asset('city2b'); [a.box('pane', 0, 0, i * 9, 24 - i * .8, 18 - i * .5, 8.4, WHITE, rot=i * .11).box('wash', 0, 0, i * 9 + 8.4, 24.6 - i * .8, 18.6 - i * .5, .6, WHITE, rot=i * .11) for i in range(11)]; export(a, ao=False)
 a = Asset('city3a'); a.cyl('wash', 0, 0, 0, 20, 230, (.92, .95, 1), 18, r2=2); [a.ring('glow', 0, 0, 20 + i * 22, 19.6 - (20 + i * 22) * .078, .8, GLOW, 'Z', 28) for i in range(10)]; [a.ball('wash', math.cos(i * 1.3) * (17 - i), math.sin(i * 1.3) * (17 - i), 40 + i * 22, 9 - i * .5, WHITE, (1, 1, .4)) for i in range(7)]; export(a, ao=False)
 a = Asset('city3b'); [(a.ring('wash', 0, 0, 80, 46 - k * 1.5, 3 - k, WHITE, 'Y', 40), a.ring('glow', 0, 0, 80, 42.6, .5, GLOW, 'Y', 40)) for k in (0, 1)]; a.box('wash', 0, 0, 0, 40, 16, 34, WHITE, bev=4); export(a, ao=False)
 # ---- the big ships
@@ -222,3 +222,27 @@ a = Asset('pl_bed'); a.box('concrete', 0, 0, -.3, 10.5, 6.6, .6, (.84, .8, .72))
 a.box('steel', -.6, 0, .9, 4.6, 1.3, 1, BG, bev=.1); [a.cyl('steel', -2.1 + i, 0, 1.9, .4, 1.05, BG, 14).cyl('steel', -2.1 + i, 0, 2.95, .46, .16, (.75, .62, .3), 14) for i in range(4)]; a.rod('steel', (-2.3, .62, 2.5), (1.3, .62, 2.5), .14, (.72, .45, .25), 8).rod('steel', (-2.3, .62, 2.5), (-4.1, .62, 2.9), .16, IRON, 8).cyl('steel', -4.1, .62, 2.8, .2, 4.6, IRON, 10)
 a.rod('steel', (1.6, 0, 1.5), (3.4, 0, 1.5), .13, (.7, .72, .72), 8); [a.box('steel', 2.7, y, .3, .5, .22, 1.3, IRON) for y in (-.72, .72)]; a.box('wash', 4, -2, .3, .9, .6, 1.5, CREAM).cyl('glass', 4, -2.31, 1.35, .24, .05, WHITE, 14, 'Y'); a.box('plank', -3.9, -2.2, .3, 1.5, .8, .8, OAK); [a.cyl('steel', -4.3 + i * .4, -2.2, 1.1, .1, .35, [(.8, .3, .2), (.85, .7, .3), (.3, .5, .5)][i], 8) for i in range(3)]; done(a, 0)
 a = Asset('wheel'); a.cyl('steel', 0, 0, 0, 1.05, .34, (.72, .22, .13), 26, 'Y').cyl('steel', 0, -.02, 0, .8, .4, (.82, .3, .18), 26, 'Y').cyl('steel', 0, 0, 0, .2, .7, IRON, 10, 'Y'); [a.box('steel', math.cos(t) * .45, 0, math.sin(t) * .45 - .06, .5, .44, .12, CREAM) for t in (0, math.pi)]; export(a, ao=False)
+# ---- four cranes, each bigger than the last. They stand on y = -16 and reach out over the berth. 'crane', the third, is in models.py
+LIGHT = (.94, .9, .82)
+a = Asset('crane1'); a.box('steel', 0, 0, .75, 5.4, 2.5, .45, IRON, bev=.05)                # a steam derrick on a railway truck
+[a.cyl('steel', x, y, .55, .55, .2, (.3, .3, .3), 16, 'Y') for x in (-1.9, 1.9) for y in (-1.15, 1.15)]
+a.cyl('steel', -1.75, -.2, 1.2, .72, 2.3, (.5, .18, .12), 16).cyl('steel', -1.75, -.2, 3.5, .8, .16, (.75, .6, .28), 16).cyl('steel', -1.75, -.2, 3.6, .2, 2, IRON, 10).cyl('steel', -1.75, -.2, 5.5, .27, .2, IRON, 10)
+a.box('plank', 1.75, -.25, 1.2, 1.7, 1.8, 2, OAK).box('corr', 1.75, -.25, 3.2, 2.1, 2.2, .12, (.8, .82, .8)).box('glass', 1.75, .66, 2, 1, .06, .7)
+a.box('plank', 0, .1, 1.2, .5, .5, 9.6, PINE, bev=.05); [a.rod('plank', (x, -1, 1.2), (0, .02, 9.4), .16, PINE, 6) for x in (-1.1, 1.1)]; a.cyl('steel', 0, .75, 2, .38, 1.5, (.34, .36, .36), 14, 'X').cyl('steel', 0, .1, 10.6, .3, .5, IRON, 12, 'X'); export(a, ao=False)
+a = Asset('boom')                                                                            # points up, 24 m long. The game leans it out over the ship
+[a.rod('plank', (sg * .75, 0, 0), (sg * .16, 0, 24), .17, PINE, 6) for sg in (1, -1)]; [a.rod('plank', (-.75 + z * .0246, 0, z), (.75 - z * .0246, 0, z), .1, PINE, 5) for z in range(1, 24, 3)]
+for z in range(1, 22, 3): a.rod('steel', (-.75 + z * .0246, 0, z), (.75 - (z + 3) * .0246, 0, z + 3), .05, IRON, 4)
+a.cyl('steel', 0, 0, 23.9, .42, .4, IRON, 16, 'X'); export(a, ao=False)
+a = Asset('crane2')                                                                          # a tower crane with one long arm
+a.box('steel', 0, -16, .5, 4.6, 2.6, .8, (.3, .32, .33), bev=.08); [a.cyl('steel', x, y, .55, .5, .3, (.3, .3, .3), 14, 'Y') for x in (-1.8, 1.8) for y in (-17, -15)]
+lattice(a, (0, -16, 1.2), (0, -16, 29.6), 1.9, CR, 14); lattice(a, (0, -15.6, 30.7), (0, 14, 30.7), 1.5, CR, 15); lattice(a, (0, -16.4, 30.7), (0, -26, 30.7), 1.5, CR, 5); lattice(a, (0, -16, 31.4), (0, -16, 37), 1.2, CR, 4)
+a.box('concrete', 0, -25, 29.3, 2.4, 2.4, 1.8, (.8, .76, .68), bev=.06); [a.rod('steel', (sg * .3, -16, 37), (sg * .5, y, 31.4), .07, IRON, 4) for sg in (1, -1) for y in (-24, 0, 11)]; a.box('paint', 1.5, -15, 27.2, 1.7, 2, 2.1, CREAM, bev=.06).box('glass', 1.5, -14.4, 27.9, 1.76, 1, 1.1).box('steel', 0, -16, 29.4, 2.6, 2.6, .4, IRON); export(a, ao=False)
+a = Asset('crane4')                                                                          # the Goliath: box legs and two deep girders, 56 m up
+def post(p, q, w, d, c):
+    n = [(1, 1), (-1, 1), (-1, -1), (1, -1)]; a.poly('steel', [(p[0] + i * w / 2, p[1] + j * d / 2, p[2]) for i, j in n] + [(q[0] + i * w * .4, q[1] + j * d / 2, q[2]) for i, j in n], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], c)
+for sg in (1, -1):
+    post((sg * 8, -17, 1.6), (sg * 3, -17, 52.2), 2.7, 2.4, LIGHT); post((sg * 7, 17, 1.6), (sg * 1.1, 17, 52.2), 1.5, 1.5, LIGHT); a.box('steel', sg * 2.6, 0, 52, 1.7, 52, 4.4, LIGHT, bev=.08)
+    a.box('steel', sg * 3.7, 0, 52.4, .5, 51, .1, IRON); a.rod('steel', (sg * 3.9, -25.5, 53.5), (sg * 3.9, 25.5, 53.5), .05, CREAM, 4)
+    for y in (-17, 17): a.box('steel', sg * 7.6, y, .7, 4.2, 1.5, 1, IRON, bev=.08); [a.cyl('steel', sg * 7.6 + dx, y, .5, .5, .5, (.28, .28, .28), 14, 'Y') for dx in (-1.5, -.5, .5, 1.5)]
+a.box('steel', 0, -17, 17, 13, 1.7, 2.2, LIGHT, bev=.06).box('steel', 0, 17, 14, 11.4, 1.1, 1.3, LIGHT, bev=.05); [a.box('steel', 0, y, 52.4, 3.6, 1.2, 3.4, LIGHT) for y in (-25.4, 25.4)]
+a.box('corr', 0, -20, 56.4, 6, 8, 3.4, (.9, .88, .82)).box('glass', 3.02, -20, 57.4, .08, 6, 1.2).box('paint', 0, 21, 48.6, 2.6, 2.6, 2.8, CREAM, bev=.08).box('glass', 0, 21, 49.4, 2.7, 2.7, 1.3); [a.cyl('lamp', sg * 2.6, y, 56.5, .3, .5, WHITE, 8) for sg in (1, -1) for y in (-25, 25)]; export(a, ao=False)

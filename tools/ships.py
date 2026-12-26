@@ -178,7 +178,7 @@ def later(a, i, s):
     if i == 12:                                                           # a town afloat: terraces, trees, domes
         a.box('concrete', 0, 0, H, 108, B - 1.6, 1, (.93, .95, .95), bev=.3).box('leaf', 0, 0, H + 1, 104, B - 3.4, .12, (.75, 1, .65))
         for j, (x, w, n) in enumerate(((-40, 14, 4), (-22, 15, 7), (-2, 16, 9), (19, 15, 6), (38, 13, 3))):
-            for f in range(n): r = 1 - f / n * .5; a.box('wash', x, 0, H + 1 + f * 3.1, w * r, (B - 5) * r, .7, WHITE, bev=.2, rot=f * .06).box('glass', x, 0, H + 1.7 + f * 3.1, w * r - 1.4, (B - 6.4) * r, 2.4, WHITE, rot=f * .06).box('leaf', x, 0, H + 1.72 + f * 3.1, w * r - .1, (B - 5.2) * r, .28, (.7, 1, .6), rot=f * .06)
+            for f in range(n): r = 1 - f / n * .5; a.box('wash', x, 0, H + 1 + f * 3.1, w * r, (B - 5) * r, .7, WHITE, bev=.2, rot=f * .06).box('pane', x, 0, H + 1.7 + f * 3.1, w * r - 1.4, (B - 6.4) * r, 2.4, WHITE, rot=f * .06).box('leaf', x, 0, H + 1.72 + f * 3.1, w * r - .1, (B - 5.2) * r, .28, (.7, 1, .6), rot=f * .06)
         a.ball('glass', -2, 0, H + 30, 4.4, WHITE, (1, 1, .8), 3).ring('glow', -2, 0, H + 30, 4.7, .2, G_, 'Z', 28); [a.ball('glass', x, 0, H + 1, 4, WHITE, (1, 1, .8), 3) for x in (-31, 9, 29, 48)]; a.box('glow', 0, 0, H + .3, 108.1, B - 1.5, .22, G_)
         for j in range(22): x, y = rr.uniform(-50, 50), rr.choice([-1, 1]) * rr.uniform(8, 10); a.cyl('plank', x, y, H + 1, .12, 1.4, OAK, 6).ball('leaf', x, y, H + 3, 1.2, (.85, 1, .75), (1, 1, 1.1), 1)
     if i == 13:                                                           # gas carrier: four great round tanks, bridge aft
@@ -195,7 +195,7 @@ def later(a, i, s):
         a.box('wash', -3, 0, H, 104, B - .9, 1.1, WHITE); n = 8
         for r in range(n):
             z = H + 1.1 + r * 2.75; x0, x1 = -55 + max(0, r - 3) * 2.6, 47 - r * 1.9; m, w, d = (x0 + x1) / 2, x1 - x0, B - (3.6 if r in (1, 2) else 1.7)
-            a.box('glass', m, 0, z + .3, w - 1.8, d - 1.9, 2.3).box('wash', m, 0, z + 2.45, w, d, .34, WHITE)
+            a.box('pane', m, 0, z + .3, w - 1.8, d - 1.9, 2.3).box('wash', m, 0, z + 2.45, w, d, .34, WHITE)
             if r not in (1, 2): [a.box('wash', x0 + 1.6 + k * 3.3, sg * (d / 2 - .55), z, .16, 1.1, 2.5, WHITE) for k in range(int((w - 2) / 3.3)) for sg in (1, -1)]; [a.box('paint', m, sg * (d / 2 - .06), z + .1, w - 1.4, .07, .75, (.45, .74, .78)) for sg in (1, -1)]
         for k in range(11):
             for sg in (1, -1): lifeboat(a, -44 + k * 7.6, sg * (B / 2 - 1.5), H + 5.2, 5.6)
