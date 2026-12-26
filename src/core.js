@@ -55,7 +55,8 @@ export function plan(ship) { const n = SHIPS[ship].need, has_ = k => n.includes(
   for (const k of ASHORE) if (has_(k) && !A.includes(k)) P.push({ t: k, at: 'ship' });
   if (has_('check')) P.push({ t: 'check', at: 'ship' }); if (has_('trial')) P.push({ t: 'trial', at: 'ship' });
   return P; }
-export const pads = () => S.crane ? Math.min(4, S.crane + 2) : 0;
+/* four spaces on the ground, and two sections to a space once the container age brings heavier lifting gear */
+export const pads = () => S.crane ? Math.min(4, S.crane + 2) * (S.age ? 2 : 1) : 0;
 export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if (SHIPS[i].need.every(k => S.st[k].own) && known(SHIPS[i]) && (i < 2 || S.built[i - 1] >= (SHIPS[i].after || 1))) t = i; return t; };
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
@@ -82,7 +83,7 @@ export const placeAt = k => ROOMS[k] || { ...turn(...L.sites[k]), s: 0 };
 const seat = (k, n) => { n %= 8; return room(k).at(-7.7 + (n % 4) * 5, n > 3 ? 5 : 1.8); };
 const tray = k => room(k).at(-room(k).s * 9, 2);
 export const berth = ship => { const s = SHIPS[ship], front = ship < 2 ? -7.4 : -14; return { z: front - s.B / 2, front, y: .95 }; };
-export const PAD = i => ({ x: -86.5 - i * 17.5, z: -24 });
+export const SPACE = i => ({ x: -86.5 - i * 17.5, z: -24 }), PAD = i => S?.age ? { x: SPACE(i >> 1).x + (i % 2 ? -4.2 : 4.2), z: -24 } : SPACE(i);
 /* the dry dock has its own axes: u runs inland from the gate, v towards the yard */
 export const DOCK = { ...turn(L.dock.x, L.dock.z, -L.dock.a), L: L.dock.L, W: L.dock.W, y: -8.05, deep: -9 };
 export const secX = (ship, i) => { const s = SHIPS[ship]; return ((i + .5) / s.bl - .5) * s.L; };
