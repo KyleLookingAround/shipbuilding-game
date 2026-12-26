@@ -8,26 +8,23 @@ A harbour you live beside for months. It grows from one shed to a working coast.
 
 ## What the long games showed
 
-Three nine-hour games, played by `test/bot.mjs`. A bot buys sensibly but doesn't get bored, so treat this as the shape and not the exact minutes.
+Long games played by `test/bot.mjs`. A bot buys sensibly but doesn't get bored, so treat this as the shape and not the exact minutes. "Before" is three nine-hour games without the long middle. "Now" is four games with it.
 
-| Question | Answer |
-|---|---|
-| When do new things arrive? | About 59 of 86 come in the first two hours. Hour four brings 1 to 3. |
-| What is the longest wait for something new? | 96, 156 and 113 minutes |
-| When is the container age? | 2 hours 10 to 2 hours 35 |
-| When is clean and connected? | 4 hours to 5 hours 40 |
-| When is the far shore? | **Never.** It costs £6 billion. The bots earned £4 to £9 billion in the whole nine hours and spent it along the way. |
-| Does the yard still go wrong later? | Hardly. A ferry has 6 to 14 problems, a hydrogen ferry 1 to 4. |
-| Where does late money come from? | In a one-hour test of a rich yard, ships at sea earned £626 million and launches £394 million. |
+| Question | Before | Now |
+|---|---|---|
+| The container age | 2 hours 10 to 2 hours 35 | 2 hours 15 to 2 hours 45 |
+| The big ships | didn't exist | 3 hours 15 to 4 hours 40 |
+| Clean and connected | 4 hours to 5 hours 40 | 4 hours 5 to 6 hours 20 |
+| The far shore | **never** | 5 hours 35 to 8 hours 55 |
+| Problems on each age's first ship | 1 to 7 | 7 to 23 |
+| Longest wait for something new after hour three | 96 to 156 minutes | 26 to 46 minutes, until everything is bought |
 
-Four things follow:
+Two gaps are left:
 
-1. **The first two hours are full and the rest is thin.** Two new things an hour isn't enough to come back for.
-2. **The best idea in the game runs out.** It's about a hopeless yard getting better. By the third hour it's fixed, and nothing breaks it again.
-3. **The last age is built and nobody sees it.** Three places, two ships, robots and rockets.
-4. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them.
+1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. The deeper yard, release 3, has things to fill it.
+2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 4 is about that.
 
-Two more gaps come from reading the code. Nothing happens while you're away: the time is only saved for fast mode. And a yard lives in one browser, with no copy.
+Two more come from reading the code. Nothing happens while you're away: the time is only saved for fast mode. And a yard lives in one browser, with no copy.
 
 ## The releases
 
@@ -39,24 +36,41 @@ Nobody should put a hundred hours into a yard they can lose.
 
 - **Keep a copy.** Save the yard to a file and load it on another device.
 - **Works without a signal.** Keep three.js and the fonts in the repo, and let the phone install the game.
-- **Smaller download.** Models are 8.9 MB before play and 5.6 MB after. Pack them properly.
+- **Smaller download.** Models are 8.9 MB before play and 8.5 MB after. Pack them properly.
 - **Speed on a real phone.** A switch in More that shows frames a second, so Kyle can read out a number.
 - **Safari.** Never tried.
 
 *Done when* a yard moves from phone to computer, the game opens in flight mode, and we have a real speed from a real phone.
 
-### 2. The long middle (M)
+### 2. The long middle (done)
 
-The biggest improvement for the least work, because most of it is in `content.js`.
+- **Every age goes wrong in its own way.** Sixteen new problems, at least three for each age. Good habits don't cover them until people have met them a few times.
+- **A new age, the big ships (1995).** Gas carrier and cruise ship, a block hall where robots weld whole panels, and a landing where cruise passengers come ashore to spend their money. A long bridge joins the skyline.
+- **Works can be extended once.** Twelve of them, each with something new to see: a third furnace, a second shaft, a beer garden, two more cranes.
+- **The far shore within reach.** It needs four clean ships of your own at sea and £4.5 billion. The panel shows how many you have.
 
-- **Every age goes wrong in its own way.** New problems between trades arrive with each age, and old procedures don't cover them. Welds crack where rivets didn't. Boxes don't fit the hold. Software disagrees with the pump. The yard has to learn again.
-- **A new age, the big ships (1995).** Cruise ship and gas carrier, robot welders, a covered building hall. It fills the empty stretch after the lifting ship.
-- **The far shore within reach.** You get there by what you've built, such as wind farm ships at sea, with a price you can meet.
-- **Second furnaces.** Works can be extended once, and you see the extra chimney.
+*Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-*Done when* bots reach the far shore in 7 to 9 hours, never wait more than 25 minutes for something new, and every age's first ship has at least eight problems.
+### 3. A deeper yard (M)
 
-### 3. Ships with lives (M)
+Kyle asked what could help with shipbuilding itself, all along the chain. Each of these fixes one step, and you can see it working. Real yards use all of them.
+
+| Step | What to add | How it helps | Needs |
+|---|---|---|---|
+| Before drawing | **Towing tank.** People pull a small model through a long tank of water. | The first ship of a new kind has fewer surprises at trials. | `trial` problems on a ship's first build |
+| Drawing to cutting | **Mould loft.** Full-size patterns chalked on a floor, then hung on the wall. | The same ship again is much quicker to draw and cut. | Patterns kept per ship |
+| Materials | **Big castings.** One propeller and one main engine for each ship, slow to make and carried whole. | Order early, or a finished hull waits for its propeller. | A good that's used once, at launch, like rope |
+| Stores | **Kits.** Everything for one section on one trolley, from a stockyard with a magnet crane. | Nobody walks back for a missing pipe. | Trolleys that go to the job |
+| Checking | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
+| Launching | **Fitting-out quay.** Launch the bare hull and finish her afloat. | The slip is free for the next ship. | Two jobs at once, like the dry dock now |
+| After delivery | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, and the yard learns. | `missed` already counts them |
+| Over all of it | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
+
+Build them in this order: the board, the test bed, the fitting-out quay, guarantee work, then the rest. The board and the test bed teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most, and it's a safer way into two ships at once than a whole second slip.
+
+*Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
+
+### 4. Ships with lives (M)
 
 Turns the biggest earner into the thing you care about.
 
@@ -67,7 +81,7 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* you can name a ship you were sorry to scrap.
 
-### 4. Coming back (M)
+### 5. Coming back (M)
 
 - **While you were away.** The yard plays a stretch of the missed time quickly, in front of you. An hour takes about 12 seconds to work out on a computer, so a phone gets a shorter stretch. The rest goes in the bank as now.
 - **A letter from the foreman.** What was launched, what went wrong, who's waiting on you.
@@ -75,7 +89,7 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* opening the game after a night away takes under a minute and leaves you with something to do.
 
-### 5. Winning the work (M)
+### 6. Winning the work (M)
 
 Uses the marketing-to-sales handoff chart Kyle shared.
 
@@ -86,7 +100,7 @@ Uses the marketing-to-sales handoff chart Kyle shared.
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
-### 6. The town (M)
+### 7. The town (M)
 
 - **People live somewhere.** They walk down from the cottages in the morning and home at night. Sit-down tea, a full pub, ladders and tools in hand belong here too.
 - **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
@@ -95,9 +109,9 @@ Uses the marketing-to-sales handoff chart Kyle shared.
 
 *Done when* you can follow one person from their door to their bench and back.
 
-### 7. The second slip (L)
+### 8. The second slip (L)
 
-Two ships at once, side by side. The largest change underneath, because the yard assumes one job at a time.
+Two ships on land at once, side by side. The fitting-out quay in release 3 does half the work first.
 
 - A second slipway, with crews and cranes to share out.
 - Sister ships: the second of a class goes together faster, because the drawings are proven.
@@ -105,7 +119,7 @@ Two ships at once, side by side. The largest change underneath, because the yard
 
 *Done when* old saves load and two ships build, launch and pay without getting tangled.
 
-### 8. The working ocean and the far shore (M)
+### 9. The working ocean and the far shore (M)
 
 - **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
 - **The floating town goes somewhere.** Each one you launch joins the last, out past the island, until there's a second harbour on the horizon.
@@ -113,7 +127,7 @@ Two ships at once, side by side. The largest change underneath, because the yard
 
 *Done when* the last hour of the game looks nothing like the first and you can still find the first shed.
 
-### 9. Other rivers (L)
+### 10. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -129,7 +143,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 comes first because it protects everything after it. 2 comes next because it's cheap and fixes the biggest problem. 3 to 6 can swap places. 7 should wait until 3 and 5 settle how jobs work. 8 needs 2, and 9 needs everything.
+2 is done. 1 protects everything after it, so it comes next. 3 follows because it's about building ships, which is what the game is for. 4 to 7 can swap places. 8 should wait until 3 and 6 settle how jobs work. 10 needs everything.
 
 ## Two sessions at once
 
@@ -137,20 +151,21 @@ The source files have very long lines, so two sessions editing the same one will
 
 | One session | The other |
 |---|---|
-| 2, the long middle: `content.js`, `core.js`, `tools/ships.py` | 1, safe and smooth: `index.html`, loading in `world.js`, saving in `ui.js` |
-| 3, ships with lives: `goods.js`, `life.js`, its own new file | Sound, or people sitting and climbing: `people.js` |
+| 3, a deeper yard: `content.js`, `core.js`, `tools/harbour.py` | 1, safe and smooth: `index.html`, loading in `world.js`, saving in `ui.js` |
+| 4, ships with lives: `goods.js`, `life.js`, its own new file | Sound, or people sitting and climbing: `people.js` |
 
 Only one session at a time should re-run `tools/models.py`. Merge small and often, and fetch `main` before starting.
 
 ## For Kyle to decide
 
-None of these hold up releases 1 or 2, except the first.
+None of these hold up releases 1 to 4.
 
 | Question | Suggestion |
 |---|---|
-| Should each new age make the yard messy again? | Yes. It's the heart of the game, and it's missing after hour two. |
 | Should the yard really run while you're away? | Partly: replay a stretch and bank the rest. |
 | More harbour first, or a new river first? | More harbour. A second river is worth more once the first one is deep. |
+
+**Decided:** each new age makes the yard messy again (Kyle, 26 December 2026).
 
 ## Not planned
 
@@ -161,4 +176,4 @@ None of these hold up releases 1 or 2, except the first.
 
 ## Checking progress
 
-`node test/bot.mjs 9` plays nine hours in a few minutes. It ends with how many new things each hour brought and the longest waits. Run three before and after any change to pacing.
+`node test/bot.mjs 9` plays nine hours in a few minutes. It ends with how many new things each hour brought and the longest waits. Run three before and after any change to pacing. `SAVE=folder` keeps the game at several points, and `python3 test/tour.py folder` photographs them all on a phone and a computer.

@@ -1,6 +1,6 @@
 /* Slipway: the simulation. No drawing in here, so it can be run and tested on its own.
    Positions are metres in the world: x along the shore, z inland, the road runs down x = 0. */
-import { TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES, AGES, CHAIN } from './content.js';
+import { AT, TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES, AGES, CHAIN } from './content.js';
 import { LAYOUT } from './layout.js';
 export { LAYOUT };
 export * from './content.js';
@@ -11,13 +11,20 @@ export let S, AG = [], EV = [];
 /* extra systems plug in here: { id, fresh() -> starting state, step(dt, state) }. Their state is saved under S.sys[id] */
 export const systems = [];
 /* old saves are brought up to date one version at a time. When the shape of a save changes, raise VERSION and add a step */
-export const VERSION = 6, migrations = { /* 6: s => { ...; s.v = 7; } */ };
+export const VERSION = 7;
+/* new ships in the middle of the list: everything a save remembers by position moves along */
+const moreShips = (s, at, n, built) => { const f = i => i != null && i >= at ? i + n : i; s.built.splice(at, 0, ...Array(n).fill(built)); s.want = f(s.want); for (const o of [s.job, s.dock, s.sys?.goods?.call, ...(s.fleet || []), ...(s.log || [])]) if (o) o.ship = f(o.ship); };
+export const migrations = {
+  /* the big ships, between the container age and clean and connected. Yards already past it count as having built them, and prices beyond it are seven times what they were */
+  6: s => { const past = s.age > 1; moreShips(s, 9, 2, past ? 5 : 0); if (past) { s.age++; s.cash *= 7; } s.v = 7; } };
 export function upgrade(s) { while (s.v < VERSION && migrations[s.v]) migrations[s.v](s); const d = fresh(); for (const k in d) s[k] ??= d[k]; for (const k of ORDER) s.st[k] ??= d.st[k]; for (const l in LINKS) s.exp[l] ??= LINKS[l].age < s.age ? 30 : 0; SHIPS.forEach((_, i) => s.built[i] ??= 0); s.cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => CARDS[k])); s.hand = s.hand.filter(k => CARDS[k]); if (s.job && !SHIPS[s.job.ship]) s.job = null; for (const y of systems) s.sys[y.id] ??= y.fresh(); return s.v == VERSION ? s : null; }
 export const has = k => !!S.cards[k], lv = k => S.cards[k] || 0, perk = k => S.perks[k] || 0;
 /* names move with the times */
 export const label = k => { let n = (TRADES[k] || PLACES[k]).n; for (let i = 1; i <= S.age; i++) n = AGES[i].names?.[k] ?? n; return n; };
 /* is this thing of our time yet? */
 export const known = x => !x?.age || x.age <= S.age;
+/* has this works been extended? */
+export const bigger = k => S.pl[k] > 1;
 export const owned = k => TRADES[k] ? S.st[k].own : !!S.pl[k];
 export function fresh(old) {
   const s = { v: VERSION, sys: {}, cash: 80, ins: 0, clk: 14, st: {}, pl: {}, cards: {}, picks: 0, hand: [], road: 0, crane: 0, rail: 0, men: 0, moor: 0, ashore: [], built: SHIPS.map(() => 0), log: [], n: 0, book: 0, mk: 0, big: 0, job: null, dock: null, exp: {}, age: 0, carts: 0, fleet: [], keep: false, want: null, earned: 0, auto: true, perks: old ? old.perks : {}, plans: old ? old.plans : 0, yard: old ? old.yard + 1 : 1, bank: old ? old.bank : 0, seen: old ? old.seen : {} };
@@ -34,14 +41,15 @@ export function load(s) { S = s; AG.length = 0; EV.length = 0; TR.s = 'away'; TR
 /* ---- prices and buying ---- */
 export const price = {
   hire: k => Math.round(45 * TRADES[k].k * 1.7 ** S.st[k].w), tool: k => Math.round(70 * TRADES[k].k * 2.3 ** S.st[k].t),
-  shop: k => TRADES[k].cost, place: k => PLACES[k].cost, road: () => known(ROADS[S.road + 1]) ? ROADS[S.road + 1]?.c : null, age: () => ageReady() ? AGES[S.age + 1].cost : null, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, cart: () => S.carts < 8 && Object.keys(S.pl).some(k => PLACES[k]?.cart) ? Math.round(700 * 3.3 ** S.carts) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
+  shop: k => TRADES[k].cost, place: k => PLACES[k].cost, more: k => S.pl[k] == 1 && PLACES[k].more && known(PLACES[k].more) ? PLACES[k].more.cost : null, road: () => known(ROADS[S.road + 1]) ? ROADS[S.road + 1]?.c : null, age: () => ageReady() ? AGES[S.age + 1].cost : null, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, cart: () => S.carts < 8 && Object.keys(S.pl).some(k => PLACES[k]?.cart) ? Math.round(700 * 3.3 ** S.carts) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
 export function canBuy(a) { const [t, k] = a.split(':'), c = price[t]?.(k); if (c == null || S.cash < c) return false;
   return t == 'hire' ? S.st[k].own && S.st[k].w < 8 : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] && known(PLACES[k]) : true; }
 export function buy(a) { if (!canBuy(a)) return false; const [t, k] = a.split(':'); S.cash -= price[t](k);
-  if (t == 'hire') S.st[k].w++; if (t == 'tool') S.st[k].t++; if (t == 'shop') S.st[k].own = true; if (t == 'place') S.pl[k] = 1; if (t == 'road') S.road++; if (t == 'crane') S.crane++; if (t == 'rail') S.rail++; if (t == 'men') S.men++; if (t == 'moor') S.moor++; if (t == 'cart') S.carts++; if (t == 'age') { S.age++; EV.push(['age', S.age]); }
+  if (t == 'hire') S.st[k].w++; if (t == 'tool') S.st[k].t++; if (t == 'shop') S.st[k].own = true; if (t == 'place') S.pl[k] = 1; if (t == 'more') S.pl[k] = 2; if (t == 'road') S.road++; if (t == 'crane') S.crane++; if (t == 'rail') S.rail++; if (t == 'men') S.men++; if (t == 'moor') S.moor++; if (t == 'cart') S.carts++; if (t == 'age') { S.age++; EV.push(['age', S.age]); }
   EV.push(['buy', a]); return true; }
-/* the next age opens once you have launched the newest ship of this one */
-export const ageReady = () => { const a = AGES[S.age + 1]; if (!a) return false; const i = SHIPS.findLastIndex(s => (s.age || 0) <= S.age); return S.built[i] >= 1; };
+/* what still stands between you and the next age: [what, have, want] */
+export const ageNeeds = () => { const a = AGES[S.age + 1]; if (!a) return []; const i = SHIPS.findLastIndex(s => (s.age || 0) <= S.age), L = [[SHIPS[i], Math.min(1, S.built[i]), 1]]; if (a.fleet) L.push([a.fleet, Math.min(a.fleet.n, S.fleet.filter(f => SHIPS[f.ship].age >= a.fleet.age).length), a.fleet.n]); return L; };
+export const ageReady = () => !!AGES[S.age + 1] && ageNeeds().every(([, have, want]) => have >= want);
 /* which trades finish their work on the ground: limited by what the crane can lift */
 export const lifts = () => Math.max(0, S.crane - 1);
 export function setAshore(k, on) { S.ashore = S.ashore.filter(x => x != k); if (on) { S.ashore.push(k); while (S.ashore.length > lifts()) S.ashore.shift(); } }
@@ -60,7 +68,7 @@ export const pads = () => S.crane ? Math.min(4, S.crane + 2) * (S.age ? 2 : 1) :
 export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if (SHIPS[i].need.every(k => S.st[k].own) && known(SHIPS[i]) && (i < 2 || S.built[i - 1] >= (SHIPS[i].after || 1))) t = i; return t; };
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
-/* what the yard asks of the goods system in goods.js. Without it, there is always enough of everything */
+/* what the yard asks of the goods system in goods.js. take can say how much of the job the goods have already done. Without it, there is always enough of everything */
 export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {} };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
@@ -148,14 +156,14 @@ function find(a) { const J = [S.job, S.dock].filter(j => j && j.gone == null), f
   const L = a.role == 'you' ? T.filter(k => S.st[k].own).sort((p, q) => S.st[p].w - S.st[q].w || ORDER.indexOf(q) - ORDER.indexOf(p)) : T;
   for (const j of J) { for (const k of L) if ((r = free(j, k))) { t = k; break; } if (r) break; }
   if (!r && a.role != 'you' && has('cross')) for (const j of J) { for (const k of ['cut', 'build', 'fit', 'wire', 'paint']) if (S.st[k].own && (r = free(j, k))) { t = k; break; } if (r) break; }
-  if (!r) return false; const { j, b, fx, st, part } = r; a.b = b; a.part = part || null; a.j = j; a.t = t; a.fx = fx || null; a.stp = st || null; if (fx) fx.c = a.id; else { const o = part || b; o.c = a.id; if (j == S.job && !st.join && !o.mat && !(o.p > 0)) { hooks.take(t, j.ship); o.mat = 1; } } a.coat = t == 'paint' && j == S.job && hooks.coat();
+  if (!r) return false; const { j, b, fx, st, part } = r; a.b = b; a.part = part || null; a.j = j; a.t = t; a.fx = fx || null; a.stp = st || null; if (fx) fx.c = a.id; else { const o = part || b; o.c = a.id; if (j == S.job && !st.join && !o.mat && !(o.p > 0)) { const half = hooks.take(t, j.ship); if (half) o.p = half; o.mat = 1; } } a.coat = t == 'paint' && j == S.job && hooks.coat();
   const at = fx ? (t == 'draw' ? 'shop' : where(j, b)) : st.at; if (st && st.at == 'pad' && b.pad == null) { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; b.pad = i; }
   a.at = at; const src = t == 'cut' ? 'draw' : t == 'build' && !st?.join && !fx ? (b.rail ? 'rail' : S.st.cut.own && j.ship > 1 ? 'cut' : S.st.draw.own ? 'draw' : 'build') : t;
   const item = { cut: 'plan', build: 'plate', fit: 'pipe', wire: 'reel', paint: 'tin', check: 'clip', trial: 'clip' }[t]; a.q = [];
   if (item && at != 'crane' && !(at == 'pad' && t != 'build') && !(has('carts') && R() < .7) && !(S.pl.drones && R() < .85)) /* on the ground, parts are laid out ready */ a.q.push({ t: 'go', to: src == 'rail' ? [-14 - b.i % 3 * 7.9, -3.6] : src == 'draw' || src == 'cut' ? tray(src) : seat(src, a.id % 4) }, { t: 'take', item });
   a.q.push({ t: 'go', to: site(j, b, at, t, a) }, { t: 'work' }); return true; }
 export const where = (j, b) => { if (j == S.dock) return 'ship'; let p = 'shop'; for (let i = 0; i <= Math.min(b.s, j.ch.length - 1); i++) { const q = j.ch[i].at; if (q == 'pad') p = 'pad'; if (q == 'ship') p = 'ship'; if (i == b.s && q == 'shop') p = 'shop'; } return p; };
-const speed = (a, t, at) => 1.25 ** S.st[t].t * 1.06 ** lv('knack') * 1.25 ** perk('hands') * (S.pl.power ? 1.2 : 1) * (S.pl.wind ? 1 + .3 * hooks.wind() : 1) * (S.pl.fusion ? 1.4 : 1) * (has('print') ? 1.25 : 1) * (t == 'draw' && has('cad') ? 2 : 1) * (has('cobots') && (t == 'build' || t == 'cut') ? 1.5 : 1) * (at == 'ship' && has('swarm') ? 1.6 : 1) * (has('rates') ? 1.35 : 1) * (has('slack') ? .9 : 1) * (at == 'ship' && has('lights') ? 1.4 : 1) * (t == 'fit' && has('bender') ? 1.7 : t == 'paint' && has('spray') ? 1.7 : t == 'check' && has('xray') ? 2 : 1) * (a.half ? .5 : 1) * (a.coat ? 1.4 : 1) * (a.role != t && a.role != 'you' ? .8 : 1);
+const speed = (a, t, at) => 1.25 ** S.st[t].t * 1.06 ** lv('knack') * 1.25 ** perk('hands') * (S.pl.power ? 1.2 : 1) * (S.pl.wind ? 1 + .3 * hooks.wind() : 1) * (S.pl.fusion ? 1.4 : 1) * (has('print') ? 1.25 : 1) * (t == 'draw' && has('cad') ? 2 : 1) * (has('cobots') && (t == 'build' || t == 'cut') ? 1.5 : 1) * (has('robots') && t == 'build' ? 1.5 : 1) * (has('sim') && t == 'trial' ? 2 : 1) * (at == 'ship' && has('swarm') ? 1.6 : 1) * (has('rates') ? 1.35 : 1) * (has('slack') ? .9 : 1) * (at == 'ship' && has('lights') ? 1.4 : 1) * (t == 'fit' && has('bender') ? 1.7 : t == 'paint' && has('spray') ? 1.7 : t == 'check' && has('xray') ? 2 : 1) * (a.half ? .5 : 1) * (a.coat ? 1.4 : 1) * (a.role != t && a.role != 'you' ? .8 : 1);
 export const sets = k => 1 + 2 * S.st[k].t;
 function done(a) { const { b, j, t, fx, part } = a; close(a); if (!part) b.p = 0; a.part = null; a.carry = null; a.tool = false; if (R() < (has('whistle') ? .05 : .26)) a.tired = !a.bot;
   if (fx) { j.fixT.push(S.clk - fx.t0); if (fx.l && !fx.more) learn(fx.l); if (fx.more && fx.more != t) { b.fix = { ...fx, t: fx.more, more: null, p: 0, c: 0 }; } else { b.fix = null; next(j, b); } a.b = a.j = a.fx = null; a.q = []; return; }
@@ -181,7 +189,7 @@ function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt
   if (a.role == 'man' && !a.q.length) { const busy = new Set(AG.filter(o => o.q[0]?.t == 'help').map(o => o.q[0].who)), o = AG.filter(o => o.q[0]?.t == 'tell' && !busy.has(o.id)).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (o) a.q = [{ t: 'help', who: o.id }]; else go(a, [[3, -4.7], [-20, -4.7], [15, 20], [-14, 48], [-70, -4.7], [30, 90]][a.n % 6], dt, v * .5); return; }
   if (!a.q.length && a.tired) { a.use = 'idle'; if (S.pl.canteen) { if (!go(a, room('canteen').at(-8 + (a.id * 7 % 6) * 3.3, a.id % 2 ? 1.6 : 5), dt, v)) return; a.tired = false; a.hold = hooks.supper() ? 1.2 : 2.2; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role); if (o && R() < .4) { S.ins++; say(a, "Here's an idea…", 2.2); EV.push(['idea']); } else say(a, pick(['Pass the milk', 'Two sugars', 'Seen the tide?']), 2); return; }
     a.tired = false; a.hold = 3.5 + R() * 3; a.why = 'idle'; say(a, pick(['Tea break', 'What was next?', 'Lovely day', 'Back in a minute']), 2.4); return; }
-  if (!a.q.length && !find(a)) { const gone = hooks.short(a.role); if (gone && !a.say && R() < dt * .3) say(a, `No ${gone} left`, 2.2); if (S.pl.pub && !a.bot && a.role != 'you' && a.id % 3 == S.n % 3) { a.carry = null; if (go(a, [27 + a.id % 4 * 2.2, 112 + a.id % 2 * 2.4], dt, v)) { a.hold = 5; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role && Math.hypot(o.x - a.x, o.z - a.z) < 14); if (o && R() < .05) { S.ins++; say(a, 'Here’s an idea…', 2.5); EV.push(['idea']); } else say(a, pick(['Same again', 'Cheers', 'You’ll never guess']), 2); if (R() < .15) money(quote(top()) * .0012, 'pub', 'A round'); } return; }
+  if (!a.q.length && !find(a)) { const gone = hooks.short(a.role); if (gone && !a.say && R() < dt * .3) say(a, `No ${gone} left`, 2.2); if (S.pl.pub && !a.bot && a.role != 'you' && a.id % 3 == S.n % 3) { a.carry = null; if (go(a, [27 + a.id % 4 * 2.2, 112 + a.id % 2 * 2.4], dt, v)) { a.hold = 5; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role && Math.hypot(o.x - a.x, o.z - a.z) < 14); if (o && R() < (S.pl.pub > 1 ? .1 : .05)) { S.ins++; say(a, 'Here’s an idea…', 2.5); EV.push(['idea']); } else say(a, pick(['Same again', 'Cheers', 'You’ll never guess']), 2); if (R() < .15) money(quote(top()) * .0012, 'pub', 'A round'); } return; }
     const p = a.role == 'you' ? [3, 5] : seat(a.role, a.n); a.carry = null; if (go(a, p, dt, v * .7) && R() < dt * .02) say(a, pick(['Tea?', 'Quiet today', 'Nice boat', '…']), 2); return; }
   const s = a.q[0]; if (!s) return; a.use = 'walk';
   if (s.t == 'go') { if (go(a, s.to, dt, v)) a.q.shift(); }
@@ -191,7 +199,7 @@ function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt
     a.work = true; a.use = fx ? 'redo' : 'work'; if (!a.ev) log(b, a.ev = { k: t, w: a.role, r: fx ? 1 : 0, t0: S.clk, at });
     const W = TRADES[t].sec * j.w * (fx ? 1.1 * (has('small') ? .34 : 1) : a.stp.join ? .22 : 1) * (at == 'ship' && (j.ship < 2 || j == S.dock) ? 1 : LOC[at] ?? 1), o = fx || a.part || b; o.p += dt * speed(a, t, at) / W; a.p = o.p; if (o.p >= 1) done(a); }
   else if (s.t == 'help') { const o = AG.find(o => o.id == s.who); if (!o || o.q[0]?.t != 'tell') { a.q = []; return; } if (go(a, [o.x + .8, o.z, o.h], dt, v) || Math.hypot(a.x - o.x, a.z - o.z) < 2.4) { a.to = null; a.hold = .7; say(a, 'Try it like this', 1.6); settle(o); a.q = []; } }
-  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
+  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0 && !has('mail')) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a && !has('mail')) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
     a.use = 'talk'; s.left -= dt; if (!s.r && s.left < 1.9) { s.r = 1; a.say = null; say(o, LINKS[s.l].s[1], 1.9); }
     if (s.left <= 0) { const b = a.b, T = LINKS[s.l].b; shut(b); b.told = null; b.c = 0; b.fix = { t: T, l: s.l, p: 0, c: 0, t0: b.t2, more: T == 'draw' ? a.t : null }; a.carry = null; a.b = a.j = null; a.q = []; } } }
 function train(dt) { if (!S.rail) return; const T = TR, j = S.job; if (T.s == 'away') { if ((T.t -= dt) <= 0) { T.s = 'in'; T.x = -300; T.load = 3; T.eng = S.rail > 1 ? 3 : 0; T.w = 0; EV.push(['toot']); } }
@@ -235,6 +243,6 @@ export function deal(n = 3) { const r = S.log[S.log.length - 1], w = r ? worst(r
 export function choose(k) { const c = cardCost(); if (!S.hand.includes(k) || S.ins < c) return false; S.ins -= c; S.picks++; S.cards[k] = lv(k) + 1; S.hand = deal(); EV.push(['card', k]); return true; }
 export function reroll() { if (S.ins < 2) return; S.ins -= 2; S.hand = deal(); }
 /* ---- a new yard ---- */
-export const plansFor = () => S.mk || S.built[6] ? Math.floor((S.earned / 200000) ** .32) : 0;
+export const plansFor = () => S.mk || S.built[AT.liner] ? Math.floor((S.earned / 200000) ** .32) : 0;
 export function move() { const n = plansFor(); if (!n) return false; const o = { ...S, plans: S.plans + n }; load(fresh(o)); return true; }
 export function learnPerk(k) { const c = perkCost(k); if (S.plans < c) return false; S.plans -= c; S.perks[k] = perk(k) + 1; return true; }

@@ -18,7 +18,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 
 ## Checks
 
-Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`.
+Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
 
 In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPWAY.show('chart')` opens a panel.
 

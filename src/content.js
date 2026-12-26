@@ -1,7 +1,7 @@
 /* Slipway: everything you would change to add content, with no logic. See docs/expanding.md.
    Every id used here is saved in players' games, so rename nothing: add new ids, and leave old ones in place. */
 /* the ages by name, as places in AGES. Use these rather than numbers, so that another age can be put in between */
-export const STEAM = 0, BOXES = 1, CLEAN = 2, FAR = 3;
+export const STEAM = 0, BOXES = 1, BIG = 2, CLEAN = 3, FAR = 4;
 export const TRADES = {
   draw: { n: 'Drawing office', who: 'Designer', sec: 5, cost: 140, k: 1.4 },
   cut: { n: 'Cutting shed', who: 'Cutter', sec: 4, cost: 420, k: 3 },
@@ -19,48 +19,65 @@ export const PLACES = {
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
-  /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside */
-  forest: { n: 'Forest', cost: 450, side: 1, makes: 'timber', sec: 7, cap: 12, cart: 1, d: 'Your own trees, sawn up the hill and carted down to the boatshed. Comes with a cart.' },
-  mine: { n: 'Iron mine', cost: 24000, side: 1, makes: 'ore', sec: 4, cap: 18, cart: 1, d: 'Ore for the steelworks and the foundry, dug out of the hill behind the town. Comes with a cart.' },
-  foundry: { n: 'Engine foundry', cost: 15000, side: 1, makes: 'engine', eats: ['ore'], sec: 7, cap: 12, cart: 1, d: 'Turns ore into engine parts for your fitters. Comes with a cart.' },
-  chips: { n: 'Chip works', cost: 2e7, age: CLEAN, side: 1, makes: 'chip', sec: 8, cap: 12, cart: 1, d: 'The brains of every new ship, made next door. Comes with a truck.' },
+  /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside.
+     more = how it can be extended, once. An extended works makes things twice as fast and has room for half as many again. The pub, market, terminal and sea farm do something of their own. Its extra buildings are the ex_ models */
+  forest: { n: 'Forest', cost: 450, side: 1, makes: 'timber', sec: 7, cap: 12, cart: 1, d: 'Your own trees, sawn up the hill and carted down to the boatshed. Comes with a cart.',
+    more: { n: 'A second sawmill', cost: 600000, age: BOXES, d: 'Another saw, driven by steam, with its own stack of logs.' } },
+  mine: { n: 'Iron mine', cost: 24000, side: 1, makes: 'ore', sec: 4, cap: 18, cart: 1, d: 'Ore for the steelworks and the foundry, dug out of the hill behind the town. Comes with a cart.',
+    more: { n: 'A second shaft', cost: 4e7, age: BIG, d: 'A deeper shaft with a bigger wheel. Ore comes up twice as fast.' } },
+  foundry: { n: 'Engine foundry', cost: 15000, side: 1, makes: 'engine', eats: ['ore'], sec: 7, cap: 12, cart: 1, d: 'Turns ore into engine parts for your fitters. Comes with a cart.',
+    more: { n: 'A second casting hall', cost: 9e6, age: BOXES, d: 'A taller chimney, and twice the engine parts.' } },
+  chips: { n: 'Chip works', cost: 1.4e8, age: CLEAN, side: 1, makes: 'chip', sec: 8, cap: 12, cart: 1, d: 'The brains of every new ship, made next door. Comes with a truck.',
+    more: { n: 'A second clean room', cost: 2.8e9, age: CLEAN, d: 'Twice the chips.' } },
+  hall: { n: 'Block hall', cost: 6e7, age: BIG, side: 1, makes: 'panel', eats: ['plate'], sec: 6, cap: 12, cart: 1, d: 'Robots weld flat plate into whole panels, under one big roof. A section that starts with a panel starts half built. Comes with a truck.',
+    more: { n: 'A second bay', cost: 1e9, age: CLEAN, d: 'Another bay and three more robots. Panels come out twice as fast.' } },
   /* side businesses round the harbour */
-  fish: { n: 'Fish market', cost: 700, side: 1, d: 'Three boats row out on the river and sell what they land. While there’s fish on the slab, tea breaks are shorter.' },
-  pub: { n: 'The Launching Arms', cost: 2400, side: 1, d: 'Anyone with nothing to do walks up for a pint. Two trades at one table often work something out.' },
-  rope: { n: 'Ropeworks', cost: 5200, side: 1, makes: 'rope', sec: 16, cap: 8, cart: 1, d: 'One long shed for one long rope. No ship is launched without some. Comes with a cart.' },
-  steel: { n: 'Steelworks', cost: 65000, side: 1, makes: 'plate', eats: ['scrap', 'ore'], sec: 5, cap: 18, cart: 1, d: 'Melts ore and old ships into plate for the cutting shed. It lights up the night while there’s ore to burn. Comes with a cart.' },
-  breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: BOXES, side: 1, makes: 'scrap', cap: 14, cart: 1, d: 'Old ships are run ashore and cut up. The steel goes back to the furnace. Comes with a truck.' },
-  museum: { n: 'Museum ship', cost: 5e6, age: CLEAN, side: 1, d: 'An old steamer in the old harbour. Visitors walk down from the bus, buy a ticket and look round.' },
-  kelp: { n: 'Sea farm', cost: 1.1e7, age: CLEAN, side: 1, d: 'A boat brings in seaweed for the paint shop. While there’s a bale left, painters work 40% faster.' },
-  boxes: { n: 'Container terminal', cost: 900000, age: BOXES, cart: 2, d: 'Ships tie up, cranes unload them, and you’re paid for each box that’s driven away. If the stack is full, everything waits. Comes with two trucks.' },
+  fish: { n: 'Fish market', cost: 700, side: 1, d: 'Three boats row out on the river and sell what they land. While there’s fish on the slab, tea breaks are shorter.',
+    more: { n: 'Two more boats', cost: 3e6, age: BOXES, d: 'Five boats on the river, and never an empty slab.' } },
+  pub: { n: 'The Launching Arms', cost: 2400, side: 1, d: 'Anyone with nothing to do walks up for a pint. Two trades at one table often work something out.',
+    more: { n: 'A beer garden', cost: 2.8e7, age: BIG, d: 'More tables under the lamps. People sitting there have twice as many ideas.' } },
+  rope: { n: 'Ropeworks', cost: 5200, side: 1, makes: 'rope', sec: 16, cap: 8, cart: 1, d: 'One long shed for one long rope. No ship is launched without some. Comes with a cart.',
+    more: { n: 'A second rope shed', cost: 1.6e6, age: BOXES, d: 'Two long sheds, two long ropes.' } },
+  steel: { n: 'Steelworks', cost: 65000, side: 1, makes: 'plate', eats: ['scrap', 'ore'], sec: 5, cap: 18, cart: 1, d: 'Melts ore and old ships into plate for the cutting shed. It lights up the night while there’s ore to burn. Comes with a cart.',
+    more: { n: 'A third furnace', cost: 9e7, age: BIG, d: 'The biggest furnace yet, with a chimney to match. Plate comes out twice as fast.' } },
+  breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: BOXES, side: 1, makes: 'scrap', cap: 14, cart: 1, d: 'Old ships are run ashore and cut up. The steel goes back to the furnace. Comes with a truck.',
+    more: { n: 'A bigger crane', cost: 1.4e8, age: BIG, d: 'Old ships come apart twice as fast, and come more often.' } },
+  landing: { n: 'Passenger landing', cost: 3e7, age: BIG, side: 1, d: 'Cruise ships anchor in the river and send people ashore in boats. They walk round the yard, and spend money at the market, the pub and the old steamer.' },
+  museum: { n: 'Museum ship', cost: 5e7, age: CLEAN, side: 1, d: 'An old steamer in the old harbour. Visitors walk down from the bus, buy a ticket and look round.' },
+  kelp: { n: 'Sea farm', cost: 8e7, age: CLEAN, side: 1, d: 'A boat brings in seaweed for the paint shop. While there’s a bale left, painters work 40% faster.',
+    more: { n: 'A second raft', cost: 1.7e9, age: CLEAN, d: 'Twice the seaweed every trip, and room to store it.' } },
+  boxes: { n: 'Container terminal', cost: 900000, age: BOXES, cart: 2, d: 'Ships tie up, cranes unload them, and you’re paid for each box that’s driven away. If the stack is full, everything waits. Comes with two trucks.',
+    more: { n: 'Two more cranes', cost: 5e8, age: CLEAN, d: 'Five cranes on the quay. Ships unload twice as fast.' } },
   radar: { n: 'Harbour radar', cost: 400000, age: BOXES, d: 'You can see the river in the dark and in fog. The launch window is half as long again.' },
-  wind: { n: 'Wind farm', cost: 2.5e7, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone’s machines run, up to 30%.' },
-  drones: { n: 'Drone deck', cost: 1.6e7, age: CLEAN, d: 'Drones fly parts to the job, so people hardly walk for them.' },
-  twin: { n: 'Digital twin lab', cost: 4e7, age: CLEAN, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
-  bots: { n: 'Robot house', cost: 2e9, age: FAR, d: 'One robot joins every trade. They don’t drink tea.' },
-  fusion: { n: 'Fusion plant', cost: 8e9, age: FAR, d: 'A small star in a box. Every machine runs 40% faster, wind or no wind.' },
-  space: { n: 'Sea spaceport', cost: 3e10, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for.' } };
+  wind: { n: 'Wind farm', cost: 1.8e8, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone’s machines run, up to 30%.' },
+  drones: { n: 'Drone deck', cost: 1.1e8, age: CLEAN, d: 'Drones fly parts to the job, so people hardly walk for them.' },
+  twin: { n: 'Digital twin lab', cost: 2.8e8, age: CLEAN, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
+  bots: { n: 'Robot house', cost: 1.4e10, age: FAR, d: 'One robot joins every trade. They don’t drink tea.' },
+  fusion: { n: 'Fusion plant', cost: 5e10, age: FAR, d: 'A small star in a box. Every machine runs 40% faster, wind or no wind.' },
+  space: { n: 'Sea spaceport', cost: 1.6e11, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for.' } };
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
 export const GOODS = {
   timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
-  scrap: { n: 'Old steel' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' } };
+  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' } };
 /* the supply chain as it's drawn. by = the place that makes it, from = the links before it, xy = where it sits on the chart, ships = which ships need it */
 export const CHAIN = {
-  timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => i < 7 || i == 12 },
+  timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => !SHIPS[i].age || i == AT.town },
   ore: { n: 'Iron ore', by: 'mine', xy: [0, 1], ships: i => i > 1 },
   plate: { n: 'Steel plate', by: 'steel', from: ['ore', 'scrap'], xy: [1, 1], ships: i => i > 1 },
   rope: { n: 'Rope', by: 'rope', xy: [0, 2], ships: i => i > 1 },
   engine: { n: 'Engine parts', by: 'foundry', from: ['ore'], xy: [1, 2], ships: i => i > 1 },
-  chip: { n: 'Chips', by: 'chips', xy: [0, 3], ships: i => i > 8, age: CLEAN },
+  chip: { n: 'Chips', by: 'chips', xy: [0, 3], ships: i => SHIPS[i].age >= CLEAN, age: CLEAN },
   scrap: { n: 'Old steel', by: 'breaker', from: ['fleet'], xy: [1, 3], ships: i => i > 1, age: BOXES },
-  yard: { n: 'Your yard', xy: [2, 1], from: ['timber', 'plate', 'rope', 'engine', 'chip'] },
+  panel: { n: 'Panels', by: 'hall', from: ['plate'], xy: [2, 0], ships: i => i > 1, age: BIG },
+  yard: { n: 'Your yard', xy: [2, 1], from: ['timber', 'plate', 'rope', 'engine', 'chip', 'panel'] },
   fleet: { n: 'Ships at work', xy: [2, 2.5], from: ['yard'] } };
-/* the ages of the yard. need = how many of the newest ship you must have launched first */
+/* the ages of the yard. The next one opens when you've launched the newest ship of this one. fleet = how many ships of your own, from this age or that one, must be at sea as well */
 export const AGES = [
   { n: 'The age of steam', y: 1890, d: 'Timber, rivets and coal.' },
   { n: 'The container age', y: 1968, cost: 900000, d: 'Diesel, welding and boxes. New ships, a new quay, and a skyline across the river.', names: { draw: 'Design office', cut: 'Plate shop', wire: 'Electronics shop', paint: 'Coatings shop', build: 'Fabrication shed' } },
-  { n: 'Clean and connected', y: 2028, cost: 6e7, d: 'Hydrogen, wind and data. Ships that make no smoke, built from a digital copy.', names: { draw: 'Design studio', cut: 'Laser hall', fit: 'Fuel cell shop', wire: 'Systems lab', paint: 'Coatings lab', build: 'Assembly hall', check: 'Scanning lab', power: 'Battery house' } },
-  { n: 'The far shore', y: 2090, cost: 6e9, d: 'Robots, fusion and towns that float. Nobody has done this before.', names: { draw: 'Imagining room', cut: 'Printing hall', fit: 'Drive lab', wire: 'Mind lab', paint: 'Skin lab', build: 'Growing hall', check: 'Proving lab', power: 'Battery house', trial: 'Horizon quay' } }];
+  { n: 'The big ships', y: 1995, cost: 2.5e7, d: 'Robot welders, whole panels, and ships the size of a street.', names: { draw: 'Computer room', cut: 'Cutting hall', fit: 'Machinery hall', paint: 'Spray hall' } },
+  { n: 'Clean and connected', y: 2028, cost: 1.5e8, d: 'Hydrogen, wind and data. Ships that make no smoke, built from a digital copy.', names: { draw: 'Design studio', cut: 'Laser hall', fit: 'Fuel cell shop', wire: 'Systems lab', paint: 'Coatings lab', build: 'Assembly hall', check: 'Scanning lab', power: 'Battery house' } },
+  { n: 'The far shore', y: 2090, cost: 4.5e9, fleet: { n: 4, age: CLEAN, t: 'ships that make no smoke' }, d: 'Robots, fusion and towns that float. Nobody has done this before.', names: { draw: 'Imagining room', cut: 'Printing hall', fit: 'Drive lab', wire: 'Mind lab', paint: 'Skin lab', build: 'Growing hall', check: 'Proving lab', power: 'Battery house', trial: 'Horizon quay' } }];
 /* who works where on the fixed site plan: [side, row] */
 export const SPOT = { build: [-1, 0], paint: [1, 0], draw: [-1, 1], cut: [1, 1], canteen: [-1, 2], fit: [1, 2], power: [-1, 3], wire: [1, 3], school: [-1, 4], check: [1, 4], office: [-1, 5], trial: [1, 5] };
 export const NEXT = ['draw', 'cut', 'fit', 'wire', 'check', 'trial'];
@@ -79,6 +96,10 @@ export const LINKS = {
   short: { a: 'build', b: 'cut', n: 'Plate cut too short', s: ['This plate’s too short', 'I’ll cut you another'], p: .26, age: BOXES },
   boxfit: { a: 'trial', b: 'draw', n: 'Boxes don’t fit the hold', s: ['The boxes won’t go in', 'I’ll redraw the hold'], p: .22, age: BOXES },
   alarm: { a: 'check', b: 'wire', n: 'Alarms for no reason', s: ['This alarm won’t stop', 'Crossed wires. Sorry'], p: .26, age: BOXES },
+  robot: { a: 'wire', b: 'build', n: 'The robot missed a bit', s: ['The robot missed a bit', 'I’ll show it again'], p: .3, age: BIG },
+  gas: { a: 'check', b: 'fit', n: 'The gas tank leaks', s: ['This gas tank leaks', 'A new seal, then'], p: .26, age: BIG },
+  cabin: { a: 'paint', b: 'wire', n: 'A cable through a cabin', s: ['There’s a cable in this cabin', 'I’ll hide it'], p: .28, age: BIG },
+  lean: { a: 'trial', b: 'draw', n: 'She leans to one side', s: ['She leans to one side', 'I’ll move the swimming pool'], p: .22, age: BIG },
   copy: { a: 'build', b: 'draw', n: 'The screen is out of date', s: ['The screen shows a door here', 'That was last week’s'], p: .3, age: CLEAN },
   battery: { a: 'fit', b: 'cut', n: 'Batteries don’t fit', s: ['The batteries won’t go in', 'I’ll open up the frame'], p: .26, age: CLEAN },
   hydrogen: { a: 'check', b: 'fit', n: 'Hydrogen gets out', s: ['Hydrogen’s getting out', 'I’ll find the gap'], p: .26, age: CLEAN },
@@ -87,21 +108,24 @@ export const LINKS = {
   grown: { a: 'check', b: 'build', n: 'The hull kept growing', s: ['It’s still growing', 'I’ll trim it back'], p: .26, age: FAR },
   ideas: { a: 'trial', b: 'wire', n: 'The ship has its own ideas', s: ['She wants to go to Norway', 'I’ll have a word with her'], p: .26, age: FAR },
   skin: { a: 'trial', b: 'paint', n: 'The hull goes see-through', s: ['I can see right through her', 'Wrong skin. One moment'], p: .22, age: FAR } };
-/* age = when it can be ordered, after = how many of the ship before it must be launched first */
+/* age = when it can be ordered, after = how many of the ship before it must be launched first. Code finds a ship by its id, with AT.liner. Saves use its position */
 export const SHIPS = [
-  { n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, need: ['build', 'paint'] },
-  { n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, need: ['draw', 'build', 'paint'] },
-  { n: 'Fishing boat', L: 19, B: 5.8, H: 3.3, bl: 6, w: .8, pay: 2100, due: 3, need: ['draw', 'cut', 'build', 'fit', 'paint'] },
-  { n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
-  { n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
-  { n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, need: ORDER },
-  { n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, need: ORDER },
-  { n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 4.6, pay: 420000, due: 8, need: ORDER, age: BOXES },
-  { n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 7, pay: 1.2e6, due: 8, need: ORDER, age: BOXES, after: 3 },
-  { n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 12, pay: 3.6e6, due: 8, need: ORDER, age: CLEAN, after: 4 },
-  { n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 19, pay: 1.1e7, due: 8, need: ORDER, age: CLEAN, after: 5 },
-  { n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 32, pay: 3.6e7, due: 9, need: ORDER, age: FAR, after: 6 },
-  { n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 50, pay: 1.3e8, due: 9, need: ORDER, age: FAR, after: 8 }];
+  { id: 'rowing', n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, need: ['build', 'paint'] },
+  { id: 'dinghy', n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, need: ['draw', 'build', 'paint'] },
+  { id: 'fishing', n: 'Fishing boat', L: 19, B: 5.8, H: 3.3, bl: 6, w: .8, pay: 2100, due: 3, need: ['draw', 'cut', 'build', 'fit', 'paint'] },
+  { id: 'tug', n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
+  { id: 'ferry', n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
+  { id: 'cargo', n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, need: ORDER },
+  { id: 'liner', n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, need: ORDER },
+  { id: 'container', n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 4.6, pay: 420000, due: 8, need: ORDER, age: BOXES },
+  { id: 'lifter', n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 7, pay: 1.2e6, due: 8, need: ORDER, age: BOXES, after: 3 },
+  { id: 'gas', n: 'Gas carrier', L: 124, B: 23, H: 12, bl: 18, w: 10.5, pay: 3.4e6, due: 8, need: ORDER, age: BIG, after: 4 },
+  { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 15, pay: 9e6, due: 8, need: ORDER, age: BIG, after: 4 },
+  { id: 'wind', n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 22, pay: 2.6e7, due: 8, need: ORDER, age: CLEAN, after: 4 },
+  { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 32, pay: 7.5e7, due: 8, need: ORDER, age: CLEAN, after: 5 },
+  { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 50, pay: 2.4e8, due: 9, need: ORDER, age: FAR, after: 6 },
+  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 75, pay: 8e8, due: 9, need: ORDER, age: FAR, after: 8 }];
+export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },
   hurry: { n: 'In a hurry', d: 'One tide less to do it in.', pay: 1.35, due: -1 },
@@ -109,7 +133,7 @@ export const TRAITS = {
   fussy: { n: 'Hard to please', d: 'Pays 60% more for a perfect ship, a third less for anything else.', pay: 1, due: 0 },
   fickle: { n: 'Changes their mind', d: 'Will ask for changes. Each one pays 25% extra.', pay: 1.05, due: 0 },
   navy: { n: 'The Navy', d: 'Tougher build: a third more work in every section.', pay: 1.55, due: 1 } };
-export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: BOXES }, { n: 'Moving walkway', v: 15.5, c: 8e6, age: CLEAN }];
+export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: BOXES }, { n: 'Moving walkway', v: 15.5, c: 6e7, age: CLEAN }];
 export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Derrick', c: 380, d: 'Build bare sections on the ground and lift them on.' },
   { n: 'Tower crane', c: 3200, d: 'One trade can finish its work on the ground before the lift.' },
@@ -150,6 +174,9 @@ export const CARDS = {
   cad: { n: 'Computer drawing', d: 'Designers work twice as fast and check as they draw.', w: 'work', age: BOXES },
   yellow: { n: 'Hard hats for all', d: 'Safer work is steadier work. A fifth fewer mistakes.', w: 'redo', age: BOXES },
   pallets: { n: 'Forklifts and pallets', d: 'Parts are where they should be. Nobody hunts for anything.', w: 'hunt', age: BOXES },
+  robots: { n: 'Robot welders', d: 'Robots do the long seams. Building goes 50% faster.', w: 'work', age: BIG },
+  mail: { n: 'Electronic mail', d: 'Problems get written down and sent. Whoever has to fix one can finish what they’re doing first.', w: 'talk', age: BIG },
+  sim: { n: 'Practice bridge', d: 'Captains try the ship on a screen first. Trials go twice as fast.', w: 'work', age: BIG, need: s => s.trial },
   cobots: { n: 'Robot arms', d: 'Building and cutting go 50% faster.', w: 'work', age: CLEAN },
   headset: { n: 'Smart glasses', d: 'You see what they see. Problems take half as long to talk through.', w: 'talk', age: CLEAN },
   predict: { n: 'Spot it early', d: 'Sensors warn you before things go wrong. A quarter fewer mistakes.', w: 'redo', age: CLEAN },

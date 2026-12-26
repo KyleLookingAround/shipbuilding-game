@@ -1,5 +1,6 @@
 # The hulls, lofted from section curves and sliced into the sections the simulation builds.
-# length, beam, depth keel to deck, draught, sections, bow fullness, stern fullness, sheer at bow and stern
+# length, beam, depth keel to deck, draught, sections, bow fullness, stern fullness, sheer at bow and stern.
+# The order here is the order of SHIPS in content.js. art says which drawing in tops() or later() goes on top, when that isn't its place in the list
 SHIP = [
     dict(L=5.2, B=1.7, H=.75, T=.25, n=3, bow=1.6, st=2.2, sh=(.28, .12), wood=1),
     dict(L=7.4, B=2.4, H=1.0, T=.3, n=4, bow=1.7, st=2.8, sh=(.3, .1), wood=1),
@@ -10,11 +11,13 @@ SHIP = [
     dict(L=124, B=17, H=11, T=5.6, n=18, bow=3.6, st=4.0, sh=(3.0, 1.2)),
     dict(L=122, B=19, H=12, T=6.2, n=18, bow=3.8, st=6.0, sh=(2.4, .3)),
     dict(L=108, B=21, H=9, T=5.0, n=16, bow=4.0, st=7.0, sh=(3.4, .1)),
-    dict(L=96, B=19, H=10, T=5.0, n=16, bow=2.8, st=7.0, sh=(3.4, .1)),
-    dict(L=104, B=23, H=9, T=3.8, n=16, bow=2.6, st=6.0, sh=(1.2, .1)),
-    dict(L=124, B=19, H=11, T=5.4, n=18, bow=2.2, st=3.4, sh=(.6, .2)),
-    dict(L=124, B=25, H=12, T=6.0, n=18, bow=5.0, st=6.0, sh=(.4, .4))]
-HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.75, .73, .66), (.12, .36, .55), (.75, .73, .66), (.86, .62, .24)]
+    dict(L=124, B=23, H=12, T=6.0, n=18, bow=3.8, st=6.0, sh=(2.2, .2), art=13),
+    dict(L=124, B=21, H=11, T=5.4, n=18, bow=3.0, st=6.0, sh=(2.6, .2), art=14),
+    dict(L=96, B=19, H=10, T=5.0, n=16, bow=2.8, st=7.0, sh=(3.4, .1), art=9),
+    dict(L=104, B=23, H=9, T=3.8, n=16, bow=2.6, st=6.0, sh=(1.2, .1), art=10),
+    dict(L=124, B=19, H=11, T=5.4, n=18, bow=2.2, st=3.4, sh=(.6, .2), art=11),
+    dict(L=124, B=25, H=12, T=6.0, n=18, bow=5.0, st=6.0, sh=(.4, .4), art=12)]
+HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.12, .36, .55), (.08, .26, .5), (.75, .73, .66), (.12, .36, .55), (.75, .73, .66), (.86, .62, .24)]
 def half(s, t, v):
     """half breadth at station t (0 stern, 1 bow), v up the side"""
     f = min(1, (1 - (1 - min(1, t * s['st'])) ** 2.2)) * (.62 + .38 * min(1, t * s['st'])); g = 1 - max(0, 1 - (1 - t) * s['bow']) ** (1.6 + 1.1 * v)
@@ -178,6 +181,29 @@ def later(a, i, s):
             for f in range(n): r = 1 - f / n * .5; a.box('wash', x, 0, H + 1 + f * 3.1, w * r, (B - 5) * r, .7, WHITE, bev=.2, rot=f * .06).box('glass', x, 0, H + 1.7 + f * 3.1, w * r - 1.4, (B - 6.4) * r, 2.4, WHITE, rot=f * .06).box('leaf', x, 0, H + 1.72 + f * 3.1, w * r - .1, (B - 5.2) * r, .28, (.7, 1, .6), rot=f * .06)
         a.ball('glass', -2, 0, H + 30, 4.4, WHITE, (1, 1, .8), 3).ring('glow', -2, 0, H + 30, 4.7, .2, G_, 'Z', 28); [a.ball('glass', x, 0, H + 1, 4, WHITE, (1, 1, .8), 3) for x in (-31, 9, 29, 48)]; a.box('glow', 0, 0, H + .3, 108.1, B - 1.5, .22, G_)
         for j in range(22): x, y = rr.uniform(-50, 50), rr.choice([-1, 1]) * rr.uniform(8, 10); a.cyl('plank', x, y, H + 1, .12, 1.4, OAK, 6).ball('leaf', x, y, H + 3, 1.2, (.85, 1, .75), (1, 1, 1.1), 1)
+    if i == 13:                                                           # gas carrier: four great round tanks, bridge aft
+        TK, PIPE = (.95, .91, .8), (.62, .66, .66)
+        for j in range(4):
+            x = 41 - j * 20.4; a.cyl('paint', x, 0, H - .1, 9.7, 2.6, (.72, .22, .13), 36).ball('paint', x, 0, H + 3.4, 9.3, TK, (1, 1, 1), 3).cyl('paint', x, 0, H + 12.4, 1.5, 1.3, (.72, .22, .13), 16)
+            for sg in (1, -1): a.rod('steel', (x - 6, sg * 7.8, H), (x - 1.2, sg * 1, H + 13), .12, IRON, 4).rod('steel', (x - 5, sg * 8.2, H), (x - .2, sg * 1.2, H + 13), .12, IRON, 4)
+        a.box('steel', 7, 0, H + 13.6, 86, 1.7, .22, (.78, .8, .78)); [a.rod('steel', (-36, y, H + 14.8), (50, y, H + 14.8), .06, CREAM, 4) for y in (-.8, .8)]; [a.rod('steel', (-34 + k * 4.2, y, H + 13.7), (-34 + k * 4.2, y, H + 14.8), .05, CREAM, 4) for k in range(20) for y in (-.8, .8)]
+        for y, r in ((-10.2, .34), (-9.4, .24), (10.2, .34), (9.4, .24)): a.cyl('steel', 4, y, H + 1.1, r, 84, PIPE, 10, 'X')
+        for r in range(6): cabin(a, -46, H + r * 2.9, 13 - (r > 3) * 2, 18 - (r > 4) * 3, 2.8, W_, 1, 1.9, .9, .9)
+        cabin(a, -44.6, H + 17.4, 9, B + .6, 2.7, W_, 1, 1.2, 1, 1.2); funnel(a, -55, H, 2.6, 18, (.12, .36, .38), 0); a.cyl('steel', -45, 0, H + 20, .25, 7, W_, 8).box('paint', -45, 0, H + 24, 3.6, .3, .5, W_)
+        [lifeboat(a, -50, 9 * sg, H + 9.4, 6.4) for sg in (1, -1)]; a.cyl('steel', 57, 0, H + 1.4, .22, 10, W_, 8); rails(a, s, .9, .98, 1)
+    if i == 14:                                                           # cruise ship: a street of balconies, a pool, a slide and a winged funnel
+        a.box('wash', -3, 0, H, 104, B - .9, 1.1, WHITE); n = 8
+        for r in range(n):
+            z = H + 1.1 + r * 2.75; x0, x1 = -55 + max(0, r - 3) * 2.6, 47 - r * 1.9; m, w, d = (x0 + x1) / 2, x1 - x0, B - (3.6 if r in (1, 2) else 1.7)
+            a.box('glass', m, 0, z + .3, w - 1.8, d - 1.9, 2.3).box('wash', m, 0, z + 2.45, w, d, .34, WHITE)
+            if r not in (1, 2): [a.box('wash', x0 + 1.6 + k * 3.3, sg * (d / 2 - .55), z, .16, 1.1, 2.5, WHITE) for k in range(int((w - 2) / 3.3)) for sg in (1, -1)]; [a.box('paint', m, sg * (d / 2 - .06), z + .1, w - 1.4, .07, .75, (.45, .74, .78)) for sg in (1, -1)]
+        for k in range(11):
+            for sg in (1, -1): lifeboat(a, -44 + k * 7.6, sg * (B / 2 - 1.5), H + 5.2, 5.6)
+        T_ = H + 1.1 + n * 2.75; a.box('glass', 38, 0, T_ - 5.4, 6, B + 1.6, 2.1).box('wash', 38, 0, T_ - 3.3, 7, B + 2.2, .4, WHITE)
+        a.box('deck', -6, 0, T_ + .02, 66, B - 4.4, .12).box('paint', 10, 0, T_ + .1, 15, 7, .35, (.2, .68, .78)).box('wash', 10, 0, T_ + .06, 16.4, 8.4, .3, WHITE); [a.box('sail', -4 + k * 2.6, sg * 6.4, T_ + .2, 1.8, .8, .3, [(.95, .5, .2), WHITE][k % 2]) for k in range(12) for sg in (1, -1)]
+        P = [(-9 + math.cos(k * .62) * 3.4, math.sin(k * .62) * 3.4, T_ + 8 - k * .42) for k in range(18)]; [a.rod('paint', p, q, .5, (.88, .25, .14), 7) for p, q in zip(P, P[1:])]; a.cyl('steel', -9, 0, T_, .4, 8.6, W_, 8)
+        for sg in (1, -1): a.poly('paint', [(-36, sg * 2.2, T_), (-24, sg * 2.2, T_), (-31, sg * 6.6, T_ + 9.5), (-39, sg * 6.6, T_ + 9.5)], [(0, 1, 2, 3)], (.88, .25, .14))
+        a.box('paint', -30, 0, T_, 11, 5.4, 6.4, (.88, .25, .14), bev=.7).box('paint', -31, 0, T_ + 6.2, 8.6, 4.4, 1.5, (.1, .16, .22), bev=.4); a.ball('glass', 26, 0, T_ - 1.2, 5.6, WHITE, (1.5, 1.2, .8), 3); a.cyl('steel', 34, 0, T_ - 3, .22, 9, W_, 8).ball('wash', 34, 0, T_ + 3, 1.3, WHITE, (1, 1, 1), 2); rails(a, s, .9, .985, 1.1)
 def cut(src, x0, x1, first, last):
     """a slice of an asset, with plated ends"""
     o = Asset('slice')
@@ -197,7 +223,7 @@ def cut(src, x0, x1, first, last):
         if len(c.faces): o.bm[k] = c
     return o
 for i, s in enumerate(SHIP):
-    h = hull(s, i); t = Asset('t'); (tops if i < 7 else later)(t, i, s); t.bm = {k: b for k, b in t.bm.items() if len(b.faces)}
+    h = hull(s, i); t = Asset('t'); art = s.get('art', i); (tops if art < 7 else later)(t, art, s); t.bm = {k: b for k, b in t.bm.items() if len(b.faces)}
     whole = Asset('w'); whole.bm = {**h.bm};
     for k, b in t.bm.items(): whole.bm[(k[0] + '_', k[1])] = b
     T = tree(whole, False); X = s['L'] * .56

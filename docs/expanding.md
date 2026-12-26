@@ -12,7 +12,8 @@ First, the rule: nothing earns by itself. Before adding a place, decide what it 
 | A kind of owner (`TRAITS`) | Add an entry with `pay` and `due`. Anything stranger needs a line in `core.js`. |
 | A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. With an `age` it only turns up on ships of that age or later, and the yard’s good habits don’t help until people have met it a few times. |
 | A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
-| An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 3`), then give ships, places, cards, roads and at least three problems its `age`. `names` renames workshops from then on. |
+| Room to extend a works (`more` in `PLACES`) | Name, price, age and text. It doubles the speed and holds half as much again. Model the extra buildings as `ex_<place>` in `tools/harbour.py`, in the same coordinates as `pl_<place>`. |
+| An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 4`), then give ships, places, cards, roads and at least three problems its `age`. Use the name everywhere, never the number. `fleet` asks for ships of your own at sea before it opens. Putting one in the middle needs a migration: see number 6 in `core.js`. `names` renames workshops from then on. |
 
 ## A new thing to make, and somewhere to make it
 
@@ -30,9 +31,9 @@ The carts, merchants, piles, prices, chart and panels then work by themselves.
 
 ## A new ship
 
-1. Add it to `SHIPS`. `bl` is the number of sections, `need` the trades, `L`, `B` and `H` the size in metres. The last ship in the list is the one that grows without limit.
-2. Saves store ships by position, so inserting one in the middle needs a migration that shifts `built`, `job.ship`, `want`, `dock.ship` and each `fleet[].ship`. Adding to the end does not, but it moves the endless sizes on to the new ship.
-3. Model it in `tools/ships.py` with the same number of sections and length, then run `python3 tools/models.py`.
+1. Add it to `SHIPS` with a short `id`. Code finds ships by `AT.<id>`, never by number. `bl` is the number of sections, `need` the trades, `L`, `B` and `H` the size in metres. The last ship in the list is the one that grows without limit.
+2. Saves store ships by position, so inserting one in the middle needs a migration. `moreShips()` in `core.js` shifts everything that holds a ship's place. Adding to the end does not, but it moves the endless sizes on to the new ship.
+3. Model it in `tools/ships.py`, at the same place in the list, with the same number of sections and length. Give it the next free `art` number and draw it in `later()` under that number, so the other ships don't change. Then run `python3 tools/models.py`.
 
 ## A new trade
 
@@ -70,7 +71,7 @@ systems.push({
 The save is `G.S` as JSON, under `slipway-6` in the browser. New fields added to `fresh()` are filled in for old saves by `upgrade()`. If a field changes meaning, raise `VERSION` and add to `migrations`:
 
 ```js
-migrations = { 6: s => { s.built.splice(4, 0, 0); s.v = 7; } };
+migrations = { 7: s => { moreShips(s, 4, 1, 0); s.v = 8; } };
 ```
 
 Keep the storage key the same, or everyone's yard disappears.

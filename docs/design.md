@@ -40,10 +40,13 @@ One pool of carts serves all of it, always going where something is shortest. Mo
 |---|---|---|
 | Steam | Rowing boat to ocean liner | Horse carts, cobbles, a merchant for most things |
 | The container age | Container ship, lifting ship | Lorries, tarmac, the terminal, the ship-breaker, a skyline over the river |
+| The big ships | Gas carrier, cruise ship | Robots weld whole panels in a covered hall, cruise passengers come ashore, a long bridge down the river |
 | Clean and connected | Wind farm ship, hydrogen ferry | Turbines that depend on the wind, drones, a digital twin, chips, solar on the hill |
 | The far shore | Crewless wing ship, floating town | Robots, fusion, rockets built from your own parts |
 
-Old buildings stay. The harbour is meant to show its age.
+Old buildings stay, and most works can be extended once. The harbour is meant to show its age.
+
+Each age brings problems the yard hasn't met. Its good habits don't help with those until people have sorted them out a few times, so the first ship of an age is always a struggle.
 
 ## The book
 
