@@ -19,10 +19,11 @@ Long games played by `test/bot.mjs`. A bot buys sensibly but doesn't get bored, 
 | Problems on each age's first ship | 1 to 7 | 7 to 23 |
 | Longest wait for something new after hour three | 96 to 156 minutes | 26 to 46 minutes, until everything is bought |
 
-Two gaps are left:
+Three gaps are left:
 
-1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. The deeper yard, release 3, has things to fill it.
-2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 4 is about that.
+1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. Releases 3 and 4 have things to fill it.
+2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 5 is about that.
+3. **Late on, most people have nothing to do.** From the second hour about six in ten are waiting for a job and one in four is on a tea break. Release 3 is about that.
 
 Two more come from reading the code. Nothing happens while you're away: the time is only saved for fast mode. And a yard lives in one browser, with no copy.
 
@@ -51,7 +52,66 @@ Nobody should put a hundred hours into a yard they can lose.
 
 *Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-### 3. A deeper yard (M)
+### 3. The whole job (L, in three parts)
+
+Kyle asked to see people going to different places for what they need, talking to different people, and everything that goes into building a ship.
+
+Today a worker makes one stop, then works, and only talks when something is wrong. This gives everyone a round to make.
+
+**How it works**
+
+- **A list for each job.** Before starting, a worker collects two or three things from different places. You see each one in their hands.
+- **Things come from people.** Each stop has someone behind the counter or at the bench, and they talk. If nobody's there, the foreman helps.
+- **Spare hands fetch.** Anyone without a job collects things for the people who are busy. More people then means less waiting, and a busy yard looks busy.
+- **Asking first saves work later.** A quick question before starting makes the matching mistake less likely. That's the same lesson as the red markers, learned earlier.
+- **Every trip can be improved.** Stores near the ship, trolleys, telephones, radios and drones each take away a walk you've watched people make.
+
+| Trade | Collects | Asks |
+|---|---|---|
+| Designer | What the owner wants, from the office. Results from the towing tank | The boatbuilder: can this be built? |
+| Cutter | The drawing. A pattern from the mould loft. Plate from the stockyard | The designer: which size is right? |
+| Boatbuilder | Cut plates. Rivets, later welding rods, from the stores. Ladders and planks | The crane driver: when's my lift? |
+| Fitter | Pipes from the engine shop. Valves from the stores | The boatbuilder: is this space finished? |
+| Electrician | Cable from the electrical shop. Lamps and switches from the stores | The fitter: where do your pipes go? |
+| Painter | Tins from the paint store. Brushes from the stores | The surveyor: has this been passed? |
+| Surveyor | The drawing. A lamp and hammer from the stores | The boatbuilder: can you open this tank? |
+| Captain | A chart and the tide from the harbour master | The fitter: is the engine ready? |
+
+**Part 1, stores and errands.** A stores building with a storekeeper, the lists, and spare hands who fetch. **Part 2, asking first.** Questions between trades, and what they prevent. **Part 3, the missing stages,** marked "New" below.
+
+**Everything that goes into a ship, from first letter to last voyage**
+
+| Stage | What you'd see | State |
+|---|---|---|
+| Asking price | An owner walks in, looks round and talks to the office | Release 7 |
+| Model test | A small model is pulled through a tank of water | Release 4 |
+| Drawing | Designers draw each section and answer questions | In the game |
+| Approval | The surveyor stamps the drawings before steel is cut | New |
+| Buying | A buyer goes to the merchant, the foundry and the ropeworks | New |
+| Patterns | Full-size shapes chalked on the mould loft floor | Release 4 |
+| Stockyard | Plates arrive, are counted, stacked and cleaned | New |
+| Cutting and bending | Plates cut in the shed, frames bent hot in a furnace | Bending is new |
+| Laying the keel | The first piece goes down and the owner puts a coin under it | New |
+| Building sections | Plates joined on the ground, riveted then welded | In the game |
+| Lifting | A rigger hooks on, waves to the crane driver and guides it down | The crew is new |
+| Ladders and staging | Stagers put planks up before the work and take them down after | New |
+| Pipes, engines, cables | Fitted ashore if you can, aboard if you can't | In the game |
+| Testing | Tanks filled with water, welds checked, engines run ashore | Tanks are new |
+| Cabins | Joiners carry in beds, doors and tables | New |
+| Painting | Coats need to dry. A signwriter paints the name last | Name is new |
+| Launch | Ways greased, chains laid, a bottle broken, tugs waiting | Release 5, tugs are new |
+| Finishing afloat | Funnels, masts and the last cables at the quay | Release 4 |
+| Leaning test | Weights carried across the deck to see how far she leans | New |
+| Sea trials | Out past the island and back with the captain, surveyor and owner | New |
+| Handover | Papers signed, flag raised, the crew walks aboard with their bags | New |
+| Guarantee | She comes back if something was missed | Release 4 |
+| Repairs, then the breaker | Dry dock, then her steel goes into the next ship | In the game |
+
+New people: storekeeper, crane driver, rigger, stager, joiner, buyer, signwriter, harbour master. They turn up as the yard grows and each has one place to be found.
+
+*Done when* you can follow one section from the drawing to the sea through eight pairs of hands, and no more than three in ten people are standing about.
+
+### 4. A deeper yard (M)
 
 Kyle asked what could help with shipbuilding itself, all along the chain. Each of these fixes one step, and you can see it working. Real yards use all of them.
 
@@ -61,16 +121,16 @@ Kyle asked what could help with shipbuilding itself, all along the chain. Each o
 | Drawing to cutting | **Mould loft.** Full-size patterns chalked on a floor, then hung on the wall. | The same ship again is much quicker to draw and cut. | Patterns kept per ship |
 | Materials | **Big castings.** One propeller and one main engine for each ship, slow to make and carried whole. | Order early, or a finished hull waits for its propeller. | A good that's used once, at launch, like rope |
 | Stores | **Kits.** Everything for one section on one trolley, from a stockyard with a magnet crane. | Nobody walks back for a missing pipe. | Trolleys that go to the job |
-| Checking | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
+| Checking (done) | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
 | Launching | **Fitting-out quay.** Launch the bare hull and finish her afloat. | The slip is free for the next ship. | Two jobs at once, like the dry dock now |
 | After delivery | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, and the yard learns. | `missed` already counts them |
-| Over all of it | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
+| Over all of it (done) | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
 
-Build them in this order: the board, the test bed, the fitting-out quay, guarantee work, then the rest. The board and the test bed teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most, and it's a safer way into two ships at once than a whole second slip.
+The board and the test bed are live. Next come the fitting-out quay, guarantee work, then the rest. The first two teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most, and it's a safer way into two ships at once than a whole second slip.
 
 *Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
 
-### 4. Ships with lives (M)
+### 5. Ships with lives (M)
 
 Turns the biggest earner into the thing you care about.
 
@@ -81,7 +141,7 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* you can name a ship you were sorry to scrap.
 
-### 5. Coming back (M)
+### 6. Coming back (M)
 
 - **While you were away.** The yard plays a stretch of the missed time quickly, in front of you. An hour takes about 12 seconds to work out on a computer, so a phone gets a shorter stretch. The rest goes in the bank as now.
 - **A letter from the foreman.** What was launched, what went wrong, who's waiting on you.
@@ -89,7 +149,7 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* opening the game after a night away takes under a minute and leaves you with something to do.
 
-### 6. Winning the work (M)
+### 7. Winning the work (M)
 
 Uses the marketing-to-sales handoff chart Kyle shared.
 
@@ -100,7 +160,7 @@ Uses the marketing-to-sales handoff chart Kyle shared.
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
-### 7. The town (M)
+### 8. The town (M)
 
 - **People live somewhere.** They walk down from the cottages in the morning and home at night. Sit-down tea, a full pub, ladders and tools in hand belong here too.
 - **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
@@ -109,9 +169,9 @@ Uses the marketing-to-sales handoff chart Kyle shared.
 
 *Done when* you can follow one person from their door to their bench and back.
 
-### 8. The second slip (L)
+### 9. The second slip (L)
 
-Two ships on land at once, side by side. The fitting-out quay in release 3 does half the work first.
+Two ships on land at once, side by side. The fitting-out quay in release 4 does half the work first.
 
 - A second slipway, with crews and cranes to share out.
 - Sister ships: the second of a class goes together faster, because the drawings are proven.
@@ -119,7 +179,7 @@ Two ships on land at once, side by side. The fitting-out quay in release 3 does 
 
 *Done when* old saves load and two ships build, launch and pay without getting tangled.
 
-### 9. The working ocean and the far shore (M)
+### 10. The working ocean and the far shore (M)
 
 - **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
 - **The floating town goes somewhere.** Each one you launch joins the last, out past the island, until there's a second harbour on the horizon.
@@ -127,7 +187,7 @@ Two ships on land at once, side by side. The fitting-out quay in release 3 does 
 
 *Done when* the last hour of the game looks nothing like the first and you can still find the first shed.
 
-### 10. Other rivers (L)
+### 11. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -143,7 +203,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-2 is done. 1 protects everything after it, so it comes next. 3 follows because it's about building ships, which is what the game is for. 4 to 7 can swap places. 8 should wait until 3 and 6 settle how jobs work. 10 needs everything.
+2 is done. 3 comes next: it's what Kyle asked for, and it gives the crowd something to do. 4 follows, because its new buildings are more places to go. 1 protects everything, so it should be done before anyone plays for weeks. 5 to 8 can swap places. 9 should wait until 3, 4 and 7 settle how jobs work. 11 needs everything.
 
 ## Two sessions at once
 
@@ -151,14 +211,14 @@ The source files have very long lines, so two sessions editing the same one will
 
 | One session | The other |
 |---|---|
-| 3, a deeper yard: `content.js`, `core.js`, `tools/harbour.py` | 1, safe and smooth: `index.html`, loading in `world.js`, saving in `ui.js` |
-| 4, ships with lives: `goods.js`, `life.js`, its own new file | Sound, or people sitting and climbing: `people.js` |
+| 3 and 4, the whole job and a deeper yard: `content.js`, `core.js`, `tools/harbour.py` | 1, safe and smooth: `index.html`, loading in `world.js`, saving in `ui.js` |
+| 5, ships with lives: `goods.js`, `life.js`, its own new file | Sound, or people sitting and climbing: `people.js` |
 
 Only one session at a time should re-run `tools/models.py`. Merge small and often, and fetch `main` before starting.
 
 ## For Kyle to decide
 
-None of these hold up releases 1 to 4.
+None of these hold up releases 1 to 5.
 
 | Question | Suggestion |
 |---|---|
