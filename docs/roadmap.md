@@ -52,7 +52,7 @@ Nobody should put a hundred hours into a yard they can lose.
 
 *Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-### 3. The working day and the whole job (L, in four parts, two done)
+### 3. The working day and the whole job (L, in four parts, three done)
 
 Kyle asked for two things that belong together: a proper day with shifts, meetings and journeys to work, and people going to different places for what they need, talking to different people, through everything that goes into building a ship.
 
@@ -79,7 +79,7 @@ Later, if the day works well:
 - **A week.** Payday fills the shops on Friday, there's a match on Saturday, and Sunday is quiet.
 - **A year.** Snow on the roofs, a summer fair, lights along the quay at Christmas.
 
-**Part 2, stores and errands (done).** Stores with a storekeeper, and spare hands who fetch for the next job. **Part 3, asking first.** **Part 4, the missing stages.** These work like this:
+**Part 2, stores and errands (done).** Stores with a storekeeper, and spare hands who fetch for the next job. **Part 3, asking first (done).** Anyone with nothing to do asks the person who'd find the mistake, which halves the chance of it in that section. **Part 4, the missing stages (started).** These work like this:
 
 - **A list for each job.** Before starting, a worker collects two things from different places. You see each one in their hands. More things come with the new stages.
 - **Things come from people.** Each stop has someone behind the counter or at the bench, and they talk. If nobody's there, the foreman helps.
@@ -110,19 +110,19 @@ Later, if the day works well:
 | Patterns | Full-size shapes chalked on the mould loft floor | Release 4 |
 | Stockyard | Plates arrive, are counted, stacked and cleaned | New |
 | Cutting and bending | Plates cut in the shed, frames bent hot in a furnace | Bending is new |
-| Laying the keel | The first piece goes down and the owner puts a coin under it | New |
+| Laying the keel | The first piece goes down and the owner puts a coin under it | In the game |
 | Building sections | Plates joined on the ground, riveted then welded | In the game |
-| Lifting | A rigger hooks on, waves to the crane driver and guides it down | The crew is new |
+| Lifting | A rigger hooks on, waves to the crane driver and guides it down | In the game |
 | Ladders and staging | Stagers put planks up before the work and take them down after | New |
 | Pipes, engines, cables | Fitted ashore if you can, aboard if you can't | In the game |
 | Testing | Tanks filled with water, welds checked, engines run ashore | Tanks are new |
-| Cabins | Joiners carry in beds, doors and tables | New |
-| Painting | Coats need to dry. A signwriter paints the name last | Name is new |
+| Cabins | Beds and doors carried from the stores | In the game |
+| Painting | Coats need to dry. A signwriter paints the name last | Name is in the game, drying is new |
 | Launch | Ways greased, chains laid, a bottle broken, tugs waiting | Release 5, tugs are new |
 | Finishing afloat | Funnels, masts and the last cables at the quay | Release 4 |
 | Leaning test | Weights carried across the deck to see how far she leans | New |
 | Sea trials | Out past the island and back with the captain, surveyor and owner | New |
-| Handover | Papers signed, flag raised, the crew walks aboard with their bags | New |
+| Handover | The crew climb aboard with their bags, the flag goes up, the owner says what they think | In the game |
 | Guarantee | She comes back if something was missed | Release 4 |
 | Repairs, then the breaker | Dry dock, then her steel goes into the next ship | In the game |
 

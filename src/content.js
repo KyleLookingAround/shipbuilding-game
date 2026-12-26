@@ -85,35 +85,37 @@ export const AGES = [
 /* who works where on the fixed site plan: [side, row] */
 export const SPOT = { build: [-1, 0], paint: [1, 0], draw: [-1, 1], cut: [1, 1], canteen: [-1, 2], fit: [1, 2], power: [-1, 3], wire: [1, 3], school: [-1, 4], check: [1, 4], office: [-1, 5], trial: [1, 5] };
 export const NEXT = ['draw', 'cut', 'fit', 'wire', 'check', 'trial'];
-/* a = who finds it, b = who has to put it right, p = how likely in a section, age = when it starts to happen.
+/* a = who finds it, b = who has to put it right, p = how likely in a section, ask = the question that stops it, and the answer, age = when it starts to happen.
    Each age brings its own. The yard's good habits don't help with those until it has met them a few times (see fault in core.js) */
 export const LINKS = {
-  pb: { a: 'paint', b: 'build', n: 'Rough seams', s: ["There's a gap here", 'I’ll smooth it down'], p: .62 },
-  bd: { a: 'build', b: 'draw', n: 'Parts don’t fit', s: ["This part won't fit", 'Let me redraw it'], p: .46 },
-  cd: { a: 'cut', b: 'draw', n: 'Unclear drawing', s: ['Which size is right?', 'Good point, fixing it'], p: .36 },
-  fd: { a: 'fit', b: 'draw', n: 'Pipe hits a beam', s: ['Pipe hits a beam', 'I’ll move the pipe'], p: .46 },
-  wf: { a: 'wire', b: 'fit', n: 'No room for cables', s: ['No room for cables', 'I’ll shift the pipes'], p: .55 },
-  cb: { a: 'check', b: 'build', n: 'A weld fails', s: ['This weld failed', 'I’ll redo it'], p: .45 },
-  cp: { a: 'check', b: 'paint', n: 'Paint too thin', s: ['Paint is too thin', 'Another coat, then'], p: .4 },
-  tf: { a: 'trial', b: 'fit', n: 'Engine runs hot', s: ['Engine runs hot', 'I’ll take a look'], p: .5 },
-  weld: { a: 'fit', b: 'build', n: 'Welding bends the plate', s: ['The welding’s bent this', 'I’ll pull it straight'], p: .3, age: BOXES },
-  short: { a: 'build', b: 'cut', n: 'Plate cut too short', s: ['This plate’s too short', 'I’ll cut you another'], p: .26, age: BOXES },
-  boxfit: { a: 'trial', b: 'draw', n: 'Boxes don’t fit the hold', s: ['The boxes won’t go in', 'I’ll redraw the hold'], p: .22, age: BOXES },
-  alarm: { a: 'check', b: 'wire', n: 'Alarms for no reason', s: ['This alarm won’t stop', 'Crossed wires. Sorry'], p: .26, age: BOXES },
-  robot: { a: 'wire', b: 'build', n: 'The robot missed a bit', s: ['The robot missed a bit', 'I’ll show it again'], p: .3, age: BIG },
-  gas: { a: 'check', b: 'fit', n: 'The gas tank leaks', s: ['This gas tank leaks', 'A new seal, then'], p: .26, age: BIG },
-  cabin: { a: 'paint', b: 'wire', n: 'A cable through a cabin', s: ['There’s a cable in this cabin', 'I’ll hide it'], p: .28, age: BIG },
-  lean: { a: 'trial', b: 'draw', n: 'She leans to one side', s: ['She leans to one side', 'I’ll move the swimming pool'], p: .22, age: BIG },
-  copy: { a: 'build', b: 'draw', n: 'The screen is out of date', s: ['The screen shows a door here', 'That was last week’s'], p: .3, age: CLEAN },
-  battery: { a: 'fit', b: 'cut', n: 'Batteries don’t fit', s: ['The batteries won’t go in', 'I’ll open up the frame'], p: .26, age: CLEAN },
-  hydrogen: { a: 'check', b: 'fit', n: 'Hydrogen gets out', s: ['Hydrogen’s getting out', 'I’ll find the gap'], p: .26, age: CLEAN },
-  software: { a: 'trial', b: 'wire', n: 'Software won’t talk to the pump', s: ['The software hates the pump', 'I’ll turn it off and on'], p: .28, age: CLEAN },
-  strange: { a: 'fit', b: 'draw', n: 'Nobody knows what it’s for', s: ['What is this part for?', 'Nobody’s made one before'], p: .3, age: FAR },
-  grown: { a: 'check', b: 'build', n: 'The hull kept growing', s: ['It’s still growing', 'I’ll trim it back'], p: .26, age: FAR },
-  ideas: { a: 'trial', b: 'wire', n: 'The ship has its own ideas', s: ['She wants to go to Norway', 'I’ll have a word with her'], p: .26, age: FAR },
-  skin: { a: 'trial', b: 'paint', n: 'The hull goes see-through', s: ['I can see right through her', 'Wrong skin. One moment'], p: .22, age: FAR } };
+  pb: { a: 'paint', b: 'build', n: 'Rough seams', s: ["There's a gap here", 'I’ll smooth it down'], ask: ['Smooth enough for you?', 'A bit more just there'], p: .62 },
+  bd: { a: 'build', b: 'draw', n: 'Parts don’t fit', s: ["This part won't fit", 'Let me redraw it'], ask: ['Can you build this?', 'If you make it wider'], p: .46 },
+  cd: { a: 'cut', b: 'draw', n: 'Unclear drawing', s: ['Which size is right?', 'Good point, fixing it'], ask: ['Are the sizes clear?', 'Bigger numbers, please'], p: .36 },
+  fd: { a: 'fit', b: 'draw', n: 'Pipe hits a beam', s: ['Pipe hits a beam', 'I’ll move the pipe'], ask: ['Where will the pipes go?', 'Under that beam'], p: .46 },
+  wf: { a: 'wire', b: 'fit', n: 'No room for cables', s: ['No room for cables', 'I’ll shift the pipes'], ask: ['How much room for cables?', 'A hand’s width'], p: .55 },
+  cb: { a: 'check', b: 'build', n: 'A weld fails', s: ['This weld failed', 'I’ll redo it'], ask: ['Is this weld good enough?', 'One more pass'], p: .45 },
+  cp: { a: 'check', b: 'paint', n: 'Paint too thin', s: ['Paint is too thin', 'Another coat, then'], ask: ['How thick do you want it?', 'Three coats'], p: .4 },
+  tf: { a: 'trial', b: 'fit', n: 'Engine runs hot', s: ['Engine runs hot', 'I’ll take a look'], ask: ['How hard will you run her?', 'Flat out'], p: .5 },
+  weld: { a: 'fit', b: 'build', n: 'Welding bends the plate', s: ['The welding’s bent this', 'I’ll pull it straight'], ask: ['Will this still line up?', 'If you clamp it first'], p: .3, age: BOXES },
+  short: { a: 'build', b: 'cut', n: 'Plate cut too short', s: ['This plate’s too short', 'I’ll cut you another'], ask: ['Shall I cut it here?', 'A bit longer'], p: .26, age: BOXES },
+  boxfit: { a: 'trial', b: 'draw', n: 'Boxes don’t fit the hold', s: ['The boxes won’t go in', 'I’ll redraw the hold'], ask: ['How do the boxes go in?', 'Two by two'], p: .22, age: BOXES },
+  alarm: { a: 'check', b: 'wire', n: 'Alarms for no reason', s: ['This alarm won’t stop', 'Crossed wires. Sorry'], ask: ['Which alarm is which?', 'Put labels on them'], p: .26, age: BOXES },
+  robot: { a: 'wire', b: 'build', n: 'The robot missed a bit', s: ['The robot missed a bit', 'I’ll show it again'], ask: ['Can the robot reach here?', 'Not that corner'], p: .3, age: BIG },
+  gas: { a: 'check', b: 'fit', n: 'The gas tank leaks', s: ['This gas tank leaks', 'A new seal, then'], ask: ['What would you test?', 'Every seal, twice'], p: .26, age: BIG },
+  cabin: { a: 'paint', b: 'wire', n: 'A cable through a cabin', s: ['There’s a cable in this cabin', 'I’ll hide it'], ask: ['Which walls are cabins?', 'The blue ones'], p: .28, age: BIG },
+  lean: { a: 'trial', b: 'draw', n: 'She leans to one side', s: ['She leans to one side', 'I’ll move the swimming pool'], ask: ['Where should the weight go?', 'Low, in the middle'], p: .22, age: BIG },
+  copy: { a: 'build', b: 'draw', n: 'The screen is out of date', s: ['The screen shows a door here', 'That was last week’s'], ask: ['Is your screen up to date?', 'It is now'], p: .3, age: CLEAN },
+  battery: { a: 'fit', b: 'cut', n: 'Batteries don’t fit', s: ['The batteries won’t go in', 'I’ll open up the frame'], ask: ['How big are the batteries?', 'Bigger than you’d think'], p: .26, age: CLEAN },
+  hydrogen: { a: 'check', b: 'fit', n: 'Hydrogen gets out', s: ['Hydrogen’s getting out', 'I’ll find the gap'], ask: ['Where would it get out?', 'Anywhere it can'], p: .26, age: CLEAN },
+  software: { a: 'trial', b: 'wire', n: 'Software won’t talk to the pump', s: ['The software hates the pump', 'I’ll turn it off and on'], ask: ['What should it say?', 'Fewer words'], p: .28, age: CLEAN },
+  strange: { a: 'fit', b: 'draw', n: 'Nobody knows what it’s for', s: ['What is this part for?', 'Nobody’s made one before'], ask: ['Does this make sense?', 'Not yet'], p: .3, age: FAR },
+  grown: { a: 'check', b: 'build', n: 'The hull kept growing', s: ['It’s still growing', 'I’ll trim it back'], ask: ['How big should it get?', 'Stop it on Tuesday'], p: .26, age: FAR },
+  ideas: { a: 'trial', b: 'wire', n: 'The ship has its own ideas', s: ['She wants to go to Norway', 'I’ll have a word with her'], ask: ['Who’s in charge, her or you?', 'Me, I hope'], p: .26, age: FAR },
+  skin: { a: 'trial', b: 'paint', n: 'The hull goes see-through', s: ['I can see right through her', 'Wrong skin. One moment'], ask: ['Can you see this?', 'See what?'], p: .22, age: FAR } };
 /* what a job needs besides its own material, from the stores. i = what it looks like in someone's hands */
 export const EXTRA = { build: { i: 'box', n: 'rivets' }, fit: { i: 'valve', n: 'a valve' }, wire: { i: 'lamp', n: 'lamps' }, paint: { i: 'brush', n: 'brushes' }, check: { i: 'lamp', n: 'a lamp' }, trial: { i: 'plan', n: 'the chart' } };
+/* on ships people sleep aboard, some sections need these in place of a valve */
+export const CABIN = [null, { i: 'bed', n: 'a bed' }, { i: 'door', n: 'a door' }];
 /* what's said when things change hands: the one who asks, then the one who has it */
 export const ASKING = {
   draw: [['Is this the latest?', 'Which way up?', 'Got the next sheet?'], ['Mind, it’s still wet', 'Hot off the board', 'That way up']],
@@ -126,17 +128,17 @@ export const SHIPS = [
   { id: 'dinghy', n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, need: ['draw', 'build', 'paint'] },
   { id: 'fishing', n: 'Fishing boat', L: 19, B: 5.8, H: 3.3, bl: 6, w: .8, pay: 2100, due: 3, need: ['draw', 'cut', 'build', 'fit', 'paint'] },
   { id: 'tug', n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
-  { id: 'ferry', n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
+  { id: 'ferry', n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, beds: 1, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
   { id: 'cargo', n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, need: ORDER },
-  { id: 'liner', n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, need: ORDER },
+  { id: 'liner', n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, beds: 1, need: ORDER },
   { id: 'container', n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 4.6, pay: 420000, due: 8, need: ORDER, age: BOXES },
   { id: 'lifter', n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 7, pay: 1.2e6, due: 8, need: ORDER, age: BOXES, after: 3 },
   { id: 'gas', n: 'Gas carrier', L: 124, B: 23, H: 12, bl: 18, w: 10.5, pay: 3.4e6, due: 8, need: ORDER, age: BIG, after: 4 },
-  { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 15, pay: 9e6, due: 8, need: ORDER, age: BIG, after: 4 },
+  { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 15, pay: 9e6, due: 8, beds: 1, need: ORDER, age: BIG, after: 4 },
   { id: 'wind', n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 22, pay: 2.6e7, due: 8, need: ORDER, age: CLEAN, after: 4 },
-  { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 32, pay: 7.5e7, due: 8, need: ORDER, age: CLEAN, after: 5 },
+  { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 32, pay: 7.5e7, due: 8, beds: 1, need: ORDER, age: CLEAN, after: 5 },
   { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 50, pay: 2.4e8, due: 9, need: ORDER, age: FAR, after: 6 },
-  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 75, pay: 8e8, due: 9, need: ORDER, age: FAR, after: 8 }];
+  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 75, pay: 8e8, due: 9, beds: 1, need: ORDER, age: FAR, after: 8 }];
 export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },
@@ -195,7 +197,7 @@ export const CARDS = {
   print: { n: 'Printed parts', d: 'Parts are made at the job, one by one. Everyone works 25% faster.', w: 'work', age: FAR },
   swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. Work on the ship goes 60% faster.', w: 'work', age: FAR },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
-export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Fetching for each other' };
+export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Helping each other' };
 /* seconds between high waters */
 export const TIDE = 75;
 export const WANTS = ['a taller mast', 'a different colour', 'a bigger galley', 'brass portholes', 'a new name on the bow', 'a stronger deck', 'one more cabin'];
