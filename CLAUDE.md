@@ -18,9 +18,11 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 
 ## Checks
 
-Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures.
+Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out.
 
 In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPWAY.show('chart')` opens a panel.
+
+`block()` and `flat()` make things that never move: `settle()` joins them into one mesh per texture. Set `still = false` on any that will move or hide. Use `flock()` for several of one thing that move separately.
 
 ## Rules
 

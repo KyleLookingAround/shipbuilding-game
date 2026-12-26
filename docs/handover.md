@@ -18,18 +18,19 @@ Written 26 December 2026.
 | Clean and connected | about 4 hours |
 | Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
 | Work held up for lack of goods | 2% to 9% of the time |
-| Late yard | 500 to 900 draw calls, 700,000 to 900,000 triangles |
+| Late yard, average frame | 620 to 740 draw calls, about 1 million triangles, shadows included (was 1,110 to 1,360 and 1.3 million) |
+| New yard, average frame | 180 to 245 draw calls (was 310 to 560) |
 
 ## Not checked
 
-- **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. The game lowers its own resolution when it's slow.
+- **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
 - **Safari**, and any browser but Chrome.
 - **The far shore.** No bot run has reached it since ships got heavier. Its models were looked at and its goods were tested on their own.
 - **Whether it's fun.** Watch the first ten minutes.
 
 ## Next, in order
 
-1. Play it on a phone. Fix what is slow or fiddly. If it's slow, start by merging the small meshes in `ground.js`.
+1. Play it on a phone. Fix what is slow or fiddly. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 2. **Better people.** They are still simple figures. The free Quaternius Universal Animation Library (CC0) has walking, carrying and working movements. There can be about 90 people, so bake the movements and keep drawing them as instances.
 3. **More that depends on something else.** Second furnaces, a cart you can send yourself, weather that stops the boats, cargo your own ships bring home, a town whose people need things.
 4. **Smaller download.** About 12 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
