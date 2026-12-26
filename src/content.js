@@ -18,6 +18,9 @@ export const PLACES = {
   school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
+  /* things that help one step of building a ship. What the board says comes from board.js */
+  board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
+  bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
   /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside.
      more = how it can be extended, once. An extended works makes things twice as fast and has room for half as many again. The pub, market, terminal and sea farm do something of their own. Its extra buildings are the ex_ models */
