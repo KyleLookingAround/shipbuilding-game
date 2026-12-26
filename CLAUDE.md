@@ -8,7 +8,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 - `src/layout.js`: the site plan in metres: land, creek, dry dock, workshops, streets, stops, piles, boat routes. Read by the game and by `tools/map_trace.py`.
 - `src/core.js`: the yard simulation. It never draws or touches the page, so it runs in Node.
 - `src/goods.js`: a plug-in system. Things made, stacked, carted, shipped and used up. It answers the yard through `hooks` in `core.js`.
-- `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
+- `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/people.js`: how people stand, walk, carry, talk and work. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
 - `src/ui.js`: everything over the map, plus input, sound, saving and time away.
 - `src/pictures.js` and `assets/`: generated. Edit `tools/` and re-run instead.
 
@@ -18,7 +18,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 
 ## Checks
 
-Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out.
+Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`.
 
 In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPWAY.show('chart')` opens a panel.
 

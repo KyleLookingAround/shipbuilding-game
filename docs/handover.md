@@ -18,7 +18,7 @@ Written 26 December 2026.
 | Clean and connected | about 4 hours |
 | Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
 | Work held up for lack of goods | 2% to 9% of the time |
-| Late yard, average frame | 620 to 740 draw calls, about 1 million triangles, shadows included (was 1,110 to 1,360 and 1.3 million) |
+| Late yard, average frame | 650 to 750 draw calls, about 1.1 million triangles, shadows included (was 1,110 to 1,360 and 1.3 million) |
 | New yard, average frame | 180 to 245 draw calls (was 310 to 560) |
 
 ## Not checked
@@ -31,7 +31,7 @@ Written 26 December 2026.
 ## Next, in order
 
 1. Play it on a phone. Fix what is slow or fiddly. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
-2. **Better people.** They are still simple figures. The free Quaternius Universal Animation Library (CC0) has walking, carrying and working movements. There can be about 90 people, so bake the movements and keep drawing them as instances.
+2. **More for people to do.** They now have knees and elbows, planted feet and a movement for each trade, written in `src/people.js` with nothing downloaded. Next: sitting down in the canteen and pub, climbing ladders, and tools in their hands.
 3. **More that depends on something else.** Second furnaces, a cart you can send yourself, weather that stops the boats, cargo your own ships bring home, a town whose people need things.
 4. **Smaller download.** About 12 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
 5. **Recorded sound.** Rivets, steam, gulls and horns from Freesound. Check each clip's licence.
