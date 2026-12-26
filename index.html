@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slipway</title>
+<meta name="claude:search" content="Slipway, an idle shipbuilding tycoon in 3D. Watch little people build ships on a tidal river, from a rowing boat to ever bigger ocean liners. Tap problems to run to them, buy workshops, cranes and people on the map, move work off the ship onto dry land, launch at high water, and keep a fleet that earns. Realistic harbour town with day and night. Incremental, management, automation, long-running.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700&family=Barlow:wght@400;500;600&family=Literata:ital,wght@0,500;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0f272ce8;--ink2:#1b3b42;--line:#ffffff24;--soft:#b4c9ca;--gold:#ffd65a;--red:#e4442e;--sea:#2a98a3}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#9db7c0;color:#fff;font:16px/1.35 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2,.num{font-family:"Big Shoulders Stencil",Impact,sans-serif;font-weight:700;line-height:1;margin:0}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.s{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-mb="7.0">
+<style>
+#host{position:fixed;inset:0;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:stretch;border-radius:5px;overflow:visible;white-space:nowrap;font-size:14px;font-weight:600;pointer-events:auto;will-change:transform}
+.tag>button{padding:7px 9px;background:var(--ink);min-height:34px;position:relative}.tag>button::after{content:"";position:absolute;inset:-6px -2px}.tag>button:first-child{border-radius:5px 0 0 5px}.tag>button:last-child{border-radius:0 5px 5px 0}.tag>button:only-child{border-radius:5px}
+.tag .buy{background:var(--gold);color:#1a1a12}.tag .buy:disabled{background:#e9e4d2;color:#6d6957;cursor:default}.tag small{font-weight:500;font-size:13px;color:var(--soft);margin-left:5px}.tag .buy small{color:inherit}
+.pin{position:absolute;left:0;top:0;width:52px;height:52px;pointer-events:auto;display:grid;place-items:center}.pin i{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--red);border:2.5px solid #fff;display:grid;place-items:center;box-shadow:0 2px 6px #0007;animation:pop .35s}.pin i::before{content:"!";transform:rotate(45deg);font:600 19px Barlow,sans-serif;color:#fff}.pin.go i{background:var(--sea)}
+@keyframes pop{0%{scale:.2}70%{scale:1.2}}
+.ask{position:absolute;left:0;top:0;background:#fffdf6;color:#1c1b19;border-radius:8px;padding:9px 11px;pointer-events:auto;width:236px;font-size:15px;box-shadow:0 2px 10px #0006}.ask div{display:flex;gap:6px;margin-top:8px}
+</style>
+<div id="host"><canvas id="over"></canvas><div id="tags"></div></div>
+<style>
+#top{position:fixed;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}#top>*{pointer-events:auto;background:var(--ink);border-radius:7px;padding:8px 11px}
+#ship{flex:0 1 300px;text-align:left}#ship b{display:block;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ship .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pips{display:flex;gap:2px;margin-top:6px;height:9px}#pips i{flex:1;background:#ffffff26;border-radius:1px}#pips .a{background:#b9705a}#pips .b{background:#4f9fb0}#pips .c{background:#f0f4ee}#pips .r{background:var(--red)}
+#tide{flex:0 0 118px;margin-right:auto}#tide svg{display:block;width:100%;height:30px}#tide p{font-size:13px;white-space:nowrap}
+#cash{text-align:right;flex:0 0 auto}#cash .num{font-size:26px;display:block}#cash .s{font-size:13px}
+@media(max-width:560px){#ship{flex:1 1 0}#tide{flex:0 0 88px;margin:0}#cash .num{font-size:21px}#top{gap:5px}#top>*{padding:7px 8px}}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));pointer-events:none}#bar button{pointer-events:auto;background:var(--ink);border-radius:7px;min-height:46px;padding:0 13px;font-weight:600;position:relative}#bar .hot{background:var(--gold);color:#1a1a12}
+@media(max-width:560px){#bar{gap:4px;padding-left:6px;padding-right:6px}#bar button{padding:0 3px;font-size:14px;flex:1 1 auto}}
+#say{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));translate:-50% 0;max-width:min(560px,calc(100vw - 24px));width:max-content;background:var(--ink);padding:9px 14px;border-radius:7px;text-align:center;font-size:15px;pointer-events:none;transition:opacity .4s}
+#views{position:fixed;right:10px;top:96px;display:grid;gap:6px}#views button{width:46px;height:46px;border-radius:7px;background:var(--ink);display:grid;place-items:center}#views svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#panel{position:fixed;left:50%;translate:-50% 0;bottom:0;width:min(560px,100vw);max-height:min(72dvh,640px);overflow-y:auto;background:#12303a;border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px #0008;z-index:5;user-select:text}
+@media(min-width:900px){#panel{left:auto;right:12px;bottom:66px;translate:0;border-radius:12px;width:430px;max-height:calc(100dvh - 180px)}}
+#panel h2{font-size:29px;padding-right:80px}#panel h2:not(:first-of-type){padding-right:0;margin-top:14px}#panel>p{margin:5px 0 10px}.x{position:absolute;right:10px;top:8px;min-height:44px;padding:0 10px;font-weight:600}
+.opt{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.opt>div{flex:1}.btn{background:var(--gold);color:#1a1a12;border-radius:6px;min-height:44px;padding:5px 13px;font-weight:600;min-width:92px}.btn:disabled{background:#ffffff22;color:#b4c9ca;cursor:default}.btn.alt{background:var(--ink2);color:#fff}.on{color:#8fdcc8;font-weight:600}
+.cards{display:grid;gap:8px;margin-top:8px}.card{background:#f6f1e4;color:#1c1b19;border-radius:8px;padding:12px 14px;text-align:left;width:100%}.card b{font:500 19px Literata,Georgia,serif;display:block}.card p{font-size:15px;color:#4b473d}.card em{font-size:13px;color:#a8381f;font-style:normal;font-weight:600}.card:disabled{opacity:.62;cursor:default}
+.wb{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:8px 0 6px}.wb i{display:block}.key{display:flex;flex-wrap:wrap;gap:2px 13px;font-size:14px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:10px 0}.four .num{font-size:22px;display:block}
+.paper{background:#f4f0e7;color:#1c1b19;font-family:Literata,Georgia,serif}#panel.paper{background:#f4f0e7;color:#1c1b19}#panel.paper h2{font:500 22px/1.2 Literata,Georgia,serif}.paper .s{color:#5e5b53;font-style:italic}.paper .x{font-family:Barlow,sans-serif}
+#gan{cursor:pointer;margin:8px 0}#gan svg{width:100%;display:block}.cw{display:flex;margin-top:6px}.cs{overflow-x:auto;flex:1}.cw svg{display:block}.cl{font:500 14px Literata,Georgia,serif}.ci{font:italic 13px Literata,Georgia,serif;fill:#5e5b53}.cb{cursor:pointer}
+#intro{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(#0d242a99,#0d242a33 45%,#0d242acc);z-index:9;transition:opacity 1s}#intro h1{font-size:clamp(64px,18vw,150px);letter-spacing:.01em}#intro .btn{font-size:18px;min-height:52px;padding:0 28px;margin-top:20px}#intro .pb{width:220px;height:6px;border-radius:3px;background:#fff3;margin:26px auto 0;overflow:hidden}#intro .pb i{display:block;height:100%;width:0;background:#fff}
+</style>
+<div id="top"><button id="ship"><b id="sn"></b><span class="s" id="sd" style="display:block"></span><span id="pips"></span></button><div id="tide"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path id="tc" fill="none" stroke="#7cc4cf" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path id="tw" fill="#7cc4cf44"/><circle id="td" r="3" fill="#fff"/></svg><p id="tt"></p></div><button id="cash"><span class="num" id="cn"></span><span class="s" id="ci"></span></button></div>
+<div id="views"><button data-v="ship" aria-label="Look at the slipway"><svg viewBox="0 0 24 24"><path d="M3 14h18l-3 5H6zM8 14V7h6v7M11 7V3"/></svg></button><button data-v="yard" aria-label="Look at the workshops"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3v-3l5 3v-3l5 3V5h3v15z"/></svg></button><button data-v="pads" id="vp" hidden aria-label="Look at the assembly ground"><svg viewBox="0 0 24 24"><path d="M5 21V5h14M5 5l4 4M15 5v7M12 12h6v5h-6z"/></svg></button><button data-v="dock" id="vd" hidden aria-label="Look at the dry dock"><svg viewBox="0 0 24 24"><path d="M3 8v11h18V8M7 14h10l-2 3H9z"/></svg></button><button data-v="all" aria-label="Look at the whole river"><svg viewBox="0 0 24 24"><path d="M3 17q3-3 6 0t6 0 6 0M3 12l5-6 4 4 3-3 6 5"/></svg></button></div>
+<p id="say" aria-live="polite"></p>
+<div id="bar"><button data-p="orders">Orders</button><button data-p="changes" id="bc">Changes</button><button data-p="chart">Chart</button><button data-p="fleet" id="bf">Fleet</button><button id="speed">1×</button><button data-p="more" aria-label="More">More</button></div>
+<section id="panel" hidden aria-live="off"></section>
+<div id="intro"><div><h1>Slipway</h1><p id="it">Build ships on a tidal river</p><div class="pb"><i id="ib"></i></div><button class="btn" id="go" hidden>Start work</button></div></div>
+<script type="module" src="src/ui.js"></script></body></html>

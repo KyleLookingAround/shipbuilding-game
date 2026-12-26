@@ -1,0 +1,60 @@
+# Expanding the game
+
+Run `node test/check.mjs` after each change. It catches most mismatches between content and models.
+
+## Only `src/content.js`
+
+| To add | Do this |
+|---|---|
+| A change to pick (`CARDS`) | Add an entry. `w` is the waste it cuts, `need` hides it until a trade exists, `book` waits for the book, `many` lets it be picked again. Then use `has('id')` or `lv('id')` in `core.js` where it takes effect. |
+| A kind of owner (`TRAITS`) | Add an entry with `pay` and `due`. Anything stranger needs a line in `core.js`. |
+| A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. |
+| A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
+| A road, crane or railway step | Append to `ROADS`, `CRANES` or `RAIL`. A new look also needs a model. |
+
+## A new ship
+
+1. Add it to `SHIPS`. `bl` is the number of sections, `need` the trades, `L`, `B` and `H` the size in metres. The last ship in the list is the one that grows without limit.
+2. Saves store ships by position, so inserting one in the middle needs a migration that shifts `built`, `job.ship`, `want`, `dock.ship` and each `fleet[].ship`. Adding to the end does not, but it moves the endless sizes on to the new ship.
+3. Model it in `tools/ships.py` with the same number of sections and length, then run `python3 tools/models.py`.
+
+## A new trade or building
+
+1. Add it to `TRADES` or `PLACES`, and give it a free plot in `SPOT` as `[side, row]`. Side is -1 or 1. Rows run away from the water.
+2. For a trade, add it to `NEXT` in the order it is offered, to the `need` of ships that use it, and to `plan()` in `core.js` so it has a step. If it can work on the ground, add it to `ASHORE`.
+3. Add a `room_<id>` model in `tools/models.py`.
+4. Rows past 5 need more yard. See below.
+
+## A whole new system
+
+Things like weather, research, rival yards or a crew's mood should live in their own file and plug in:
+
+```js
+// src/weather.js
+import { systems, S } from './core.js';
+systems.push({
+  id: 'weather',
+  fresh: () => ({ wind: 0 }),
+  step(dt, me) { me.wind += (Math.random() - .5) * dt; } });
+```
+
+Import it in `ui.js` before a save is loaded. Its state is kept in `S.sys.weather` and saved for you, and old saves get `fresh()`. `world.js` can read it to draw something, such as rain.
+
+## A bigger map
+
+`tools/map_trace.py` turns `tools/map/mosaic.png` into `assets/place.json` and `assets/tex/land.jpg`. One unit is a metre, +x runs along the shore and +z inland.
+
+- **More yard:** widen the `yard` area in `map_trace.py`, move anything it now covers, and re-run. The dry dock sits at the back of the yard (z about 92), so extra rows of sheds need it moved or a second road beside the first.
+- **More slipways or a second yard:** ship positions come from `berth()` in `core.js`. Two ships are handled now: the one being built and the one in dry dock.
+- **More town or river:** use a larger mosaic. Water, buildings, woods and roads are found by their map colours, so keep the same map style, and keep the OpenStreetMap credit.
+- **Another place altogether:** make a second `place.json` and choose between them when the world is made. The yard itself does not depend on the town around it.
+
+## Saves
+
+The save is `G.S` as JSON, under `slipway-6` in the browser. New fields added to `fresh()` are filled in for old saves by `upgrade()`. If a field changes meaning, raise `VERSION` and add to `migrations`:
+
+```js
+migrations = { 6: s => { s.built.splice(4, 0, 0); s.v = 7; } };
+```
+
+Keep the storage key the same, or everyone's yard disappears.

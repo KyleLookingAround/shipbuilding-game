@@ -1,0 +1,38 @@
+# Slipway
+
+An idle game about running a shipyard. You start alone in a shed, building a rowing boat badly. You end with a yard that launches liners while you are away.
+
+Everyone you see is doing a real job: walking to the store, carrying parts, finding someone else's mistake and going to tell them about it. The whole window is the yard, and you buy things by tapping them on the map.
+
+## Run it
+
+There is no build step.
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. The page loads three.js and its fonts from the web.
+
+To put it online with GitHub Pages: Settings, Pages, "Deploy from a branch", `main`, `/ (root)`.
+
+## Test it
+
+```
+node test/check.mjs          # content fits together, saves survive
+node test/bot.mjs 2          # plays two hours and prints the pacing
+node test/ashore.mjs         # does moving work off the ship still pay?
+python3 test/shot.py late    # pictures of a late-game yard, in shots/
+```
+
+## Read next
+
+- [docs/design.md](docs/design.md): what the game is and why
+- [docs/expanding.md](docs/expanding.md): how to add ships, trades, changes, buildings, systems and map
+- [docs/handover.md](docs/handover.md): where things stand and what to do next
+
+## Credits
+
+The shape of the river, the town and the hills comes from Birkenhead. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. Heights are from the public Terrain Tiles set. The yard and its town are invented.
+
+Ships, buildings, people and textures were made for this game with Blender and Python. See `tools/`.
