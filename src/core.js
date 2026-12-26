@@ -72,8 +72,10 @@ export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Ma
 export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {} };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
+/* the next name on the list that isn't on a ship already */
+function christen() { const used = new Set([...S.fleet, S.dock].map(f => f?.name)); let i = S.n * 7 + S.yard * 3; while (used.has(NAMES[i % NAMES.length]) && i < 1e6) i += 7; return NAMES[i % NAMES.length]; }
 export function take(o) { const s = SHIPS[o.ship], t = TRAITS[o.tr]; S.n++;
-  S.job = { ...o, id: S.n, name: NAMES[(S.n * 7 + S.yard * 3) % NAMES.length], ch: plan(o.ship), t0: S.clk, due: Math.max(1, s.due + t.due), back: 0, missed: 0, saved: 0, extra: 0, asks: o.tr == 'fickle' ? 2 : 0, ask: null, use: {}, lead: [], fixT: [], w: s.w * mkW(o.mk) * (o.tr == 'navy' ? 1.33 : 1), keep: S.keep,
+  S.job = { ...o, id: S.n, name: christen(), ch: plan(o.ship), t0: S.clk, due: Math.max(1, s.due + t.due), back: 0, missed: 0, saved: 0, extra: 0, asks: o.tr == 'fickle' ? 2 : 0, ask: null, use: {}, lead: [], fixT: [], w: s.w * mkW(o.mk) * (o.tr == 'navy' ? 1.33 : 1), keep: S.keep,
     bl: Array.from({ length: s.bl }, (_, i) => ({ i, s: 0, p: 0, c: 0, hid: [], tr: [] })) };
   EV.push(['start']); }
 export const highs = t => Math.floor(t / TIDE), tideNow = () => Math.cos(S.clk / TIDE * 2 * Math.PI);
