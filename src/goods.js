@@ -1,6 +1,6 @@
 /* Goods, and how they get about. Nothing here is a number ticking up: a thing is made somewhere, stands in a pile, rides on a cart or a boat, and is used up.
    Positions come from layout.js, recipes from PLACES in content.js. World.js draws what this holds. */
-import * as G from './core.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
+import * as G from './core.js'; import './day.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S; let me = null;
 
 /* ---- roads ---- */
@@ -58,7 +58,7 @@ export const GUESTS = [];
 const stroll = (g, dt) => { let d = dt * 4.4; while (d > 0 && g.i < g.path.length) { const [x, z] = g.path[g.i], m = Math.hypot(x - g.x, z - g.z); if (m <= d) { g.x = x; g.z = z; g.i++; d -= m; } else { g.x += (x - g.x) / m * d; g.z += (z - g.z) / m * d; d = 0; } } return g.i >= g.path.length; };
 /* a day ashore: the boat lands them, they walk to something you own, spend, and walk back for the boat home */
 export const TRIP = 40, AWAY = 14, SHORE = 21, PIER = [105, -61], GATE = [97, -54.4];
-const SEE = { pub: [36, 116], fish: [-84, 83], museum: [-111, 44] }, LOOK = [[8, -9], [-24, -9], [38, -9], [-52, -9.5]];
+const SEE = { pub: [38, 131], fish: [-84, 83], museum: [-111, 44] }, LOOK = [[8, -9], [-24, -9], [38, -9], [-52, -9.5]];
 function ashore(n) { const pl = S().pl, K = Object.keys(SEE).filter(k => pl[k]); for (let i = 0; i < n; i++) { const o = R() * 2 - 1, k = i % 3 && K.length ? K[R() * K.length | 0] : null, to = k ? [SEE[k][0] + R() * 5 - 2.5, SEE[k][1] + R() * 3 - 1.5] : LOOK[R() * 4 | 0], P = [GATE, [93, -44], [90 + o, -30], ...G.route([86, -5], k == 'museum' ? SEE.fish : to, o).map(p => [p[0], p[1]])]; if (k == 'museum') P.push([-115, 84], [-115, 60], [-111, 44]); GUESTS.push({ id: 9000 + (R() * 900 | 0), role: 'guest', cruise: 1, k, x: PIER[0] + o * 2, z: PIER[1] + R() * 2, h: 0, path: P, i: 0, hold: 0, look: R() * 4 | 0, st: 0 }); } }
 const tester = { id: 8999, role: 'fit', bed: 1, x: 0, z: 0, h: 0, look: 2, hold: 0, st: 0 };
 function testing(b, yard, dt) { b.ok = Math.min(b.ok, Math.floor(yard.engine)); b.on = b.bad > 0 || b.ok < Math.floor(yard.engine); if (!GUESTS.includes(tester)) { [tester.x, tester.z] = G.placeAt('bed').at(-.6, 2); GUESTS.push(tester); } tester.work = b.on; tester.t = b.bad > 0 ? 'cut' : 'check';

@@ -27,6 +27,8 @@ function pose(P, a, { t, sp, calm, cheer, ph }) {
   if (mv > .15) { const run = clamp((sp - 5) / 7, 0, 1), A = calm ? 0 : stride(sp) * mv, s = sin(ph), c = cos(ph), k = (.55 + run * .75) * mv * !calm; P[HL] = A * s; P[HR] = -A * s; P[KL] = -.1 - k * Math.max(0, c); P[KR] = -.1 - k * Math.max(0, -c); P[HL] += k * .25 * Math.max(0, c); P[HR] += k * .25 * Math.max(0, -c);
     P[LEAN] = .05 + run * .2; P[TWIST] = s * .12 * mv; P[TURN] = -P[TWIST]; P[ROLL] = c * .025 * mv; P[SL] = -A * s * .85; P[SR] = A * s * .85; P[EL] = P[ER] = .25 + run * 1.1; P[OUT] = .06;
     if (hold) { P[SL] = P[SR] = .72; P[EL] = P[ER] = .88; P[LEAN] = -.05; P[TWIST] *= .4; P[OUT] = 0; } else if (a.cup) { P[SR] = .4; P[ER] = 1.35; } return hold ? 'haul' : 'walk'; }
+  /* sat at a table, with something to drink */
+  if (a.sit) { const b = sin(t * 1.7 + id), sip = ease(sin(t * .8 + id * 1.7) * 4 - 2.4), talk = a.hold > .4 && a.say; P[HL] = P[HR] = 1.5; P[KL] = P[KR] = -1.5; P[LEAN] = .16 + b * .02; P[TURN] = sin(t * .5 + id * 1.3) * .5; P[SR] = .7 + sip * .35; P[ER] = .8 + sip * 1.3; P[IN] = .2 + sip * .1; P[NOD] = .08 - sip * .3; P[SL] = talk ? .6 + sin(t * 4.5 + id) * .25 : .65; P[EL] = talk ? 1.1 + sin(t * 6 + id) * .35 : .9; return 'sit'; }
   /* standing: breathe, shift weight, look around */
   const b = sin(t * 1.7 + id), w = sin(t * .45 + id * 2.1); P[LEAN] = .015 * b; P[ROLL] = w * .03; P[KL] = -Math.max(0, w) * .22; P[HL] = -P[KL] * .5; P[KR] = -Math.max(0, -w) * .22; P[HR] = -P[KR] * .5; P[TURN] = sin(t * .6 + id * 1.3) * .45; P[OUT] = .07; P[EL] = P[ER] = .15;
   if (hold) { P[SL] = P[SR] = .72; P[EL] = P[ER] = .88; P[OUT] = 0; P[LEAN] -= .05; return 'haul'; }
@@ -54,7 +56,7 @@ export function people({ THREE, geo, mat, scene, mergeGeometries, calm }) {
   function draw(all, dt, now, { S, dist, job }) {
     const big = 1.12 + clamp((dist - 45) / 190, 0, 1) * .75, use = {}, weld = [], t = calm ? 0 : now / 1000; let n = 0;
     for (const a of all) { if (n >= MAX) break; a.v ??= new THREE.Vector3(a.x, a.h, a.z); a.r ??= 0; const px = a.v.x, pz = a.v.z; a.v.lerp(V.set(a.x, a.h + .03, a.z), Math.min(1, dt * 10)); const dx = a.v.x - px, dz = a.v.z - pz, sp = Math.min(14, Math.hypot(dx, dz) / dt); a.sp = (a.sp ?? sp) + (sp - (a.sp ?? sp)) * Math.min(1, dt * 9);
-      let want = a.r; if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work) want = 0; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
+      let want = a.r; if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work) want = 0; else if (a.sit) want = a.face; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
       const cheer = job?.gone != null && a.st > 0, kind = pose(T, a, { t, sp: a.sp, calm, cheer, ph: a.ph }); if (!a.P) { a.P = Float32Array.from(T); a.kind = kind; a.kt = 1; } if (kind != a.kind) { a.kind = kind; a.kt = 0; } a.kt += dt / .35; const k = a.kt >= 1 ? 1 : 1 - Math.exp(-dt * 9) * (1 - a.kt), P = a.P; for (let i = 0; i < N; i++) P[i] += (T[i] - P[i]) * k;
       /* the lower foot stays on the ground, however the knees are bent */
       const hip = Math.max(THIGH * cos(P[HL]) + SHIN * cos(P[HL] + P[KL]), THIGH * cos(P[HR]) + SHIN * cos(P[HR] + P[KR])), hop = cheer && !calm ? Math.abs(sin(now / 140 + a.id)) * .35 : 0;
