@@ -35,7 +35,7 @@ export function life({ THREE, G, scene, geo, put, mat, vessel, at0, spin, PL, V,
     if (hulk) { hulk.visible = m.hulk > 0; hulk.scale.x = .3 + .7 * Math.min(1, m.hulk / 12); }
     if (rocket) { const t = m.rocket; rocket.visible = t < 24; rocket.position.y = 4 + Math.max(0, t - 5) ** 2 * 4; if (t > 1 && t < 16 && !calm) for (let i = 0; i < 3; i++) puff(smoke, PL.space.position.x + (Math.random() - .5) * 8, Math.max(2, rocket.position.y - 6), PL.space.position.z + (Math.random() - .5) * 8, (Math.random() - .5) * 9, t < 5 ? 1 : -4, (Math.random() - .5) * 9, 5, 0, [1, .95, .9]); }
     for (const [b, , v] of spin) if (b.wind) b.rate = v * (.15 + 1.6 * m.wind);
-    for (const g in I) for (const e of I[g]) { e.count = e.n; e.instanceMatrix.needsUpdate = true; } }
+    for (const g in I) for (const e of I[g]) { e.count = e.n; e.visible = e.n > 0; e.instanceMatrix.needsUpdate = true; } }
   /* where a payment happened, for the figure that floats up */
   const where = k => { const [a, b, c] = String(k).split(':'); if (a == 'ship') return pos[+b] || null; if (a == 'stop') { const p = L.stops[c ? b + ':' + c : b]; return p && [p[0], 5 + at0(...p), p[1]]; } const p = G.placeAt(a); return [p.x, 10 + Math.max(0, at0(p.x, p.z)), p.z]; };
   return { tick, late, where };
