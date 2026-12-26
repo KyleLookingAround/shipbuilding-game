@@ -12,7 +12,7 @@ export let S, AG = [], EV = [];
 export const systems = [];
 /* old saves are brought up to date one version at a time. When the shape of a save changes, raise VERSION and add a step */
 export const VERSION = 6, migrations = { /* 6: s => { ...; s.v = 7; } */ };
-export function upgrade(s) { while (s.v < VERSION && migrations[s.v]) migrations[s.v](s); const d = fresh(); for (const k in d) s[k] ??= d[k]; for (const k of ORDER) s.st[k] ??= d.st[k]; for (const l in LINKS) s.exp[l] ??= 0; SHIPS.forEach((_, i) => s.built[i] ??= 0); s.cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => CARDS[k])); s.hand = s.hand.filter(k => CARDS[k]); if (s.job && !SHIPS[s.job.ship]) s.job = null; for (const y of systems) s.sys[y.id] ??= y.fresh(); return s.v == VERSION ? s : null; }
+export function upgrade(s) { while (s.v < VERSION && migrations[s.v]) migrations[s.v](s); const d = fresh(); for (const k in d) s[k] ??= d[k]; for (const k of ORDER) s.st[k] ??= d.st[k]; for (const l in LINKS) s.exp[l] ??= LINKS[l].age < s.age ? 30 : 0; SHIPS.forEach((_, i) => s.built[i] ??= 0); s.cards = Object.fromEntries(Object.entries(s.cards).filter(([k]) => CARDS[k])); s.hand = s.hand.filter(k => CARDS[k]); if (s.job && !SHIPS[s.job.ship]) s.job = null; for (const y of systems) s.sys[y.id] ??= y.fresh(); return s.v == VERSION ? s : null; }
 export const has = k => !!S.cards[k], lv = k => S.cards[k] || 0, perk = k => S.perks[k] || 0;
 /* names move with the times */
 export const label = k => { let n = (TRADES[k] || PLACES[k]).n; for (let i = 1; i <= S.age; i++) n = AGES[i].names?.[k] ?? n; return n; };
@@ -124,7 +124,12 @@ function crew() { const W = [['you', 0]]; for (let n = 0; n < S.men; n++) W.push
   if (S.pl.bots) for (const k of ORDER) if (S.st[k].own) W.push([k, 20, false, 1]);
   for (const [k, n, half, bot] of W) { let a = AG.find(a => a.role == k && a.n == n); if (!a) { const p = TRADES[k] ? [ -60, -4.7] : [2, 4]; a = { id: ++id, role: k, n, x: p[0], z: p[1], h: 0, q: [], hold: 0, lane: (id * 7 % 5) - 2, look: id * 5 % 4, say: null, st: 0 }; AG.push(a); } a.half = half; a.bot = bot; }
 }
-const fault = l => { const k = LINKS[l]; return Math.min(.9, k.p * (S.pl.twin ? .67 : 1) * (has('yellow') ? .8 : 1) * (has('predict') ? .75 : 1) * (k.b == 'draw' && has('cad') ? .7 : 1) * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('rates') ? 1.4 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes') * .8 ** stage(l) * (1 + .1 * (S.job ? S.job.mk : 0))); };
+/* problems that belong to a later age don't turn up on older ships */
+export const applies = (l, ship) => (LINKS[l].age || 0) <= (SHIPS[ship].age || 0);
+/* everything the yard does to get fewer mistakes. A problem that came with a new age escapes most of it at first: how much counts grows with each stage of its procedure, up to all of it */
+export const habit = l => LINKS[l].age ? Math.min(1, stage(l) / 4) : 1;
+const care = l => { const k = LINKS[l]; return (S.pl.twin ? .67 : 1) * (has('yellow') ? .8 : 1) * (has('predict') ? .75 : 1) * (k.b == 'draw' && has('cad') ? .7 : 1) * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes'); };
+const fault = l => Math.min(.9, LINKS[l].p * (has('rates') ? 1.4 : 1) * care(l) ** habit(l) * .8 ** stage(l) * (1 + .1 * (S.job ? S.job.mk : 0)));
 const log = (b, e) => { b.tr.push(e); if (b.tr.length > 40) b.tr.shift(); }, shut = b => { const e = b.tr[b.tr.length - 1]; if (e && e.t1 == null) e.t1 = S.clk; };
 const close = a => { if (a.ev) a.ev.t1 = S.clk; a.ev = null; };
 const drop = a => { if (a.fx) a.fx.c = 0; else if (a.part) a.part.c = 0; else if (a.b) a.b.c = 0; close(a); a.b = a.j = a.fx = a.stp = a.part = a.carry = null; a.tool = false; a.q = []; };
@@ -156,7 +161,7 @@ function done(a) { const { b, j, t, fx, part } = a; close(a); if (!part) b.p = 0
   if (fx) { j.fixT.push(S.clk - fx.t0); if (fx.l && !fx.more) learn(fx.l); if (fx.more && fx.more != t) { b.fix = { ...fx, t: fx.more, more: null, p: 0, c: 0 }; } else { b.fix = null; next(j, b); } a.b = a.j = a.fx = null; a.q = []; return; }
   if (part) delete b.todo[t]; else b.c = 0; let F = null; const st = a.stp, B = [b]; if (part) ; else if (t == 'cut' && has('twin') || t == 'wire' && has('winch')) { const o = j.bl.find(o => o != b && !o.c && !o.fix && !o.told && o.s == b.s); if (o) { log(o, { k: t, w: 'machine', t0: S.clk, t1: S.clk, at: st.at }); B.push(o); } }
   if (j != S.dock) for (const q of B) { /* mistakes are made here, and found later by whoever they get in the way of */
-    if (!st.join) for (const l in LINKS) if (LINKS[l].b == t && (q.todo?.[LINKS[l].a] || j.ch.slice(q.s + 1).some(s => s.t == LINKS[l].a)) && R() < fault(l)) { if (has('self') && R() < .5) { a.hold = 1.2; say(a, 'Spotted it, fixed it', 1.8); S.ins += has('noblame') ? 2 : 1; } else q.hid.push(l); }
+    if (!st.join) for (const l in LINKS) if (LINKS[l].b == t && applies(l, j.ship) && (q.todo?.[LINKS[l].a] || j.ch.slice(q.s + 1).some(s => s.t == LINKS[l].a)) && R() < fault(l)) { if (has('self') && R() < .5 * habit(l)) { a.hold = 1.2; say(a, 'Spotted it, fixed it', 1.8); S.ins += has('noblame') ? 2 : 1; } else q.hid.push(l); }
     const f = q.hid.find(l => LINKS[l].a == t || t == 'check' && (has('xray') || R() < .85)); if (f && !F) { q.hid = q.hid.filter(l => l != f); F = [q, f]; } else next(j, q); }
   if (F) { if (F[0].told || F[0].fix) { F[0].hid.push(F[1]); next(j, F[0]); a.b = a.j = null; a.q = []; return; } found(a, j, ...F); return; }
   if (j == S.dock) next(j, b);

@@ -10,9 +10,9 @@ First, the rule: nothing earns by itself. Before adding a place, decide what it 
 |---|---|
 | A change to pick (`CARDS`) | Add an entry. `w` is the waste it cuts, `need` hides it until a trade exists, `book` waits for the book, `age` for an age, `many` lets it be picked again. Then use `has('id')` or `lv('id')` in `core.js` where it takes effect. |
 | A kind of owner (`TRAITS`) | Add an entry with `pay` and `due`. Anything stranger needs a line in `core.js`. |
-| A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. |
+| A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. With an `age` it only turns up on ships of that age or later, and the yard’s good habits don’t help until people have met it a few times. |
 | A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
-| An age (`AGES`) | Append one, then give ships, places, cards and roads its `age`. `names` renames workshops from then on. |
+| An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 3`), then give ships, places, cards, roads and at least three problems its `age`. `names` renames workshops from then on. |
 
 ## A new thing to make, and somewhere to make it
 
