@@ -4,11 +4,17 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 
 ## Where things are
 
-- `src/content.js`: all data (ships, trades, problems, cards, buildings, prices). No logic. Most new content is an edit here only.
-- `src/core.js`: the simulation, in metres and seconds. It never draws or touches the page, so it runs in Node.
-- `src/world.js`: the 3D world. It reads the simulation and never changes it.
+- `src/content.js`: all data (ships, trades, problems, cards, places, goods, ages). No logic.
+- `src/layout.js`: the site plan in metres: land, creek, dry dock, workshops, streets, stops, piles, boat routes. Read by the game and by `tools/map_trace.py`.
+- `src/core.js`: the yard simulation. It never draws or touches the page, so it runs in Node.
+- `src/goods.js`: a plug-in system. Things made, stacked, carted, shipped and used up. It answers the yard through `hooks` in `core.js`.
+- `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
 - `src/ui.js`: everything over the map, plus input, sound, saving and time away.
-- `assets/`: generated. Edit `tools/` and re-run instead: `models.py` and `ships.py` (Blender, `pip install bpy`), `textures.py`, `map_trace.py`.
+- `src/pictures.js` and `assets/`: generated. Edit `tools/` and re-run instead.
+
+## Tools
+
+`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last.
 
 ## Checks
 
@@ -18,6 +24,8 @@ In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPW
 
 ## Rules
 
+- **Nothing earns by itself.** No "+£ per minute", ever. A new place must make, use, carry or attract something you can see, and money arrives through `money()` when a real thing happens there.
+- **The look is an old railway poster made as a scale model:** low warm sun, long shadows, hazy distance, painted textures, no black. Colours for the interface are at the top of `index.html`: hull navy, red lead, brass, pale drawing linen.
 - Ids in `content.js` are stored in saves. Add new ones; never rename or remove old ones.
 - When the shape of a save changes, raise `VERSION` in `core.js` and add a migration.
 - The game never stops to wait for the player. Every problem must eventually be handled by the yard itself.

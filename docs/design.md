@@ -2,9 +2,13 @@
 
 ## The idea
 
-You run a shipyard on a tidal river. It starts out hopeless and gets better because you change how it works, and you can see the difference in how people move.
+You run a shipyard on a tidal river. It starts out hopeless and gets better because you change how it works, and you can see the difference in how people and goods move.
 
 It is an idle game with no end. The yard keeps going while you watch, while you do something else and while you are away.
+
+## The rule everything follows
+
+**If it's in the game, it's in the world.** Nothing is a number that ticks up. Timber is felled, stacked, loaded on a cart, driven down the hill and used. If the pile is empty, someone stands there and says so. You are paid when a ship is launched, a catch is landed, a ship comes home, a box is driven away, a ticket is bought or a rocket lifts off.
 
 ## What the player does
 
@@ -12,34 +16,45 @@ It is an idle game with no end. The yard keeps going while you watch, while you 
 |---|---|
 | Builds and paints everything alone | Hires people, then foremen |
 | Taps red markers and runs over to settle problems | Foremen run to them, then written procedures stop them happening |
-| Buys the next shed | The works office hires and buys |
+| Buys timber and plate from a merchant | Owns the forest, mine, steelworks, foundry and the carts between them |
 | Picks one change after a launch | Picks the ship, what is finished ashore, and which ships to keep |
-| | Sells up and starts a better yard, taking old lessons along |
+| Buys the next shed | Moves the whole yard into the next age |
 
-## Four ideas that carry it
+## Five ideas that carry it
 
-1. **Where work happens.** Real shipbuilders use the 1-3-8 rule: an hour's job in the workshop takes three in the assembly area and eight in the hull. Here, work on the ship takes 2.67 times as long as on the ground, and only so many people fit aboard. A better crane lets more trades finish a section before it is lifted on, all working on it at once. Finishing everything ashore cuts the build by about a third.
-2. **What comes back.** A mistake is made in one place and found later by someone it gets in the way of. They walk back and talk, and it is put right at the cost of wherever it is by then.
-3. **The tide.** Ships launch only near high water, every 75 seconds.
-4. **Waste.** After each launch the game shows where the time went, and one of the three changes on offer is aimed at the biggest part.
+1. **Where work happens.** Shipbuilders' 1-3-8 rule: an hour in the workshop is three in the assembly area and eight in the hull. Here work on the ship takes 2.67 times as long, and only so many people fit aboard. Finishing everything ashore cuts a build by a quarter to a third.
+2. **What comes back.** A mistake is made in one place and found later by someone it gets in the way of.
+3. **What runs out.** Every section needs something: timber or plate, engine parts, chips. Whatever you don't make yourself comes on a merchant's wagon and costs money.
+4. **The tide.** Ships launch only near high water, every 75 seconds.
+5. **Waste.** After each launch the game shows where the time went, and one of the changes on offer is aimed at the biggest part.
+
+## The supply chain
+
+Forest to boatshed. Mine to steelworks and foundry. Steelworks to cutting shed. Foundry to engine shop. Ropeworks to slipway. The ships you keep go out and come home, some of them to your own container terminal. Ships you no longer have room for are cut up on the beach, and go back to the furnace.
+
+One pool of carts serves all of it, always going where something is shortest. More carts is often the best thing to buy.
+
+## The ages
+
+| Age | Ships | What changes |
+|---|---|---|
+| Steam | Rowing boat to ocean liner | Horse carts, cobbles, a merchant for most things |
+| The container age | Container ship, lifting ship | Lorries, tarmac, the terminal, the ship-breaker, a skyline over the river |
+| Clean and connected | Wind farm ship, hydrogen ferry | Turbines that depend on the wind, drones, a digital twin, chips, solar on the hill |
+| The far shore | Crewless wing ship, floating town | Robots, fusion, rockets built from your own parts |
+
+Old buildings stay. The harbour is meant to show its age.
 
 ## The book
 
 After a few ships someone leaves a copy of *Accelerate* in the yard. It adds changes based on its ideas: small batches, limiting work in progress, building quality in, fixing problems first, lighter approvals, no blame.
 
-## The chart
+## The look
 
-The hand-drawn handoff chart follows one section of a ship through the yard: who had it, how long it waited, and what was sent back. It is drawn from what really happened, never made up.
+A scale model of a harbour, lit like an old railway poster. Real materials and proportions, painted textures, low warm sun, long shadows, hazy distance.
 
-## Keeping it going
-
-- After the first liner, liners grow a size at a time without limit.
-- Ships you keep sail the river and earn money. More moorings hold more ships.
-- Each kind of problem has its own procedure with eight stages, and each stage makes it a fifth rarer.
-- A few changes can be chosen again and again.
-- A new yard starts over with plans, which buy permanent advantages.
-- Time away is saved up, to 12 hours, and played back at speed so you still see it happen.
+The interface comes from the yard: enamel signs on the map, drawing-office linen for panels, stencil lettering, a red-lead line under the header. The ship you're building is shown in profile at the top and fills in section by section.
 
 ## The place
 
-The coast, docks, streets, parks and hills are traced from Birkenhead, then bent into our own harbour, with an island and a lighthouse. Names are ours. The yard has a fixed layout: a road up the middle with sheds either side, slipways at the water, assembly ground beside them, a dry dock behind and a railway in from the town.
+The coast and the far town are traced from Birkenhead. The harbour in front is ours: a street winding round a green, a creek under a bridge to an old pool, a slanting dry dock, a village up the hill, an island with a lighthouse.

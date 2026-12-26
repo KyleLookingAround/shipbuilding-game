@@ -1,5 +1,5 @@
 /* quick checks that content fits together and saves survive. node test/check.mjs */
-import assert from 'node:assert/strict'; import * as G from '../src/core.js'; import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict'; import * as G from '../src/core.js'; import * as Q from '../src/goods.js'; import { readFileSync } from 'node:fs';
 const T = Object.keys(G.TRADES); for (const l of Object.values(G.LINKS)) assert(T.includes(l.a) && T.includes(l.b) && l.s.length == 2, l.n);
 const M = JSON.parse(readFileSync(new URL('../assets/models.json', import.meta.url))); if (M.ships.length != G.SHIPS.length) console.log('models are behind');
 if (0) assert.equal(M.ships.length, G.SHIPS.length, 'one model per ship');
@@ -11,4 +11,7 @@ G.systems.push({ id: 'demo', fresh: () => ({ t: 0 }), step: (dt, d) => { d.t += 
 assert.equal(G.upgrade({ ...G.fresh(), v: 1 }), null); for (const k in G.PLACES) assert(G.placeAt(k), k); for (const l in G.CHAIN) for (const f of G.CHAIN[l].from || []) assert(G.CHAIN[f], f);
 /* everyone can walk from any workshop to any other without a silly detour */
 for (const a in G.ROOMS) for (const b in G.ROOMS) { const p = G.ROOMS[a].at(0, 1), q = G.ROOMS[b].at(3, 2), r = G.route(p, q, 0); let d = 0, c = p; for (const n of r) { d += Math.hypot(n[0] - c[0], n[1] - c[1]); c = n; } assert(d < 60 + 3 * Math.hypot(p[0] - q[0], p[1] - q[1]), a + ' to ' + b + ' ' + d); }
+/* goods: roads join every works to the yard, and a yard that owns everything makes what it uses */
+for (const k in Q.BOATS) assert(Q.BOATS[k].L > 20, k); for (const [a, b] of [['forest', 'yard:timber'], ['mine', 'steel'], ['mine', 'foundry'], ['breaker', 'steel'], ['steel', 'yard:plate'], ['foundry', 'yard:engine'], ['foundry', 'space'], ['chips', 'yard:chip'], ['chips', 'space'], ['rope', 'yard:rope'], ['boxes', 'west'], ['boxes', 'east']]) { const w = Q.way(a, b); assert(w.L > 60 && w.L < 900, a + ' to ' + b + ' ' + w.L); }
+{ const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 4, t: 3 }; for (const k in G.PLACES) s.pl[k] = 1; s.age = 3; s.crane = 4; s.carts = 6; s.built = s.built.map(() => 9); s.fleet = [{ ship: 5, mk: 0, name: 'Test' }]; G.load(s); G.EV.length = 0; const seen = new Set(); let bad = 0; for (let i = 0; i < 12000; i++) { G.step(.1); for (const e of G.EV.splice(0)) if (e[0] == 'money') seen.add(e[3]); for (const g in G.S.sys.goods.yard) if (G.S.sys.goods.yard[g] < 0) bad++; } assert.equal(bad, 0, 'nothing runs below empty'); for (const w of ['Catch', 'Boxes away', 'Ticket', 'Lift-off', 'Test', 'A round']) assert(seen.has(w), 'never saw: ' + w); const t = JSON.parse(JSON.stringify(G.S)); G.load(G.upgrade(t)); for (let i = 0; i < 300; i++) G.step(.1); }
 console.log('ok');

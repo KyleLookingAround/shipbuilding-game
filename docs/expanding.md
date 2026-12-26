@@ -1,16 +1,32 @@
 # Expanding the game
 
-Run `node test/check.mjs` after each change. It catches most mismatches between content and models.
+Run `node test/check.mjs` after each change. It catches most mismatches between content, layout and models.
+
+First, the rule: nothing earns by itself. Before adding a place, decide what it makes, uses, carries or attracts, and what the player will see.
 
 ## Only `src/content.js`
 
 | To add | Do this |
 |---|---|
-| A change to pick (`CARDS`) | Add an entry. `w` is the waste it cuts, `need` hides it until a trade exists, `book` waits for the book, `many` lets it be picked again. Then use `has('id')` or `lv('id')` in `core.js` where it takes effect. |
+| A change to pick (`CARDS`) | Add an entry. `w` is the waste it cuts, `need` hides it until a trade exists, `book` waits for the book, `age` for an age, `many` lets it be picked again. Then use `has('id')` or `lv('id')` in `core.js` where it takes effect. |
 | A kind of owner (`TRAITS`) | Add an entry with `pay` and `due`. Anything stranger needs a line in `core.js`. |
 | A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. |
 | A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
-| A road, crane or railway step | Append to `ROADS`, `CRANES` or `RAIL`. A new look also needs a model. |
+| An age (`AGES`) | Append one, then give ships, places, cards and roads its `age`. `names` renames workshops from then on. |
+
+## A new thing to make, and somewhere to make it
+
+Say a sail loft, making sails.
+
+1. `GOODS`: add `sail: { n: 'Sails', share: .04 }`. `share` is what a merchant charges for one ship's worth, as part of the ship's price.
+2. `PLACES`: add `loft: { n: 'Sail loft', cost, side: 1, makes: 'sail', sec: 9, cap: 10, cart: 1, d }`. Add `eats: ['cloth']` if it uses something.
+3. `CHAIN`: add `sail`, saying which place makes it, which ships need it and where it sits on the chart.
+4. `layout.js`: a spot in `sites`, a road that reaches it if there isn't one, a `stops` entry for it and for `yard:sail`, and `piles` for `loft:sail` and `yard:sail`.
+5. `goods.js`: say which step uses it, in `useOf` and `BY`, and list it in `wants`.
+6. `tools/harbour.py`: a `pl_loft` model and a `u_sail` model of one of them. Add its stacking size to `FIT` in `life.js`.
+7. `tools/pictures.py`: add `loft` to the list, then re-run it.
+
+The carts, merchants, piles, prices, chart and panels then work by themselves.
 
 ## A new ship
 
@@ -18,12 +34,11 @@ Run `node test/check.mjs` after each change. It catches most mismatches between 
 2. Saves store ships by position, so inserting one in the middle needs a migration that shifts `built`, `job.ship`, `want`, `dock.ship` and each `fleet[].ship`. Adding to the end does not, but it moves the endless sizes on to the new ship.
 3. Model it in `tools/ships.py` with the same number of sections and length, then run `python3 tools/models.py`.
 
-## A new trade or building
+## A new trade
 
-1. Add it to `TRADES` or `PLACES`, and give it a free plot in `SPOT` as `[side, row]`. Side is -1 or 1. Rows run away from the water.
+1. Add it to `TRADES`, and to `SPOT` as `[side, tier]`. Side says which way it faces, tier when its plot shows. Place it in `layout.js` under `rooms` (x, z, turn) and `doors` (the street corner it opens on to).
 2. For a trade, add it to `NEXT` in the order it is offered, to the `need` of ships that use it, and to `plan()` in `core.js` so it has a step. If it can work on the ground, add it to `ASHORE`.
-3. Add a `room_<id>` model in `tools/models.py`.
-4. Rows past 5 need more yard. See below.
+3. Give it walls in `tools/models.py` (`SKIN`, `TINT`, and what's inside) and a roof of its own in `tools/roofs.py`.
 
 ## A whole new system
 
@@ -38,13 +53,14 @@ systems.push({
   step(dt, me) { me.wind += (Math.random() - .5) * dt; } });
 ```
 
-Import it in `ui.js` before a save is loaded. Its state is kept in `S.sys.weather` and saved for you, and old saves get `fresh()`. `world.js` can read it to draw something, such as rain.
+`goods.js` is the big example. Import yours in `ui.js` before a save is loaded. Its state is kept in `S.sys.weather` and saved for you, and old saves get `fresh()`. `world.js` can read it to draw something, such as rain.
 
 ## A bigger map
 
 `tools/map_trace.py` turns `tools/map/mosaic.png` into `assets/place.json` and `assets/tex/land.jpg`. One unit is a metre, +x runs along the shore and +z inland.
 
-- **More yard:** widen the `yard` area in `map_trace.py`, move anything it now covers, and re-run. The dry dock sits at the back of the yard (z about 92), so extra rows of sheds need it moved or a second road beside the first.
+- **More yard:** the ground, quays, creek, streets and walking routes all come from `src/layout.js`. Change them there. If you change `land` or `clear`, re-run `map_trace.py`.
+- **More streets:** add to `roads` for carts and `nodes` and `edges` for people. A road joins any other road its end touches.
 - **More slipways or a second yard:** ship positions come from `berth()` in `core.js`. Two ships are handled now: the one being built and the one in dry dock.
 - **More town or river:** use a larger mosaic. Water, buildings, woods and roads are found by their map colours, so keep the same map style, and keep the OpenStreetMap credit.
 - **Another place altogether:** make a second `place.json` and choose between them when the world is made. The yard itself does not depend on the town around it.

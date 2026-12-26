@@ -16,39 +16,42 @@ export const PLACES = {
   school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
-  /* the harbour. age = when it can be built, earn = pounds a minute, as a share of what your best ship is worth */
-  /* the supply chain: each link you own keeps its share of what ships cost to make. See CHAIN */
-  forest: { n: 'Forest', cost: 450, earn: .03, side: 1, d: 'Timber for every deck and mould, felled up the hill and carted down.' },
-  mine: { n: 'Iron mine', cost: 24000, earn: .03, side: 1, d: 'Ore for the steelworks, dug out of the hill behind the town.' },
-  foundry: { n: 'Engine foundry', cost: 15000, earn: .04, side: 1, d: 'Engines cast down the road, not bought from someone else.' },
-  chips: { n: 'Chip works', cost: 2e7, age: 2, earn: .05, side: 1, d: 'The brains of every new ship, made next door.' },
-  /* side businesses round the harbour: each earns a little and lends the yard a hand */
-  fish: { n: 'Fish market', cost: 700, earn: .06, side: 1, d: 'Boats land their catch at the old harbour. It earns money, and fish suppers cut tea breaks short.' },
-  pub: { n: 'The Launching Arms', cost: 2400, earn: .04, side: 1, d: 'A pub for the yard. People talk in here, so now and then you get a lesson for nothing.' },
-  rope: { n: 'Ropeworks', cost: 5200, earn: .05, side: 1, d: 'One long shed that makes rope for every ship on the river. Fitters work 15% faster.' },
-  steel: { n: 'Steelworks', cost: 65000, earn: .07, side: 1, d: 'It lights up the night sky. Your own plate, so cutters work 40% faster.' },
-  breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: 1, earn: .05, side: 1, d: 'Old ships end here and go back to the steelworks as scrap.' },
-  museum: { n: 'Museum ship', cost: 5e6, age: 2, earn: .05, side: 1, d: 'An old steamer with a café. Visitors pay to see how it was done.' },
-  kelp: { n: 'Sea farm', cost: 1.1e7, age: 2, earn: .06, side: 1, d: 'Seaweed and mussels on lines in the river. Food, and hulls coated in something that never fouls.' },
-  boxes: { n: 'Container terminal', cost: 900000, age: 1, earn: .035, d: 'Cranes, stacks of boxes and ships calling day and night. It earns money all the time.' },
+  /* the harbour. age = when it can be built. What each one really does is in goods.js */
+  /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside */
+  forest: { n: 'Forest', cost: 450, side: 1, makes: 'timber', sec: 7, cap: 12, cart: 1, d: 'Your own trees, sawn up the hill and carted down to the boatshed. Comes with a cart.' },
+  mine: { n: 'Iron mine', cost: 24000, side: 1, makes: 'ore', sec: 4, cap: 18, cart: 1, d: 'Ore for the steelworks and the foundry, dug out of the hill behind the town. Comes with a cart.' },
+  foundry: { n: 'Engine foundry', cost: 15000, side: 1, makes: 'engine', eats: ['ore'], sec: 7, cap: 12, cart: 1, d: 'Turns ore into engine parts for your fitters. Comes with a cart.' },
+  chips: { n: 'Chip works', cost: 2e7, age: 2, side: 1, makes: 'chip', sec: 8, cap: 12, cart: 1, d: 'The brains of every new ship, made next door. Comes with a truck.' },
+  /* side businesses round the harbour */
+  fish: { n: 'Fish market', cost: 700, side: 1, d: 'Three boats row out on the river and sell what they land. While there’s fish on the slab, tea breaks are shorter.' },
+  pub: { n: 'The Launching Arms', cost: 2400, side: 1, d: 'Anyone with nothing to do walks up for a pint. Two trades at one table often work something out.' },
+  rope: { n: 'Ropeworks', cost: 5200, side: 1, makes: 'rope', sec: 16, cap: 8, cart: 1, d: 'One long shed for one long rope. No ship is launched without some. Comes with a cart.' },
+  steel: { n: 'Steelworks', cost: 65000, side: 1, makes: 'plate', eats: ['scrap', 'ore'], sec: 5, cap: 18, cart: 1, d: 'Melts ore and old ships into plate for the cutting shed. It lights up the night while there’s ore to burn. Comes with a cart.' },
+  breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: 1, side: 1, makes: 'scrap', cap: 14, cart: 1, d: 'Old ships are run ashore and cut up. The steel goes back to the furnace. Comes with a truck.' },
+  museum: { n: 'Museum ship', cost: 5e6, age: 2, side: 1, d: 'An old steamer in the old harbour. Visitors walk down from the bus, buy a ticket and look round.' },
+  kelp: { n: 'Sea farm', cost: 1.1e7, age: 2, side: 1, d: 'A boat brings in seaweed for the paint shop. While there’s a bale left, painters work 40% faster.' },
+  boxes: { n: 'Container terminal', cost: 900000, age: 1, cart: 2, d: 'Ships tie up, cranes unload them, and you’re paid for each box that’s driven away. If the stack is full, everything waits. Comes with two trucks.' },
   radar: { n: 'Harbour radar', cost: 400000, age: 1, d: 'You can see the river in the dark and in fog. The launch window is half as long again.' },
-  wind: { n: 'Wind farm', cost: 2.5e7, age: 2, earn: .04, d: 'Turbines out in the river. Everyone works 20% faster, and you sell the spare power.' },
+  wind: { n: 'Wind farm', cost: 2.5e7, age: 2, d: 'Turbines out in the river. The harder it blows, the faster everyone’s machines run, up to 30%.' },
   drones: { n: 'Drone deck', cost: 1.6e7, age: 2, d: 'Drones fly parts to the job, so people hardly walk for them.' },
   twin: { n: 'Digital twin lab', cost: 4e7, age: 2, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
   bots: { n: 'Robot house', cost: 2e9, age: 3, d: 'One robot joins every trade. They don’t drink tea.' },
-  fusion: { n: 'Fusion plant', cost: 8e9, age: 3, earn: .06, d: 'A small star in a box. Everyone works 40% faster and the town runs on it too.' },
-  space: { n: 'Sea spaceport', cost: 3e10, age: 3, earn: .12, d: 'Rockets lift off from the east quay. The yard builds for space as well now.' } };
-/* where a ship comes from and where it goes. share = the part of each ship's price that link costs when you have to buy it in.
-   by = the place that supplies it once you own it, from = the links before it, xy = where it sits on the chart */
+  fusion: { n: 'Fusion plant', cost: 8e9, age: 3, d: 'A small star in a box. Every machine runs 40% faster, wind or no wind.' },
+  space: { n: 'Sea spaceport', cost: 3e10, age: 3, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for.' } };
+/* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
+export const GOODS = {
+  timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
+  scrap: { n: 'Old steel' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' } };
+/* the supply chain as it's drawn. by = the place that makes it, from = the links before it, xy = where it sits on the chart, ships = which ships need it */
 export const CHAIN = {
-  timber: { n: 'Timber', by: 'forest', share: .05, xy: [0, 0] },
-  ore: { n: 'Iron ore', by: 'mine', share: .06, xy: [0, 1], min: 2 },
-  plate: { n: 'Steel plate', by: 'steel', share: .08, from: ['ore', 'scrap'], xy: [1, 1], min: 2 },
-  rope: { n: 'Rope', by: 'rope', share: .03, xy: [0, 2] },
-  engines: { n: 'Engines', by: 'foundry', share: .07, from: ['ore'], xy: [1, 2], min: 2 },
-  chips: { n: 'Chips', by: 'chips', share: .06, xy: [0, 3], min: 9, age: 2 },
-  scrap: { n: 'Old steel', by: 'breaker', share: .04, from: ['fleet'], xy: [1, 3], min: 7, age: 1 },
-  yard: { n: 'Your yard', xy: [2, 1], from: ['timber', 'plate', 'rope', 'engines', 'chips'] },
+  timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => i < 7 || i == 12 },
+  ore: { n: 'Iron ore', by: 'mine', xy: [0, 1], ships: i => i > 1 },
+  plate: { n: 'Steel plate', by: 'steel', from: ['ore', 'scrap'], xy: [1, 1], ships: i => i > 1 },
+  rope: { n: 'Rope', by: 'rope', xy: [0, 2], ships: i => i > 1 },
+  engine: { n: 'Engine parts', by: 'foundry', from: ['ore'], xy: [1, 2], ships: i => i > 1 },
+  chip: { n: 'Chips', by: 'chips', xy: [0, 3], ships: i => i > 8, age: 2 },
+  scrap: { n: 'Old steel', by: 'breaker', from: ['fleet'], xy: [1, 3], ships: i => i > 1, age: 1 },
+  yard: { n: 'Your yard', xy: [2, 1], from: ['timber', 'plate', 'rope', 'engine', 'chip'] },
   fleet: { n: 'Ships at work', xy: [2, 2.5], from: ['yard'] } };
 /* the ages of the yard. need = how many of the newest ship you must have launched first */
 export const AGES = [

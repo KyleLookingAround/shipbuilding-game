@@ -1,42 +1,46 @@
 # Handover
 
-Written 26 December 2026, when the game moved into this repo.
+Written 26 December 2026.
 
 ## What works
 
-- The full loop from rowing boat to endless liners, on a phone or a computer: hiring, sheds, tools, roads, cranes, railway, dry dock, contracts, changes, the book, kept ships, foremen, procedures, new yards.
-- Saving, time away, old saves being brought up to date.
-- Day and night, tide, launches, crane lifts, trains, river traffic, sound made in the browser.
+- The full loop from rowing boat to floating town, through four ages, on a phone or a computer.
+- Goods that exist: made, stacked, carted, shipped, used up. Merchants fill the gaps for money.
+- Fishing boats, a pub, ropeworks, steelworks, foundry, forest, mine, ship-breaker, container terminal, museum ship, sea farm, wind farm, chip works, spaceport.
+- Saving, time away, old saves brought up to date. Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
 
 | Check | Result |
 |---|---|
-| First liner (bot, playing well) | 63 to 84 minutes across runs |
-| Six hours of bot play | 74 ships, liner size 11, no jams |
-| Building ashore | 31% to 39% faster than all on the ship, same yard |
-| Late yard | 250 to 340 draw calls, about 460,000 triangles |
+| First liner (bot) | 74 to 90 minutes |
+| Container age | from about 2 hours 15 minutes |
+| Clean and connected | about 4 hours |
+| Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
+| Work held up for lack of goods | 2% to 9% of the time |
+| Late yard | 500 to 900 draw calls, 700,000 to 900,000 triangles |
 
 ## Not checked
 
-- **Any real phone.** Everything was drawn in software. Frame rate, heat and loading time are unknown. The download is about 8 MB, mostly `models.json`.
-- **Whether it is fun.** A bot cannot say. Watch the first ten minutes most of all.
-- **Safari.** Only Chrome was used.
-- **The far end.** Nothing past six hours in one yard, and little play after moving to a new one.
+- **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. The game lowers its own resolution when it's slow.
+- **Safari**, and any browser but Chrome.
+- **The far shore.** No bot run has reached it since ships got heavier. Its models were looked at and its goods were tested on their own.
+- **Whether it's fun.** Watch the first ten minutes.
 
 ## Next, in order
 
-1. Play it on a phone and fix what is slow or fiddly.
-2. **Better people.** They are simple figures with simple movement. The free Quaternius Universal Animation Library (CC0) has walking, carrying and working movements. There can be about 80 people, so bake the movements into a texture or a set of poses and keep drawing them as instances.
-3. **Smaller download.** Turn `models.json` into compressed glTF with glTF Transform.
-4. **Better surfaces.** Poly Haven textures (CC0) for brick, slate and cobbles, and one of its skies for light.
+1. Play it on a phone. Fix what is slow or fiddly. If it's slow, start by merging the small meshes in `ground.js`.
+2. **Better people.** They are still simple figures. The free Quaternius Universal Animation Library (CC0) has walking, carrying and working movements. There can be about 90 people, so bake the movements and keep drawing them as instances.
+3. **More that depends on something else.** Second furnaces, a cart you can send yourself, weather that stops the boats, cargo your own ships bring home, a town whose people need things.
+4. **Smaller download.** About 9.5 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
 5. **Recorded sound.** Rivets, steam, gulls and horns from Freesound. Check each clip's licence.
-6. **More to find after three hours.** Later play is mostly bigger numbers. Weather, a second slipway, special orders and a marketing-to-sales chart for winning contracts were all talked about.
+6. **A chart for winning work.** The marketing-to-sales handoff chart Kyle shared would suit how contracts arrive.
 
-Kyle has said these tools can be used. Avoid Mixamo: its raw files may not be passed on, and this repo is public.
+Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
-## Known rough edges
+## What Kyle has asked for along the way
 
-- Speech bubbles can slide behind the buttons at the bottom.
-- The ground looks soft when you zoom right in on the town side.
-- `world.js` and `ui.js` are dense. Splitting `world.js` into town, yard, ships and people would make bigger maps easier.
+- Things exist in the world and interact. No "earns X per minute" upgrades.
+- People you can watch moving, talking, carrying and building.
+- A long-running idle game, and room to add content, systems and map.
+- Later play that moves through modern harbour technology and into the future.

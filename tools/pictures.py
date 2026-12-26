@@ -11,8 +11,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start()
 def man(c, *x): return [['p_torso', 0, .86, 0, 0, c], ['p_head', 0, 1.48, 0, 0, c], ['p_hat', 0, 1.48, 0, 0, c], ['p_arm', -.25, 1.38, 0, 0, c], ['p_arm', .25, 1.38, 0, 0, c], *x]
 SET = {k: [['room_' + k], ['roof_' + k]] for k in 'build paint draw cut canteen fit power wire school check office trial'.split()}
-SET.update({k: [['pl_' + k]] for k in 'fish pub rope steel breaker forest mine foundry chips drones twin bots fusion'.split()})
-SET.update(kelp=[['pl_kelp']], wind=[['pl_wind', 0, 8], ['blades', 0, 64.4, 3.9]], radar=[['pl_radar'], ['dish', 0, 29]], space=[['pl_space'], ['rocket', 0, 4]], boxes=[['sts'], ['boxes', 6, 0, 26], ['boxes', -34, 0, 26]], museum=['ship', 3, 5], dock=['ship', 4, 4],
+SET.update({k: [['pl_' + k]] for k in 'fish pub rope steel forest mine foundry chips drones twin bots fusion'.split()})
+SET.update(breaker=[['pl_breaker'], ['hulk']], kelp=[['pl_kelp']], wind=[['pl_wind', 0, 8], ['blades', 0, 64.4, 3.9]], radar=[['pl_radar'], ['dish', 0, 29]], space=[['pl_space'], ['rocket', 0, 4]], boxes=[['sts'], ['boxes', 6, 0, 26], ['boxes', -34, 0, 26]], museum=['ship', 3, 5], dock=['ship', 4, 4],
     crane=[['crane']], rail=[['loco', 0, .32], ['wagon', -8.6, .32], ['steelload', -8.6, 1.4]], road=[['v0']], moor=[['bollard', 0, 0, 0], ['p_ropes', 1.4, 0, .6]])
 for k, c in dict(you='#2aa3ad', men='#e06a2c', h_draw='#7a66a0', h_cut='#8a6a48', h_build='#c08a2e', h_fit='#46699a', h_wire='#6a9a44', h_paint='#e8ece9', h_check='#40525a', h_trial='#23467a').items(): SET[k] = man(c)
 CW, CH, COLS = 240, 168, 8

@@ -1,5 +1,5 @@
 /* does working ashore pay? The same yard builds the same ship with none or all of the trades finishing on the ground. node test/ashore.mjs */
-import * as G from '../src/core.js';
+import * as G from '../src/core.js'; import * as Q from '../src/goods.js';
 const med = a => a.sort((x, y) => x - y)[a.length >> 1];
 for (const [ship, w, t, crane] of [[3, 2, 1, 2], [4, 2, 1, 4], [5, 3, 1, 4], [6, 4, 2, 4], [7, 8, 8, 4]]) { const out = [];
   for (const set of [[], ['paint'], ['fit'], ['fit', 'wire', 'paint']]) { const T = [];

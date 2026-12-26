@@ -35,4 +35,6 @@ python3 test/shot.py late    # pictures of a late-game yard, in shots/
 
 The shape of the river, the town and the hills comes from Birkenhead. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. Heights are from the public Terrain Tiles set. The yard and its town are invented.
 
-Ships, buildings, people and textures were made for this game with Blender and Python. See `tools/`.
+The sky is [Immenstadter Horn](https://polyhaven.com/a/immenstadter_horn) from Poly Haven and the grass starts from Grass001 by [ambientCG](https://ambientcg.com). Both are CC0.
+
+Ships, buildings, people and all other textures were made for this game with Blender and Python. See `tools/`.
