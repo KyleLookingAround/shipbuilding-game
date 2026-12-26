@@ -7,13 +7,14 @@ Written 26 December 2026.
 - The full loop from rowing boat to floating town, through four ages, on a phone or a computer.
 - Goods that exist: made, stacked, carted, shipped, used up. Merchants fill the gaps for money.
 - Fishing boats, a pub, ropeworks, steelworks, foundry, forest, mine, ship-breaker, container terminal, museum ship, sea farm, wind farm, chip works, spaceport.
+- Gales every five to nine minutes: rain, low light, boats stay in, better catches after.
 - Saving, time away, old saves brought up to date. Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
 
 | Check | Result |
 |---|---|
-| First liner (bot) | 74 to 90 minutes |
+| First liner (bot) | 67 to 100 minutes over seven runs, usually about 83 |
 | Container age | from about 2 hours 15 minutes |
 | Clean and connected | about 4 hours |
 | Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
@@ -32,7 +33,7 @@ Written 26 December 2026.
 
 1. Play it on a phone. Fix what is slow or fiddly. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 2. **More for people to do.** They now have knees and elbows, planted feet and a movement for each trade, written in `src/people.js` with nothing downloaded. Next: sitting down in the canteen and pub, climbing ladders, and tools in their hands.
-3. **More that depends on something else.** Second furnaces, a cart you can send yourself, weather that stops the boats, cargo your own ships bring home, a town whose people need things.
+3. **More that depends on something else.** Second furnaces, a cart you can send yourself, cargo your own ships bring home, a town whose people need things.
 4. **Smaller download.** About 12 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
 5. **Recorded sound.** Rivets, steam, gulls and horns from Freesound. Check each clip's licence.
 6. **A chart for winning work.** The marketing-to-sales handoff chart Kyle shared would suit how contracts arrive.
