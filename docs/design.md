@@ -34,6 +34,14 @@ Forest to boatshed. Mine to steelworks and foundry. Steelworks to cutting shed. 
 
 One pool of carts serves all of it, always going where something is shortest. More carts is often the best thing to buy.
 
+## The working day
+
+One clock runs the light, the people and the yard. The day shift works seven to seven. The third, fifth and seventh person in each trade work nights, so hiring is what keeps the yard going in the dark. Until there's a night shift, the night goes by quickly. You never go home, so the yard never stops.
+
+Nobody drops a job to go home or to eat: they finish what's in their hands first. That's why the yard empties over a few minutes and not all at once.
+
+Anyone with nothing to build fetches for the next job. More people then means less waiting, not a bigger crowd at the bench.
+
 ## The ages
 
 | Age | Ships | What changes |

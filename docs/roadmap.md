@@ -23,7 +23,7 @@ Three gaps are left:
 
 1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. Releases 3 and 4 have things to fill it.
 2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 5 is about that.
-3. **Late on, most people have nothing to do.** From the second hour about six in ten are waiting for a job and one in four is on a tea break. Release 3 is about that.
+3. **People still wait about.** It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
 
 Two more come from reading the code. Nothing happens while you're away: the time is only saved for fast mode. And a yard lives in one browser, with no copy.
 
@@ -52,13 +52,13 @@ Nobody should put a hundred hours into a yard they can lose.
 
 *Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-### 3. The working day and the whole job (L, in four parts)
+### 3. The working day and the whole job (L, in four parts, two done)
 
 Kyle asked for two things that belong together: a proper day with shifts, meetings and journeys to work, and people going to different places for what they need, talking to different people, through everything that goes into building a ship.
 
-Today nobody goes home. A worker makes one stop, then works, and only talks when something is wrong. This gives everyone a day to live and a round to make.
+This gives everyone a day to live and a round to make.
 
-**Part 1, the working day.** One clock for the light, the people and the yard. A day lasts about 12 minutes.
+**Part 1, the working day (done).** One clock for the light, the people and the yard. A day lasts about 12 minutes. Still to come from this table: the tea trolley, the foreman's walk, football, and other ways of getting to work.
 
 | Time | What you'd see |
 |---|---|
@@ -79,9 +79,9 @@ Later, if the day works well:
 - **A week.** Payday fills the shops on Friday, there's a match on Saturday, and Sunday is quiet.
 - **A year.** Snow on the roofs, a summer fair, lights along the quay at Christmas.
 
-**Part 2, stores and errands.** **Part 3, asking first.** **Part 4, the missing stages.** These work like this:
+**Part 2, stores and errands (done).** Stores with a storekeeper, and spare hands who fetch for the next job. **Part 3, asking first.** **Part 4, the missing stages.** These work like this:
 
-- **A list for each job.** Before starting, a worker collects two or three things from different places. You see each one in their hands.
+- **A list for each job.** Before starting, a worker collects two things from different places. You see each one in their hands. More things come with the new stages.
 - **Things come from people.** Each stop has someone behind the counter or at the bench, and they talk. If nobody's there, the foreman helps.
 - **Spare hands fetch.** Anyone without a job collects things for the people who are busy. More people then means less waiting, and a busy yard looks busy.
 - **Asking first saves work later.** A quick question before starting makes the matching mistake less likely. That's the same lesson as the red markers, learned earlier.

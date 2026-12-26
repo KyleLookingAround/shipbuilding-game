@@ -1,6 +1,6 @@
 /* Slipway: the simulation. No drawing in here, so it can be run and tested on its own.
    Positions are metres in the world: x along the shore, z inland, the road runs down x = 0. */
-import { AT, TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES, AGES, CHAIN } from './content.js';
+import { AT, TRADES, ORDER, ASHORE, PLACES, SPOT, NEXT, LINKS, SHIPS, TRAITS, ROADS, CRANES, RAIL, CARDS, WASTE, TIDE, WANTS, PERKS, NAMES, AGES, CHAIN, EXTRA, ASKING } from './content.js';
 import { LAYOUT } from './layout.js';
 export { LAYOUT };
 export * from './content.js';
@@ -36,7 +36,7 @@ export function fresh(old) {
 }
 /* problems teach the yard. Each stage of a procedure takes a fifth off how often that problem happens */
 export const STAGES = [4, 12, 30, 70, 150, 320, 700, 1500], stage = l => STAGES.filter(n => (S.exp[l] || 0) >= n).length;
-export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.dock]) if (j) for (const b of j.bl) { b.c = 0; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (!S.job) take(offer()); }
+export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.dock]) if (j) for (const b of j.bl) { b.c = 0; for (const k in b.kit) if (b.kit[k] < 0) delete b.kit[k]; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (!S.job) take(offer()); }
 
 /* ---- prices and buying ---- */
 export const price = {
@@ -69,7 +69,7 @@ export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if 
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
 /* what the yard asks of the goods system in goods.js. take can say how much of the job the goods have already done. Without it, there is always enough of everything */
-export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
+export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
 /* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
@@ -140,7 +140,7 @@ function crew() { const W = [['you', 0]]; for (let n = 0; n < S.men; n++) W.push
 export const applies = (l, ship) => (LINKS[l].age || 0) <= (SHIPS[ship].age || 0);
 /* everything the yard does to get fewer mistakes. A problem that came with a new age escapes most of it at first: how much counts grows with each stage of its procedure, up to all of it */
 export const habit = l => LINKS[l].age ? Math.min(1, stage(l) / 4) : 1;
-const care = l => { const k = LINKS[l]; return (S.pl.twin ? .67 : 1) * (has('yellow') ? .8 : 1) * (has('predict') ? .75 : 1) * (k.b == 'draw' && has('cad') ? .7 : 1) * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes'); };
+const care = l => { const k = LINKS[l]; return (S.pl.twin ? .67 : 1) * (has('yellow') ? .8 : 1) * (has('predict') ? .75 : 1) * (k.b == 'draw' && has('cad') ? .7 : 1) * (k.b == 'draw' && has('copies') ? .5 : 1) * (has('slack') ? .5 : 1) * (has('templ') ? .67 : 1) * (has('wip') ? .67 : 1) * (has('noblame') ? .8 : 1) * (S.pl.school ? .75 : 1) * (S.pl.stores && k.b != 'draw' && k.b != 'cut' ? .85 : 1) * (S.crane && S.job && S.job.ship > 1 ? .9 : 1) * .94 ** lv('eyes'); };
 export const fault = l => Math.min(.9, LINKS[l].p * (has('rates') ? 1.4 : 1) * care(l) ** habit(l) * .8 ** stage(l) * (1 + .1 * (S.job ? S.job.mk : 0)));
 const log = (b, e) => { b.tr.push(e); if (b.tr.length > 40) b.tr.shift(); }, shut = b => { const e = b.tr[b.tr.length - 1]; if (e && e.t1 == null) e.t1 = S.clk; };
 const close = a => { if (a.ev) a.ev.t1 = S.clk; a.ev = null; };
@@ -148,30 +148,46 @@ const drop = a => { if (a.fx) a.fx.c = 0; else if (a.part) a.part.c = 0; else if
 export const open = j => j.bl.filter(b => b.s < j.ch.length && (b.s > 0 || b.p > 0 || b.c)).length;
 /* ladders and tight spaces: only so many can work aboard at once */
 export const aboard = ship => ship < 2 ? 9 : Math.max(2, Math.round(SHIPS[ship].bl / 4) + 1);
+/* what someone needs in their hands for a step, and where it comes from: its own material, then something from the stores. On the ground, material is laid out ready */
+function list(j, b, st, t, at, fx) { const L = [], i = { cut: 'plan', build: 'plate', fit: 'pipe', wire: 'reel', paint: 'tin', check: 'clip', trial: 'clip' }[t], src = t == 'cut' ? 'draw' : t == 'build' && !st?.join && !fx ? (b.rail ? 'rail' : S.st.cut.own && j.ship > 1 ? 'cut' : S.st.draw.own ? 'draw' : 'build') : t;
+  if (i && at != 'crane' && !(at == 'pad' && t != 'build')) L.push({ k: t, i, src }); if (EXTRA[t] && !fx && !st?.join && at != 'shop' && j != S.dock && SHIPS[j.ship].need.includes('cut')) L.push({ k: t + '+', i: EXTRA[t].i, src: 'stores' }); return L; }
+/* the place to stand to get it. Before there are stores, it's a heap by the creek */
+const stop = ({ src }, a) => src == 'stores' ? S.pl.stores ? placeAt('stores').at(-3.6 + a.id % 5 * 1.8, a.id % 2 ? 3.6 : -3.6) : placeAt('heap').at(-2 + a.id % 4 * 1.4, a.id % 2 ? 3 : -2) : src == 'rail' ? [-14 - a.id % 3 * 7.9, -3.6] : src == 'draw' || src == 'cut' ? tray(src) : seat(src, a.id % 4);
+const gap = j => { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; return i; };
+/* spare hands. With nothing to build, and someone else of the same trade standing by, people fetch what the next jobs will need */
+function fetch(a) { const j = S.job; if (!j || j.gone != null || a.role == 'you' || a.wait > S.clk) return false; a.wait = S.clk + .6; if (!AG.some(o => o != a && o.role == a.role && !o.free && !o.in && !o.b && !o.q.length)) return false;
+  for (const b of [...j.bl].sort((p, q) => q.s - p.s || p.i - q.i)) { if (b.told || b.fix) continue; for (let s = b.s; s < Math.min(j.ch.length, b.s + 3); s++) { const st = j.ch[s]; if (st.at == 'crane' || st.at != 'ship' && b.s == 0 && !b.c && !b.p && open(j) > 4) break; for (const t of st.set ? Object.keys(s == b.s ? b.todo || {} : Object.fromEntries(st.set.map(k => [k, 1]))) : [st.t]) { if (s == b.s && (b.c || b.todo?.[t]?.c)) continue;
+      const w = list(j, b, st, t, st.at).find(w => w.src != t && !b.kit?.[w.k]) || list(j, b, st, t, st.at).find(w => !b.kit?.[w.k]); if (!w) continue; (b.kit ??= {})[w.k] = -a.id;
+      const [x, z] = st.at == 'shop' ? tray(t) : st.at == 'pad' ? [PAD(b.pad ?? gap(j)).x + a.id % 4 - 1.5, PAD(0).z + SHIPS[j.ship].B / 2 + 2.4] : [secX(j.ship, b.i) + a.id % 5 * .6 - 1.2, berth(j.ship).front + 2.6]; a.q = [{ t: 'go', to: stop(w, a) }, { t: 'take', item: w.i, src: w.src }, { t: 'go', to: [x, z, 0] }, { t: 'put', b, k: w.k }]; a.run = true; a.by = null; return true; } } } return false; }
+/* waiting beside the next job, so there's nobody to send for when it's ready. On the quay below, if the section isn't up yet */
+function standby(a, dt, v) { const j = S.job; if (!j || j.gone != null || a.role == 'you' || a.bot) return false; const t = a.role, ahead = b => { if (b.s >= j.ch.length || b.told) return null; for (let s = b.s; s < Math.min(j.ch.length, b.s + 3); s++) if ((j.ch[s].t == t || (s == b.s ? b.todo?.[t] : j.ch[s].set?.includes(t))) && j.ch[s].at != 'shop' && (j.ch[s].at != 'pad' || b.pad != null)) return j.ch[s]; return null; };
+  if (a.by && (a.by.by?.[t] != a.id || !ahead(a.by) || !j.bl.includes(a.by))) a.by = null;
+  if (!a.by && !(a.look2 > S.clk)) { a.look2 = S.clk + 1; const b = [...j.bl].sort((p, q) => q.s - p.s || p.i - q.i).find(b => (b.s || b.p || b.c) && ahead(b) && !AG.some(o => o.by == b && o.role == t && b.by?.[t] == o.id)); if (b) { a.by = b; (b.by ??= {})[t] = a.id; } }
+  if (!a.by) return false; const st = ahead(a.by), up = st.at == 'ship' && where(j, a.by) == 'ship'; a.carry = null; const k = ORDER.indexOf(t); go(a, up ? site(j, a.by, 'ship', t, a) : st.at == 'pad' ? [PAD(a.by.pad).x - 3 + k, PAD(a.by.pad).z + SHIPS[j.ship].B / 2 + 2.6, 0] : [secX(j.ship, a.by.i) - 1.6 + k * .5, berth(j.ship).front + 3.2, 0], dt, v * .8); return true; }
+/* asking whoever is there. They answer if they've a moment */
+const ask = (a, src) => { const L = ASKING[src]; if (!L || R() > .75) return; if (src == 'stores' && !S.pl.stores) return; say(a, pick(L[0]), 1.7); const o = src == 'stores' ? hooks.keeper() : AG.find(o => o != a && o.role == src && !o.free && !o.off && Math.hypot(o.x - a.x, o.z - a.z) < 16 && !o.say); if (o) { o.say = pick(L[1]); o.st = 2.6; } };
 /* choose the next thing to do */
 function find(a) { const J = [S.job, S.dock].filter(j => j && j.gone == null), free = (j, t) => {
     const f = j.bl.find(b => b.fix && b.fix.t == t && !b.fix.c && !b.told); if (f) return { j, b: f, fx: f.fix };
     const m = j.bl.find(b => !b.fix && !b.told && b.todo?.[t] && !b.todo[t].c && (b.todo[t].mat || b.todo[t].p > 0 || hooks.has(t, j.ship))); if (m) return { j, b: m, st: { t, at: 'pad', part: 1 }, part: m.todo[t] };
-    const B = j.bl.filter(b => !b.c && !b.fix && !b.told && b.s < j.ch.length && j.ch[b.s].t == t && (b.mat || b.p > 0 || j != S.job || j.ch[b.s].join || hooks.has(t, j.ship))); if (!B.length) return null;
-    const b = B.sort((p, q) => q.s - p.s || p.i - q.i).find(b => { const st = j.ch[b.s]; if (st.at == 'pad' && b.pad == null) { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; return i < pads(); } if (st.at == 'ship' && !st.join && j != S.dock && AG.filter(o => o != a && o.j == j && o.at == 'ship' && o.b && !o.fx && !o.stp?.join).length >= aboard(j.ship)) return false; if (b.s == 0 && !b.p && has('wip') && j != S.dock) return open(j) < 5; return true; });
+    const B = j.bl.filter(b => !b.c && !b.fix && !b.told && b.s < j.ch.length && j.ch[b.s].t == t && (b.mat || b.p > 0 || j != S.job || j.ch[b.s].join || hooks.has(t, j.ship)) && !(b.by?.[t] && b.by[t] != a.id && AG.some(o => o.id == b.by[t] && o.by == b))); if (!B.length) return null;
+    const b = B.sort((p, q) => (q == a.by) - (p == a.by) || q.s - p.s || p.i - q.i).find(b => { const st = j.ch[b.s]; if (st.at == 'pad' && b.pad == null) return gap(j) < pads(); if (st.at == 'ship' && !st.join && j != S.dock && AG.filter(o => o != a && o.j == j && o.at == 'ship' && o.b && !o.fx && !o.stp?.join).length >= aboard(j.ship)) return false; if (b.s == 0 && !b.p && has('wip') && j != S.dock) return open(j) < Math.max(5, pads()); return true; });
     return b ? { j, b, st: j.ch[b.s] } : null; };
   let r = null, t = null; const T = a.role == 'you' ? ORDER : [a.role];
   if (a.role == 'man') return false;
   const L = a.role == 'you' ? T.filter(k => S.st[k].own).sort((p, q) => S.st[p].w - S.st[q].w || ORDER.indexOf(q) - ORDER.indexOf(p)) : T;
   for (const j of J) { for (const k of L) if ((r = free(j, k))) { t = k; break; } if (r) break; }
   if (!r && a.role != 'you' && has('cross')) for (const j of J) { for (const k of ['cut', 'build', 'fit', 'wire', 'paint']) if (S.st[k].own && (r = free(j, k))) { t = k; break; } if (r) break; }
-  if (!r) return false; const { j, b, fx, st, part } = r; a.b = b; a.part = part || null; a.j = j; a.t = t; a.fx = fx || null; a.stp = st || null; if (fx) fx.c = a.id; else { const o = part || b; o.c = a.id; if (j == S.job && !st.join && !o.mat && !(o.p > 0)) { const half = hooks.take(t, j.ship, o); if (half) o.p = half; o.mat = 1; } } a.coat = t == 'paint' && j == S.job && hooks.coat();
-  const at = fx ? (t == 'draw' ? 'shop' : where(j, b)) : st.at; if (st && st.at == 'pad' && b.pad == null) { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; b.pad = i; }
-  a.at = at; const src = t == 'cut' ? 'draw' : t == 'build' && !st?.join && !fx ? (b.rail ? 'rail' : S.st.cut.own && j.ship > 1 ? 'cut' : S.st.draw.own ? 'draw' : 'build') : t;
-  const item = { cut: 'plan', build: 'plate', fit: 'pipe', wire: 'reel', paint: 'tin', check: 'clip', trial: 'clip' }[t]; a.q = [];
-  if (item && at != 'crane' && !(at == 'pad' && t != 'build') && !(has('carts') && R() < .7) && !(S.pl.drones && R() < .85)) /* on the ground, parts are laid out ready */ a.q.push({ t: 'go', to: src == 'rail' ? [-14 - b.i % 3 * 7.9, -3.6] : src == 'draw' || src == 'cut' ? tray(src) : seat(src, a.id % 4) }, { t: 'take', item });
+  if (!r) return false; const { j, b, fx, st, part } = r; a.by = null; a.b = b; a.part = part || null; a.j = j; a.t = t; a.fx = fx || null; a.stp = st || null; if (fx) fx.c = a.id; else { const o = part || b; o.c = a.id; if (j == S.job && !st.join && !o.mat && !(o.p > 0)) { const half = hooks.take(t, j.ship, o); if (half) o.p = half; o.mat = 1; } } a.coat = t == 'paint' && j == S.job && hooks.coat();
+  const at = fx ? (t == 'draw' ? 'shop' : where(j, b)) : st.at; if (st && st.at == 'pad' && b.pad == null) b.pad = gap(j);
+  a.at = at; a.q = []; const K = fx ? null : b.kit; for (const w of list(j, b, st, t, at, !!fx)) if (!K?.[w.k] && !(has('carts') && R() < .7) && !(S.pl.drones && R() < .85)) a.q.push({ t: 'go', to: stop(w, a) }, { t: 'take', item: w.i, src: w.src });
   a.q.push({ t: 'go', to: site(j, b, at, t, a) }, { t: 'work' }); return true; }
 export const where = (j, b) => { if (j == S.dock) return 'ship'; let p = 'shop'; for (let i = 0; i <= Math.min(b.s, j.ch.length - 1); i++) { const q = j.ch[i].at; if (q == 'pad') p = 'pad'; if (q == 'ship') p = 'ship'; if (i == b.s && q == 'shop') p = 'shop'; } return p; };
 const speed = (a, t, at) => 1.25 ** S.st[t].t * 1.06 ** lv('knack') * 1.25 ** perk('hands') * (S.pl.power ? 1.2 : 1) * (S.pl.wind ? 1 + .3 * hooks.wind() : 1) * (S.pl.fusion ? 1.4 : 1) * (has('print') ? 1.25 : 1) * (t == 'draw' && has('cad') ? 2 : 1) * (has('cobots') && (t == 'build' || t == 'cut') ? 1.5 : 1) * (has('robots') && t == 'build' ? 1.5 : 1) * (has('sim') && t == 'trial' ? 2 : 1) * (at == 'ship' && has('swarm') ? 1.6 : 1) * (has('rates') ? 1.35 : 1) * (has('slack') ? .9 : 1) * (at == 'ship' && has('lights') ? 1.4 : 1) * (t == 'fit' && has('bender') ? 1.7 : t == 'paint' && has('spray') ? 1.7 : t == 'check' && has('xray') ? 2 : 1) * (a.half ? .5 : 1) * (a.coat ? 1.4 : 1) * (a.role != t && a.role != 'you' ? .8 : 1);
 export const sets = k => 1 + 2 * S.st[k].t;
 function done(a) { const { b, j, t, fx, part } = a; close(a); /* an engine that has been run ashore has fewer faults left in it */ const ran = (part || b).ran ? .25 : 1; if (!part) { b.p = 0; b.ran = 0; } a.part = null; a.carry = null; a.tool = false; if (R() < (has('whistle') ? .03 : .16)) a.tired = !a.bot;
   if (fx) { j.fixT.push(S.clk - fx.t0); if (fx.l && !fx.more) learn(fx.l); if (fx.more && fx.more != t) { b.fix = { ...fx, t: fx.more, more: null, p: 0, c: 0 }; } else { b.fix = null; next(j, b); } a.b = a.j = a.fx = null; a.q = []; return; }
-  if (part) delete b.todo[t]; else b.c = 0; let F = null; const st = a.stp, B = [b]; if (part) ; else if (t == 'cut' && has('twin') || t == 'wire' && has('winch')) { const o = j.bl.find(o => o != b && !o.c && !o.fix && !o.told && o.s == b.s); if (o) { log(o, { k: t, w: 'machine', t0: S.clk, t1: S.clk, at: st.at }); B.push(o); } }
+  if (part) delete b.todo[t]; else b.c = 0; if (b.kit) { delete b.kit[t]; delete b.kit[t + '+']; } let F = null; const st = a.stp, B = [b]; if (part) ; else if (t == 'cut' && has('twin') || t == 'wire' && has('winch')) { const o = j.bl.find(o => o != b && !o.c && !o.fix && !o.told && o.s == b.s); if (o) { log(o, { k: t, w: 'machine', t0: S.clk, t1: S.clk, at: st.at }); B.push(o); } }
   if (j != S.dock) for (const q of B) { /* mistakes are made here, and found later by whoever they get in the way of */
     if (!st.join) for (const l in LINKS) if (LINKS[l].b == t && applies(l, j.ship) && (q.todo?.[LINKS[l].a] || j.ch.slice(q.s + 1).some(s => s.t == LINKS[l].a)) && R() < fault(l) * ran) { if (has('self') && R() < .5 * habit(l)) { a.hold = 1.2; say(a, 'Spotted it, fixed it', 1.8); S.ins += has('noblame') ? 2 : 1; } else q.hid.push(l); }
     const f = q.hid.find(l => LINKS[l].a == t || t == 'check' && (has('xray') || R() < .85)); if (f && !F) { q.hid = q.hid.filter(l => l != f); F = [q, f]; } else next(j, q); }
@@ -189,20 +205,21 @@ export function rescue(aid) { const y = you(), a = AG.find(o => o.id == aid); if
 function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt) <= 0) a.say = null;
   const run = (a.role == 'you' && has('bike') || a.role == 'man' ? 1.6 : a.role == 'you' ? 1.35 : 1) * (has('lamps') && (a.fx || a.q[0]?.t == 'tell') ? 1.7 : 1), v = ROADS[S.road].v * run;
   if (a.hold > 0) { a.hold -= dt; a.use = a.why || 'talk'; if (a.hold <= 0) { a.why = null; a.cup = false; } return; }
-  if (!a.q.length && hooks.duty(a, dt, v, go)) return;
+  if (!a.q.length && hooks.duty(a, dt, v, go)) { a.by = null; return; }
   if (a.role == 'owner') { const j = S.job; if (a.bye) { if (go(a, [-60, -4.7], dt, 6)) a.dead = 1; } else if (go(a, [6, -4.7], dt, 6)) say(a, j?.ask ? `Could we have ${j.ask.w}?` : 'Splendid', 1); return; }
   if (a.role == 'man' && !a.q.length) { const busy = new Set(AG.filter(o => o.q[0]?.t == 'help').map(o => o.q[0].who)), o = AG.filter(o => o.q[0]?.t == 'tell' && !busy.has(o.id)).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (o) a.q = [{ t: 'help', who: o.id }]; else go(a, [[3, -4.7], [-20, -4.7], [15, 20], [-14, 48], [-70, -4.7], [30, 90]][a.n % 6], dt, v * .5); return; }
   if (!a.q.length && a.tired) { a.use = 'idle'; if (S.pl.canteen) { if (!hooks.tea(a, 'canteen', dt, v, go)) return; a.tired = false; a.hold = hooks.supper() ? 1.2 : 2.2; a.why = 'idle'; a.cup = true; const o = AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role); if (o && R() < .4) { S.ins++; say(a, "Here's an idea…", 2.2); EV.push(['idea']); } else say(a, pick(['Pass the milk', 'Two sugars', 'Seen the tide?']), 2); return; }
     a.tired = false; a.hold = 3.5 + R() * 3; a.why = 'idle'; say(a, pick(['Tea break', 'What was next?', 'Lovely day', 'Back in a minute']), 2.4); return; }
-  if (!a.q.length && !find(a)) { const gone = hooks.short(a.role); if (gone && !a.say && R() < dt * .3) say(a, `No ${gone} left`, 2.2);
+  if (!a.q.length && !find(a) && !fetch(a)) { if (hooks.watch(a, dt, v, go)) { a.by = null; return; } if (standby(a, dt, v)) return; const gone = hooks.short(a.role); if (gone && !a.say && R() < dt * .3) say(a, `No ${gone} left`, 2.2);
     const p = a.role == 'you' ? [3, 5] : seat(a.role, a.bot ? 9 : a.n); a.carry = null; if (go(a, p, dt, v * .7) && R() < dt * .02) say(a, pick(['Tea?', 'Quiet today', 'Nice boat', '…']), 2); return; }
-  const s = a.q[0]; if (!s) return; a.use = 'walk';
+  const s = a.q[0]; if (!s) return; a.use = a.run ? 'fetch' : 'walk';
   if (s.t == 'go') { if (go(a, s.to, dt, v)) a.q.shift(); }
-  else if (s.t == 'take') { a.carry = s.item; a.q.shift(); a.hold = (has('pallets') ? .1 : has('boards') ? .4 : 2.3) * (.6 + R() * .8); a.why = 'hunt'; if (a.hold > 1.8) say(a, pick(['Where did I put it?', 'It was here…', 'Not that one']), a.hold); }
+  else if (s.t == 'take') { const shelf = s.src == 'stores' && S.pl.stores; a.carry = s.item; a.q.shift(); a.hold = shelf ? 1.1 : (has('pallets') ? .1 : has('boards') ? .4 : 2.3) * (.6 + R() * .8); a.why = shelf ? 'talk' : 'hunt'; if (a.hold > 1.8) say(a, pick(['Where did I put it?', 'It was here…', 'Not that one']), a.hold); else ask(a, s.src); }
+  else if (s.t == 'put') { a.q.shift(); a.carry = null; a.run = false; if (s.b.kit?.[s.k] < 0) s.b.kit[s.k] = 1; a.hold = .5; a.why = 'talk'; const o = AG.find(o => o != a && !o.free && !o.say && Math.hypot(o.x - a.x, o.z - a.z) < 6); if (o && R() < .5) { say(a, pick(ASKING.drop[0]), 1.6); say(o, pick(ASKING.drop[1]), 2.4); } }
   else if (s.t == 'work') { const { b, j, t, at, fx } = a, need = ['cut', 'build', 'fit', 'wire', 'paint'].includes(t);
     if (need && !a.tool) { if (AG.filter(o => o.tool && o.t == t).length >= sets(t)) { a.use = 'wait'; if (!a.say && R() < dt * .3) say(a, pick(["Who's got the tools?", 'Still waiting', 'After you, then']), 2); return; } a.tool = true; }
     a.work = true; a.use = fx ? 'redo' : 'work'; if (!a.ev) log(b, a.ev = { k: t, w: a.role, r: fx ? 1 : 0, t0: S.clk, at });
-    const W = TRADES[t].sec * j.w * (fx ? 1.1 * (has('small') ? .34 : 1) : a.stp.join ? .22 : 1) * (at == 'ship' && (j.ship < 2 || j == S.dock) ? 1 : LOC[at] ?? 1), o = fx || a.part || b, did = dt * speed(a, t, at); (j.did ??= {})[t] = (j.did[t] || 0) + did; o.p += did / W; a.p = o.p; if (o.p >= 1) done(a); }
+    const W = TRADES[t].sec * j.w * (fx ? 1.1 * (has('small') ? .34 : 1) : a.stp.join ? .22 : 1) * (at == 'ship' && (j.ship < 2 || j == S.dock) ? 1 : LOC[at] ?? 1), o = fx || a.part || b, did = dt * speed(a, t, at); (j.did ??= {})[t] = (j.did[t] || 0) + did; o.p += Math.min(did / W, dt / (a.stp?.join ? 1.2 : 2)); /* nothing is too quick to see */ a.p = o.p; if (o.p >= 1) done(a); }
   else if (s.t == 'help') { const o = AG.find(o => o.id == s.who); if (!o || o.q[0]?.t != 'tell') { a.q = []; return; } if (go(a, [o.x + .8, o.z, o.h], dt, v) || Math.hypot(a.x - o.x, a.z - o.z) < 2.4) { a.to = null; a.hold = .7; say(a, 'Try it like this', 1.6); settle(o); a.q = []; } }
   else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0 && !has('mail')) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a && !has('mail')) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
     a.use = 'talk'; s.left -= dt; if (!s.r && s.left < 1.9) { s.r = 1; a.say = null; say(o, LINKS[s.l].s[1], 1.9); }
@@ -241,7 +258,7 @@ function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100
   S.log.push(j.res); if (S.log.length > 30) S.log.shift(); j.gone = 0; EV.push(['launch', j.res]);
   if (j.ship == SHIPS.length - 1 && j.mk == S.mk && ++S.big >= linersFor(S.mk)) { S.mk++; S.big = 0; EV.push(['mark', S.mk]); } if (S.n >= 4 && !S.book) { S.book = 1; EV.push(['book']); } S.hand = S.hand.length ? S.hand : deal(); }
 /* ---- changes: bought with lessons, whenever you like ---- */
-export const worst = r => Object.entries(r.use).filter(([k]) => k != 'work').sort((a, b) => b[1] - a[1])[0]?.[0] || 'walk';
+export const worst = r => Object.entries(r.use).filter(([k]) => k != 'work' && k != 'fetch').sort((a, b) => b[1] - a[1])[0]?.[0] || 'walk';
 export const cardCost = () => Math.round(4 + S.picks * 1.6 + S.picks ** 2 * .1);
 export function deal(n = 3) { const r = S.log[S.log.length - 1], w = r ? worst(r) : 'walk', own = Object.fromEntries(ORDER.map(k => [k, S.st[k].own])), P = Object.keys(CARDS).filter(k => { const c = CARDS[k]; return (c.many ? S.picks > 7 : !has(k)) && (!c.book || S.book) && (!c.need || c.need(own)) && (!c.rare || S.picks > 2) && known(c); }), H = [];
   const t = P.filter(k => CARDS[k].w == w); if (t.length) H.push(pick(t)); while (H.length < Math.min(n, P.length)) { const c = pick(P); if (!H.includes(c)) H.push(c); } return H; }

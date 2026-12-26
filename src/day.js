@@ -32,8 +32,8 @@ function duty(a, dt, v, go) { if (a.bot || a.role == 'you' || a.role == 'owner')
     if (a.sk) { a.sk = null; a.cup = false; } if (!a.path?.length && !a.say && R() < .05) chat(a, pick(['Night, all', 'See you tomorrow', 'Home time']), 2.4); if (go(a, home(a), dt, stroll(v))) sleep(a); return true; }
   a.free = false;
   /* dinner: half at a time, in the canteen if there is one, or at the bench with a sandwich */
-  const D = N ? 1 : DINNER[0], w = DINNER[1] - DINNER[0], d = D + a.id % 2 * w; if (t >= d && t < d + w) { const c = S().pl.canteen; a.use = 'idle'; if (c ? !settle(a, 'canteen', dt, v, go) : !go(a, G.seat(a.role == 'man' ? 'build' : a.role, a.n), dt, v)) return true; a.cup = true; a.tired = false; a.hold = 1.2; a.why = 'idle'; if (!a.say && R() < .2) chat(a, pick(['Cheese again', 'Pass the salt', 'Any pie left?', 'Swap you', 'Two sugars']), 2); return true; }
-  if (a.sk && !a.tired) { a.sk = null; a.cup = false; }
+  const D = N ? 1 : DINNER[0], w = DINNER[1] - DINNER[0], d = D + a.id % 2 * w; if (t >= d && t < d + w) { const c = S().pl.canteen; a.use = 'idle'; if (c ? !settle(a, 'canteen', dt, v, go) : !go(a, G.seat(a.role == 'man' ? 'build' : a.role, a.n), dt, v)) return true; a.cup = true; a.tired = false; a.hold = 1.2; a.why = 'idle'; /* two trades at one table */ if (c && R() < .025 && G.AG.some(o => o != a && o.sit && o.role != a.role && o.si % 6 == a.si % 6 && o.sk == 'canteen')) { S().ins++; chat(a, 'Here’s an idea…', 2.5); G.EV.push(['idea']); } else if (!a.say && R() < .2) chat(a, pick(['Cheese again', 'Pass the salt', 'Any pie left?', 'Swap you', 'Two sugars']), 2); return true; }
+  if (a.sk && a.sk != 'quay' && !a.tired) { a.sk = null; a.cup = false; }
   /* the afternoon meeting */
   if (m.talk && a.n == 0 && a.role != 'man' && t >= TALK[0] && t < TALK[1]) { const i = G.ORDER.indexOf(a.role); a.use = 'talk'; if (!go(a, G.ROOMS.draw.at(-7 + i * 2, -2.6 + i % 2 * .9), dt, v)) return true; a.met = 1; a.hold = .5; a.why = 'talk'; if (!a.say && R() < .12) chat(a, pick([...LINKS[m.talk].s, `${LINKS[m.talk].n}?`, 'It’s the same every ship', 'What if we asked first?']), 2.2); return true; }
   return false; }
@@ -43,6 +43,8 @@ function table(a, k) { const i = spot(a, k), r = G.placeAt(k); let u, v, c = nul
   const p = r.at(u, v); if (c) { const q = r.at(...c); a.face = Math.atan2(p[0] - q[0], p[1] - q[1]); } a.seat = !!c; return p; }
 /* on the way there, then sat down with something to drink */
 const settle = (a, k, dt, v, go) => { if (!go(a, table(a, k), dt, v)) return false; a.sit = a.seat; return a.cup = true; };
+/* when she's finished and waiting for the tide, everyone comes to watch her go */
+const watch = (a, dt, v, go) => { const j = S().job; if (!j || j.gone == null && !j.ready) { if (a.sk == 'quay') a.sk = null; return false; } if (a.role == 'you' || a.bot || j.ship < 2) return false; const i = spot(a, 'quay'), r = i / 22 | 0; if (go(a, [(i % 22 >> 1) * (i % 2 ? 2.1 : -2.1) + (i % 2 ? 1.05 : -1.05) + r % 2, G.berth(j.ship).front + 4.4 + r * 1.7], dt, v) && !a.say && R() < dt * .05) chat(a, pick(['Isn’t she lovely', 'I painted that bit', 'Will she float?', 'Any minute now', 'Biggest one yet']), 2.4); return true; };
 const worst = m => Object.keys(m.bad).filter(l => LINKS[l]).sort((a, b) => m.bad[b] - m.bad[a])[0];
 const day = { id: 'day', fresh: () => ({ h: .2, n: 1, bad: {}, talk: null }), step(dt, m) { const was = clock(); let t = was;
     /* with nobody on nights, the dark hours go by quickly */
@@ -50,4 +52,4 @@ const day = { id: 'day', fresh: () => ({ h: .2, n: 1, bad: {}, talk: null }), st
     for (const k in m.word || {}) m.word[k] -= dt; for (const T of [START, DINNER[0], END]) if (at(T)) G.EV.push(['hooter', T]);
     if (at(TALK[0])) { const l = worst(m); m.talk = l && S().st.draw.own && G.ORDER.filter(k => S().st[k].own && S().st[k].w).length > 2 ? l : null; for (const a of G.AG) a.met = 0; }
     if (m.talk && at(TALK[1])) { const n = G.AG.filter(a => a.met).length, l = m.talk; m.talk = null; if (n > 2) { G.EV.push(['meeting', l]); for (let i = Math.max(2, Math.min(8, m.bad[l])); i--;) G.learn(l); m.bad = {}; } } } };
-G.systems.unshift(day); Object.assign(G.hooks, { duty, born, tea: settle, found: l => { const b = me().bad; b[l] = (b[l] || 0) + 1; } });
+G.systems.unshift(day); Object.assign(G.hooks, { duty, born, tea: settle, watch, found: l => { const b = me().bad; b[l] = (b[l] || 0) + 1; } });

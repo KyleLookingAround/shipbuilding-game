@@ -246,3 +246,21 @@ for sg in (1, -1):
     for y in (-17, 17): a.box('steel', sg * 7.6, y, .7, 4.2, 1.5, 1, IRON, bev=.08); [a.cyl('steel', sg * 7.6 + dx, y, .5, .5, .5, (.28, .28, .28), 14, 'Y') for dx in (-1.5, -.5, .5, 1.5)]
 a.box('steel', 0, -17, 17, 13, 1.7, 2.2, LIGHT, bev=.06).box('steel', 0, 17, 14, 11.4, 1.1, 1.3, LIGHT, bev=.05); [a.box('steel', 0, y, 52.4, 3.6, 1.2, 3.4, LIGHT) for y in (-25.4, 25.4)]
 a.box('corr', 0, -20, 56.4, 6, 8, 3.4, (.9, .88, .82)).box('glass', 3.02, -20, 57.4, .08, 6, 1.2).box('paint', 0, 21, 48.6, 2.6, 2.6, 2.8, CREAM, bev=.08).box('glass', 0, 21, 49.4, 2.7, 2.7, 1.3); [a.cyl('lamp', sg * 2.6, y, 56.5, .3, .5, WHITE, 8) for sg in (1, -1) for y in (-25, 25)]; export(a, ao=False)
+# ---- the stores: open on both sides, a counter along each, and shelves down the middle where everything has its place
+a = Asset('pl_stores'); a.box('concrete', 0, 0, -.3, 12.4, 6.8, .42, (.84, .8, .72)); BX = [(.78, .3, .2), (.86, .7, .3), (.28, .5, .52), (.9, .86, .74), (.42, .55, .36), (.36, .44, .6)]
+for sg in (1, -1): a.box('brick', sg * 5.8, 0, 0, .45, 6, 3.7, (.96, .74, .62)); a.box('plank', 0, sg * 2.5, .1, 9.4, .75, .95, (.32, .48, .46)).box('plank', 0, sg * 2.55, 1.05, 9.7, .95, .09, PINE); [a.box('plank', x, sg * 2.8, .1, .2, .2, 3.7, OAK) for x in (-1.9, 1.9)]
+gable(a, 'corr', -6.4, 6.4, -3.5, 3.5, 3.8, 1.7, (.62, .74, .7), 'brick', (.96, .74, .62)); [a.box('plank', 0, y, 3.45, 11.4, .16, .42, (.1, .22, .3)) for y in (-3, 3)]
+for z in (.5, 1.25, 2, 2.75): a.box('plank', 0, 0, z, 9.4, 1.3, .07, OAK)
+[a.box('plank', x, 0, .1, .12, 1.3, 3, OAK) for x in (-4.7, -1.6, 1.6, 4.7)]; import random as _r; _q = _r.Random(5)
+for z in (.57, 1.32, 2.07, 2.82):
+    for i in range(15):
+        for y in (-.36, .36):
+            if _q.random() < .82: w = .3 + _q.random() * .2; a.box('plank', -4.35 + i * .62, y, z, w, .5, .25 + _q.random() * .28, _q.choice(BX))
+[a.rod('plank', (6.25, -1.4 + s, .1), (6.05, -1.6 + s, 4.4), .06, PINE, 6) for s in (0, .7)]; [a.rod('plank', (6.24 - i * .02, -1.42, .6 + i * .45), (6.24 - i * .02, -.72, .6 + i * .45), .04, PINE, 5) for i in range(8)]
+[a.cyl('steel', -3.6 + i * .8, y, 1.14, .16, .2, BX[i % 6], 10) for i in range(3) for y in (2.5, -2.5)]; a.box('wash', 2.8, -2.5, 1.14, .7, .5, .35, CREAM).box('wash', 2.8, 2.5, 1.14, .7, .5, .35, CREAM); [a.cyl('lamp', x, y, 3, .16, .26, WHITE, 10) for x in (-3.2, 3.2) for y in (-1.6, 1.6)]
+a.cyl('plank', -6.12, .9, 2, .5, .12, PINE, 16, 'X'); done(a, 1)
+# ---- more to carry
+part('i_box', lambda a: a.box('plank', 0, 0, -.1, .62, .44, .36, PINE, bev=.02).box('plank', 0, 0, .06, .66, .48, .07, OAK))
+part('i_valve', lambda a: a.cyl('steel', 0, 0, -.2, .15, .3, (.78, .62, .28), 12).cyl('steel', 0, 0, .1, .05, .2, IRON, 8).cyl('paint', 0, 0, .28, .24, .06, (.8, .24, .14), 16).cyl('steel', 0, 0, -.1, .11, .62, (.78, .62, .28), 10, 'X'))
+part('i_lamp', lambda a: a.cyl('lamp', 0, 0, -.12, .13, .26, WHITE, 10).cyl('steel', 0, 0, -.2, .17, .09, IRON, 10).cyl('steel', 0, 0, .14, .16, .08, IRON, 10))
+part('i_brush', lambda a: a.cyl('steel', 0, 0, -.2, .17, .3, (.72, .74, .74), 12).rod('plank', (.05, 0, 0), (.16, .02, .42), .03, PINE, 6).rod('plank', (-.05, .03, 0), (-.13, .05, .38), .03, PINE, 6))

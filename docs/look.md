@@ -4,14 +4,14 @@ Written 26 December 2026 from 93 pictures of a whole game, phone and computer si
 
 ## Do these first
 
-People standing inside each other (2) and the idle late yard (17). Both are part of release 3 in `roadmap.md`. Cranes (1) and the phone cameras (9 and 10) are done.
+All five are done: cranes (1), the two phone cameras (9 and 10), people standing inside each other (2), and the idle late yard (17). Left: 18, 20, 23 and 24.
 
 ## Broken or wrong
 
 | | What's wrong | What to do | State |
 |---|---|---|---|
 | 1 | All four cranes are the same crane. The £380 one towers over a tug, and the £ billion one goes through a cruise ship's funnel. | One shape each, growing with the price | Done |
-| 2 | From 80 minutes on, one person in three stands inside another | More places to stand in the pub, walkers spread across the street, groups that don't set off as one | |
+| 2 | From 80 minutes on, one person in three stands inside another | More places to stand in the pub, walkers spread across the street, groups that don't set off as one | Done |
 | 3 | Side roads lie across the main street as black slabs | Draw the main street on top | Done |
 | 4 | Faces in "People and tools" show slices of other pictures | Fix the frame's shape | Done |
 | 5 | A dark band along the horizon, and a lavender-grey sky | Haze cream at the horizon, rising to pale blue | Done |
@@ -36,7 +36,7 @@ People standing inside each other (2) and the idle late yard (17). Both are part
 
 | | What's wrong | What to do | State |
 |---|---|---|---|
-| 17 | Late on, under 1% of people are working on the ship at any moment. A quarter are at the pub. | Bigger crews and more sections at once, not jobs too quick to see | |
+| 17 | Late on, under 1% of people are working on the ship at any moment. A quarter are at the pub. | Bigger crews and more sections at once, not jobs too quick to see | Done |
 | 18 | The view from the ship looks the same in every age | A green that changes with each age, and one big roof change | |
 | 19 | Daytime is lit like noon | A lower, warmer sun | Done |
 | 20 | The early yard is lawn and an empty black pit | Cinders, weeds, pegs and bricks. Water and an old hulk in the dock. | |

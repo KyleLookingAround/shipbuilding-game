@@ -10,6 +10,10 @@ Written 26 December 2026.
 - Twelve works can be extended once, for twice the output and new buildings.
 - Each age brings its own problems, and old habits don't cover them at first.
 - Gales every five to nine minutes: rain, low light, boats stay in, better catches after.
+- A working day of about 12 minutes: people walk in from the cottages, meet outside their workshop, eat in two sittings, talk over the worst problem at two o'clock and go home at seven. A smaller shift works nights.
+- Stores with a storekeeper. Anyone with nothing to do fetches for the next job, waits beside it, or comes to watch the launch.
+- A progress board that names the slowest step and suggests what to buy. An engine test bed.
+- Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
@@ -17,6 +21,9 @@ Written 26 December 2026.
 | Check | Result |
 |---|---|
 | First liner (bot) | 67 to 100 minutes over seven runs, usually about 83 |
+| First liner, with the working day (bot) | 74 to 91 minutes over ten runs |
+| People at work with nothing to do, late game | 31% to 49%, some of them beside their next job. It was about 85%, counting tea breaks |
+| People standing inside each other | about 1 in 100. It was about 1 in 3 |
 | Later ages | see the table in `roadmap.md` |
 | Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
 | Work held up for lack of goods | 2% to 9% of the time |
@@ -31,7 +38,7 @@ Written 26 December 2026.
 
 ## Next
 
-`roadmap.md` has the plan. First on it: a way to back up a yard, then the things that help along the shipbuilding chain. Before either, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. The working day and the errands, the first half of release 3, are in. Next is asking first, then the missing stages of building a ship. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
@@ -40,4 +47,5 @@ Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 - Things exist in the world and interact. No "earns X per minute" upgrades.
 - People you can watch moving, talking, carrying and building.
 - A long-running idle game, and room to add content, systems and map.
+- A proper day, with shifts, meetings and journeys to work. People who go to different places and talk to different people for everything that goes into a ship.
 - Later play that moves through modern harbour technology and into the future.

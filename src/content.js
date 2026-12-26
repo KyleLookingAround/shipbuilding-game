@@ -20,6 +20,7 @@ export const PLACES = {
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
   /* things that help one step of building a ship. What the board says comes from board.js */
   board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
+  stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
   bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
   /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside.
@@ -111,6 +112,14 @@ export const LINKS = {
   grown: { a: 'check', b: 'build', n: 'The hull kept growing', s: ['It’s still growing', 'I’ll trim it back'], p: .26, age: FAR },
   ideas: { a: 'trial', b: 'wire', n: 'The ship has its own ideas', s: ['She wants to go to Norway', 'I’ll have a word with her'], p: .26, age: FAR },
   skin: { a: 'trial', b: 'paint', n: 'The hull goes see-through', s: ['I can see right through her', 'Wrong skin. One moment'], p: .22, age: FAR } };
+/* what a job needs besides its own material, from the stores. i = what it looks like in someone's hands */
+export const EXTRA = { build: { i: 'box', n: 'rivets' }, fit: { i: 'valve', n: 'a valve' }, wire: { i: 'lamp', n: 'lamps' }, paint: { i: 'brush', n: 'brushes' }, check: { i: 'lamp', n: 'a lamp' }, trial: { i: 'plan', n: 'the chart' } };
+/* what's said when things change hands: the one who asks, then the one who has it */
+export const ASKING = {
+  draw: [['Is this the latest?', 'Which way up?', 'Got the next sheet?'], ['Mind, it’s still wet', 'Hot off the board', 'That way up']],
+  cut: [['Is that ours?', 'Plate for the ship?', 'Any more like this?'], ['Careful, it’s sharp', 'Take the top one', 'Just finished it']],
+  stores: [['Box of rivets, please', 'Got one of these?', 'Same as yesterday', 'The big ones, please'], ['Sign here', 'Last one', 'Bring it back this time', 'Top shelf', 'You again?']],
+  drop: [['There you go', 'Here’s your box', 'That’s the last one', 'Anything else?'], ['Cheers', 'Just in time', 'Pop it there', 'You’re a star']] };
 /* age = when it can be ordered, after = how many of the ship before it must be launched first. Code finds a ship by its id, with AT.liner. Saves use its position */
 export const SHIPS = [
   { id: 'rowing', n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, need: ['build', 'paint'] },
@@ -165,7 +174,7 @@ export const CARDS = {
   lloyds: { n: 'Top rating', d: 'Every contract pays 20% more.', w: 'pay' },
   cabin: { n: 'Owner’s cabin', d: 'Tea and a view keeps owners sweet. Changes pay double and undo half as much.', w: 'pay' },
   small: { n: 'Small batches', d: 'Smaller pieces, less to undo. Putting things right takes a third as long.', w: 'redo', book: 1 },
-  wip: { n: 'Limit work in progress', d: 'No more than five sections at a time, and a third fewer mistakes.', w: 'redo', book: 1 },
+  wip: { n: 'Limit work in progress', d: 'Only a few sections at a time, and a third fewer mistakes.', w: 'redo', book: 1 },
   self: { n: 'Build quality in', d: 'People check as they go. Half of all mistakes are fixed on the spot.', w: 'redo', book: 1 },
   lamps: { n: 'Fix problems first', d: 'Red lamps go on, people run, and the broken section jumps the queue.', w: 'redo', book: 1 },
   crews: { n: 'Teams that finish the job', d: 'One person carries a section on to the next trade’s job, with no handover.', w: 'walk', book: 1 },
@@ -186,7 +195,7 @@ export const CARDS = {
   print: { n: 'Printed parts', d: 'Parts are made at the job, one by one. Everyone works 25% faster.', w: 'work', age: FAR },
   swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. Work on the ship goes 60% faster.', w: 'work', age: FAR },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
-export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks' };
+export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Fetching for each other' };
 /* seconds between high waters */
 export const TIDE = 75;
 export const WANTS = ['a taller mast', 'a different colour', 'a bigger galley', 'brass portholes', 'a new name on the bow', 'a stronger deck', 'one more cabin'];
