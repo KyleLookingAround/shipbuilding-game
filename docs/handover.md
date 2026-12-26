@@ -26,17 +26,12 @@ Written 26 December 2026.
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
 - **Safari**, and any browser but Chrome.
-- **The far shore.** No bot run has reached it since ships got heavier. Its models were looked at and its goods were tested on their own.
+- **The far shore.** Three nine-hour bot games never reached it: it costs £6 billion. Its models were looked at and its goods were tested on their own.
 - **Whether it's fun.** Watch the first ten minutes.
 
-## Next, in order
+## Next
 
-1. Play it on a phone. Fix what is slow or fiddly. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
-2. **More for people to do.** They now have knees and elbows, planted feet and a movement for each trade, written in `src/people.js` with nothing downloaded. Next: sitting down in the canteen and pub, climbing ladders, and tools in their hands.
-3. **More that depends on something else.** Second furnaces, a cart you can send yourself, cargo your own ships bring home, a town whose people need things.
-4. **Smaller download.** About 12 MB before play and 5.6 MB in the background. Compressed glTF would cut both.
-5. **Recorded sound.** Rivets, steam, gulls and horns from Freesound. Check each clip's licence.
-6. **A chart for winning work.** The marketing-to-sales handoff chart Kyle shared would suit how contracts arrive.
+`roadmap.md` has the plan. First on it: a way to back up a yard, then the empty stretch after the third hour. Before either, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

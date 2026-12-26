@@ -29,6 +29,7 @@ python3 test/shot.py late    # pictures of a late-game yard, in shots/
 
 - [docs/design.md](docs/design.md): what the game is and why
 - [docs/expanding.md](docs/expanding.md): how to add ships, trades, changes, buildings, systems and map
+- [docs/roadmap.md](docs/roadmap.md): what comes next, and the evidence for it
 - [docs/handover.md](docs/handover.md): where things stand and what to do next
 
 ## Credits

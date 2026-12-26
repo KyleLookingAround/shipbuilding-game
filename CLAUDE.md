@@ -1,6 +1,6 @@
 # Slipway
 
-An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build step. Start with `docs/handover.md` for the current state and next steps, then `docs/design.md`.
+An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build step. Start with `docs/handover.md` for the current state and next steps, then `docs/roadmap.md` for what to build and `docs/design.md` for why.
 
 ## Where things are
 
