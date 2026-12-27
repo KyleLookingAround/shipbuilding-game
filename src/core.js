@@ -202,7 +202,8 @@ const ask = (a, src) => { const L = ASKING[src]; if (!L || R() > .75) return; if
 /* choose the next thing to do */
 /* she has to be in and the dock pumped dry before anyone can start */
 export const DRY = 8; const dry = () => S.dock && S.dock.gone == null && S.clk - (S.dock.t0 ?? 0) > DRY;
-function find(a) { const J = [...jobs(), dry() ? S.dock : null].filter(Boolean), free = (j, t) => {
+/* the ship on the slip comes first, but one of your own can't be left in the dry dock for ever */
+function find(a) { const d = dry() && S.dock, long = d && d.refit && S.clk - d.t0 > 100, J = [long && d, ...jobs(), !long && d].filter(Boolean), free = (j, t) => {
     const f = j.bl.find(b => b.fix && b.fix.t == t && !b.fix.c && !b.told); if (f) return { j, b: f, fx: f.fix };
     const m = j.bl.find(b => !b.fix && !b.told && b.todo?.[t] && !b.todo[t].c && (b.todo[t].mat || b.todo[t].p > 0 || hooks.has(t, j.ship))); if (m) return { j, b: m, st: { t, at: 'pad', part: 1 }, part: m.todo[t] };
     const B = j.bl.filter(b => !b.c && !b.fix && !b.told && b.s < j.ch.length && j.ch[b.s].t == t && !later(j, b.s) && (b.mat || b.p > 0 || j == S.dock || j.ch[b.s].join || hooks.has(t, j.ship)) && !(b.by?.[t] && b.by[t] != a.id && AG.some(o => o.id == b.by[t] && o.by == b))); if (!B.length) return null;

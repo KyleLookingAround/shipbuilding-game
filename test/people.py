@@ -9,7 +9,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start(); os.makedirs(ROOT + '/shots', exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_context(viewport={'width': w, 'height': h}).new_page(); errs = []
-    g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
+    g.set_default_timeout(180000); g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
     g.add_init_script('const r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>r(t=>window.halt||f(t))'); g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.click('#go')
     g.add_style_tag(content='#top,#views,#bar,#say,#goal,#tags,#over{visibility:hidden!important}')
     g.evaluate("""()=>{window.halt=1;const {G,W3}=SLIPWAY;const A=G.AG;A.length=0;

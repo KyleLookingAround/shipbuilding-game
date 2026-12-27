@@ -28,7 +28,11 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 **Before every commit, run `node tools/offline.mjs`.** People who have played before get the version that list describes, so if it's behind they never see the change. `check.mjs` fails when it's behind. After changing saving, updating or the file list, also run `python3 test/keep.py`.
 
-Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
+Every push to a `claude/` branch runs all of the checks below at once on GitHub (`.github/workflows/checks.yml`): quick tests, twelve bot games and the browser checks, in about three minutes. Work on something else meanwhile, then read the results with `gh api repos/{owner}/{repo}/actions/runs/{id}/jobs` and each job's `/check-runs/{id}/annotations`. Move `main` only when they pass.
+
+**To look at something, use `python3 test/look.py`.** It keeps one browser open with the game stopped, so a picture takes about three seconds. The other picture scripts start a browser and wait for every frame, about one a second here.
+
+Run `node test/check.mjs` after any change to `src/` (`node test/check.mjs rust` runs only the parts with that word in their name), and `node test/names.mjs`, which finds a name used for two things. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
 
 In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPWAY.show('chart')` opens a panel.
 

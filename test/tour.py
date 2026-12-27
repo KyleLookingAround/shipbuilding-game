@@ -13,7 +13,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for n in names:
-        c = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=float(os.environ.get('SCALE', 1)), has_touch=True, is_mobile=True); g = c.new_page(); g.on('pageerror', lambda e: bad.append(n + ' ' + str(e)[:200]))
+        c = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=float(os.environ.get('SCALE', 1)), has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(180000); g.on('pageerror', lambda e: bad.append(n + ' ' + str(e)[:200]))
         if n != 'start': g.add_init_script("{const s=%s;s.at=Date.now();localStorage.setItem('slipway-6',JSON.stringify(s));}" % open(f'{src}/{n}.json').read())
         shot = lambda k: g.screenshot(path=f'{OUT}/{n}-{k}.jpg', type='jpeg', quality=82)
         def still():
