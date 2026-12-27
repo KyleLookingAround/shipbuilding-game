@@ -181,7 +181,7 @@ def shed(k, side):
         for i in range(8): a.cyl('paint', X(100 + (i % 4) * 7), Y(14 + i // 4 * 7), 0, .34, .85, cs[i % 6], 12)
         for i in range(3): bench(a, X(24 + i * 36), Y(48), 2.2, .8)
     if k == 'draw':
-        for n in range(8):
+        for n in range(7):  # the copier stands where an eighth would
             x, y = X(24 + n % 4 * 36), Y(50 if n < 4 else 74)
             a.box('plank', x, y, .95, 2, 1.2, .07, PINE, tilt=('X', .28)).box('paper', x, y + .02, 1.0, 1.6, .95, .02, (.75, .86, .95), tilt=('X', .28))
             a.box('steel', x - .7, y, 0, .08, .7, .95, IRON).box('steel', x + .7, y, 0, .08, .7, .95, IRON)

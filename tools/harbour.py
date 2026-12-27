@@ -42,7 +42,7 @@ for i, k in enumerate((4, 3, 2)):
     for j in range(k): a.cyl('plank', rn.uniform(-.3, .3), (j - (k - 1) / 2) * .66, .32 + i * .56, .31, 6.5, (.62, .5, .36), 10, 'X')
 done(a, 1.4)
 a = Asset('p_boards'); [stack(a, 'plank', 0, y, 5, 1.1, n, .1, c) for y, n, c in ((0, 9, PINE), (1.5, 5, OAK))]; done(a, 1.4)
-a = Asset('p_plates'); stack(a, 'steel', 0, 0, 5, 2.2, 8, .05, (.5, .42, .38)); [a.box('steel', 3.6 + i * .16, 0, 0, .06, 2.4, 2.2, (.45, .38, .35), tilt=('Y', .16)) for i in range(5)]; done(a, 1.4)
+a = Asset('p_plates'); stack(a, 'steel', 0, 0, 5, 2.2, 8, .05, (.5, .42, .38)); [a.box('steel', 3.6 + i * .16, 0, 0, .06, 2.4, 2.2, (.45, .38, .35), tilt=('Y', .16)) for i in range(5)]; [a.box('plank', 4.5, y, 0, 2.6, .16, .14, OAK).rod('plank', (4.55, y, .1), (4.88, y, 2), .07, OAK).rod('plank', (5.6, y, .1), (4.8, y, 1.5), .06, OAK) for y in (-.9, .9)]; done(a, 1.4)
 a = Asset('p_pipes'); [a.cyl('paint', 0, (j - (3 - i) / 2) * .6, .3 + i * .52, .28, 6, (.62, .4, .26), 14, 'X') for i in range(4) for j in range(4 - i)]; done(a, 1.4)
 a = Asset('p_crates'); [a.box('plank', x, y, z, s, s, s, c, rot=t, bev=.03) for x, y, z, s, t, c in ((0, 0, 0, 1.2, .1, PINE), (1.4, .2, 0, 1.1, .4, OAK), (.6, .1, 1.2, 1, .2, PINE), (.2, 1.5, 0, 1.3, .7, OAK), (-1.5, .5, 0, .8, .3, PINE))]; done(a, 1)
 a = Asset('p_barrels'); [barrel(a, x, y, c) for x, y, c in ((0, 0, OAK), (.8, .1, PINE), (.4, .8, OAK), (1.5, .7, (.5, .3, .2)), (-.6, .7, OAK))]; done(a, 1)

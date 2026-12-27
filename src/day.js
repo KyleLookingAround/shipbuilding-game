@@ -15,8 +15,8 @@ export const nights = a => a.role == 'man' ? a.n % 3 == 2 : !!G.TRADES[a.role] &
 const over = () => G.has('lights') ? 1 : 0, working = a => { const t = clock(), o = over(); return nights(a) ? t >= END - o || t < START + o : t >= START - o && t < END + o; }, until = t => (sunAt(t) - me().h + 1) % 1 * LEN, since = t => (me().h - sunAt(t) + 1) % 1 * LEN;
 /* the crowd: everyone gets the lowest free place of a kind, so nobody stands inside anyone else */
 const spot = (a, k) => { if (a.sk != k) { const u = new Set(G.AG.filter(o => o.sk == k).map(o => o.si)); let i = G.hooks.regular(a, k) ?? 0; while (u.has(i)) i++; a.sk = k; a.si = i; } return a.si; };
-const door = k => { const r = G.ROOMS[k]; return [-r.s * 16.6, 1.5]; }, HOMES = L.homes, home = a => G.hooks.home(a) || HOMES[(a.id * 7 + a.n) % HOMES.length];
-const ring = a => { const r = G.ROOMS[a.role], [u, v] = door(a.role), w = a.n * .7 + .3; return r.at(u + Math.cos(w) * 1.9, v + Math.sin(w) * 1.9); };
+const door = k => /* carts come right past these doors, so they stand inside, behind the benches */ ({ build: [-2, 3.9], paint: [-2, 3.9], cut: [-2, 3.9], wire: [-2, 3.9], draw: [0, -2] })[k] || [-G.ROOMS[k].s * 16.6, 1.5], HOMES = L.homes, home = a => G.hooks.home(a) || HOMES[(a.id * 7 + a.n) % HOMES.length];
+const ring = a => { const r = G.ROOMS[a.role], [u, v] = door(a.role), w = a.n * .7 + .3; return r.at(u + Math.cos(w) * 1.9, v + Math.sin(w) * 1.6); };
 const span = P => P.reduce((n, p, i) => i ? n + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0), stroll = v => Math.min(v, 7), pace = () => stroll(G.ROADS[S().road].v);
 const sleep = a => { [a.x, a.z] = home(a); a.h = 0; a.off = a.free = true; a.path = []; a.to = a.sk = a.say = null; a.st = 0; a.cup = a.in = false; a.carry = a.bag = a.shop = null; };
 const chat = (a, s, t) => { a.say = s; a.st = t; };
