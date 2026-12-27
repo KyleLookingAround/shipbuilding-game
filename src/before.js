@@ -13,7 +13,7 @@ const post = (g, k, u, v, h = 0) => { const i = GUESTS.indexOf(g); if (!S().pl[k
 /* ---- the mould loft ---- */
 const CHALK = 4.5, lofts = make(8020, 'loft', 1); export const patterns = ship => me()?.pat[ship] || 0;
 /* the next pattern to make: a section that has been drawn, of a ship that's on the go */
-const want = m => { for (const j of [S().job, S().quay]) { if (!j || j.gone != null || j.ship < 2) continue; const n = m.pat[j.ship] || 0, d = j.ch.findIndex(c => c.t == 'draw'); if (d >= 0 && n < j.bl.length && j.bl[n].s > d) return { ship: j.ship, i: n }; } return null; };
+const want = m => { for (const j of [S().job, S().two, S().quay]) { if (!j || j.gone != null || j.ship < 2) continue; const n = m.pat[j.ship] || 0, d = j.ch.findIndex(c => c.t == 'draw'); if (d >= 0 && n < j.bl.length && j.bl[n].s > d) return { ship: j.ship, i: n }; } return null; };
 /* where on the floor each section is chalked, and where its pattern hangs */
 export const FLOOR = { u: -.6, v: .9, L: 10.4, W: 4.2 }, mark = (i, n) => [FLOOR.u - FLOOR.L / 2 + 1 + (i + .5) / n * (FLOOR.L - 2), FLOOR.v + .5], peg = i => [-5.2 + i % 10 * 1.02, -2.55, i / 10 | 0];
 function loft(m, dt) { if (!post(lofts, 'loft', 0, 1.4, .08)) return; hush(lofts, dt); const P = G.placeAt('loft'), g = lofts, w = m.on; g.work = false;

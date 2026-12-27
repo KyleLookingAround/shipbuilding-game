@@ -248,13 +248,14 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 
 *Done when* every upgrade that could naturally have something to watch has it, none makes the yard slower, and the bot games finish each age within a tenth of today's times.
 
-### 10. The second slip (L, being built)
+### 10. The second slip (built, needs tidying)
 
 Two ships on land at once, side by side. The fitting-out quay in release 4 does half the work first.
 
 - A second slipway outside the first, over the river. When a hull stands complete she's rolled out onto it on rails, and the next keel goes down behind her. She's launched from there.
-- Sister ships: the second of a class goes together faster, because the drawings are proven.
-- A choice of what to put first when both need the same people.
+- Sister ships: build the same kind again and half the drawings are ready on the first day.
+- A choice of which ship comes first, on the Chart panel, which shows every ship on the go.
+- A quarter more ships in the same time, and two on land about two thirds of the time.
 
 *Done when* old saves load and two ships build, launch and pay without getting tangled.
 

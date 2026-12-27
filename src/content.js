@@ -31,6 +31,7 @@ export const PLACES = {
   /* things that help one step of building a ship. What the board says comes from board.js */
   board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
+  slip2: { n: 'Second slip', cost: 2.6e6, age: 1, d: 'A deck over the river, outside the first slip. When a hull stands complete she’s rolled out onto it, and the next keel goes down behind her. Two ships on land at once.' },
   quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
   loft: { n: 'Mould loft', cost: 3800, with: 'cut', d: 'Chalks every section full size on the floor and makes a wooden pattern of it. Plates cut to a pattern fit first time, and the next ship of that kind is quicker still.' },
   row: { n: 'New cottages', cost: 8500, d: 'Five cottages in a row, facing the green. With somewhere for them to live, two more people can join every trade, and they’re easier to find.', more: { n: 'The other side of the green', cost: 2.4e6, age: BOXES, d: 'Five more cottages looking back at the first five. Another two people for every trade.' } },

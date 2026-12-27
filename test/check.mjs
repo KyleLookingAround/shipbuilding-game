@@ -118,7 +118,7 @@ part('the stagers', async () => {
 /* launches: whoever names her gets to the bow in time for most of them, and leaves again. The register has every ship once, knows which are yours, and moves with you */
 part('launches', async () => {
 { const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 4, t: 3 }; s.crane = 2; s.road = 4; s.built.fill(2, 0, 5); s.want = 3; s.keep = 1; G.load(s); let hits = 0, went = 0, was = null; const ids = new Set();
-  for (let i = 0; i < 30000; i++) { G.step(.1); for (const e of G.EV) if (e[0] == 'bottle') hits++; G.EV.length = 0; if (i % 1310 == 0) G.load(G.upgrade(JSON.parse(JSON.stringify(G.S)))); const j = G.S.job; if (j && j.gone != null && was != j.id) { was = j.id; went++; } for (const r of G.S.log) ids.add(r.id); }
+  for (let i = 0; i < 38000; i++) { G.step(.1); for (const e of G.EV) if (e[0] == 'bottle') hits++; G.EV.length = 0; if (i % 1310 == 0) G.load(G.upgrade(JSON.parse(JSON.stringify(G.S)))); const j = G.S.job; if (j && j.gone != null && was != j.id) { was = j.id; went++; } for (const r of G.S.log) ids.add(r.id); }
   const L = registered(); assert(went > 5 && hits >= went * .6, `the bottle broke at ${hits} of ${went} launches`); for (const id of ids) assert.equal(L.filter(e => e.i == id).length, 1, 'one line for each ship'); for (const f of G.S.fleet) assert(L.some(e => e.n == f.name && e.f == 1), f.name + ' is yours'); assert.equal(L.filter(e => e.f == 1).length, G.S.fleet.length);
   G.S.earned = 1e9; G.S.built[G.AT.liner] = 1; const n = L.length; assert(G.move()); assert.equal(registered().length, n, 'the register moves with you'); assert(registered().every(e => e.f != 1)); }
 });
@@ -205,6 +205,15 @@ part('ladders', async () => {
   const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 6, t: 4 }; for (const k of ['forest', 'mine', 'steel', 'foundry', 'canteen', 'stores']) s.pl[k] = 1; s.carts = 6; s.crane = 3; s.road = 3; s.want = 5; s.built.fill(2, 0, 6); s.cash = 1e9; G.load(s); let up = 0, air = 0, pads = 0, was = new Map();
   for (let i = 0; i < 24000; i++) { G.step(.1); G.EV.length = 0; const j = G.S.job; if (j?.ask) G.answer(true); if (!j || j.gone != null) { was.clear(); continue; } const F = G.berth(j.ship).front, sh = G.SHIPS[j.ship]; for (const a of G.AG) { const h = was.get(a.id) ?? a.h; was.set(a.id, a.h); const pad = a.x < -76 && a.x > -140; if (a.out || a.off || Math.abs(a.h - h) < .05 || !pad && Math.abs(a.x) > sh.L / 2 + 1 || a.z > -4 || a.z < F - sh.B - 12) continue; up++; if (pad) pads++; const off = Math.min(...pad ? [0, 1, 2, 3, 4, 5, 6, 7].map(n => Math.abs(G.PAD(n).x - a.x)) : j.bl.map(b => Math.abs(G.secX(j.ship, b.i) - a.x))); if (off > 1.4) air++; } }
   assert(up > 3000 && pads > 80, 'people climb ' + [up, pads]); assert(air < up * .02, 'nobody floats ' + [air, up]); assert(G.S.n > 2, 'and ships still get built');
+});
+/* two ships on land at once: a hull that stands complete is rolled out, the next one starts behind her, and nobody and nothing is left behind */
+part('the second slip', async () => {
+  const run = (slip2, quay) => { const s = G.fresh(); s.age = 1; for (const k of G.ORDER) s.st[k] = { own: true, w: 8, t: 6 }; for (const k of ['forest', 'mine', 'steel', 'foundry', 'rope', 'canteen', 'stores', 'prop']) s.pl[k] = 1; s.pl.quay = quay; s.pl.slip2 = slip2; s.carts = 6; s.crane = 4; s.road = 4; s.men = 2; s.built.fill(3, 0, 8); s.want = 5; s.cash = 1e9; s.ashore = ['fit', 'wire']; G.load(s);
+    let both = 0, rolls = 0, names = new Set(); const out = new Set(); for (let i = 0; i < 40000; i++) { G.step(.1); const S = G.S; for (const e of G.EV) { if (e[0] == 'roll') rolls++; if (e[0] == 'launch') out.add(e[1].id); } G.EV.length = 0; if (G.asking()) G.answer(true); if (S.two && S.job) both++; if (i % 3001 == 3000) G.load(G.upgrade(JSON.parse(JSON.stringify(S))));
+      if (i % 50 == 0) { const L = [S.job, S.two, S.quay].filter(Boolean); assert.equal(new Set(L.map(j => j.id)).size, L.length, 'no ship is in two places'); if (S.two?.roll < 1) assert(!G.AG.some(a => a.j == S.two), 'nobody works on a moving ship'); for (const a of G.AG) if (a.j) assert(L.includes(a.j) || a.j == S.dock, 'nobody works on a ship that has gone'); } }
+    const ids = [...out].sort((a, b) => a - b); return { both: both / 40000, rolls, out: ids.length, last: ids.at(-1) }; };
+  const a = run(1, 1), b = run(0, 1); assert(a.rolls > 6 && a.both > .4, 'two at once ' + JSON.stringify(a)); assert(a.out >= b.out, `more ships with it: ${a.out}, and ${b.out} without`); assert(a.last - a.out < 4, 'every ship gets launched ' + JSON.stringify(a)); assert(run(1, 0).rolls > 6, 'and without the pier');
+  G.S.first = 1; assert.equal(G.jobs()[0], G.S.job, 'the newest can come first');
 });
 /* the evening class, and Lloyd's */
 part('lessons and the top rating', async () => {

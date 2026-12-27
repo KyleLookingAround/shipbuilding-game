@@ -266,6 +266,22 @@ part('i_lamp', lambda a: a.cyl('lamp', 0, 0, -.12, .13, .26, WHITE, 10).cyl('ste
 part('i_brush', lambda a: a.cyl('steel', 0, 0, -.2, .17, .3, (.72, .74, .74), 12).rod('plank', (.05, 0, 0), (.16, .02, .42), .03, PINE, 6).rod('plank', (-.05, .03, 0), (-.13, .05, .38), .03, PINE, 6))
 part('i_bed', lambda a: a.box('plank', 0, 0, -.1, 1.5, .62, .1, OAK).box('cloth', .08, 0, .02, 1.3, .56, .14, (.86, .84, .76)).box('cloth', -.52, 0, .12, .3, .5, .1, WHITE).box('plank', -.74, 0, .1, .06, .62, .5, OAK).box('plank', .74, 0, .04, .06, .62, .36, OAK))
 part('i_door', lambda a: a.box('plank', 0, 0, .1, .78, .07, 1.5, (.72, .48, .3)).box('plank', 0, .045, .42, .5, .03, .5, PINE).box('plank', 0, .045, -.24, .5, .03, .5, PINE).cyl('steel', .3, .07, .08, .04, .06, (.8, .66, .3), 8))
+# the second slip: a deck on piles outside the first, with rails that a hull is rolled along, and a ramp down into the river. +Y is the river; the origin is the middle of the deck
+a = Asset('pl_slip2'); TM = (.66, .55, .42); IR = (.3, .33, .35); RUST = (.5, .33, .25)
+for i in range(8): a.box('planks', -58.25 + i * 16.9, 0, -.5, 16.7, 38, .48, (.84 + .04 * (i % 2), .78 + .03 * (i % 2), .68))
+for x in range(-64, 69, 12):
+    for y in (-10, 4, 17.5): a.cyl('plank', x, y, -10, .5, 9.6, TM, 8)
+for y in (-18.6, 18.6): a.box('plank', 1, y, -1.1, 134, .5, 1, TM)
+for x in (-65.7, 67.7): a.box('plank', x, 0, -1.1, .5, 38, 1, TM)
+for x in (-50, -30, -10, 10, 30, 50):                       # rails from the first slip, and the ways down into the water
+    for o in (-.55, .55): a.box('steel', x + o, -15.5, -.03, .16, 69, .12, RUST)
+    a.box('plank', x, 31.6, -2.75, 1.5, 26, .5, TM, tilt=('X', -.19))
+for x in (-56, -40, -20, 0, 20, 40, 58): a.box('planks', x, 31, -3.2, 9, 25, .3, (.72, .62, .5), tilt=('X', -.19))
+for x in (-60, -36, -12, 12, 36, 62): a.cyl('steel', x, 18, 0, .28, .7, IR, 10).cyl('steel', x, 18, .7, .42, .18, IR, 10)
+for x in (-64.6, 66.6):                                     # winches that pull her out, one at each end
+    a.box('steel', x, -15, 0, 1.6, 2.4, .5, IR).cyl('steel', x, -15, 1.2, .7, 1.7, RUST, 12, 'Y').box('steel', x, -16.5, .3, 1.2, .5, 1.6, (.75, .27, .18))
+done(a)
+
 # the fitting-out quay: a timber pier from the river wall, origin at its root, running out along +Y
 a = Asset('pl_quay'); TM = (.62, .52, .4); IR = (.26, .3, .32); a.box('planks', 0, 66, -.5, 6.4, 132, .48, (.86, .8, .7))
 [a.box('plank', s * 3.15, 66, -.7, .4, 132, .92, TM) for s in (-1, 1)]

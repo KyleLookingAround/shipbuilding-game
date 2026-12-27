@@ -13,7 +13,7 @@ export const systems = [];
 /* old saves are brought up to date one version at a time. When the shape of a save changes, raise VERSION and add a step */
 export const VERSION = 7;
 /* new ships in the middle of the list: everything a save remembers by position moves along */
-const moreShips = (s, at, n, built) => { const f = i => i != null && i >= at ? i + n : i; s.built.splice(at, 0, ...Array(n).fill(built)); s.want = f(s.want); for (const o of [s.job, s.dock, s.quay, ...(s.owed || []), s.sys?.goods?.call, ...(s.fleet || []), ...(s.log || [])]) if (o) o.ship = f(o.ship); };
+const moreShips = (s, at, n, built) => { const f = i => i != null && i >= at ? i + n : i; s.built.splice(at, 0, ...Array(n).fill(built)); s.want = f(s.want); for (const o of [s.job, s.two, s.dock, s.quay, ...(s.owed || []), s.sys?.goods?.call, ...(s.fleet || []), ...(s.log || [])]) if (o) o.ship = f(o.ship); };
 export const migrations = {
   /* the big ships, between the container age and clean and connected. Yards already past it count as having built them, and prices beyond it are seven times what they were */
   6: s => { const past = s.age > 1; moreShips(s, 9, 2, past ? 5 : 0); if (past) { s.age++; s.cash *= 7; } s.v = 7; } };
@@ -27,7 +27,7 @@ export const known = x => (!x?.age || x.age <= S.age) && (!x?.with || S.st[x.wit
 export const bigger = k => S.pl[k] > 1;
 export const owned = k => TRADES[k] ? S.st[k].own : !!S.pl[k];
 export function fresh(old) {
-  const s = { v: VERSION, sys: {}, cash: 80, ins: 0, clk: 14, st: {}, pl: {}, cards: {}, picks: 0, hand: [], road: 0, crane: 0, rail: 0, men: 0, moor: 0, ashore: [], built: SHIPS.map(() => 0), log: [], n: 0, book: 0, mk: 0, big: 0, job: null, dock: null, quay: null, owed: [], exp: {}, age: 0, carts: 0, fleet: [], keep: false, want: null, earned: 0, auto: true, perks: old ? old.perks : {}, plans: old ? old.plans : 0, yard: old ? old.yard + 1 : 1, bank: old ? old.bank : 0, seen: old ? old.seen : {} };
+  const s = { v: VERSION, sys: {}, cash: 80, ins: 0, clk: 14, st: {}, pl: {}, cards: {}, picks: 0, hand: [], road: 0, crane: 0, rail: 0, men: 0, moor: 0, ashore: [], built: SHIPS.map(() => 0), log: [], n: 0, book: 0, mk: 0, big: 0, job: null, two: null, first: 0, last: null, dock: null, quay: null, owed: [], exp: {}, age: 0, carts: 0, fleet: [], keep: false, want: null, earned: 0, auto: true, perks: old ? old.perks : {}, plans: old ? old.plans : 0, yard: old ? old.yard + 1 : 1, bank: old ? old.bank : 0, seen: old ? old.seen : {} };
   for (const k of ORDER) s.st[k] = { own: !TRADES[k].cost, w: 0, t: 0 };
   const p = s.perks; for (const l in LINKS) s.exp[l] = p.book ? STAGES[Math.min(STAGES.length, p.book) - 1] : 0;
   if (p.start) { s.cash += 400 * 4 ** p.start; s.road = Math.min(4, p.start); s.crane = Math.min(4, p.start); } if (p.folk) for (const k of ORDER) s.st[k].w = p.folk;
@@ -36,7 +36,7 @@ export function fresh(old) {
 }
 /* problems teach the yard. Each stage of a procedure takes a fifth off how often that problem happens */
 export const STAGES = [4, 12, 30, 70, 150, 320, 700, 1500], stage = l => STAGES.filter(n => (S.exp[l] || 0) >= n).length;
-export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.dock, S.quay]) if (j) for (const b of j.bl) { b.c = 0; for (const o of [b.kit, b.asked, b.made]) for (const k in o) if (o[k] < 0) delete o[k]; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (S.quay && !atSea(S.quay)) S.quay.call = null; if (!S.job) take(offer()); }
+export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.two, S.dock, S.quay]) if (j) for (const b of j.bl) { b.c = 0; for (const o of [b.kit, b.asked, b.made]) for (const k in o) if (o[k] < 0) delete o[k]; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (S.quay && !atSea(S.quay)) S.quay.call = null; if (!S.job) take(offer()); }
 
 /* ---- prices and buying ---- */
 export const price = {
@@ -79,12 +79,13 @@ export function offer() { const o = hooks.order(); if (o) return o; const t = to
 /* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
 export const hue = o => o?.name ? [...o.name].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 9 : (o?.ship || 0) % 9;
 /* the next name on the list that isn't on a ship already */
-function christen() { const used = new Set([...S.fleet, ...S.owed, S.dock, S.quay, S.job].map(f => f?.name)); let i = S.n * 7 + S.yard * 3; while (used.has(NAMES[i % NAMES.length]) && i < 1e6) i += 7; return NAMES[i % NAMES.length]; }
+function christen() { const used = new Set([...S.fleet, ...S.owed, S.dock, S.quay, S.two, S.job].map(f => f?.name)); let i = S.n * 7 + S.yard * 3; while (used.has(NAMES[i % NAMES.length]) && i < 1e6) i += 7; return NAMES[i % NAMES.length]; }
 export function take(o) { const s = SHIPS[o.ship], t = TRAITS[o.tr], ch = plan(o.ship), q = S.pl.quay && o.ship > 1; S.n++;
+  /* a sister of the ship before: every other drawing can be used again, mistakes already put right */ const e = S.last, sis = o.ship > 1 && ch[0].t == 'draw' && e?.ship == o.ship && e.mk == o.mk ? e.name : null;
   /* wet: the first step that can be done afloat. Building two at once takes longer for each, and owners know it */
-  S.job = { ...o, id: S.n, name: christen(), ch, wet: q ? 1 + ch.findLastIndex(c => c.t == 'paint' || c.set || c.t == 'build') : 0, t0: S.clk, due: Math.max(1, s.due + t.due) + (q ? 2 : 0), back: 0, missed: 0, saved: 0, extra: 0, asks: o.tr == 'fickle' ? 2 : 0, ask: null, use: {}, lead: [], fixT: [], w: s.w * mkW(o.mk) * (o.tr == 'navy' ? 1.33 : 1), keep: S.keep,
-    bl: Array.from({ length: s.bl }, (_, i) => ({ i, s: 0, p: 0, c: 0, hid: [], tr: [] })) };
-  EV.push(['start']); }
+  S.job = { ...o, id: S.n, name: christen(), ch, wet: q ? 1 + ch.findLastIndex(c => c.t == 'paint' || c.set || c.t == 'build') : 0, t0: S.clk, due: Math.max(1, s.due + t.due) + (q ? 2 : 0) + (S.pl.slip2 && o.ship > 1 ? 1 : 0), sis, back: 0, missed: 0, saved: 0, extra: 0, asks: o.tr == 'fickle' ? 2 : 0, ask: null, use: {}, lead: [], fixT: [], w: s.w * mkW(o.mk) * (o.tr == 'navy' ? 1.33 : 1), keep: S.keep,
+    bl: Array.from({ length: s.bl }, (_, i) => ({ i, s: sis && i % 2 ? 1 : 0, p: 0, c: 0, hid: [], tr: sis && i % 2 ? [{ k: 'draw', w: 'sister', t0: S.clk, t1: S.clk, at: 'shop' }] : [] })) };
+  S.last = { ship: o.ship, mk: o.mk, name: S.job.name }; EV.push(['start', S.job.name, sis]); }
 export const highs = t => Math.floor(t / TIDE), tideNow = () => Math.cos(S.clk / TIDE * 2 * Math.PI);
 export const slack = () => { const f = S.clk % TIDE, w = Math.min(34, (has('tugs') ? 20 : 11) * (S.pl.radar ? 1.5 : 1) + 3 * perk('tide')); return f < w || f > TIDE - w; };
 export const toHigh = () => { const f = S.clk % TIDE, w = Math.min(34, (has('tugs') ? 20 : 11) * (S.pl.radar ? 1.5 : 1) + 3 * perk('tide')); return f < w || f > TIDE - w ? 0 : TIDE - w - f; };
@@ -98,7 +99,9 @@ export const room = k => ROOMS[k];
 export const placeAt = k => ROOMS[k] || { ...turn(...L.sites[k]), s: 0 };
 export const seat = (k, n) => { n %= 12; return room(k).at((n > 7 ? -5.2 : -7.7) + (n % 4) * 5, [1.8, 5, 3.4][n >> 2]); };
 const tray = k => room(k).at(-room(k).s * 9, 2);
-export const berth = ship => { const s = SHIPS[ship], front = ship < 2 ? -7.4 : -14; return { z: front - s.B / 2, front, y: .95 }; };
+/* the second slip is a deck outside the first, over the river. A hull that stands complete is rolled out on to it, OUT metres in ROLL seconds, and the next keel goes down behind her. j.roll goes from 0 to 1, and stays with her until she's launched */
+export const OUT = 38, ROLL = 14, rolled = j => j?.roll == null ? 0 : OUT * soft(j.roll), slip = () => S.two || S.job;
+export const berth = (ship, j) => { const s = SHIPS[ship], front = (ship < 2 ? -7.4 : -14) - rolled(j); return { z: front - s.B / 2, front, y: .95 }; };
 export const SPACE = i => ({ x: -86.5 - i * 17.5, z: -24 }), PAD = i => S?.age ? { x: SPACE(i >> 1).x + (i % 2 ? -4.2 : 4.2), z: -24 } : SPACE(i);
 /* the dry dock has its own axes: u runs inland from the gate, v towards the yard */
 export const DOCK = { ...turn(L.dock.x, L.dock.z, -L.dock.a), L: L.dock.L, W: L.dock.W, y: -8.05, deep: -9 };
@@ -118,17 +121,17 @@ const tryout = j => j == S.quay && !j.tried ? j.ch.findIndex(c => c.t == 'trial'
 export const last = j => { const i = tryout(j); return i < 0 ? j.ch.length : i; };
 export const alongside = () => S.quay && S.quay.gone == null && S.clk - S.quay.slid > PIER.SAIL && !atSea(S.quay);
 /* will she go to the pier? Not if there's a ship there already, or she's nearly finished here. What's done afloat waits until she's in the water, so the slip is free sooner */
-export const bound = j => !!j.wet && j == S.job && !!S.pl.quay && !S.quay && ended(j) < j.bl.length * .8, later = (j, i) => i >= j.wet && bound(j) || i >= last(j) && i < j.ch.length;
+export const bound = j => !!j.wet && (j == S.two || j == S.job && !S.two) && !!S.pl.quay && !S.quay && ended(j) < j.bl.length * .8, later = (j, i) => i >= j.wet && bound(j) || i >= last(j) && i < j.ch.length;
 /* the ships being built: first the one that's nearly done */
-export const jobs = () => [alongside() && !calling(S.quay) ? S.quay : null, S.job].filter(j => j && j.gone == null);
+export const jobs = () => { const L = [alongside() && !calling(S.quay) ? S.quay : null, S.two?.roll >= 1 ? S.two : null, S.job].filter(j => j && j.gone == null); /* unless you say the new one comes first */ return S.first ? L.reverse() : L; };
 /* on the ground beside a section, whether she's on the slip or at the pier */
-export const below = (j, i, dx = 0, out = 2.6) => { if (j != S.quay) return [secX(j.ship, i) + dx, berth(j.ship).front + out, 0]; const m = moored(j.ship); return [PIER.x + PIER.edge - out, m.z - secX(j.ship, i) + dx, 0]; };
+export const below = (j, i, dx = 0, out = 2.6) => { if (j != S.quay) return [secX(j.ship, i) + dx, berth(j.ship, j).front + out, 0]; const m = moored(j.ship); return [PIER.x + PIER.edge - out, m.z - secX(j.ship, i) + dx, 0]; };
 /* half her width at deck level, x metres forward of the middle. BOW and STERN are how full each end is, as in tools/ships.py. People aboard stand just inside the rail, where you can see them */
 const BOW = [1.6, 1.7, 2, 2.2, 3.4, 4.6, 3.6, 3.8, 4, 3.8, 3, 2.8, 2.6, 2.2, 5], STERN = [2.2, 2.8, 3, 3, 6, 5, 4, 6, 7, 6, 6, 7, 6, 3.4, 6];
 export const half = (ship, x, v = 1) => { const s = SHIPS[ship], t = Math.max(.001, Math.min(.999, x / s.L + .5)), b = (1 - t) * BOW[ship], e = Math.min(1, t * STERN[ship]), fine = Math.min(1, b * 1.1, .35 + t * STERN[ship]); return s.B / 2 * (1 - (1 - e) ** 2.2) * (.62 + .38 * e) * (1 - Math.max(0, 1 - b) ** (1.6 + 1.1 * v)) * v ** (.22 + .75 * (1 - fine)); };
 const rail = (ship, x) => Math.max(.2, half(ship, x) - .9);
 /* the exact place to stand for a step: x, z and height */
-function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship), side = a.id % 2 ? .9 : -.9;
+function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship, j), side = a.id % 2 ? .9 : -.9;
   if (at == 'ship' && j == S.quay) { const m = moored(j.ship); return t == 'build' || t == 'paint' ? below(j, b.i, side, .6) : [m.x - rail(j.ship, secX(j.ship, b.i) - side), m.z - secX(j.ship, b.i) + side, m.deck]; }
   if (at == 'shop') return [...seat(t, a.bot ? 9 : a.role == t ? a.n : 10 + a.id % 2), 0];
   if (at == 'pad') { const p = PAD(b.pad ?? 0), up = t == 'paint' ? lift3(s, 1 + a.id % 2) : t == 'build' ? b.i % 2 ? lift3(s, 1) : 0 : s.H + .55; return [p.x + side, t == 'build' || t == 'paint' ? p.z + s.B / 2 + 1.2 : p.z + s.B * .15, up]; }
@@ -137,6 +140,8 @@ function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship), side
   if (t == 'build') return [x, q.front + 1.2, b.i % 2 ? lift3(s, 1) : 0]; if (t == 'paint') return [x, q.front + 1.2, lift3(s, 1 + a.id % 2)]; return [x, q.z + rail(j.ship, x), s.H + 1]; }
 /* streets: nodes joined by edges, with each workshop door on the nearest corner. People step out to the street, follow it, and step in */
 const N = {}, E = [], QUAY = -4.7, DV = L.dock.W / 2 + 2.5; for (const k in L.nodes) N[k] = L.nodes[k];
+/* round either end of the first slip to the second */
+{ Object.assign(N, { s0: [-63.8, -4.7], s1: [-63.8, -46], s2: [66.5, -46], s3: [66.5, -4.7] }); E.push(['q1', 's0', 'quay'], ['s0', 'q2', 'quay'], ['q3', 's3', 'quay'], ['s3', 'q4', 'quay'], ['s0', 's1', 'side'], ['s3', 's2', 'side'], ['s1', 's2', 'deck']); }
 { const a = DOCK.at(-58, DV), b = DOCK.at(58, DV), [p, q] = L.dockway; N.d0 = a; N.d1 = b; E.push(['d0', 'd1', 'dock'], [p, 'd0'], ['d1', q]); for (const e of L.edges) { const [a, b] = e.split(' '); E.push([a, b, a[0] == 'q' && b[0] == 'q' ? 'quay' : '']); } for (const k in ROOMS) { const r = ROOMS[k]; N['in_' + k] = r.at(-r.s * 12.6, 0); E.push(['in_' + k, L.doors[k], 'door']); } }
 const NK = Object.keys(N), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), DIST = {}, VIA = {};
 for (const a of NK) { DIST[a] = {}; VIA[a] = {}; for (const b of NK) DIST[a][b] = a == b ? 0 : 1e9; } for (const [a, b] of E) { DIST[a][b] = DIST[b][a] = len(N[a], N[b]); VIA[a][b] = b; VIA[b][a] = a; }
@@ -148,12 +153,13 @@ const inside = (r, p, m = 0) => { const [u, v] = r.of(p[0], p[1]); return Math.a
 /* how someone at p gets on to the network: the points to pass, then the edge they join and where */
 function join(p) { for (const k in ROOMS) if (inside(ROOMS[k], p)) { const r = ROOMS[k], [, v] = r.of(p[0], p[1]); return { id: k, pre: [r.at(-r.s * 12.6, v)], e: E.find(e => e[0] == 'in_' + k), q: N['in_' + k] }; }
   if (p[1] < PIER.z && p[0] < PIER.x + 40) { const e = E.find(e => e[0] == 'q0' && e[1] == 'q1'); const up = S.quay && p[0] > PIER.x + PIER.edge + .5, m = up && moored(S.quay.ship); return { id: up ? 'deck' : 'pier', pre: up ? gangway(S.quay.ship, p[1] < m.z ? 1 : 0).reverse() : [[PIER.x + 1.5, p[1]]], e, q: onto([PIER.x + 1, 0], e) }; }
-  const [du, dv] = DOCK.of(p[0], p[1]); let kind = null; if (Math.abs(du) < DOCK.L / 2 + 3 && Math.abs(dv) < DV + 1) kind = 'dock'; else if (p[1] < -4.4 && p[0] < 84) kind = 'quay';
-  let best = null, bd = 1e18; for (const o of LINE) { if (kind ? o.k != kind : o.k == 'door') continue; const u = p[0] - o.x, w = p[1] - o.z; let t = (u * o.dx + w * o.dz) / o.n; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = u - o.dx * t, b = w - o.dz * t, d = a * a + b * b; if (d < bd) { bd = d; best = o; } } return { id: kind, pre: [], e: best.e, q: onto(p, best.e) }; }
+  const [du, dv] = DOCK.of(p[0], p[1]); let kind = null; if (Math.abs(du) < DOCK.L / 2 + 3 && Math.abs(dv) < DV + 1) kind = 'dock'; else if (S?.pl.slip2 && p[1] < -42 && Math.abs(p[0]) < 72) kind = 'deck'; else if (p[1] < -4.4 && p[0] < 84) kind = 'quay';
+  let best = null, bd = 1e18; for (const o of LINE) { if (kind ? o.k != kind : o.k == 'door' || o.k == 'deck' || o.k == 'side') continue; const u = p[0] - o.x, w = p[1] - o.z; let t = (u * o.dx + w * o.dz) / o.n; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = u - o.dx * t, b = w - o.dz * t, d = a * a + b * b; if (d < bd) { bd = d; best = o; } } return { id: kind, pre: [], e: best.e, q: onto(p, best.e) }; }
 /* ladders. There's one up the staging at every section on the slip, and it's the only way up or down. RUNGS says how far out its foot stands and how far it leans */
 export const RUNGS = { foot: 3.35, lean: 1.2 }; const lift3 = (s, n) => (s.H + .9) * n / 3;
-export const climb = p => { const j = S.job; if (!j || j.ship < 2 || j.gone != null || !(p[2] > .5)) return null; const s = SHIPS[j.ship], yard = p[0] < -74, F = yard ? PAD(0).z + s.B / 2 : berth(j.ship).front; if (p[1] > F + RUNGS.foot + .5 || p[1] < F - s.B - 1 || !yard && Math.abs(p[0]) > s.L / 2 + 2) return null;
-  /* at the pads it's the one they're nearest. Those count down from -10, so they're never next to a section on the slip */ let i, x; if (yard) { let n = 0; for (let k = 1; k < 12; k++) if (Math.abs(PAD(k).x - p[0]) < Math.abs(PAD(n).x - p[0])) n = k; if (Math.abs(PAD(n).x - p[0]) > s.L / s.bl) return null; i = -10 - n * 2; x = PAD(n).x; } else { i = Math.max(0, Math.min(s.bl - 1, Math.floor((p[0] / s.L + .5) * s.bl))); x = secX(j.ship, i); } const z = F + RUNGS.foot + .3; return { i, foot: [x, z, 0], top: [x, z - RUNGS.lean * p[2] / (s.H + .9), p[2]] }; };
+export const climb = p => p[2] > .5 ? S.two?.roll >= 1 && up_(S.two, p) || up_(S.job, p) || null : null;
+const up_ = (j, p) => { if (!j || j.ship < 2 || j.gone != null) return null; const s = SHIPS[j.ship], yard = p[0] < -74 && j == S.job, F = yard ? PAD(0).z + s.B / 2 : berth(j.ship, j).front; if (p[1] > F + RUNGS.foot + .5 || p[1] < F - s.B - 1 || !yard && Math.abs(p[0]) > s.L / 2 + 2) return null;
+  /* at the pads it's the one they're nearest. Those count down from -10, so they're never next to a section on the slip */ let i, x; if (yard) { let n = 0; for (let k = 1; k < 12; k++) if (Math.abs(PAD(k).x - p[0]) < Math.abs(PAD(n).x - p[0])) n = k; if (Math.abs(PAD(n).x - p[0]) > s.L / s.bl) return null; i = -10 - n * 2; x = PAD(n).x; } else { i = Math.max(0, Math.min(s.bl - 1, Math.floor((p[0] / s.L + .5) * s.bl))); x = secX(j.ship, i); } const z = F + RUNGS.foot + .3; return { i: j == S.two ? i + 100 : i, foot: [x, z, 0], top: [x, z - RUNGS.lean * p[2] / (s.H + .9), p[2]] }; };
 export function route(p, q, l) { const U = climb(p), W = climb(q); if (U && W && Math.abs(U.i - W.i) < 2) return [q]; if (U || W) return [...U ? [U.top, U.foot] : [], ...route(U ? U.foot : [p[0], p[1]], W ? W.foot : q, l), ...W ? [W.top, q] : []];
   const A = join(p), B = join(q), o = [], end = q.length > 2 ? q : [...q, 0], add = ([x, z, h = 0], w = 0) => o.push([x + l * .55 * w, z + l * .45 * w, h]);
   if (A.id && A.id == B.id && ROOMS[A.id]) return [end]; if (['pier', 'deck'].includes(A.id) && ['pier', 'deck'].includes(B.id)) { if (len(p, q) > 3 && (A.id == 'pier' || B.id == 'pier')) { for (const c of A.pre) add(c); for (const c of B.pre.reverse()) add(c); } o.push(end); return o; }
@@ -321,18 +327,25 @@ export function step(dt) { S.clk += dt; crew(); office(dt);  for (const y of sys
   const k = S.quay; if (k?.gone != null) { k.gone += dt; if (k.gone > 5.5) S.quay = null; } else if (atSea(k)) { if (!AG.some(a => a.out)) steer(k); if (S.clk - k.sea >= outFor(k)) docked(k); } else if (alongside()) tend(k, dt);
   if (S.dock?.gone != null) { S.dock.gone += dt; if (S.dock.gone > 6) S.dock = null; } train(dt); crane(dt); dock();
   for (const a of AG) { tick(a, dt); if (a.use && j && a.role != 'owner' && !a.free) j.use[a.use] = (j.use[a.use] || 0) + dt; } for (let i = AG.length; i--;) if (AG[i].dead) AG.splice(i, 1);
+  const w = S.two; if (w?.gone != null) { w.gone += dt; if (w.gone > 5.5) S.two = null; } else if (w?.roll < 1) w.roll = Math.min(1, w.roll + dt / ROLL); else if (w) slipping(w, dt);
   if (!j) return; if (j.gone != null) { j.gone += dt; if (j.gone > 5.5) { S.job = null; take(offer()); } return; }
+  if (!S.pl.slip2) slipping(j, dt); else if (stands(j)) rollOut(j); else tend(j, dt); }
+/* does she stand complete, with nothing on the ground or on the hook, and is there room outside? */
+const stands = j => { if (S.two || j.lift || hooks.held(j)) return false; const l = j.ch.findIndex(c => c.t == 'lift'), i = l < 0 ? j.ch.findIndex(c => c.t == 'build') : l; return j.bl.every(b => b.s > i && b.pad == null && !b.told); };
+function rollOut(j) { clearOff(j, ['Mind your backs!', 'She’s moving!', 'Steady…', 'Keep her straight']); j.roll = 0; S.two = j; S.job = null; EV.push(['roll', j.name]); take(offer()); }
+function slipping(j, dt) {
   /* ready to go down the slip as a bare hull? */
   if (bound(j) && j.bl.every(b => b.s >= j.wet && !b.fix && !b.told)) { j.bare ??= S.clk; if (slack() && S.clk - j.bare > 5 && hooks.launch(j) && !hooks.held(j)) { hooks.launched(j); slide(j); return; } } else j.bare = null;
   tend(j, dt); }
 export const ended = j => j.bl.filter(b => b.s >= last(j) && !b.fix && !b.told).length;
 /* the ship whose owner is asking for something */
-export const asking = () => [S.job, S.quay].find(j => j?.ask && j.gone == null);
+export const asking = () => [S.job, S.two, S.quay].find(j => j?.ask && j.gone == null);
 function tend(j, dt) { const D = ended(j);
   if (j.asks && !asking() && D >= 2 && D < j.bl.length && R() < dt * .15) { j.asks--; j.ask = { w: pick(WANTS), n: has('cabin') ? 1 : 2 }; AG.push({ id: ++id, role: 'owner', n: 0, x: -60, z: -4.7, h: 0, q: [], hold: 0, lane: 0, look: 1 }); EV.push(['ask']); j.askT = S.clk; }
-  if (j.ask && S.clk - j.askT > 40) answer(false);
+  if (j.ask && S.clk - j.askT > 40) answer(false); const inside_ = j == S.job && S.pl.slip2;
   if (!asking()) for (const a of AG) if (a.role == 'owner') a.bye = 1;
   if (D == j.bl.length && tryout(j) >= 0) { j.ask = null; if (!hooks.leaning(j)) muster(j); return; }
+  /* finished, but there's a ship in front of her */ if (D == j.bl.length && inside_) { j.ask = null; return; }
   if (D == j.bl.length) { j.ask = null; j.ready ??= S.clk; /* a few seconds for everyone to gather. From the pier she can go on any tide */ if (S.clk - j.ready > (j.ship > 1 ? 5 : 0) && (j == S.quay || slack() && hooks.launch(j) && !hooks.held(j))) { if (j != S.quay) hooks.launched(j); for (const a of AG) if (a.role != 'owner' && R() < .6) say(a, pick(['Hooray!', 'There she goes', 'Well done all']), 4); pay(j); } } }
 /* the captain and the surveyor are called, everyone else gets off, and she goes */
 const sails = a => a.q.some(q => q.t == 'sail'), deckhand = a => a.z < PIER.z && a.x > PIER.x + PIER.edge + .5 && a.x < PIER.x + 40;
@@ -346,8 +359,9 @@ function steer(j) { ['trial', 'check'].forEach((k, i) => { const a = AG.find(o =
 function docked(j) { const i = tryout(j); let n = 0; for (const b of j.bl) { if (b.s != i || b.fix) continue; log(b, { k: 'trial', w: 'trial', t0: j.sea, t1: S.clk, at: 'ship' }); const f = b.hid.find(l => LINKS[l].a == 'trial'); if (!f) { next(j, b); continue; } n++; b.hid = b.hid.filter(l => l != f); b.bad = 1; j.back++; S.ins += has('noblame') ? 2 : 1; hooks.found(f); b.fix = { t: LINKS[f].b, l: f, p: 0, c: 0, t0: S.clk, more: LINKS[f].b == 'draw' ? 'build' : null }; }
   j.tried = 1; for (const a of AG) if (a.out) { a.out = null; a.q = []; a.run = false; a.carry = null; } EV.push(['home', j.name, n]); }
 /* down the slip and round to the pier. Everyone aboard gets off first, and picks the job up again when she's tied up */
-function slide(j) { for (const a of AG) { if (a.j == j) drop(a); if (a.run && j.bl.includes(a.q.at(-1)?.b)) { a.q = []; a.run = false; a.carry = null; } a.by = null; a.asks = 0; if (R() < .5) say(a, pick(['Hooray!', 'There she goes', 'She floats!']), 4); }
-  for (const b of j.bl) { b.c = 0; b.by = null; for (const o of [b.kit, b.asked, b.made]) for (const k in o) if (o[k] < 0) delete o[k]; for (const k in b.todo || {}) b.todo[k].c = 0; shut(b); } j.slid = S.clk; j.bare = null; S.quay = j; S.job = null; EV.push(['slide', j.name]); take(offer()); }
+function slide(j) { clearOff(j, ['Hooray!', 'There she goes', 'She floats!']); j.slid = S.clk; j.bare = null; S.quay = j; EV.push(['slide', j.name]); if (j == S.two) S.two = null; else { S.job = null; take(offer()); } }
+function clearOff(j, words) { for (const a of AG) { if (a.j == j) drop(a); if (a.run && j.bl.includes(a.q.at(-1)?.b)) { a.q = []; a.run = false; a.carry = null; } if (j.bl.includes(a.by)) a.by = null; a.asks = 0; if (R() < .5) say(a, pick(words), 4); }
+  for (const b of j.bl) { b.c = 0; b.by = null; for (const o of [b.kit, b.asked, b.made]) for (const k in o) if (o[k] < 0) delete o[k]; for (const k in b.todo || {}) b.todo[k].c = 0; shut(b); } }
 export function answer(y) { const j = asking(); if (!j) return; if (y) { j.extra += has('cabin') ? .5 : .25; j.bl.filter(b => b.s >= last(j) && !b.fix).slice(0, j.ask.n).forEach(b => { b.s = j.ch.length - 1; b.fix = { t: 'paint', more: 'build', p: 0, c: 0, t0: S.clk, own: 1 }; }); } j.ask = null; }
 function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100 * j.missed / j.bl.length)), left = tidesLeft(j), time = left > 0 ? 1 + .2 * Math.min(4, left) : Math.max(.4, 1 + .2 * left);
   const p = Math.round(quote(j.ship, j.mk, j.tr) * time * (1 + j.extra) * hooks.extra(j) * (j.tr == 'fussy' ? (q == 100 ? 1.6 : .67) : .6 + .4 * q / 100)); const kept = j.keep = S.keep && j.ship > 1 && !j.who; promise(j, kept ? 0 : p * .4 * (1 - q / 100) / (.6 + .4 * q / 100));
