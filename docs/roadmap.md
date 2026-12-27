@@ -248,7 +248,7 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 
 *Done when* every upgrade that could naturally have something to watch has it, none makes the yard slower, and the bot games finish each age within a tenth of today's times.
 
-### 10. The second slip (built, needs tidying)
+### 10. The second slip (done)
 
 Two ships on land at once, side by side. The fitting-out quay in release 4 does half the work first.
 
@@ -283,7 +283,7 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 3. **You can follow it.** Every journey has two real ends. Nothing appears from nowhere or vanishes in view.
 4. **It stays cheap.** One way of moving things along a line with stops, used by everything. Each kind of thing is one draw. A phone still draws the whole river at 30 frames a second, and the download grows by less than 2 MB in all.
 
-### 11. The river works (built, needs tidying)
+### 11. The river works (done)
 
 - **The engine for all of it** is `src/wide.js`. Boats follow lines with stops, or steer for wherever they're needed, and keep out of the way of big ships. Tap one to see what she's doing, and go along with her.
 - **The ferry** runs to the city, and later a second one to the island. People walk off it to the pub, the shops or the slip, pay, and go back for the next boat. Some of them want a ship. The last ferry you built is the one that runs.
@@ -295,7 +295,7 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 
 *Left for later:* ships you built joining the race by name, an owner arriving in their own launch, and the edges of the map, which are now part of release 13.
 
-### 12. The old docks and the line (M): built, needs tidying
+### 12. The old docks and the line (M): done
 
 - **The railway goes somewhere** (built). From the quay, over the old basin on twenty arches, past the old docks and over the hill to town. Trains keep apart, wait at a signal for the quay's one line, and the road has gates.
 - **Three trains** (built). The steel train comes all the way from town. The passenger train brings people who live there, visitors, and people who've seen your ships. The goods train takes what your works can't use.

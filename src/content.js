@@ -188,7 +188,7 @@ export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Tower crane', c: 3200, d: 'One trade can finish its work on the ground before the lift.' },
   { n: 'Gantry crane', c: 11000, d: 'Two trades can finish on the ground.' },
   { n: 'Goliath', c: 60000, d: 'Three trades can finish on the ground.' }];
-export const RAIL = [{ c: 2600, n: 'Reopen the dock railway', d: 'A train brings steel that is already cut.' }, { c: 16000, n: 'Engine wagons', d: 'The train also brings engines, half fitted.' }];
+export const RAIL = [{ c: 2600, n: 'Reopen the dock railway', d: 'A train from town brings steel that’s already cut. When a ship you’ve sold unloads at the old docks, it brings more.' }, { c: 16000, n: 'Engine wagons', d: 'The train also brings engines, half fitted.' }];
 /* the changes you choose between after a launch. w = what it cuts, book = arrives with the book */
 export const CARDS = {
   copies: { n: 'Blueprint copier', d: 'Every trade gets its own drawing. Drawing mix-ups are halved.', w: 'redo', need: s => s.draw },
