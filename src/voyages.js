@@ -5,10 +5,14 @@ import * as G from './core.js'; import { AT, CLEAN, GOODS, SHIPS } from './conte
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => S().sys.voyages, ease = x => (x = Math.max(0, Math.min(1, x)), x * x * (3 - 2 * x));
 
 /* ---- at sea ---- */
-export const LANES = [-206, -235, -264, -306, -352, -400, -450, -500], anchor = i => -10 + i * 53 % 130, span = i => 96 + i % 5 * 13;
+export const LANES = [-206, -235, -264, -306, -352, -400, -450, -500], anchor = i => -10 + i * 53 % 130, span = i => 96 + i % 5 * 13; G.hooks.passage = span;
+/* where one of them is in her lane: in from the west, at anchor, then out to sea */
+export const sailed = (f, i) => { const t = (f.t || 0) / span(i), X = anchor(i); return t < .42 ? X - 1150 * (1 - t / .42) ** 2 : t < .52 ? X : X + 1250 * ((t - .52) / .48) ** 2; };
 const MOUTH = -378, clear = () => { const q = S().quay; return !(G.calling(q) || G.atSea(q)); };
 /* everyone keeps out of the way of a ship on trials: they slow down before they reach her, then make up the time */
-function pace(f, i, T, dt) { const stop = T * .42 * (1 - Math.sqrt((anchor(i) - MOUTH) / 1150)), v = f.v ?? 1, to = !clear() && f.t < stop ? Math.min(1, (stop - f.t) / 5) : f.lag > 0 ? 1.5 : 1; f.v = to < v ? to : Math.min(to, v + dt * .4); f.lag = Math.max(0, (f.lag || 0) + (1 - f.v) * dt); return f.v * dt; }
+function pace(f, i, T, dt) { const stop = T * .42 * (1 - Math.sqrt((anchor(i) - MOUTH) / 1150)), v = f.v ?? 1, to = !clear() && f.t < stop ? Math.min(1, (stop - f.t) / 5) : (f.lag > 0 ? 1.5 : 1) * (f.t < T * .42 ? G.hooks.going(f) : 1); f.v = to < v ? to : Math.min(to, v + dt * .4); f.lag = Math.max(0, (f.lag || 0) + ((f.t < T * .42 ? G.hooks.going(f) : 1) - f.v) * dt); return f.v * dt; }
+/* in words, for her panel */
+export const sailing = (f, i) => { const u = f.t / span(i); return f.due ? 'Waiting for your dry dock.' : u < .42 ? f.pil ? 'Coming home, with a pilot aboard.' : 'Coming home up the river.' : u < .52 ? 'At anchor, being paid off.' : 'Outward bound.'; };
 /* what a ship can be sent for */
 export const folk = f => !!SHIPS[f.ship].beds, ways = f => folk(f) ? ['', 'folk'] : f.ship >= AT.cargo ? ['', 'timber', 'plate', 'engine', ...S().age >= CLEAN ? ['chip'] : []] : [''];
 /* she pays half the merchant's price for what she lands */

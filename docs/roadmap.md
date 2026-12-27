@@ -283,19 +283,17 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 3. **You can follow it.** Every journey has two real ends. Nothing appears from nowhere or vanishes in view.
 4. **It stays cheap.** One way of moving things along a line with stops, used by everything. Each kind of thing is one draw. A phone still draws the whole river at 30 frames a second, and the download grows by less than 2 MB in all.
 
-### 11. The river works (M)
+### 11. The river works (built, needs tidying)
 
-The part you look at most, so it comes first.
+- **The engine for all of it** is `src/wide.js`. Boats follow lines with stops, or steer for wherever they're needed, and keep out of the way of big ships. Tap one to see what she's doing, and go along with her.
+- **The ferry** runs to the city, and later a second one to the island. People walk off it to the pub, the shops or the slip, pay, and go back for the next boat. Some of them want a ship. The last ferry you built is the one that runs.
+- **The barge** brings what the yard is shortest of from the old docks, for two thirds of the merchant's price. A crane lifts it out and three porters carry it. She only fits under the footbridge when the tide is down a bit.
+- **The pilot** goes out from the island to meet each of your ships, and they come in nearly half as fast again.
+- **Mud** fills the channel from 1968. Ships creep in and there's less time to launch. The river board's dredger comes when it's bad. Your own keeps it clear and sells the gravel.
+- **The lifeboat** goes out in most gales to a ship in trouble and tows her in, and her owners pay.
+- **Buoys, a sailing race every third day, seals on sandbanks** at low water, and white water behind everything that moves.
 
-- **The engine for all of it**: `src/wide.js`. Lines with stops, and things that go along them, wait, load and unload. Tap one to see where it's going, and ride along.
-- **A ferry** crosses between our landing and the city, every quarter of an hour of yard time. It brings owners, visitors and people looking for work, who walk off it to where they're going. The first is a rowing boat. Later it's one you built: the yard's first ferry sold to the river.
-- **A pilot boat** lies at the island. It meets each ship coming in, and stays with her as far as the pier or the docks.
-- **Buoys and a dredger.** The channel is marked, and silts up slowly. The dredger keeps it open, and dumps its mud past the island. If it stops, big ships wait for the top of the tide.
-- **Barges** carry the coal, ore and plate that carts can't, from the old docks to our quay.
-- **Lifeboat, sailing club, seals.** The lifeboat goes out in a gale. Dinghies you sold race on Sundays. Seals lie on the sandbanks at low water, which show as the tide drops.
-- **The edges of the map** get proper fields, hills and shore out to the haze.
-
-*Done when* there are always at least a dozen things moving on the river, each can be followed from end to end, and it costs a phone less than two frames a second.
+*Left for later:* ships you built joining the race by name, an owner arriving in their own launch, and the edges of the map, which are now part of release 13.
 
 ### 12. The old docks and the line (M)
 

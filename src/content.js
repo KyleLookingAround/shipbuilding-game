@@ -72,6 +72,13 @@ export const PLACES = {
     more: { n: 'A second raft', cost: 1.7e9, age: CLEAN, d: 'Twice the seaweed every trip, and room to store it.' } },
   boxes: { n: 'Container terminal', cost: 900000, age: BOXES, cart: 2, d: 'Ships tie up, cranes unload them, and you’re paid for each box that’s driven away. If the stack is full, everything waits. Comes with two trucks.',
     more: { n: 'Two more cranes', cost: 5e8, age: CLEAN, d: 'Five cranes on the quay. Ships unload twice as fast.' } },
+  /* out on the river. What each one does is in wide.js */
+  ferry: { n: 'Ferry landing', cost: 3200, side: 1, d: 'A ferry across to the city. People come over to look round, spend money at the pub and the shops, and some of them want a ship. They pay a fare each time she comes in. Once you’ve built a ferry, she’s the one that runs.',
+    more: { n: 'A boat to the island', cost: 1.1e6, age: BOXES, d: 'A second ferry, out to the island and back.' } },
+  wharf: { n: 'Barge wharf', cost: 7800, side: 1, d: 'A barge brings whatever the yard is short of from the old docks, for two thirds of what the merchant’s carts charge. A crane lifts it out and three porters carry it to the piles.' },
+  lifeboat: { n: 'Lifeboat house', cost: 14000, side: 1, d: 'When it blows a gale, ships get into trouble out in the river. The lifeboat goes out, takes them in tow and brings them in behind the island. Their owners pay you for it.' },
+  pilot: { n: 'Pilot station', cost: 52000, side: 1, d: 'A pilot lies at the island and goes out to meet each of your ships as she comes home. With someone aboard who knows the river, she comes in nearly half as fast again.' },
+  dredge: { n: 'Dredger', cost: 1.5e6, age: BOXES, side: 1, d: 'Mud fills the channel, so ships creep in and there’s less time to launch at high water. Your own dredger keeps it clear, and you sell the gravel it brings up.' },
   radar: { n: 'Harbour radar', cost: 400000, age: BOXES, d: 'You can see the river in the dark and in fog. The launch window is half as long again.' },
   wind: { n: 'Wind farm', cost: 1.8e8, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone works, up to 30%. With power to spare, two electric trucks make parts and take them to the ship by themselves.' },
   drones: { n: 'Drone deck', cost: 1.1e8, age: CLEAN, d: 'Drones fly parts to the job, so people hardly walk for them.' },
