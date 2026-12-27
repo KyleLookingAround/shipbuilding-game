@@ -16,6 +16,9 @@ Written 26 December 2026.
 - A fitting-out quay. Bare hulls go down the slip, a tug brings them round to a pier, and they're finished there while the slip builds the next ship.
 - A mould loft, where every section is chalked full size and made into a pattern that the cutters come and collect. A towing tank, where two people test a model of the next ship.
 - Stagers. Up to four people carry planks to each section before it's lifted, build the staging up bit by bit, and take it down when that part of her is finished.
+- A frame furnace. Two smiths heat steel bars and bend them round pins, and two more carry the frames to the sections that will need them next.
+- A buyer who goes to the merchant, the steelworks, the foundry and the ropeworks at the start of each ship. Orders placed early cost less and are made faster. A stockyard hand counts the plates in and brushes the rust off.
+- People on their rounds: the tea trolley at ten, the foreman at four, a surveyor who stamps drawings, two hands filling tanks to find bad welds, two greasing the slip, and four carrying iron across the deck to see how far she leans.
 - A propeller foundry. Two founders cast a bronze propeller for each ship, and three more polish it, haul it over the creek bridge and bolt it on before she's launched.
 - Sea trials. A ship finished at the pier takes the captain, the surveyor and the owner out into the river, once round and back. Your own ships coming home wait at the mouth of the river until she's in. What they find is put right at the pier.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
@@ -38,6 +41,17 @@ Written 26 December 2026.
 | Late yard, average frame | 650 to 750 draw calls, about 1.1 million triangles, shadows included (was 1,110 to 1,360 and 1.3 million) |
 | New yard, average frame | 180 to 245 draw calls (was 310 to 560) |
 
+## Where the time goes
+
+Measured after each release, in minutes of building. The slowest part gets fixed before the next release.
+
+| Part | Up to ships with lives (415 min) | Since then |
+|---|---|---|
+| Pictures and browser checks | 133 | One picture took 55 seconds. `test/look.py` takes 3 |
+| Quick tests | 40 | 53 seconds each time. Now 31, or about 5 for one part |
+| Bot games | 34 | On GitHub, twelve at once, with twelve of the live version beside them |
+| Waiting on slow jobs | 35 | Browser checks run on GitHub, all at once |
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -46,7 +60,7 @@ Written 26 December 2026.
 
 ## Next
 
-`roadmap.md` has the plan. Release 3 is mostly in. Left in it: water tests, the leaning test, the approval stamp, the buyer, the stockyard and the tea trolley. Release 4 is finished, and so is release 1 but for a number from a real phone and a try in Safari. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 5 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 6 to 8 come next, in any order. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

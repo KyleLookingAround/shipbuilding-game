@@ -49,7 +49,7 @@ Each one can be played and put live by itself. Size: S is a small change, M touc
 
 *Not met:* the longest wait should be under 25 minutes, and it still reaches 46.
 
-### 3. The working day and the whole job (L, in four parts, three done)
+### 3. The working day and the whole job (done)
 
 Kyle asked for two things that belong together: a proper day with shifts, meetings and journeys to work, and people going to different places for what they need, talking to different people, through everything that goes into building a ship.
 
@@ -76,7 +76,7 @@ Later, if the day works well:
 - **A week.** Payday fills the shops on Friday, there's a match on Saturday, and Sunday is quiet.
 - **A year.** Snow on the roofs, a summer fair, lights along the quay at Christmas.
 
-**Part 2, stores and errands (done).** Stores with a storekeeper, and spare hands who fetch for the next job. **Part 3, asking first (done).** Anyone with nothing to do asks the person who'd find the mistake, which halves the chance of it in that section. **Part 4, the missing stages (started).** These work like this:
+**Part 2, stores and errands (done).** Stores with a storekeeper, and spare hands who fetch for the next job. **Part 3, asking first (done).** Anyone with nothing to do asks the person who'd find the mistake, which halves the chance of it in that section. **Part 4, the missing stages (done).** Still to come: a harbour master who gives the captain the tide, and joiners. These work like this:
 
 - **A list for each job.** Before starting, a worker collects two things from different places. You see each one in their hands. More things come with the new stages.
 - **Things come from people.** Each stop has someone behind the counter or at the bench, and they talk. If nobody's there, the foreman helps.
@@ -103,10 +103,10 @@ Later, if the day works well:
 | Model test | A small model is pulled through a tank of water | In the game |
 | Drawing | Designers draw each section and answer questions | In the game |
 | Approval | A surveyor from the insurers stamps the drawings before steel is cut | In the game |
-| Buying | A buyer goes to the merchant, the foundry and the ropeworks | New |
+| Buying | A buyer goes to the merchant, the foundry and the ropeworks | In the game |
 | Patterns | Full-size shapes chalked on the mould loft floor | In the game |
-| Stockyard | Plates arrive, are counted, stacked and cleaned | New |
-| Cutting and bending | Plates cut in the shed, frames bent hot in a furnace | Bending is new |
+| Stockyard | Plates arrive, are counted, stacked and cleaned | In the game |
+| Cutting and bending | Plates cut in the shed, frames bent hot in a furnace | In the game |
 | Laying the keel | The first piece goes down and the owner puts a coin under it | In the game |
 | Building sections | Plates joined on the ground, riveted then welded | In the game |
 | Lifting | A rigger hooks on, waves to the crane driver and guides it down | In the game |
@@ -127,7 +127,7 @@ New people: storekeeper, crane driver, rigger, stager, joiner, buyer, signwriter
 
 *Done when* you can tell the time by looking at the yard, you can follow one section from the drawing to the sea through eight pairs of hands, and no more than three in ten people at work are standing about.
 
-### 4. A deeper yard (M)
+### 4. A deeper yard (done)
 
 Kyle asked what could help with shipbuilding itself, all along the chain. Each of these fixes one step, and you can see it working. Real yards use all of them.
 
@@ -219,7 +219,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-2 is done. 3 comes next: it's what Kyle asked for, and it gives the crowd something to do. 4 follows, because its new buildings are more places to go. 1 protects everything, so it should be done before anyone plays for weeks. 5 to 8 can swap places. 9 should wait until 3, 4 and 7 settle how jobs work. 11 needs everything.
+1 to 5 are done. 6 to 8 can go in any order. 9 should wait until 7 settles how jobs are chosen. 11 needs everything.
 
 ## Two sessions at once
 

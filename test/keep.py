@@ -17,19 +17,20 @@ def ok(t, v, want=True): print(('ok   ' if v == want else 'WRONG'), t, '' if v =
 bad = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    def person():
-        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); g = c.new_page(); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
-    def opened(g): g.wait_for_function('window.SLIPWAY', timeout=90000)
+    # drawing in software is slow, and most of this needs none of it, so a page may draw only its first few pictures
+    def person(draw=True):
+        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
+    def opened(g): g.wait_for_function('window.SLIPWAY')
     def halt(g): g.evaluate('window.requestAnimationFrame=()=>0')  # drawing in software is slow, and none of this needs it
     if only != 'offline':
-        g = person(); g.goto(U); opened(g); g.evaluate("SLIPWAY.G.S.cash=123456"); g.click('#go'); g.evaluate("SLIPWAY.show('copy')"); halt(g)
+        g = person(False); g.goto(U); opened(g); g.evaluate("SLIPWAY.G.S.cash=123456"); g.click('#go'); g.evaluate("SLIPWAY.show('copy')"); halt(g)
         with g.expect_download() as d: g.click('[data-copy=save]')
         f = W + '/' + d.value.suggested_filename; d.value.save_as(f); s = json.load(open(f)); ok('a copy lands in the downloads', s['cash'] >= 123456 and d.value.suggested_filename.startswith('slipway'))
         def pick(g, path):
             g.evaluate("SLIPWAY.show('copy')")
             with g.expect_file_chooser() as c: g.click('[data-copy=pick]')
             c.value.set_files(path); g.wait_for_selector('[data-copy=no]')
-        h = person(); h.goto(U); opened(h); h.evaluate('SLIPWAY.G.S.cash=77'); h.click('#go'); halt(h); open(W + '/holiday.txt', 'w').write('Dear diary'); pick(h, W + '/holiday.txt')
+        h = person(False); h.goto(U); opened(h); h.evaluate('SLIPWAY.G.S.cash=77'); h.click('#go'); halt(h); open(W + '/holiday.txt', 'w').write('Dear diary'); pick(h, W + '/holiday.txt')
         ok('a file that isn’t a yard is turned away', 'isn’t a Slipway yard' in h.inner_text('#panel') and not h.query_selector('[data-copy=open]')); h.click('[data-copy=no]')
         pick(h, f); ok('it says what’s in the copy', '£123k' in h.inner_text('#panel'))
         with h.expect_navigation(): h.click('[data-copy=open]')
@@ -48,9 +49,9 @@ with sync_playwright() as p:
         def write(n): f = W + '/src/content.js'; s = open(f).read(); assert f"n: '{made[-1]}'" in s; open(f, 'w').write(s.replace(f"n: '{made[-1]}'", f"n: '{n}'")); made.append(n); return s
         def push(n): s = write(n); subprocess.check_output(['node', W + '/tools/offline.mjs']); return s
         g = person(); g.goto(U); opened(g); hits.clear(); g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(500); n = g.evaluate(kept); ok('every file is kept', n > 70); ok('and fetched only once', len(hits), 0)
-        up[0] = False; g.goto(U); opened(g); ok('opens without a signal', g.evaluate(boat), 'Rowing boat'); g.wait_for_function('SLIPWAY.W3.ready(9)', timeout=60000); ok('later ages too', True); ok('and the lettering', g.evaluate("document.fonts.load('16px Barlow').then(f=>f.length)"), 1); up[0] = True
-        push('Second boat'); hits.clear(); g.goto(U); g.wait_for_function(f"window.SLIPWAY&&{boat}=='Second boat'", timeout=90000); ok('an update loads by itself on the title screen', True); ok('fetching only what changed', sorted({h.split('?')[0] for h in hits}), ['/src/content.js', '/sw.js']); ok('and drops the old files', g.evaluate(kept), n)
-        g.click('#go'); push('Third boat'); g.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>1)'); g.wait_for_function("document.getElementById('say').textContent.includes('newer version')", timeout=60000); ok('while you’re playing it waits', g.evaluate(boat), 'Second boat')
+        up[0] = False; g.goto(U); opened(g); ok('opens without a signal', g.evaluate(boat), 'Rowing boat'); g.wait_for_function('SLIPWAY.W3.ready(9)'); ok('later ages too', True); ok('and the lettering', g.evaluate("document.fonts.load('16px Barlow').then(f=>f.length)"), 1); up[0] = True
+        push('Second boat'); hits.clear(); g.goto(U); g.wait_for_function(f"window.SLIPWAY&&{boat}=='Second boat'"); ok('an update loads by itself on the title screen', True); ok('fetching only what changed', sorted({h.split('?')[0] for h in hits}), ['/src/content.js', '/sw.js']); ok('and drops the old files', g.evaluate(kept), n)
+        g.click('#go'); push('Third boat'); g.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>1)'); g.wait_for_function("document.getElementById('say').textContent.includes('newer version')"); ok('while you’re playing it waits', g.evaluate(boat), 'Second boat')
         g.evaluate('SLIPWAY.G.S.cash=4321'); g.evaluate("SLIPWAY.show('more')"); halt(g)
         with g.expect_navigation(): g.click('[data-newer]')
         opened(g); ok('until you ask', g.evaluate(boat), 'Third boat'); ok('and the yard is still yours', g.evaluate('SLIPWAY.G.S.cash') >= 4321)

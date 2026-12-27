@@ -4,7 +4,7 @@
 import * as G from './core.js'; import { GUESTS } from './goods.js'; import { LINKS } from './content.js'; import { clock } from './day.js'; import { look } from './board.js'; import { GATE, make, move, walk, say, show, share } from './stages.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.rounds, P = G.PIER, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /* along the roads to somewhere else in the yard */
-function trek(g, to, dt, v) { if (!g.goal || far(g.goal, to) > 1) { g.goal = to; g.road = G.route([g.x, g.z], to, .5); } let d = v * dt; while (d > 0 && g.road.length) { const [x, z] = g.road[0], m = Math.hypot(x - g.x, z - g.z); if (m <= d) { g.x = x; g.z = z; d -= m; g.road.shift(); } else { g.x += (x - g.x) * d / m; g.z += (z - g.z) * d / m; d = 0; } } if (g.road.length) return false; g.goal = null; return true; }
+export function trek(g, to, dt, v) { if (!g.goal || far(g.goal, to) > 1) { g.goal = to; g.road = G.route([g.x, g.z], to, .5); } let d = v * dt; while (d > 0 && g.road.length) { const [x, z] = g.road[0], m = Math.hypot(x - g.x, z - g.z); if (m <= d) { g.x = x; g.z = z; d -= m; g.road.shift(); } else { g.x += (x - g.x) * d / m; g.z += (z - g.z) * d / m; d = 0; } } if (g.road.length) return false; g.goal = null; return true; }
 /* gone home: out of sight until the next time. begin puts them at the gate */
 const hide = g => { show(g, false); g.goal = null; g.h = 0; g.carry = null; g.work = g.wave = false; g.pull = 0; }, begin = (g, at = GATE) => { if (GUESTS.includes(g)) return; [g.x, g.z] = at; g.h = 0; g.v = null; g.goal = null; show(g, true); };
 /* a mistake found before it could get in anyone's way goes straight to whoever made it */

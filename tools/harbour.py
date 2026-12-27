@@ -318,6 +318,20 @@ def mould(a, w=.8, h=.9, t=.05):
         F = [(x0, -t, z0), (x1, -t, z1), (x1 - .13, -t, z1 + .1), (x0 - .1, -t, z0 + .17)]; B = [(x, t, z) for x, _, z in F]; a.poly('plank', F + B, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], (.93, .76, .52))
     a.box('plank', w * .45, 0, h * .62, w * .95, t * 1.6, .1, PINE).box('plank', .02, 0, .08, .1, t * 1.6, h * .95, PINE)
 part('i_mould', lambda a: mould(a, .8, .8)); part('u_mould', lambda a: mould(a))
+# a bent frame: how it's carried, lying flat, and how it leans by the section it's for
+def rib(a, up):
+    P = [(-1.25 + 2.5 * i / 8, .62 * (abs(i - 4) / 4) ** 2 - .3) for i in range(9)]
+    for (x, h), (x1, h1) in zip(P, P[1:]): a.rod('steel', (x, 0, h) if up else (x, h, 0), (x1, 0, h1) if up else (x1, h1, 0), .07 if up else .06, (.62, .36, .26), 5)
+part('i_frame', lambda a: rib(a, 0)); part('u_frame', lambda a: rib(a, 1))
+# ---- the frame furnace: a long brick oven for steel bars, and an iron floor full of holes. Pins go in the holes and the bars are bent round them
+FB = (.8, .5, .4); a = Asset('pl_frames'); a.box('concrete', 0, 0, -.3, 14, 9, .42, (.76, .72, .66)).box('steel', 2.3, -.3, .1, 7.4, 4.6, .24, (.36, .34, .34), bev=.04)
+[a.cyl('steel', -1 + i * .72, -2.2 + j * .72, .33, .09, .02, (.12, .11, .12), 6) for i in range(10) for j in range(6)]; [a.cyl('steel', x, y, .3, .08, .55, (.62, .6, .56), 7) for x, y in ((-.28, .68), (.44, -.04), (1.88, -.76), (3.32, -.76), (4.76, -.04), (5.48, .68))]
+a.box('brick', -4.6, 2.3, 0, 4.2, 3.2, 1, FB).box('brick', -4.6, 2.75, 1, 4.2, 2.3, 1.3, FB); [a.box('brick', -4.6 + s * 1.7, 1.15, 1, .8, .9, 1.3, FB) for s in (-1, 1)]; a.box('concrete', -4.6, 2.3, 2.3, 4.5, 3.5, .2, (.86, .82, .74)).box('steel', -4.6, .72, 2, 2.7, .1, .34, IRON).box('ember', -4.6, 1.5, 1.02, 2.5, .5, .5)
+[a.box('steel', x, .66, .1, .14, .12, 2.3, IRON) for x in (-6.3, -5.9, -3.3, -2.9)]; a.cyl('brick', -5.4, 3.2, 2.4, .62, 6.4, FB, 12, r2=.46).cyl('concrete', -5.4, 3.2, 8.7, .6, .26, (.86, .82, .74), 12)
+[a.box('steel', x, y, .1, .2, .2, 4.1, (.24, .4, .4)) for x in (-6.8, -2.3) for y in (-.6, 4.2)]; a.poly('corr', [(-7.2, -1.2, 3.9), (-1.9, -1.2, 3.9), (-1.9, 4.6, 5.1), (-7.2, 4.6, 5.1)], [(0, 1, 2, 3)], (.72, .8, .78))
+a.box('plank', 1.6, 4.1, .1, 6, .16, .16, OAK).box('plank', -1, 4.1, .1, .16, .16, 1.7, OAK).box('plank', 4.4, 4.1, .1, .16, .16, 1.7, OAK).box('plank', 1.7, 4.1, 1.7, 5.6, .16, .16, OAK)
+[a.rod('steel', (3.2 + i * .3, 3, .2 + (i % 2) * .12), (6.6 + i * .06, 3.2, .2 + (i % 2) * .12), .07, (.46, .42, .4), 5) for i in range(5)]    # straight bars, waiting
+a.cyl('plank', -1.3, -3.4, .1, .62, .9, OAK, 14).cyl('glass', -1.3, -3.4, .98, .52, .05, (.4, .6, .66), 14).cyl('plank', -6.2, -3, .1, .36, .7, OAK, 10).box('steel', -6.2, -3, .8, .95, .34, .3, IRON, bev=.05); done(a, 1.4)
 # ---- the propeller foundry: a pit of sand to pour into, a furnace with a chimney through the roof, and rails for the trolley out of the east end
 PB = (.86, .62, .5); PG = (.24, .4, .4); a = Asset('pl_prop'); a.box('concrete', 0, 0, -.3, 18.9, 10, .4, (.74, .7, .64))
 a.box('brick', 0, 4.75, .1, 18.6, .36, 6.6, PB).box('brick', -9.15, 0, .1, .36, 9.7, 6.6, PB).box('concrete', 0, 4.75, 6.6, 18.9, .6, .16, (.9, .87, .8)); [sash(a, x, 4.66, z, 1.7, 1.7, 'x') for x in (-3.6, -.6, 2.4, 5.4, 8) for z in (1.3, 4)]; sash(a, -9.1, -2.6, 1.6, 1.6, 2, 'y')

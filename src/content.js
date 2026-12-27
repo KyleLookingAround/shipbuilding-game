@@ -23,6 +23,7 @@ export const PLACES = {
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
   quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
   loft: { n: 'Mould loft', cost: 3800, with: 'cut', d: 'Chalks every section full size on the floor and makes a wooden pattern of it. Plates cut to a pattern fit first time, and the next ship of that kind is quicker still.' },
+  frames: { n: 'Frame furnace', cost: 6800, with: 'cut', d: 'Two smiths heat steel bars until they glow and bend them into a ship’s ribs. Two more carry them down to her. A section with its ribs waiting goes together a third faster.' },
   tank: { n: 'Towing tank', cost: 140000, with: 'trial', d: 'People pull a small model of the next ship through a long tank of water. More than half the surprises at her trials are found here first.' },
   prop: { n: 'Propeller foundry', cost: 150000, with: 'fit', d: 'Casts a bronze propeller for each ship, some of them three times your height. Five people pour it, polish it and haul it round to her stern. Owners pay 8% more for a ship with her own propeller.' },
   bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
