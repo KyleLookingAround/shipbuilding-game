@@ -15,9 +15,11 @@ SHIP = [
     dict(L=124, B=21, H=11, T=5.4, n=18, bow=3.0, st=6.0, sh=(2.6, .2), art=14),
     dict(L=96, B=19, H=10, T=5.0, n=16, bow=2.8, st=7.0, sh=(3.4, .1), art=9),
     dict(L=104, B=23, H=9, T=3.8, n=16, bow=2.6, st=6.0, sh=(1.2, .1), art=10),
+    dict(L=106, B=23, H=10, T=5.0, n=16, bow=3.4, st=7.0, sh=(1.6, .1), art=15),
+    dict(L=120, B=25, H=9, T=4.4, n=18, bow=4.6, st=6.0, sh=(.5, .3), art=16),
     dict(L=124, B=19, H=11, T=5.4, n=18, bow=2.2, st=3.4, sh=(.6, .2), art=11),
     dict(L=124, B=25, H=12, T=6.0, n=18, bow=5.0, st=6.0, sh=(.4, .4), art=12)]
-HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.12, .36, .55), (.08, .26, .5), (.75, .73, .66), (.12, .36, .55), (.75, .73, .66), (.86, .62, .24)]
+HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.12, .36, .55), (.08, .26, .5), (.75, .73, .66), (.12, .36, .55), (.06, .34, .33), (.36, .5, .26), (.75, .73, .66), (.86, .62, .24)]
 def half(s, t, v):
     """half breadth at station t (0 stern, 1 bow), v up the side"""
     f = min(1, (1 - (1 - min(1, t * s['st'])) ** 2.2)) * (.62 + .38 * min(1, t * s['st'])); g = 1 - max(0, 1 - (1 - t) * s['bow']) ** (1.6 + 1.1 * v)
@@ -204,6 +206,27 @@ def later(a, i, s):
         P = [(-9 + math.cos(k * .62) * 3.4, math.sin(k * .62) * 3.4, T_ + 8 - k * .42) for k in range(18)]; [a.rod('paint', p, q, .5, (.88, .25, .14), 7) for p, q in zip(P, P[1:])]; a.cyl('steel', -9, 0, T_, .4, 8.6, W_, 8)
         for sg in (1, -1): a.poly('paint', [(-36, sg * 2.2, T_), (-24, sg * 2.2, T_), (-31, sg * 6.6, T_ + 9.5), (-39, sg * 6.6, T_ + 9.5)], [(0, 1, 2, 3)], (.88, .25, .14))
         a.box('paint', -30, 0, T_, 11, 5.4, 6.4, (.88, .25, .14), bev=.7).box('paint', -31, 0, T_ + 6.2, 8.6, 4.4, 1.5, (.1, .16, .22), bev=.4); a.ball('glass', 26, 0, T_ - 1.2, 5.6, WHITE, (1.5, 1.2, .8), 3); a.cyl('steel', 34, 0, T_ - 3, .22, 9, W_, 8).ball('wash', 34, 0, T_ + 3, 1.3, WHITE, (1, 1, 1), 2); rails(a, s, .9, .985, 1.1)
+    if i == 15:                                                           # sea sweeper: arms out over the water, a belt up the middle, and a bin for each kind of thing
+        TE, YL = (.05, .42, .44), (.96, .72, .1); a.box('deck', 0, 0, H + .02, 88, B - 1.8, .12)
+        for sg in (1, -1): a.box('steel', 40, sg * 9.4, H - .2, 13, 1.1, 1.4, YL); lattice(a, (45, sg * 8.6, H + 1.2), (34, sg * 26, H - 1.6), 1.6, YL, 9); a.box('steel', 40.4, sg * 17, H - 6.4, 1, 17, 4.6, (.2, .24, .26), rot=sg * .56); a.rod('steel', (39, sg * 7, H + 9.6), (35.2, sg * 24, H - .4), .1, IRON, 4)
+        a.cyl('steel', 39, 7, H, .5, 10, YL, 10).cyl('steel', 39, -7, H, .5, 10, YL, 10).box('steel', 39, 0, H + 9.6, 1, 15, .9, YL); a.poly('steel', [(51, -3, H - .6), (51, 3, H - .6), (24, 3, H + 8.4), (24, -3, H + 8.4), (51, -3, H - 1.4), (51, 3, H - 1.4), (24, 3, H + 7.6), (24, -3, H + 7.6)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2)], (.2, .23, .25)); [a.box('paint', 49 - k * 2.4, 0, H + .3 + k * .8, .3, 5.8, .5, YL, tilt=('Y', .32)) for k in range(10)]
+        for j, c in enumerate(((.12, .4, .62), (.9, .5, .12), (.3, .56, .3), (.86, .84, .76))):
+            x = 17 - j * 11.4; a.box('corr', x, 0, H + .1, 10.4, B - 6, 6.4, c); [a.box('steel', x + d, 0, H + .1, .5, B - 5.6, 6.9, (.3, .36, .38)) for d in (-5.2, 5.2)]; [a.ball('paint' if k % 2 else 'plank', x + rr.uniform(-3.6, 3.6), rr.uniform(-6.4, 6.4), H + 6.4, rr.uniform(.9, 1.7), c, (1.2, 1, .5), 1) for k in range(9)]
+        a.box('steel', 0, 0, H + 8.6, 50, 1.8, .4, (.78, .8, .78)); [a.box('steel', x, 0, H + .1, .7, .7, 8.6, YL) for x in (22.9, 11.4, 0, -11.4, -22.9)]
+        for r in range(4): cabin(a, -37, H + r * 2.9, 14 - (r > 2) * 2, B - 5, 2.8, W_, 1, 1.9, .9, .9)
+        cabin(a, -36, H + 11.6, 10, B + .6, 2.7, W_, 1, 1.2, 1, 1.2); a.box('panel', -37, 0, H + 14.5, 9, B - 4, .12, WHITE).cyl('concrete', -48, 0, H + 5.4, 5.2, .35, TE, 24).cyl('steel', -48, 0, H, .8, 5.4, W_, 10).cyl('steel', -33, 0, H + 14.4, .22, 6, W_, 8).box('paint', -33, 0, H + 18, .3, 4, .4, W_); [funnel(a, -45, H, 1.1, 10, TE, 0, y) for y in (-7, 7)]; [lifeboat(a, -41, 8.6 * sg, H + 6.2, 6) for sg in (1, -1)]; rails(a, s, .9, .97, 1)
+    if i == 16:                                                           # floating farm: glasshouses, an orchard, salt beds, round fish pens and two windmills
+        a.box('concrete', -1, 0, H, 108, B - 1.8, .9, (.92, .93, .9), bev=.25)
+        for j in range(3):
+            x = 34 - j * 17
+            for sg in (1, -1): vault(a, 'glass', x - 7.4, x + 7.4, sg * 5.8 - 4.9, sg * 5.8 + 4.9, H + 2.4, 3, WHITE, 10, .1, 'glass', WHITE); a.box('wash', x, sg * 5.8, H + .9, 15, 10, .5, WHITE); [a.box('leaf', x, sg * 5.8 + q * 2.3, H + 1.4, 13.6, 1.3, 1.5, [(.8, 1, .5), (.6, .95, .5), (1, .85, .5)][(j + q) % 3]) for q in (-1, 0, 1)]; [a.box('wash', x + k * 5, sg * 5.8, H + 1.3, .2, 9.9, 1.2, WHITE) for k in (-1, 0, 1)]
+        for j in range(2): [a.box('wash', -17 - j * 11, sg * 5.8, H + .9, 9.6, 9.8, .5, WHITE).box('leaf', -17 - j * 11, sg * 5.8, H + 1.36, 9, 9.2, .12, (.8, 1, .6)) for sg in (1, -1)]; [a.cyl('plank', -20.4 - j * 11 + k * 3.4, y, H + 1.4, .16, 1.6, OAK, 6).ball('leaf', -20.4 - j * 11 + k * 3.4, y, H + 4, 1.5, (.8, 1, .6), (1, 1, 1), 1).ball('paint', -19.9 - j * 11 + k * 3.4, y + .9, H + 3.7, .3, (.95, .5, .12), (1, 1, 1), 1) for k in range(3) for y in (-8.6, -5.4, -2.6, 2.6, 5.4, 8.6)]
+        for sg in (1, -1): a.cyl('paint', 48.6, sg * 5, H + .9, 4, 1.6, (.12, .42, .5), 24).cyl('glass', 48.6, sg * 5, H + 2.4, 3.7, .14, WHITE, 24)
+        for sg in (1, -1):
+            a.cyl('wash', -38.4, sg * 8.4, H, .7, 20, WHITE, 14, r2=.4).box('wash', -38.4, sg * 8.4, H + 19.6, 2.6, 1.1, 1.1, WHITE, bev=.2)
+            for k in range(3): q = k * 2.094 + sg * .5; a.rod('wash', (-36.8, sg * 8.4, H + 20.2), (-36.8, sg * 8.4 + math.cos(q) * 7, H + 20.2 + math.sin(q) * 7), .2, WHITE, 6)
+        for r in range(4): cabin(a, -47, H + .9 + r * 2.9, 11 - r * .8, 15 - r * 1.6, 2.8, [(.96, .94, .86), (.93, .82, .6)][r % 2], 1, 1.9, .9, .9)
+        cabin(a, -46, H + 12.5, 7.4, 11, 2.6, W_, 1, 1.2, 1, 1.2); a.box('panel', -46.6, 0, H + 15.2, 6.4, 9, .12, WHITE).cyl('steel', -44, 0, H + 15.2, .2, 5, W_, 8); a.box('glow', -1, 0, H + .3, 108.1, B - 1.7, .2, G_); rails(a, s, .92, .98, 1)
 def cut(src, x0, x1, first, last):
     """a slice of an asset, with plated ends"""
     o = Asset('slice')

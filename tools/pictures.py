@@ -17,6 +17,7 @@ SET.update(loft=[['pl_loft'], ['i_mould', -3, 1.6, -2.7], ['i_mould', -1, 1.6, -
     crane1=[['crane1'], ['boom', 0, 1.9, -1.1, 0, None, -.55]], crane2=[['crane2']], crane3=[['crane']], crane4=[['crane4']], **{'road%d' % i: [['street', 0, 0, 0, i]] for i in range(1, 7)}, cart=[['v0']], truck=[['v1']], pod=[['v2']], rail=[['loco', 0, .32], ['wagon', -8.6, .32], ['steelload', -8.6, 1.4]], moor=[['bollard', 0, 0, 0], ['p_ropes', 1.4, 0, .6]])
 for k, c in dict(you='#2aa3ad', men='#e06a2c', h_draw='#7a66a0', h_cut='#8a6a48', h_build='#c08a2e', h_fit='#46699a', h_wire='#6a9a44', h_paint='#e8ece9', h_check='#40525a', h_trial='#23467a').items(): SET[k] = man(c)
 SET.update(gauge1=man('#3f7257', ['i_staff', .42, 1.05, .12]), gauge2=[['legs']], gauge3=[['legs2']], gauge4=[['drone']])
+SET.update(tide=[['o_tower'], ['o_arm', 0, 11.5, 0], ['o_rotor', 2.9, 11.5, 11], ['o_rotor', 2.9, 11.5, -11]], litter=[['o_works'], ['o_sweep', 6, 0, 15]], reef=[['o_glass', 0, 0, 0], ['o_dolphin', 5, 1.6, 6], ['o_dolphin', -1, .9, 7.4]])
 CW, CH, COLS = 240, 168, 8
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'

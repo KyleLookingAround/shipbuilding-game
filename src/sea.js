@@ -1,7 +1,7 @@
 /* The sea beyond the river. A ship of yours that sails out is on her way to a port, and comes home when she's been. How long she's gone and what she's paid go by how far it is.
    Ports ask for things. The gale that reaches the yard crosses the chart first, so you can see it coming, and any ship it catches is slowed, knocked about and paid less.
    You choose where each one goes. Left alone, a captain picks. ui.js draws the chart and coast.js has the land. */
-import * as G from './core.js'; import { ASKS, AT, CLEAN, PORTS, SHIPS } from './content.js'; import { CHART } from './coast.js'; import { along, curve, measure } from './goods.js'; import { span } from './voyages.js';
+import * as G from './core.js'; import { settled } from './ocean.js'; import { ASKS, AT, CLEAN, PORTS, SHIPS } from './content.js'; import { CHART } from './coast.js'; import { along, curve, measure } from './goods.js'; import { span } from './voyages.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.sea;
 /* where a place is on the chart. Far places are pulled in, the same way tools/chart.py does it */
 export const spot = ([lat, lon]) => { const x = (lon - CHART.lon) * .72, y = CHART.lat - lat, r = Math.hypot(x, y) || 1e-9, k = CHART.size * r ** CHART.pow / r; return [CHART.x + x * k, CHART.y + y * k]; };
@@ -10,7 +10,8 @@ const HOME = [53.5, -3.4], WAY = {}; export const port = id => PORTS.find(p => p
 /* ---- who can go where ---- */
 /* small boats keep to the seas near home */
 export const sort = (w, k) => w == 'any' || w == 'folk' && !!SHIPS[k].beds || w == 'small' && k > 0 && k < 4 || w == 'cargo' && k >= AT.cargo && !SHIPS[k].beds || w == 'box' && (k == AT.container || k == AT.wing) || w == 'lift' && (k == AT.lifter || k == AT.wind) || w == 'gas' && (k == AT.gas || k == AT.hydrogen);
-export const reach = (k, p) => p.sec <= (k < 2 ? 50 : k < 4 ? 155 : k == AT.ferry ? 165 : 999);
+/* the floating towns are only there once you've sold one */ export const there = p => !p.raft || settled() > 0;
+export const reach = (k, p) => there(p) && p.sec <= (k < 2 ? 50 : k < 4 ? 155 : k == AT.ferry ? 165 : 999);
 /* what she could bring the yard from there */
 export const goods = (k, p) => p.g == 'folk' ? SHIPS[k].beds ? 'folk' : '' : p.g && k >= AT.cargo && !SHIPS[k].beds && (p.g != 'chip' || S().age >= CLEAN) ? p.g : '';
 const MATCH = 1.15, FRIEND = .06, PRIZE = 2.5, LOST = .85; export const FRIENDS = 5;
@@ -44,7 +45,7 @@ G.hooks.leg = (f, dt) => { const m = me(), p = port(f.go); if (!m || !p) return 
 G.hooks.fare = f => f.mul || 1;
 
 /* ---- what ports ask for ---- */
-export const WAITS = [840, 480]; function ask(m, dt) { for (const a of m.asks) a.t -= dt; m.asks = m.asks.filter(a => a.t > 0); const F = S().fleet; if (!F.length || (m.n -= dt * (F.length > 5 ? 1.5 : 1)) > 0) return; m.n = 260 + R() * 160; if (m.asks.length > 2) return; const can = ([p, w]) => F.some(f => sort(w, f.ship) && reach(f.ship, port(p))), L = ASKS.map((a, i) => [...a, i]).filter(a => !asking(a[0]) && a[3] != m.last), mine = L.filter(can), l = pick(mine.length && R() < .85 ? mine : L); if (!l) return; m.last = l[3]; m.asks.push({ p: l[0], i: l[3], t: WAITS[0] + R() * WAITS[1] }); G.EV.push(['wanted', l[3]]); }
+export const WAITS = [840, 480]; function ask(m, dt) { for (const a of m.asks) a.t -= dt; m.asks = m.asks.filter(a => a.t > 0); const F = S().fleet; if (!F.length || (m.n -= dt * (F.length > 5 ? 1.5 : 1)) > 0) return; m.n = 260 + R() * 160; if (m.asks.length > 2) return; const can = ([p, w]) => F.some(f => sort(w, f.ship) && reach(f.ship, port(p))), L = ASKS.map((a, i) => [...a, i]).filter(a => !asking(a[0]) && a[3] != m.last && there(port(a[0]))), mine = L.filter(can), l = pick(mine.length && R() < .85 ? mine : L); if (!l) return; m.last = l[3]; m.asks.push({ p: l[0], i: l[3], t: WAITS[0] + R() * WAITS[1] }); G.EV.push(['wanted', l[3]]); }
 /* you've told her where to go: just next time, every time, or it's up to her */
 export function send(f, id, how) { f.once = how == 1 ? id : 0; if (how == 2) f.port = id; else if (f.port == id || how == 0) f.port = 0; f.next = null; }
 export const orders = (f, id) => f.once == id ? 1 : f.port == id ? 2 : 0;

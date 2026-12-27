@@ -54,6 +54,7 @@ Anyone with nothing to build fetches for the next job. More people then means le
 | The container age | Container ship, lifting ship | Lorries, tarmac, the terminal, the ship-breaker, a skyline over the river |
 | The big ships | Gas carrier, cruise ship | Robots weld whole panels in a covered hall, cruise passengers come ashore, a long bridge down the river |
 | Clean and connected | Wind farm ship, hydrogen ferry | Turbines that depend on the wind, drones, a digital twin, chips, solar on the hill |
+| The working ocean | Sea sweeper, floating farm | Tide turbines, parts made from litter, a reef, seaweed glue |
 | The far shore | Crewless wing ship, floating town | Robots, fusion, rockets built from your own parts |
 
 Old buildings stay, and most works can be extended once. The harbour is meant to show its age.

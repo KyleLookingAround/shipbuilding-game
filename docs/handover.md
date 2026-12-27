@@ -4,7 +4,7 @@ Written 27 December 2026.
 
 ## What works
 
-- The full loop from rowing boat to floating town, through five ages, on a phone or a computer.
+- The full loop from rowing boat to floating town, through six ages, on a phone or a computer.
 - Goods that exist: made, stacked, carted, shipped, used up. Merchants fill the gaps for money.
 - Fishing boats, a pub, ropeworks, steelworks, foundry, forest, mine, ship-breaker, container terminal, museum ship, sea farm, wind farm, chip works, block hall, passenger landing, spaceport.
 - Twelve works can be extended once, for twice the output and new buildings.
@@ -24,6 +24,7 @@ Written 27 December 2026.
 - Sea trials. A ship finished at the pier takes the captain, the surveyor and the owner out into the river, once round and back. Your own ships coming home wait at the mouth of the river until she's in. What they find is put right at the pier.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
 - Lining up: every section is so many millimetres out, somebody measures it on the ground, and it's trimmed to fit on the ship. The yard gets better at drawing, cutting, joining or lifting, one at a time, and the charts show it.
+- The working ocean, 2055: turbines that work with the tide, boats that pick up litter and a works that makes parts of it, a reef people pay to see, and the floating towns you've sold, tied together past the island.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
@@ -77,6 +78,8 @@ The rare game that seemed to stop before its end was found with its number (SEED
 **After the sea (release 15).** About 25 minutes, the quickest yet: pictures and browser checks 6, thinking and writing 4, quick tests 3, editing 2, and the rest waiting for GitHub. A third of the time on pictures was one wait: a name used twice broke the page, and `look.py` sat for two minutes before saying so. It now gives up as soon as the page has a mistake in it, in half a second. The other lesson: a check that passes can still be looking at nothing. A fix to the chart took Europe and Africa off it and every course was still "clear of land", so the check now asks whether Paris is there.
 
 Four times now, one plug-in had silently thrown away another's answer to the same hook, and it only showed when the loading order changed. The quick check "plug-ins that share a hook" finds that in a second.
+
+**After lining up and the working ocean (release 16).** Lining up took 37 minutes and the ocean about 45. Tests cost most in the second, at six and a half minutes, because one check that fails about once in a thousand games had to be tracked down. It puts more for a sea trial to find now, so it isn't left to luck. Working out who's nearest which path was a twentieth of the simulation's work, and looks at far fewer paths now: the same games come out the same, about 3% sooner.
 
 ## Not checked
 

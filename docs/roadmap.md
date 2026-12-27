@@ -356,13 +356,15 @@ Kyle asked for an extra level of complexity to building the ships that you can i
 
 Layers that could follow in the same way, if this one goes down well: how heavy she turns out against her drawing, and how quietly she runs.
 
-### 16. The working ocean and the far shore (M)
+### 16. The working ocean and the far shore (done)
 
-- **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
-- **The floating town goes somewhere.** Each one you launch joins the last, out past the island, until there's a second harbour on the horizon.
-- **The spaceport needs the ocean.** Its cargo comes by your own ships.
-
-*Done when* the last hour of the game looks nothing like the first and you can still find the first shed.
+- **A new age, the working ocean (2055)**, between clean and connected and the far shore. Two ships: the sea sweeper, with a bin for each kind of thing she picks up, and the floating farm, with glasshouses and an orchard. Four new kinds of mistake, from jellyfish in the pumps to a gull nesting in the hull.
+- **Tide turbines.** Six, then ten, standing in the river. While the tide runs everyone works up to 30% faster. At slack water they lift their blades out, swing round and wait.
+- **Litter boats.** They go round the river picking up what's drifting on the tide. A floating works presses it into parts, a drone brings them over, and a fitter or electrician who uses one gets that job done half as fast again.
+- **A reef** of old hulls that slowly grows over. Dolphins come once it has, and people pay to go out in a glass-bottomed boat.
+- **Raft Town.** Every floating town you sell is towed out past the island and tied to the last. Then it's a port too, and your ships can go there.
+- **The spaceport's cargo comes by your own ships**, from Hamburg and Port Said. A drone lifts it off their decks.
+- **Two changes:** seaweed glue, which halves the time to join a section, and ships that write home about what went wrong out there.
 
 ### 17. Other rivers (L)
 
@@ -380,7 +382,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. 16 is started, and next.
+1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. 17 is next.
 
 ## Two sessions at once
 

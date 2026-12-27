@@ -11,14 +11,14 @@ const LINES = {}, line = k => LINES[k] ??= measure(curve(WAYS[k], 6));
 /* ---- keeping out of the way ---- */
 /* every big ship that's moving or at anchor, as [x, z, half her length] */
 let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) big.push([sailed(f, i), LANES[i], SHIPS[f.ship].L / 2]); }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
-const blocked = (x, z, half = 8) => ships().some(([X, Z, l]) => Math.abs(x - X) < l + half + 8 && Math.abs(z - Z) < half + 16);
+export const blocked = (x, z, half = 8) => ships().some(([X, Z, l]) => Math.abs(x - X) < l + half + 8 && Math.abs(z - Z) < half + 16);
 /* along a line and back. It slows down to stop, waits at each end, and stops for a ship crossing its bows, though not for ever */
-function ply(v, w, V, stay, dt) { if (v.wait > 0) { v.wait -= dt; v.s = 0; if (v.wait > 0) return 0; v.dir = v.d > w.L / 2 ? -1 : 1; return 0; }
+export function ply(v, w, V, stay, dt) { if (v.wait > 0) { v.wait -= dt; v.s = 0; if (v.wait > 0) return 0; v.dir = v.d > w.L / 2 ? -1 : 1; return 0; }
   const left = v.dir > 0 ? w.L - v.d : v.d, [x, z] = along(w, v.d + v.dir * 46), stop = v.held < 20 && blocked(x, z) && !blocked(...along(w, v.d)); v.held = stop ? (v.held || 0) + dt : Math.max(0, (v.held || 0) - dt * .3); const to = stop ? 0 : V * Math.min(1, .12 + left / 70); v.s = (v.s || 0) + clamp(to - (v.s || 0), -dt * 5, dt * 2); v.d = clamp(v.d + v.dir * v.s * dt, 0, w.L); if (left > .6) return 0; v.d = v.dir > 0 ? w.L : 0; v.wait = stay; return v.dir; }
 /* where a boat on a line is and which way it points. It goes out bow first, and comes back bow first too */
-const pose = (v, w) => { const [x, z, a] = along(w, v.d); return [x, z, a + (v.dir < 0 ? Math.PI : 0)]; };
+export const pose = (v, w) => { const [x, z, a] = along(w, v.d); return [x, z, a + (v.dir < 0 ? Math.PI : 0)]; };
 /* steer for a point: turn towards it and go, slowing down to arrive. Returns how far there is to go */
-function helm(b, x, z, V, dt) { const dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz); if (d < 2) { b.v = 0; return d; } let e = (Math.atan2(-dz, dx) - b.a) % (Math.PI * 2); e = e > Math.PI ? e - Math.PI * 2 : e < -Math.PI ? e + Math.PI * 2 : e; b.a += clamp(e, -dt * 1.5, dt * 1.5); const to = V * Math.min(1, .1 + d / 40) * Math.max(.15, Math.cos(e)); b.v = (b.v || 0) + clamp(to - (b.v || 0), -dt * 8, dt * 5); b.x += Math.cos(b.a) * b.v * dt; b.z -= Math.sin(b.a) * b.v * dt; if (d < 9) { b.x += dx * Math.min(1, dt * 1.2); b.z += dz * Math.min(1, dt * 1.2); } return d; }
+export function helm(b, x, z, V, dt) { const dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz); if (d < 2) { b.v = 0; return d; } let e = (Math.atan2(-dz, dx) - b.a) % (Math.PI * 2); e = e > Math.PI ? e - Math.PI * 2 : e < -Math.PI ? e + Math.PI * 2 : e; b.a += clamp(e, -dt * 1.5, dt * 1.5); const to = V * Math.min(1, .1 + d / 40) * Math.max(.15, Math.cos(e)); b.v = (b.v || 0) + clamp(to - (b.v || 0), -dt * 8, dt * 5); b.x += Math.cos(b.a) * b.v * dt; b.z -= Math.sin(b.a) * b.v * dt; if (d < 9) { b.x += dx * Math.min(1, dt * 1.2); b.z += dz * Math.min(1, dt * 1.2); } return d; }
 
 /* ---- people off the ferry: a walk to something of yours, then back for the next boat ---- */
 const WALK = [LANDING, [127, -52], [112, -35.5], [92, -30]], SEE = { pub: [38, 131], fish: [-84, 83], street: [-66, 96], museum: [-111, 44] }, LOOK = [[8, -9], [-24, -9], [38, -9], [-52, -9.5]], day = []; let yard = null;

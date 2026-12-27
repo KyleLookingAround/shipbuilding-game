@@ -1,6 +1,6 @@
 /* Upgrades that change what happens, and not only how fast. Machines in the workshops make the next job's parts before anyone needs them, some do several sections at once, robots carry on without the person who set them off,
    and lamps let more people work aboard. Each saves time because of what people do with it: node test/worth.mjs says how much */
-import * as G from './core.js';
+import * as G from './core.js'; import { flow } from './ocean.js';
 const R = Math.random, S = () => G.S, me = () => G.S.sys.gear, pick = a => a[R() * a.length | 0];
 /* where the machine stands in every workshop, and where someone works it */
 export const MACHINE = [6.7, 3.4]; const POST = [6.4, 5];
@@ -26,10 +26,10 @@ function spare(a) { if (a.bot || a.role == 'you' || a.prep > S().clk) return fal
     a.q = [{ t: 'go', to: bench(t, i) }, { t: 'make', b, j, k: t, left: G.TRADES[t].sec * j.w * ready(t) }, { t: 'go', to: beside(w, a.id) }, { t: 'hand', b, j, k: t }]; a.run = true; a.by = null; return true; }
   return false; }
 /* ---- electric trucks. When there's power to spare, a machine makes the parts with nobody at it, and a little truck takes them to the ship. The wind farm runs two while it blows. The fusion plant runs four, whatever the weather ---- */
-export const trucks = []; export const spin = () => S().pl.fusion ? 1.2 : S().pl.wind ? Math.max(0, G.hooks.wind() - .3) * 1.4 : 0;
+export const trucks = []; export const spin = () => S().pl.fusion ? 1.2 : Math.max(S().pl.wind ? Math.max(0, G.hooks.wind() - .3) * 1.4 : 0, S().pl.tide ? flow() * 1.1 : 0);
 /* where they wait when there's nothing to make: in a row beside the power house */
 const park = i => G.placeAt('power').at(-5 + i * 3.4, 11.5);
-function haul(dt) { const n = S().pl.fusion ? 4 : S().pl.wind ? 2 : 0, J = G.jobs(); while (trucks.length < n) { const i = trucks.length, p = park(i); trucks.push({ id: 900 + i, n: i, role: 'truck', x: p[0], z: p[1], h: 0, a: 0, q: [], lane: i - 1.5, s: 'idle' }); } trucks.length = Math.min(trucks.length, n);
+function haul(dt) { const n = S().pl.fusion ? 4 : (S().pl.wind ? 2 : 0) + (S().pl.tide ? 1 : 0), J = G.jobs(); while (trucks.length < n) { const i = trucks.length, p = park(i); trucks.push({ id: 900 + i, n: i, role: 'truck', x: p[0], z: p[1], h: 0, a: 0, q: [], lane: i - 1.5, s: 'idle' }); } trucks.length = Math.min(trucks.length, n);
   for (const c of trucks) { c.load = null; if (c.w && (!J.includes(c.w.j) || !c.w.j.bl.includes(c.w.b) || c.w.b.made?.[c.k] != -c.id)) { c.w = null; c.s = 'idle'; }
     if (c.s == 'idle') { if (c.idle > 4) G.go(c, park(c.n), dt, 6); c.idle = (c.idle || 0) + dt; if (c.look > S().clk) continue; c.look = S().clk + .8; for (const t of behind()) { if (!G.owned(SHOP[t] || t) || trucks.some(o => o != c && o.w && o.k == t && o.s == 'make')) continue; const w = wants(t); if (!w) continue; (w.b.made ??= {})[t] = -c.id; Object.assign(c, { w, idle: 0, k: t, s: 'make', left: G.TRADES[t].sec * w.j.w * ready(t) / 1.25 ** S().st[t].t }); break; } continue; }
     if (c.s == 'make') { const at = bench(c.k, 0); G.go(c, [at[0] + 1.6, at[1] + .4], dt, 7); if ((c.left -= dt * spin()) <= 0 && Math.hypot(at[0] + 1.6 - c.x, at[1] + .4 - c.z) < 1.5) { c.w = swap(c.w, c.k, c.id); c.s = c.w ? 'haul' : 'idle'; } continue; }

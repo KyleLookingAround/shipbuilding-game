@@ -23,7 +23,7 @@ Object.assign(G.hooks, {
   made(j, b, t) { const k = OF[t]; if (!k || j.ship < 2 || !j.ch.some(c => c.t == 'lift')) return; b.mm ??= {}; const roll = q => Math.round(usual(q, j.ship, j.mk, b.i) * (.6 + .8 * R()) * 10) / 10; b.mm[k] = roll(k);
     /* drawn ahead of time, or for a sister ship. Those drawings have been put right once already */ if (k != 'draw' && b.mm.draw == null) b.mm.draw = Math.round(roll('draw') * (b.tr.some(e => e.w == 'sister') ? 5 : 10)) / 10; },
   /* how much work joining a section is. Before a crane, or half way through an old save, nobody has measured anything */
-  join: (j, b) => b?.mm ? PLAIN + extra(b) : .22, trim: (j, b) => b.mm ? extra(b) / (PLAIN + extra(b)) : 0,
+  /* sections that are glued take half as long */ join: (j, b) => (b?.mm ? PLAIN + extra(b) : .22) * (G.has('glue') ? .5 : 1), trim: (j, b) => b.mm ? extra(b) / (PLAIN + extra(b)) : 0,
   /* parts cut and drawn to the right size are less likely not to fit */ fits: l => FITS[l] ? .92 ** step(FITS[l]) : 1,
   trimming(a, b) { const n = Math.round(off(b)); if (!a.say && R() < .5) say(a, pick([`${n} too long`, `Take ${n} off this edge`, 'It nearly fits', b.mm.k ? 'Cut to the chalk line' : 'Who measured this?']), 2); } });
 /* a hull that lines up slips through the water, so owners pay up to a tenth more for her */

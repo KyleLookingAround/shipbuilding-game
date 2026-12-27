@@ -1,7 +1,7 @@
 /* Slipway: everything you would change to add content, with no logic. See docs/expanding.md.
    Every id used here is saved in players' games, so rename nothing: add new ids, and leave old ones in place. */
 /* the ages by name, as places in AGES. Use these rather than numbers, so that another age can be put in between */
-export const STEAM = 0, BOXES = 1, BIG = 2, CLEAN = 3, FAR = 4;
+export const STEAM = 0, BOXES = 1, BIG = 2, CLEAN = 3, OCEAN = 4, FAR = 5;
 export const TRADES = {
   draw: { n: 'Drawing office', who: 'Designer', sec: 5, cost: 140, k: 1.4 },
   cut: { n: 'Cutting shed', who: 'Cutter', sec: 4, cost: 420, k: 3 },
@@ -89,13 +89,19 @@ export const PLACES = {
   wind: { n: 'Wind farm', cost: 1.8e8, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone works, up to 30%. With power to spare, two electric trucks make parts and take them to the ship by themselves.' },
   drones: { n: 'Drone deck', cost: 1.1e8, age: CLEAN, d: 'Drones fly parts to the job, so people hardly walk for them.' },
   twin: { n: 'Digital twin lab', cost: 2.8e8, age: CLEAN, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
-  bots: { n: 'Robot house', cost: 1.4e10, age: FAR, d: 'One robot joins every trade. They don’t drink tea.' },
-  fusion: { n: 'Fusion plant', cost: 5e10, age: FAR, d: 'A small star in a box. Everyone works 40% faster, wind or no wind, and four electric trucks make parts and take them to the ship.' },
-  space: { n: 'Sea spaceport', cost: 1.6e11, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for.' } };
+  /* the working ocean. See ocean.js */
+  tide: { n: 'Tide turbines', cost: 1.4e9, age: OCEAN, d: 'Six turbines that swing round with the tide. While it runs, everyone works up to 30% faster. At slack water they lift their blades and rest. A third electric truck comes with them.',
+    more: { n: 'Four more turbines', cost: 6e10, age: FAR, d: 'Ten turbines, and up to 50% faster while the tide runs.' } },
+  litter: { n: 'Sorting works', cost: 2.2e9, age: OCEAN, side: 1, d: 'Two boats go round the river picking up what people have thrown in it. A floating works turns it into printed parts. Fitters and electricians who use one get that job done half as fast again.',
+    more: { n: 'Two more boats', cost: 7.5e10, age: FAR, d: 'Four boats and a second press.' } },
+  reef: { n: 'Reef garden', cost: 3.2e9, age: OCEAN, side: 1, d: 'Old hulls, sunk on purpose and planted with sea grass. The fish come back, so every catch is bigger, and then the dolphins do. Visitors pay to go out in a glass boat and look.' },
+  bots: { n: 'Robot house', cost: 1e11, age: FAR, d: 'One robot joins every trade. They don’t drink tea.' },
+  fusion: { n: 'Fusion plant', cost: 3.5e11, age: FAR, d: 'A small star in a box. Everyone works 40% faster, wind or no wind, and four electric trucks make parts and take them to the ship.' },
+  space: { n: 'Sea spaceport', cost: 1.1e12, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for. Your own ships bring some of it from Hamburg and Port Said, and a cargo drone lifts it off their decks.' } };
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
 export const GOODS = {
   timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
-  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, stone: { n: 'Stone' }, loaf: { n: 'Bread' } };
+  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, reel: { n: 'Printed parts from the sea' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, stone: { n: 'Stone' }, loaf: { n: 'Bread' } };
 /* the supply chain as it's drawn. by = the place that makes it, from = the links before it, xy = where it sits on the chart, ships = which ships need it */
 export const CHAIN = {
   timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => !SHIPS[i].age || i == AT.town },
@@ -114,7 +120,8 @@ export const AGES = [
   { n: 'The container age', in: 'the container age', y: 1968, cost: 900000, d: 'Diesel, welding and boxes. New ships, a new quay, and a skyline across the river.', names: { draw: 'Design office', cut: 'Plate shop', wire: 'Electronics shop', paint: 'Coatings shop', build: 'Fabrication shed' } },
   { n: 'The big ships', in: 'the age of big ships', y: 1995, cost: 2.5e7, d: 'Robot welders, whole panels, and ships the size of a street.', names: { draw: 'Computer room', cut: 'Cutting hall', fit: 'Machinery hall', paint: 'Spray hall' } },
   { n: 'Clean and connected', in: 'the clean age', y: 2028, cost: 1.5e8, d: 'Hydrogen, wind and data. Ships that make no smoke, built from a digital copy.', names: { draw: 'Design studio', cut: 'Laser hall', fit: 'Fuel cell shop', wire: 'Systems lab', paint: 'Coatings lab', build: 'Assembly hall', check: 'Scanning lab', power: 'Battery house' } },
-  { n: 'The far shore', in: 'the last age', y: 2090, cost: 4.5e9, fleet: { n: 4, age: CLEAN, t: 'ships that make no smoke' }, d: 'Robots, fusion and towns that float. Nobody has done this before.', names: { draw: 'Imagining room', cut: 'Printing hall', fit: 'Drive lab', wire: 'Mind lab', paint: 'Skin lab', build: 'Growing hall', check: 'Proving lab', power: 'Battery house', trial: 'Horizon quay' } }];
+  { n: 'The working ocean', in: 'the age of the working ocean', y: 2055, cost: 1.2e9, d: 'Farms that float, power from the tide, and ships that clean the sea.', names: { draw: 'Wave studio', cut: 'Water jet hall', fit: 'Pump and motor hall', wire: 'Nerve centre', paint: 'Living skins shop', build: 'Raft hall', trial: 'Deep water quay' } },
+  { n: 'The far shore', in: 'the last age', y: 2090, cost: 3.2e10, fleet: { n: 4, age: CLEAN, t: 'ships that make no smoke' }, d: 'Robots, fusion and towns that float. Nobody has done this before.', names: { draw: 'Imagining room', cut: 'Printing hall', fit: 'Drive lab', wire: 'Mind lab', paint: 'Skin lab', build: 'Growing hall', check: 'Proving lab', power: 'Battery house', trial: 'Horizon quay' } }];
 /* who works where on the fixed site plan: [side, row] */
 export const SPOT = { build: [-1, 0], paint: [1, 0], draw: [-1, 1], cut: [1, 1], canteen: [-1, 2], fit: [1, 2], power: [-1, 3], wire: [1, 3], school: [-1, 4], check: [1, 4], office: [-1, 5], trial: [1, 5] };
 export const NEXT = ['draw', 'cut', 'fit', 'wire', 'check', 'trial'];
@@ -141,6 +148,10 @@ export const LINKS = {
   battery: { a: 'fit', b: 'cut', n: 'Batteries don’t fit', s: ['The batteries won’t go in', 'I’ll open up the frame'], ask: ['How big are the batteries?', 'Bigger than you’d think'], p: .26, age: CLEAN },
   hydrogen: { a: 'check', b: 'fit', n: 'Hydrogen gets out', s: ['Hydrogen’s getting out', 'I’ll find the gap'], ask: ['Where would it get out?', 'Anywhere it can'], p: .26, age: CLEAN },
   software: { a: 'trial', b: 'wire', n: 'Software won’t talk to the pump', s: ['The software hates the pump', 'I’ll turn it off and on'], ask: ['What should it say?', 'Fewer words'], p: .28, age: CLEAN },
+  jelly: { a: 'trial', b: 'fit', n: 'Jellyfish in the pumps', s: ['The pump’s full of jellyfish', 'I’ll fit a finer grille'], ask: ['What could get in here?', 'Anything that floats'], p: .28, age: OCEAN },
+  nest: { a: 'paint', b: 'build', n: 'Something’s nesting in the hull', s: ['There’s a gull on her eggs in here', 'I’ll build round her'], ask: ['Is anyone living in there?', 'Only the usual gull'], p: .26, age: OCEAN },
+  salt: { a: 'check', b: 'wire', n: 'Salt in the sockets', s: ['These sockets are white with salt', 'I’ll seal them properly'], ask: ['Will this get wet?', 'All day, every day'], p: .28, age: OCEAN },
+  drift: { a: 'fit', b: 'draw', n: 'It pulls both ways', s: ['The tide pulls this both ways', 'I only drew the one'], ask: ['Which way does the tide pull?', 'Both, twice a day'], p: .26, age: OCEAN },
   strange: { a: 'fit', b: 'draw', n: 'Nobody knows what it’s for', s: ['What is this part for?', 'Nobody’s made one before'], ask: ['Does this make sense?', 'Not yet'], p: .3, age: FAR },
   grown: { a: 'check', b: 'build', n: 'The hull kept growing', s: ['It’s still growing', 'I’ll trim it back'], ask: ['How big should it get?', 'Stop it on Tuesday'], p: .26, age: FAR },
   ideas: { a: 'trial', b: 'wire', n: 'The ship has its own ideas', s: ['She wants to go to Norway', 'I’ll have a word with her'], ask: ['Who’s in charge, her or you?', 'Me, I hope'], p: .26, age: FAR },
@@ -171,8 +182,10 @@ export const SHIPS = [
   { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 15, pay: 9e6, due: 8, beds: 1, need: ORDER, age: BIG, after: 4 },
   { id: 'wind', n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 22, pay: 2.6e7, due: 8, need: ORDER, age: CLEAN, after: 4 },
   { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 32, pay: 7.5e7, due: 8, beds: 1, need: ORDER, age: CLEAN, after: 5 },
-  { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 50, pay: 2.4e8, due: 9, need: ORDER, age: FAR, after: 6 },
-  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 75, pay: 8e8, due: 9, beds: 1, need: ORDER, age: FAR, after: 8 }];
+  { id: 'sweeper', n: 'Sea sweeper', L: 106, B: 23, H: 10, bl: 16, w: 46, pay: 2.1e8, due: 8, need: ORDER, age: OCEAN, after: 5 },
+  { id: 'raft', n: 'Floating farm', L: 120, B: 25, H: 9, bl: 18, w: 66, pay: 5.8e8, due: 9, need: ORDER, age: OCEAN, after: 6 },
+  { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 96, pay: 1.7e9, due: 9, need: ORDER, age: FAR, after: 6 },
+  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 140, pay: 5.6e9, due: 9, beds: 1, need: ORDER, age: FAR, after: 8 }];
 export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },
@@ -184,7 +197,7 @@ export const TRAITS = {
 /* people who order ships. tr = how they always are to work for, age = when they start to turn up */
 export const OWNERS = {
   cod: { n: 'Cod and Sons', tr: 'plain' }, isle: { n: 'The Island Council', tr: 'plain' }, hop: { n: 'Hopkins and Daughter', tr: 'patient' }, tide: { n: 'Tidewater Tugs', tr: 'hurry' }, mail: { n: 'The Mail Office', tr: 'hurry' }, rosa: { n: 'Rosa Lindqvist', tr: 'fussy' }, vale: { n: 'Lord Vale', tr: 'fickle' }, navy: { n: 'The Navy', tr: 'navy' }, coal: { n: 'Black Rock Coal', tr: 'patient' },
-  box: { n: 'Long Haul Boxes', tr: 'hurry', age: BOXES }, fruit: { n: 'Sunrise Fruit', tr: 'fussy', age: BOXES }, sun: { n: 'Sunday Cruises', tr: 'fickle', age: BIG }, gas: { n: 'North Gas', tr: 'fussy', age: BIG }, clear: { n: 'The Clear Water Trust', tr: 'patient', age: CLEAN }, wind: { n: 'Four Winds Freight', tr: 'hurry', age: CLEAN }, far: { n: 'The Far Shore Settlers', tr: 'fickle', age: FAR }, deep: { n: 'Deep Sea Gardens', tr: 'patient', age: FAR }, /* only ever asks in the foreman's letter */ school: { n: 'The village school', tr: 'patient', odd: 1 } };
+  box: { n: 'Long Haul Boxes', tr: 'hurry', age: BOXES }, fruit: { n: 'Sunrise Fruit', tr: 'fussy', age: BOXES }, sun: { n: 'Sunday Cruises', tr: 'fickle', age: BIG }, gas: { n: 'North Gas', tr: 'fussy', age: BIG }, clear: { n: 'The Clear Water Trust', tr: 'patient', age: CLEAN }, wind: { n: 'Four Winds Freight', tr: 'hurry', age: CLEAN }, blue: { n: 'The Blue Water Fund', tr: 'fussy', age: OCEAN }, melon: { n: 'Saltwater Farms', tr: 'patient', age: OCEAN }, far: { n: 'The Far Shore Settlers', tr: 'fickle', age: FAR }, deep: { n: 'Deep Sea Gardens', tr: 'patient', age: FAR }, /* only ever asks in the foreman's letter */ school: { n: 'The village school', tr: 'patient', odd: 1 } };
 export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: BOXES }, { n: 'Moving walkway', v: 15.5, c: 6e7, age: CLEAN }];
 export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Derrick', c: 380, d: 'Build bare sections on the ground and lift them on.' },
@@ -195,12 +208,12 @@ export const RAIL = [{ c: 2600, n: 'Reopen the dock railway', d: 'A train from t
 /* how well sections line up. Each step puts a section a few millimetres out, and what's left over has to be trimmed off before it can be joined to its neighbour. See gauge.js.
    by = whose work it is, mm = how far out on a big ship in each age, before anyone has practised, help = what makes it better: [what, how much is left, how it's said] */
 export const TRUE = {
-  draw: { n: 'Drawing', by: 'draw', c: '#7a66a0', d: 'The sizes on the drawing are only nearly right.', mm: [7, 10, 14, 20, 28], help: [['loft', .5, 'patterns from the mould loft'], ['cad', .7, 'computer drawing'], ['twin', .6, 'the digital twin']] },
-  cut: { n: 'Cutting', by: 'cut', c: '#8a6a48', d: 'Plates come out a little long or a little short.', mm: [8, 12, 16, 22, 30], help: [['loft', .5, 'patterns from the mould loft'], ['hall', .8, 'the panel hall']] },
-  heat: { n: 'Joining plates', by: 'build', c: '#c8622e', d: 'Hot metal shrinks as it cools and pulls the plates about.', mm: [5, 26, 34, 36, 50], help: [['hall', .8, 'flat panels from the hall'], ['robots', .7, 'robot welders, who never rush'], ['cobots', .8, 'robot arms']] },
-  lift: { n: 'Lifting', by: 'lift', c: '#46699a', d: 'It swings on the hook and never comes down quite where it should.', mm: [10, 16, 34, 36, 46], help: [['radar', .85, 'wind warnings from the radar'], ['predict', .8, 'sensors on the hook']] } };
+  draw: { n: 'Drawing', by: 'draw', c: '#7a66a0', d: 'The sizes on the drawing are only nearly right.', mm: [7, 10, 14, 20, 24, 28], help: [['loft', .5, 'patterns from the mould loft'], ['cad', .7, 'computer drawing'], ['twin', .6, 'the digital twin']] },
+  cut: { n: 'Cutting', by: 'cut', c: '#8a6a48', d: 'Plates come out a little long or a little short.', mm: [8, 12, 16, 22, 26, 30], help: [['loft', .5, 'patterns from the mould loft'], ['hall', .8, 'the panel hall']] },
+  heat: { n: 'Joining plates', by: 'build', c: '#c8622e', d: 'Hot metal shrinks as it cools and pulls the plates about.', mm: [5, 26, 34, 36, 42, 50], help: [['hall', .8, 'flat panels from the hall'], ['robots', .7, 'robot welders, who never rush'], ['cobots', .8, 'robot arms']] },
+  lift: { n: 'Lifting', by: 'lift', c: '#46699a', d: 'It swings on the hook and never comes down quite where it should.', mm: [10, 16, 34, 36, 40, 46], help: [['radar', .85, 'wind warnings from the radar'], ['predict', .8, 'sensors on the hook']] } };
 /* anything closer than this needs no trimming. need = how many measured sections make each step, and every step takes a fifth off. FITS = the problems that get rarer with it */
-export const FITS = { bd: 'draw', cd: 'draw', fd: 'draw', copy: 'draw', short: 'cut', battery: 'cut', weld: 'heat', pb: 'heat', grown: 'heat' }, CLOSE = 3, NEED = [8, 24, 60, 140, 300, 600, 1100, 1900, 3000, 4500];
+export const FITS = { bd: 'draw', cd: 'draw', fd: 'draw', copy: 'draw', short: 'cut', battery: 'cut', weld: 'heat', pb: 'heat', grown: 'heat', drift: 'draw' }, CLOSE = 3, NEED = [8, 24, 60, 140, 300, 600, 1100, 1900, 3000, 4500];
 export const GAUGES = [{ n: 'By eye' },
   { n: 'Rod and chalk line', c: 1400, d: 'Someone walks along each section on the ground, measures it and chalks where to trim. Trimming takes half as long, and the yard learns from every section measured.' },
   { n: 'Brass level on legs', c: 38000, d: 'Twice as quick to use, and a second person to use it. Far fewer sections go up without being measured.' },
@@ -246,6 +259,8 @@ export const CARDS = {
   cobots: { n: 'Robot arms', d: 'Someone sets a robot off, and goes to do something else. It finishes the cutting or the building, and calls if anything’s wrong.', w: 'work', age: CLEAN },
   headset: { n: 'Smart glasses', d: 'You see what they see. Problems take half as long to talk through.', w: 'talk', age: CLEAN },
   predict: { n: 'Spot it early', d: 'Sensors warn you before things go wrong. A quarter fewer mistakes.', w: 'redo', age: CLEAN },
+  glue: { n: 'Seaweed glue', d: 'Sections are stuck together, not welded. No sparks and no waiting for steel to cool, so joining them takes half as long.', w: 'work', age: OCEAN },
+  home: { n: 'Ships write home', d: 'Each of your ships that comes home brings a list of what went wrong out there. The yard learns from it, as if the mistake had been its own.', w: 'redo', age: OCEAN },
   print: { n: 'Printed parts', d: 'Every part is made right beside the job. Nobody fetches anything from the stores or the workshops.', w: 'work', age: FAR },
   swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. They gather round whoever’s working on the ship and help, so it goes 60% faster.', w: 'work', age: FAR },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
@@ -272,10 +287,11 @@ export const PORTS = [
   { id: 'newyork', n: 'New York', at: [40.4, -73.5], via: [[53.62, -4.75], [52.1, -5.9], [50.8, -11], [47, -35], [41, -58]], sec: 270, g: 'folk', likes: 'folk', d: 'Everybody wants to go there, or come back.' },
   { id: 'kingston', n: 'Kingston', at: [17.7, -76.6], via: [[53.62, -4.75], [52.1, -5.9], [49.4, -9], [36, -40], [21.4, -70], [19.6, -74.2]], sec: 300, likes: 'cargo', d: 'Sugar, bananas and coffee.' },
   { id: 'lagos', n: 'Lagos', at: [6.2, 3.3], via: [[53.62, -4.75], [52.1, -5.9], [49.4, -6.9], [43.4, -11], [28, -17.5], [15, -19.5], [6, -12], [3.4, -5]], sec: 290, likes: 'box', d: 'Cocoa, cotton and palm oil.' },
-  { id: 'said', n: 'Port Said', at: [31.5, 32.2], via: [[53.62, -4.75], [52.1, -5.9], [49.4, -6.9], [43.4, -10.6], [36.6, -10], [35.97, -5.4], [38, 6.5], [37.55, 11], [35.6, 14.5], [33.6, 23]], sec: 280, g: 'chip', likes: 'gas', d: 'The gate to the East. Tea, and later chips.' }];
+  { id: 'said', n: 'Port Said', at: [31.5, 32.2], via: [[53.62, -4.75], [52.1, -5.9], [49.4, -6.9], [43.4, -10.6], [36.6, -10], [35.97, -5.4], [38, 6.5], [37.55, 11], [35.6, 14.5], [33.6, 23]], sec: 280, g: 'chip', likes: 'gas', d: 'The gate to the East. Tea, and later chips.' },
+  /* the floating towns you've built, once there are any */ { id: 'haven', n: 'Raft Town', at: [54.45, -3.95], via: [], sec: 40, likes: 'any', raft: 1, d: 'The floating towns you built, all tied together. Everything they need comes by sea.' }];
 /* what they ask for now and then: which port, what sort of ship, and why */
 export const ASKS = [['dublin', 'folk', 'There’s a crowd on the quay after the match, and no boat home.'], ['dublin', 'small', 'They want a small boat for the harbour, just for a day.'], ['bergen', 'cargo', 'The spring thaw’s come, and the logs are piling up.'], ['bergen', 'lift', 'They’ve a church to move across the fjord, in one piece.'],
   ['hamburg', 'box', 'Every quay is full of boxes and the cranes have stopped.'], ['hamburg', 'cargo', 'A factory’s sold everything at once.'], ['bilbao', 'cargo', 'They’ve a mountain of ore and nothing to put it in.'], ['bilbao', 'lift', 'There’s a furnace to bring in. It weighs 400 tons.'], ['lisbon', 'folk', 'The hotels are full, and everyone’s leaving on the same day.'],
   ['reykjavik', 'small', 'The herring are in, and they’re short of boats.'], ['reykjavik', 'gas', 'It’s been a long winter and the tanks are nearly empty.'], ['halifax', 'cargo', 'The ice has gone. They’ve six months of timber waiting.'], ['halifax', 'any', 'They’ve had no mail for a month. Any ship will do.'],
-  ['newyork', 'folk', 'A whole theatre company needs to get here by Friday.'], ['newyork', 'box', 'A toy maker’s late for Christmas.'], ['newyork', 'any', 'There’s a prize for the next ship in from Europe.'], ['kingston', 'cargo', 'The bananas are ripe today, not next week.'], ['kingston', 'folk', 'A cricket team wants bringing home.'], ['lagos', 'box', 'The cocoa’s in, and there’s nowhere left to stack it.'], ['lagos', 'lift', 'They’re building a bridge and the middle’s arrived first.'], ['said', 'gas', 'The canal’s busy, and the lamps are low.'], ['said', 'any', 'A ship’s broken down and her cargo’s going warm.']];
+  ['newyork', 'folk', 'A whole theatre company needs to get here by Friday.'], ['newyork', 'box', 'A toy maker’s late for Christmas.'], ['newyork', 'any', 'There’s a prize for the next ship in from Europe.'], ['kingston', 'cargo', 'The bananas are ripe today, not next week.'], ['kingston', 'folk', 'A cricket team wants bringing home.'], ['lagos', 'box', 'The cocoa’s in, and there’s nowhere left to stack it.'], ['lagos', 'lift', 'They’re building a bridge and the middle’s arrived first.'], ['said', 'gas', 'The canal’s busy, and the lamps are low.'], ['said', 'any', 'A ship’s broken down and her cargo’s going warm.'], ['haven', 'any', 'The baker’s run out of flour, and it’s a long way to the shops.'], ['haven', 'folk', 'There’s a wedding, and half the guests are ashore.'], ['haven', 'lift', 'Two of the towns have come untied.']];
 export const SORTS = { any: 'any ship', small: 'a small boat', folk: 'a ship with beds', cargo: 'a cargo ship', box: 'a container ship', lift: 'a lifting ship', gas: 'a gas carrier' };
