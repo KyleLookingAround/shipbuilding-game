@@ -70,7 +70,7 @@ export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if 
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
 /* what the yard asks of the goods system in goods.js. take can say how much of the job the goods have already done. Without it, there is always enough of everything */
-export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, held: () => false, extra: () => 1, status: () => '', tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
+export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, held: () => false, extra: () => 1, moved: () => ({}), status: () => '', tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
 /* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
@@ -318,7 +318,7 @@ function slide(j) { for (const a of AG) { if (a.j == j) drop(a); if (a.run && j.
 export function answer(y) { const j = asking(); if (!j) return; if (y) { j.extra += has('cabin') ? .5 : .25; j.bl.filter(b => b.s >= last(j) && !b.fix).slice(0, j.ask.n).forEach(b => { b.s = j.ch.length - 1; b.fix = { t: 'paint', more: 'build', p: 0, c: 0, t0: S.clk, own: 1 }; }); } j.ask = null; }
 function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100 * j.missed / j.bl.length)), left = tidesLeft(j), time = left > 0 ? 1 + .2 * Math.min(4, left) : Math.max(.4, 1 + .2 * left);
   const p = Math.round(quote(j.ship, j.mk, j.tr) * time * (1 + j.extra) * hooks.extra(j) * (j.tr == 'fussy' ? (q == 100 ? 1.6 : .67) : .6 + .4 * q / 100)); const kept = j.keep = S.keep && j.ship > 1; promise(j, kept ? 0 : p * .4 * (1 - q / 100) / (.6 + .4 * q / 100));
-  if (kept) { S.fleet.push({ ship: j.ship, mk: j.mk, name: j.name }); S.fleet.sort((a, b) => voyage(b) - voyage(a)); while (S.fleet.length > berths()) { const o = S.fleet.pop(); hooks.sold(o); S.cash += quote(o.ship, o.mk) * .4; } S.cash += p * .1; } else { S.cash += p; S.earned += p; }
+  if (kept) { S.fleet.push({ id: j.id, ship: j.ship, mk: j.mk, name: j.name }); S.fleet.sort((a, b) => voyage(b) - voyage(a)); while (S.fleet.length > berths()) { const o = S.fleet.pop(); hooks.sold(o); S.cash += quote(o.ship, o.mk) * .4; } S.cash += p * .1; } else { S.cash += p; S.earned += p; }
   S.built[j.ship]++; const lessons = 2 + j.ship + j.mk + (q == 100 ? 1 : 0); S.ins += lessons;
   const T = Object.values(j.use).reduce((a, b) => a + b, 0) || 1, av = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
   j.res = { id: j.id, name: j.name, ship: j.ship, mk: j.mk, tr: j.tr, pay: p, kept, q, left, lessons, secs: (j.ready ?? S.clk) - j.t0, eff: (j.use.work || 0) / T, use: Object.fromEntries(Object.entries(j.use).map(([k, v]) => [k, v / T])), back: j.back, saved: j.saved, m: { freq: j.bl.length * 60 / Math.max(10, S.clk - j.t0), lead: av(j.lead), fail: 100 * j.bl.filter(b => b.bad).length / j.bl.length, restore: av(j.fixT) } };
@@ -333,5 +333,5 @@ export function choose(k) { const c = cardCost(); if (!S.hand.includes(k) || S.i
 export function reroll() { if (S.ins < 2) return; S.ins -= 2; S.hand = deal(); }
 /* ---- a new yard ---- */
 export const plansFor = () => S.mk || S.built[AT.liner] ? Math.floor((S.earned / 200000) ** .32) : 0;
-export function move() { const n = plansFor(); if (!n) return false; const o = { ...S, plans: S.plans + n }; load(fresh(o)); return true; }
+export function move() { const n = plansFor(); if (!n) return false; const o = { ...S, plans: S.plans + n }, s = fresh(o); Object.assign(s.sys, hooks.moved(o)); load(s); return true; }
 export function learnPerk(k) { const c = perkCost(k); if (S.plans < c) return false; S.plans -= c; S.perks[k] = perk(k) + 1; return true; }

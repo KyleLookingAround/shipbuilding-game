@@ -152,8 +152,8 @@ Turns the biggest earner into the thing you care about.
 
 - **Cargo comes home.** Pick a route for each ship. One brings timber, another ore, another passengers. A small boat rows it ashore and it lands on a real pile.
 - **They wear out.** Gales and years leave rust. A ship limps in, goes through your dry dock and sails out fresh. In the end she goes to the breaker, and her steel goes into the next one.
-- **The register.** Every ship you've built, with her picture, how the build went, where she's been and what became of her.
-- **A proper launch.** People gather, someone breaks the bottle, and everyone cheers.
+- **The register.** *In the game.* Every ship you've built, with her picture, how the build went, how many voyages she made for you and what became of her.
+- **A proper launch.** *In the game.* She's dressed with flags, people gather, someone names her and breaks a bottle on her bow, and everyone cheers.
 
 *Done when* you can name a ship you were sorry to scrap.
 

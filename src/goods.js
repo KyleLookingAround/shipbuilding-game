@@ -1,6 +1,6 @@
 /* Goods, and how they get about. Nothing here is a number ticking up: a thing is made somewhere, stands in a pile, rides on a cart or a boat, and is used up.
    Positions come from layout.js, recipes from PLACES in content.js. World.js draws what this holds. */
-import * as G from './core.js'; import './day.js'; import './stages.js'; import './before.js'; import './cast.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
+import * as G from './core.js'; import './day.js'; import './stages.js'; import './before.js'; import './cast.js'; import './lives.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S; let me = null;
 
 /* ---- roads ---- */
@@ -92,7 +92,7 @@ export const goods = { id: 'goods', fresh: () => ({ yard: { timber: 7, plate: 0,
     if (pl.fish > 1 && m.boats.length < 5) m.boats.push(-9, -40); if (pl.fish) m.boats.forEach((t, i) => { if (m.gale > 0 && t < 2) return; t += dt; if (t > 74) { t = 0; const k = 1 + (R() * 3 | 0) + (m.glut > 0 ? 2 : 0); m.glut = Math.max(0, m.glut - 1); m.fish = Math.min(18, m.fish + k); G.money(pay(.011) * k, 'fish', 'Catch'); } m.boats[i] = t; });
     if (pl.kelp && !(m.gale > 0 && m.kelp < 2) && (m.kelp += dt) > 58) { m.kelp = 0; m.yard.kelp = pl.kelp > 1 ? Math.min(40, m.yard.kelp + 16) : Math.min(24, m.yard.kelp + 8); G.EV.push(['landed', 'yard:kelp']); }
     /* your ships at sea */
-    s.fleet.forEach((f, i) => { if (f.away) return; const T = 96 + i % 5 * 13; f.t ??= i * 17 % 80; f.t += pace(f, i, T, dt); if (f.t > T * .42 && !f.paid) { f.paid = 1; G.money(G.voyage(f), 'ship:' + i, f.name); } if (f.t > T) { f.t = 0; f.paid = 0; } });
+    s.fleet.forEach((f, i) => { if (f.away) return; const T = 96 + i % 5 * 13; f.t ??= i * 17 % 80; f.t += pace(f, i, T, dt); if (f.t > T * .42 && !f.paid) { f.paid = 1; f.trips = (f.trips || 0) + 1; G.money(G.voyage(f), 'ship:' + i, f.name); } if (f.t > T) { f.t = 0; f.paid = 0; } });
     /* a ship at the terminal: in, unload box by box, away */
     if (pl.boxes) { const c = m.call; if (!c) { if (!(m.gale > 0) && (m.wait -= dt) < 0) { const own = s.fleet.filter(f => f.ship >= AT.cargo && f.ship != AT.cruise), f = own.length && R() < .5 ? own[R() * own.length | 0] : null; m.call = { ship: f ? f.ship : AT.container, name: f?.name || null, hue: f ? f.name.length * 3 + f.ship : 3 + (R() * 5 | 0), n: 12, s: 'in', t: 0 }; } } else { c.t += dt; if (c.s == 'in' && c.t > 20) { c.s = 'work'; c.t = 0; } else if (c.s == 'work') { if (c.t > (pl.boxes > 1 ? 1.3 : 2.6) && m.stack < 54) { c.t = 0; c.n--; m.stack++; if (c.n <= 0) { c.s = 'out'; } } } else if (c.s == 'out' && c.t > LEAVE) { m.call = null; m.wait = R() * 6; } } }
     /* rockets go up when there is something to send */
