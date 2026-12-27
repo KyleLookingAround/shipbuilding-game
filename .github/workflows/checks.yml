@@ -1,0 +1,86 @@
+# Runs every check at once on GitHub's computers. Pictures are kept for a week under the run's "Artifacts".
+# Nothing here publishes the game: main goes live through GitHub Pages.
+name: checks
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --no-audit --no-fund eslint@9
+      - run: node test/names.mjs
+      - run: node test/check.mjs
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Three games side by side
+        run: |
+          for i in 1 2 3; do node test/bot.mjs 3 > game$i.log 2>&1 & done; wait
+          bad=0
+          for i in 1 2 3; do
+            if grep -q STUCK game$i.log || ! grep -q '^end' game$i.log; then bad=1; echo "::error::a game got stuck or didn't finish"; fi
+            echo "::notice title=game ${{ matrix.game }}.$i::$(grep '^end' game$i.log) | container ship $(grep -m1 'Container ship' game$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' game$i.log | awk '{print $1}')"
+          done
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'game-${{ matrix.game }}', path: 'game*.log', retention-days: 7 }
+  ashore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node test/ashore.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: people, run: 'test/people.py' }
+          - { name: new, run: 'test/shot.py new' }
+          - { name: late, run: 'test/shot.py late 1000 640' }
+          - { name: copies, run: 'test/keep.py copies' }
+          - { name: offline, run: 'test/keep.py offline' }
+          - { name: perf, run: 'test/perf.py late' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright==1.66.1
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: playwright-1.66.1 }
+      - run: playwright install --with-deps chromium
+      - name: Look
+        run: |
+          set -o pipefail
+          python3 ${{ matrix.run }} | tee out.log
+      - if: always()
+        run: echo "::notice title=${{ matrix.name }}::$(tail -3 out.log | cut -c1-300 | tr '\n' ' ')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.name }}', path: shots, if-no-files-found: ignore, retention-days: 7 }
