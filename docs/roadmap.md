@@ -423,7 +423,9 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 - **Glass you can see through, done.** The floating farm's glasshouses show the crops, and glow at night. They used to be slabs of gold. The sweeper's bins are open and empty until she's working. The hydrogen ferry has a deck inside, not a sheet of light people waded through.
 - **Bicycles on the staging, done.** Anyone starting a journey from up on the staging got on a bicycle there and freewheeled down through the air. Now they climb down first.
 - **Floodlights, done.** The slip after dark is lit evenly. It used to be nearly white under each one.
-- **Leftovers from the look review:** greens for each age, the first plots and the dock, the title screen and the drawing at the top.
+- **Ladders, done.** One ladder in six stays up when the staging comes down, and people who still have work on deck use it. They used to climb where there was nothing. Nobody is left standing in the air when their staging is taken away, and whoever is on deck when she's rolled out rides across with her.
+- **Decks that follow the hull, done.** Cabins, decks and rows of windows get narrower towards the bow and stern with the ship. They used to run straight on and hang over the side.
+- **Left from the look review:** the first plots and the old dock. Greens for each age are in release 24.
 
 *Done when* someone new can watch for ten minutes in each age and not find one.
 

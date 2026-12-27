@@ -193,7 +193,7 @@ def later(a, i, s):
         for j, (x, w, n) in enumerate(((-40, 14, 4), (-22, 15, 7), (-2, 16, 9), (19, 15, 6), (38, 13, 3))):
             for f in range(n): r = 1 - f / n * .5; big(x - w / 2, x + w / 2).box('wash', x, 0, H + 1 + f * 3.1, w * r, (B - 5) * r, .7, WHITE, bev=.2, rot=f * .06).box('pane', x, 0, H + 1.7 + f * 3.1, w * r - 1.4, (B - 6.4) * r, 2.4, WHITE, rot=f * .06).box('leaf', x, 0, H + 1.72 + f * 3.1, w * r - .1, (B - 5.2) * r, .28, (.7, 1, .6), rot=f * .06)
         big(-10, 6).ball('glass', -2, 0, H + 30, 4.4, WHITE, (1, 1, .8), 3).ring('glow', -2, 0, H + 30, 4.7, .2, G_, 'Z', 28); [up(x).ball('clear', x, 0, H + 1, 4, WHITE, (1, 1, .8), 3).ring('wash', x, 0, H + 1.1, 3.98, .14, WHITE, 'Z', 24) for x in (-31, 9, 29, 48)]; [up(x).cyl('plank', x + p, q, H + 1, .1, 1, OAK, 6).ball('leaf', x + p, q, H + 2.4, .85, (.8, 1, .65), (1, 1, 1.1), 1) for x in (-31, 9, 29, 48) for p, q in ((-1.3, .9), (1.2, 1), (.1, -1.4))]; glowline(a, 0, H + .3, 108.1, B - 1.5, .22, G_)
-        for j in range(22): x, y = rr.uniform(-50, 50), rr.choice([-1, 1]) * rr.uniform(8, 10); a.cyl('plank', x, y, H + 1, .12, 1.4, OAK, 6).ball('leaf', x, y, H + 3, 1.2, (.85, 1, .75), (1, 1, 1.1), 1)
+        for j in range(22): x, y = rr.uniform(-50, 50), rr.choice([-1, 1]) * rr.uniform(8, 10); y = math.copysign(min(abs(y), half(s, x / L + .5, 1) - 1.9), y); a.cyl('plank', x, y, H + 1, .12, 1.4, OAK, 6).ball('leaf', x, y, H + 3, 1.2, (.85, 1, .75), (1, 1, 1.1), 1)
     if i == 13:                                                           # gas carrier: four great round tanks, bridge aft
         TK, PIPE = (.95, .91, .8), (.62, .66, .66)
         for j in range(4):
@@ -248,9 +248,9 @@ def load(a, i, s):
                     for cz in range(rr.choice([2, 3, 3]) - (bx == 3)): a.box('corr', -17.6 + bx * 13.6 + cx * 6.3, -4.9 + cy * 2.46, H + .82 + cz * 2.5, 6.05, 2.38, 2.44, rr.choice(CS))
     if i == 7:
         for bx in range(6):
-            for cy in range(7 if bx < 5 else 5):
+            for cy in range(7 if bx < 5 else 3):
                 n = rr.choice([3, 4, 4, 5]) - (bx > 4)
-                for cz in range(n): a.box('corr', -23.6 + bx * 14, (cy - (3 if bx < 5 else 2)) * 2.5, H + .5 + cz * 2.6, 12.2, 2.42, 2.55, rr.choice(CS))
+                for cz in range(n): a.box('corr', -23.6 + bx * 14, (cy - (3 if bx < 5 else 1)) * 2.5, H + .5 + cz * 2.6, 12.2, 2.42, 2.55, rr.choice(CS))
     if i == 8: a.cyl('steel', -12, -2.5, H + 3.6, 3.3, 22, (.72, .72, .7), 24, 'X').box('steel', -20, -2.5, H, 1.4, 5, 2, (.4, .3, .27)).box('steel', -5, -2.5, H, 1.4, 5, 2, (.4, .3, .27)); a.box('corr', -44, -3, H, 12.2, 2.5, 2.6, CS[0]).box('corr', -44, 2, H, 12.2, 2.5, 2.6, CS[1])
     if i == 9:
         for j in range(3): a.cyl('wash', -4 + j * 6, 0, H, 2, 17, WHITE, 18, r2=1.6)
@@ -259,6 +259,36 @@ def load(a, i, s):
         for j in range(4): a.box('corr', -30.5 + j * 19, 0, H + 1.4, 11.5, B - 5, 4.4, [(.9, .92, .94), (.3, .7, .72)][j % 2])
     if i == 15:
         for j, c in enumerate(((.12, .4, .62), (.9, .5, .12), (.3, .56, .3), (.86, .84, .76))): [a.box('sail', 17 - j * 11.4, 0, H + .3 + q * 2, 9.8, B - 6.7, 2, tuple(v * (.7 + q * .12) for v in c)) for q in range(3)]; [a.ball('paint' if k % 2 else 'plank', 17 - j * 11.4 + rr.uniform(-3.6, 3.6), rr.uniform(-6.4, 6.4), H + 6.4, rr.uniform(.9, 1.7), c, (1.2, 1, .5), 1) for k in range(9)]
+def islands(b):
+    seen = set()
+    for v in list(b.verts):
+        if v in seen: continue
+        st = [v]; seen.add(v); I = []
+        while st:
+            q = st.pop(); I.append(q)
+            for e in q.link_edges:
+                o = e.other_vert(q)
+                if o not in seen: seen.add(o); st.append(o)
+        yield I
+FOLLOW = {'paint': .35, 'wash': .35, 'concrete': .35, 'deck': .35, 'steel': .35, 'glass': .28, 'glow': .28, 'panel': .4, 'pane': 1.25, 'leaf': 1.25}   # how far in from her side each stops
+def trim(a, s):
+    """deckhouses follow her sides where she narrows to the bow and stern, so no corner sticks out through the plating. A bridge as wide as she is may still hang over"""
+    side = lambda v: half(s, min(1, max(0, v.x / s['L'] + .5)), min(1, max(.02, v.z / deck(s, min(1, max(0, v.x / s['L'] + .5))))))
+    for (m, c), b in a.bm.items():
+        if m not in FOLLOW: continue
+        for I in list(islands(b)):
+            P = [v.co for v in I]; w = max(abs(p.y) for p in P); x0, x1 = min(p.x for p in P), max(p.x for p in P); y0, y1 = min(p.y for p in P), max(p.y for p in P); z0, z1 = min(p.z for p in P), max(p.z for p in P)
+            if w > s['B'] / 2 - .35 or max(abs(p.y) - side(p) for p in P) < .02 - FOLLOW[m]: continue
+            if m == 'steel' and (x1 - x0 < 4.9 or z1 - s['H'] > 2): continue
+            if y0 * y1 > 0 and x1 - x0 < 3 and y1 - y0 > .3:                # something small at the side moves in whole
+                d = max(0, max(abs(p.y) - side(p) for p in P) + .4); [setattr(v.co, 'y', v.co.y - math.copysign(d, v.co.y)) for v in I]; continue
+            G = list({f for v in I for f in v.link_faces}); G = I + list({e for f in G for e in f.edges}) + G; 
+            for k in range(math.ceil(x0 / 2 + .02), math.floor(x1 / 2 - .02) + 1):
+                x = k * 2                                                  # everything is bent at the same places, so walls and windows stay in line
+                if side(Vector((x, 0, z0))) < w + FOLLOW[m] + .6: G = bmesh.ops.bisect_plane(b, geom=[g for g in G if g.is_valid], dist=.0005, plane_co=(x, 0, 0), plane_no=(1, 0, 0))['geom']
+            for v in G:
+                if isinstance(v, bmesh.types.BMVert): q = max(.05, side(v.co) - FOLLOW[m]); v.co.y = max(-q, min(q, v.co.y)) if y0 * y1 < 0 else math.copysign(abs(v.co.y) - max(0, w - q), v.co.y)
+        bmesh.ops.dissolve_degenerate(b, edges=b.edges, dist=.002)
 def cut(src, x0, x1, first, last, top=None):
     """a slice of an asset, with plated ends that stop just under the deck"""
     o = Asset('slice')
@@ -282,7 +312,7 @@ def cut(src, x0, x1, first, last, top=None):
         if len(c.faces): o.bm[k] = c
     return o
 for i, s in enumerate(SHIP):
-    UP.clear(); BIG.clear(); h = hull(s, i); t = Asset('t'); art = s.get('art', i); (tops if art < 7 else later)(t, art, s); t.bm = {k: b for k, b in t.bm.items() if len(b.faces)}
+    UP.clear(); BIG.clear(); h = hull(s, i); t = Asset('t'); art = s.get('art', i); (tops if art < 7 else later)(t, art, s); trim(t, s) if i > 1 else None; t.bm = {k: b for k, b in t.bm.items() if len(b.faces)}
     whole = Asset('w'); whole.bm = {**h.bm};
     for k, b in t.bm.items(): whole.bm[(k[0] + '_', k[1])] = b
     for b_, u in enumerate(BIG.values()):
