@@ -20,25 +20,28 @@ Red is walking and blue is standing about, at 45 minutes, in 1968 and in 2090.
 
 ## What would make ships come faster
 
-Ships launched in three days, the average of four games. Half a ship either way means nothing.
+Ships launched in three days, the average of four games. A ship either way at 80 minutes means nothing, and nor does half a ship later on.
 
 | What was changed | 80 minutes | The big ships | The far shore |
 |---|---|---|---|
 | Nothing | 6.2 | 19.2 | 20.8 |
-| Everyone walks half as fast | **3.2** | **11.8** | **14.8** |
-| Everyone walks twice as fast | **11.2** | 20.8 | 20.8 |
-| Only the walk to a job is twice as fast | **10.5** | 20.2 | 20.8 |
-| Only fetching is twice as fast | 6.5 | 20.0 | 20.8 |
+| Everyone walks half as fast | **4.5** | **12.8** | **16.0** |
+| Everyone walks twice as fast | **8.0** | 21.0 | 20.8 |
+| Only the walk to a job is twice as fast | **7.5** | 20.3 | 20.5 |
+| Only fetching is twice as fast | 6.8 | 19.8 | 20.5 |
 | The stores stand beside the ship | 6.2 | 19.8 | 20.2 |
+| Tools are twice as quick | **8.0** | 19.5 | 20.5 |
 | Tools are three times as quick | **8.8** | 19.8 | 20.8 |
 | Half the people | 5.2 | 19.5 | 20.5 |
 | A third of the people | 4.8 | 19.8 | 20.8 |
 | The crane lifts two and a half times as fast | not tried | **21.2** | **23.8** |
 
+The first version of this table had walking mattering twice as much. The number the test changed also sped up people's tools, so it was measuring both. These are with only the walking changed.
+
 ## What that means
 
-1. **Walking is the most important thing in the game, and you can't see why it gets better.** A new road just makes everyone run faster. They average 5 metres a second at 20 minutes and 16 in 2090. That's 36 miles an hour, on foot. Nobody rides anything except the foreman's bicycle.
-2. **It's one walk that counts:** the person with the tools, on the way to the job. Fetching takes three to twelve times as much of the day as working with tools, but it hardly holds a ship up, because spare hands do it.
+1. **Walking matters about as much as tools do, and you can't see why it gets better.** Twice as fast is worth about 30% more ships early on, and so are tools that are twice as quick. But a new road just makes everyone run faster. They average 5 metres a second at 20 minutes and 16 in 2090. That's 36 miles an hour, on foot. Nobody rides anything except the foreman's bicycle.
+2. **Most of that is one walk:** the person with the tools, on the way to the job. Fetching takes three to twelve times as much of the day as working with tools, but it hardly holds a ship up, because spare hands do it.
 3. **From 1995, more people don't help at all.** Send two thirds of them home and just as many ships are launched. One person does each job, so only two to four people out of 118 are using tools at any moment. Anyone looking at the ship sees a nearly empty one.
 4. **From 1995 the crane is what's slow.** It holds the first slip for about 70% of the day, one lift at a time. Every crane lifts at the same speed, from the £380 derrick to the £60,000 Goliath.
 5. **Everyone uses one street.** Nearly all the walking goes through the gap between the boatshed and the paint shop, and along the quay. The whole lower half of the yard is empty by day.

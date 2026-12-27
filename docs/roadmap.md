@@ -370,7 +370,7 @@ Layers that could follow in the same way, if this one goes down well: how heavy 
 
 Kyle asked for better buildings, upgrades for buildings, and better ways for people to get around, based on tests of what everybody is doing. `people.md` has the tests. In short:
 
-- Until the big ships, how fast people walk to their job decides almost everything, but a better road only makes them run faster. In 2090 they average 36 miles an hour on foot.
+- Until the big ships, how fast people walk matters about as much as how good their tools are, but a better road only makes them run faster. In 2090 they average 36 miles an hour on foot.
 - From 1995, two thirds of the people make no difference. One person does each job, so two to four people out of 118 are using tools at any moment.
 - The workshops, the village and the green look the same from 1888 to 2090.
 
@@ -385,7 +385,7 @@ These are rough models, in `tools/shops.py`. They aren't in the game yet, and `m
 | From | What | What you'd see | What it's for |
 |---|---|---|---|
 | 1888 | **Handcarts** | One person brings three things. Empties and offcuts go back on the return trip | Fetching |
-| 1888 | **Yard bicycles** | A rack outside every workshop and one by the slip. Take one, ride, leave it. When a rack's empty you walk, and a lad wheels them back | The walk to the job, which matters most |
+| 1888 | **Yard bicycles** | A rack outside every workshop and one by the slip. Take one, ride, leave it. When a rack's empty you walk, and a lad wheels them back | The walk to the job, which is the walk that counts |
 | 1888 | **The yard tram**, instead of rails nobody uses | A loop round the green and along the quay, with four stops. People wait, hop on and ring the bell. Horse first, then electric | Everyone, and heavy loads |
 | 1968 | **Electric tugs with trolleys** | A milk round from the stores to every workshop | Fetching |
 | 1968 | **The works bus** | Picks people up in the village and drops them at the gate | The start and end of a shift |
