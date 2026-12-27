@@ -295,14 +295,15 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 
 *Left for later:* ships you built joining the race by name, an owner arriving in their own launch, and the edges of the map, which are now part of release 13.
 
-### 12. The old docks and the line (M)
+### 12. The old docks and the line (M): built, needs tidying
 
-- **The railway goes somewhere.** From the yard, round behind the village, over a viaduct to the old docks and off inland. Goods trains bring plate and take engines. Passenger trains bring people from the town in the morning and take them home.
-- **The old docks wake up.** Quay cranes swing, lock gates open at high water, sheds fill and empty. Ships you've sold come here to unload, with their names on. More trade there brings more owners.
-- **Trams and buses** run through the village and the town. They change with the ages: horse, tram, bus, electric.
-- **The road to the bridge** has lorries, and cars later on. What they carry is on the side.
+- **The railway goes somewhere** (built). From the quay, over the old basin on twenty arches, past the old docks and over the hill to town. Trains keep apart, wait at a signal for the quay's one line, and the road has gates.
+- **Three trains** (built). The steel train comes all the way from town. The passenger train brings people who live there, visitors, and people who've seen your ships. The goods train takes what your works can't use.
+- **The old docks wake up** (built). Cargo ships you've sold come here with their names on and are unloaded by cranes. A lorry takes their steel to the station, and the steel train picks it up.
+- The engines change with the ages: steam, diesel, electric (built).
+- Later: lock gates at high water, and the sheds filling and emptying. Trams, buses and the road to the bridge have moved to release 14, where there's a city for them.
 
-*Done when* you can follow one steel plate from a ship at the old docks to the side of a ship on your slip.
+*Done when* you can follow one steel plate from a ship at the old docks to the side of a ship on your slip. (You can.)
 
 ### 13. The land behind (M)
 
@@ -320,6 +321,7 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 - **It grows with what you build.** Every ferry, cargo ship or liner sold there adds something: a warehouse, a street, a pier, a station. It looks different in each age.
 - **It comes on at night**: windows, trams, a pier with a wheel, fireworks for a new mark.
 - **The bridge is built piece by piece**, with your own lifting ship bringing the deck. Then traffic crosses it.
+- **Trams and buses** in the town and the city, and lorries on the bridge road. They change with the ages: horse, tram, bus, electric.
 - **Trips over there**: go and look at your ship tied up at the city, and who's boarding.
 
 *Done when* someone who's played for an hour and someone who's played for twenty have different cities.

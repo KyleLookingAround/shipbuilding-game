@@ -75,6 +75,9 @@ export const PLACES = {
   /* out on the river. What each one does is in wide.js */
   ferry: { n: 'Ferry landing', cost: 3200, side: 1, d: 'A ferry across to the city. People come over to look round, spend money at the pub and the shops, and some of them want a ship. They pay a fare each time she comes in. Once you’ve built a ferry, she’s the one that runs.',
     more: { n: 'A boat to the island', cost: 1.1e6, age: BOXES, d: 'A second ferry, out to the island and back.' } },
+  /* the railway. See line.js */
+  station: { n: 'Yard station', cost: 36000, side: 1, d: 'A train from town, past the old docks and over the water. One more person can join every trade, and they come to work on it. It brings visitors as well, and people who’ve seen your ships at the docks.' },
+  sidings: { n: 'Goods sidings', cost: 62000, side: 1, d: 'When your forest, mine or works fill up, carts bring what you can’t use here. A goods train comes for it and it’s sold in town, so the works never stand idle.' },
   wharf: { n: 'Barge wharf', cost: 7800, side: 1, d: 'A barge brings whatever the yard is short of from the old docks, for two thirds of what the merchant’s carts charge. A crane lifts it out and three porters carry it to the piles.' },
   lifeboat: { n: 'Lifeboat house', cost: 14000, side: 1, d: 'When it blows a gale, ships get into trouble out in the river. The lifeboat goes out, takes them in tow and brings them in behind the island. Their owners pay you for it.' },
   pilot: { n: 'Pilot station', cost: 52000, side: 1, d: 'A pilot lies at the island and goes out to meet each of your ships as she comes home. With someone aboard who knows the river, she comes in nearly half as fast again.' },

@@ -44,7 +44,7 @@ export const price = {
   hire: k => Math.round(45 * TRADES[k].k * 1.7 ** (S.st[k].w < 8 ? S.st[k].w : 6 + (S.st[k].w - 8) * .5)), tool: k => Math.round(70 * TRADES[k].k * 2.3 ** S.st[k].t),
   shop: k => TRADES[k].cost, place: k => PLACES[k].cost, more: k => S.pl[k] == 1 && PLACES[k].more && known(PLACES[k].more) ? PLACES[k].more.cost : null, road: () => known(ROADS[S.road + 1]) ? ROADS[S.road + 1]?.c : null, age: () => ageReady() ? AGES[S.age + 1].cost : null, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, cart: () => S.carts < 8 && Object.keys(S.pl).some(k => PLACES[k]?.cart) ? Math.round(700 * 3.3 ** S.carts) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
 /* how many can join each trade: eight, and two more for each new row of cottages */
-export const most = () => 8 + 2 * (S.pl.row || 0);
+export const most = () => 8 + 2 * (S.pl.row || 0) + (S.pl.station ? 1 : 0);
 export function canBuy(a) { const [t, k] = a.split(':'), c = price[t]?.(k); if (c == null || S.cash < c) return false;
   return t == 'hire' ? S.st[k].own && S.st[k].w < most() : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] && known(PLACES[k]) : true; }
 export function buy(a) { if (!canBuy(a)) return false; const [t, k] = a.split(':'); S.cash -= price[t](k);
@@ -73,7 +73,7 @@ export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if 
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
 /* what the yard asks of the goods system in goods.js. take can say how much of the job the goods have already done. Without it, there is always enough of everything */
-export const hooks = { lesson: () => false, taught: () => false, needed: () => false, spare: () => false, task: () => false, head: () => 0, leave: () => false, has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, held: () => false, extra: () => 1, moved: () => ({}), refit: () => null, booked: () => false, refitted() {}, status: () => '', dries: () => 0, eyed: () => 1, leaning: () => false, order: () => null, paid() {}, home: () => null, errand: () => false, packed: () => 0, rested: () => false, wanted: () => [], night: a => a.id, regular: () => null, barged: () => false, afloat: () => 0, going: () => 1, depth: () => 1, passage: () => 100, tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
+export const hooks = { lesson: () => false, taught: () => false, needed: () => false, spare: () => false, task: () => false, head: () => 0, leave: () => false, has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, held: () => false, extra: () => 1, moved: () => ({}), refit: () => null, booked: () => false, refitted() {}, status: () => '', dries: () => 0, eyed: () => 1, leaning: () => false, order: () => null, paid() {}, home: () => null, errand: () => false, packed: () => 0, rested: () => false, wanted: () => [], night: a => a.id, regular: () => null, barged: () => false, afloat: () => 0, going: () => 1, depth: () => 1, passage: () => 100, rail: () => 99, halt: () => false, gate: () => false, commutes: () => false, tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const o = hooks.order(); if (o) return o; const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
 /* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
@@ -141,6 +141,7 @@ function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship, j), s
 /* streets: nodes joined by edges, with each workshop door on the nearest corner. People step out to the street, follow it, and step in */
 const N = {}, E = [], QUAY = -4.7, DV = L.dock.W / 2 + 2.5; for (const k in L.nodes) N[k] = L.nodes[k];
 /* round either end of the first slip to the second */
+/* s0 to s3, d0, d1 and in_ are made here, so layout.js can't use those names */
 { Object.assign(N, { s0: [-63.8, -4.7], s1: [-63.8, -46], s2: [66.5, -46], s3: [66.5, -4.7] }); E.push(['q1', 's0', 'quay'], ['s0', 'q2', 'quay'], ['q3', 's3', 'quay'], ['s3', 'q4', 'quay'], ['s0', 's1', 'side'], ['s3', 's2', 'side'], ['s1', 's2', 'deck']); }
 { const a = DOCK.at(-58, DV), b = DOCK.at(58, DV), [p, q] = L.dockway; N.d0 = a; N.d1 = b; E.push(['d0', 'd1', 'dock'], [p, 'd0'], ['d1', q]); for (const e of L.edges) { const [a, b] = e.split(' '); E.push([a, b, a[0] == 'q' && b[0] == 'q' ? 'quay' : '']); } for (const k in ROOMS) { const r = ROOMS[k]; N['in_' + k] = r.at(-r.s * 12.6, 0); E.push(['in_' + k, L.doors[k], 'door']); } }
 const NK = Object.keys(N), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), DIST = {}, VIA = {};
@@ -172,7 +173,7 @@ export function go(a, to, dt, v) { if (!a.to || Math.hypot(a.to[0] - to[0], a.to
 
 /* ---- people ---- */
 let id = 0, opening = true;
-export const TR = { x: -300, s: 'away', t: 12, load: 0, eng: 0, w: 0 };
+export const TR = { x: -1270, s: 'away', t: 12, load: 0, eng: 0, w: 0 };
 const say = (a, t, s) => { a.say = t; a.st = s; };
 export const you = () => AG.find(a => a.role == 'you');
 const OLD = 31; export const veteran = a => a.n >= OLD && !!TRADES[a.role];
@@ -300,10 +301,12 @@ function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt
   else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o.out && !ph) { a.use = 'wait'; return; } if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0 && !has('mail')) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a && !has('mail')) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
     a.use = 'talk'; s.left -= dt; if (!s.r && s.left < 1.9) { s.r = 1; a.say = null; say(o, LINKS[s.l].s[1], 1.9); }
     if (s.left <= 0) { const b = a.b, T = LINKS[s.l].b; shut(b); b.told = null; b.c = 0; b.fix = { t: T, l: s.l, p: 0, c: 0, t0: b.t2, more: T == 'draw' ? a.t : null }; a.carry = null; a.b = a.j = null; a.q = []; } } }
-function train(dt) { if (!S.rail) return; const T = TR, j = S.job; if (T.s == 'away') { if ((T.t -= dt) <= 0) { T.s = 'in'; T.x = -300; T.load = 3; T.eng = S.rail > 1 ? 3 : 0; T.w = 0; EV.push(['toot']); } }
-  else if (T.s == 'in') { T.x += dt * Math.max(2, Math.min(38, (-4.5 - T.x) * .55)); if (T.x > -4.8) { T.x = -4.6; T.s = 'stop'; T.t = 1.5; } }
+/* it comes from town, a kilometre and more away, along the track in line.js */
+const FAR_ = 1270;
+function train(dt) { if (!S.rail) return; const T = TR, j = S.job; if (T.s == 'away') { if ((T.t -= dt) <= 0) { T.s = 'in'; T.x = -FAR_; T.got = 0; T.load = 3; T.eng = S.rail > 1 ? 3 : 0; T.w = 0; } }
+  else if (T.s == 'in') { if (hooks.halt(T, dt)) return; const was = T.x; T.x += dt * Math.min(hooks.rail(T, 1), Math.max(2, Math.min(44, (-4.5 - T.x) * .55))); if (was < -300 && T.x >= -300) EV.push(['toot']); if (T.x > -4.8) { T.x = -4.6; T.s = 'stop'; T.t = 1.5; } }
   else if (T.s == 'stop') { T.w += dt; if ((T.t -= dt) <= 0) { T.t = 1.3; const ok = b => !b.c && !b.fix && !b.told, b = T.load && j && j.gone == null && j.bl.find(b => ok(b) && j.ch[b.s]?.t == 'cut'), f = T.eng && j && j.gone == null && j.bl.find(b => ok(b) && j.ch[b.s]?.t == 'fit' && b.p < .5); if (b) { log(b, { k: 'cut', w: 'train', t0: S.clk, t1: S.clk }); b.rail = 1; b.p = 0; b.s++; T.load--; } else if (f) { f.p = .5; T.eng--; } else if (T.w > 14 || !T.load && !T.eng) T.s = 'out'; } }
-  else { T.x -= dt * Math.max(2, Math.min(38, (-4 - T.x) * .6)); if (T.x < -300) { T.s = 'away'; T.t = 34; } } }
+  else { T.x -= dt * Math.min(hooks.rail(T, -1), Math.max(2, Math.min(44, (-4 - T.x) * .6))); if (T.x < -FAR_) { T.s = 'away'; T.t = 5; } } }
 function crane(dt) { const j = S.job; if (!j || j.gone != null) return; if (!j.lift) { const b = j.bl.find(b => b.s < j.ch.length && j.ch[b.s].t == 'lift' && !b.fix && !b.told); if (b) { j.lift = { i: b.i, t: 0, d: 2.6 + S.ashore.length * .5 }; log(b, { k: 'lift', w: 'crane', t0: S.clk }); } }
   else { const l = j.lift, b = j.bl[l.i]; l.t += dt; if (l.t >= l.d) { shut(b); b.pad = null; j.lift = null; next(j, b); } } }
 /* faults nobody found go to sea with her. Later she comes home, the trades who made them put them right for nothing, and the owner hands over what they'd held back */
