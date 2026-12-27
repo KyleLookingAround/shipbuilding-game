@@ -333,6 +333,21 @@ a.box('plank', 1.6, 4.1, .1, 6, .16, .16, OAK).box('plank', -1, 4.1, .1, .16, .1
 [a.rod('steel', (3.2 + i * .3, 3, .2 + (i % 2) * .12), (6.6 + i * .06, 3.2, .2 + (i % 2) * .12), .07, (.46, .42, .4), 5) for i in range(5)]    # straight bars, waiting
 a.cyl('plank', -1.3, -3.4, .1, .62, .9, OAK, 14).cyl('glass', -1.3, -3.4, .98, .52, .05, (.4, .6, .66), 14).cyl('plank', -6.2, -3, .1, .36, .7, OAK, 10).box('steel', -6.2, -3, .8, .95, .34, .3, IRON, bev=.05); done(a, 1.4)
 # ---- a painted hoarding by the gate, the same on both sides: a red ship, a low sun and a lot of sea
+# new cottages: five in a row, a door and a scrap of garden each. The second row looks back at the first
+def terrace(name, y, f):
+    a = Asset(name); H = 4.7; TINT = [('brick', (1, .76, .64)), ('wash', (.98, .9, .74)), ('brick', (.92, .68, .56)), ('wash', (.74, .85, .88)), ('brick', (1, .78, .66))]; DOOR = [(.12, .3, .5), (.62, .14, .1), (.1, .4, .32), (.9, .72, .28), (.16, .26, .4)]
+    for i, ((m, c), dc) in enumerate(zip(TINT, DOOR)):
+        x = (i - 2) * 6.6; g = f * 3.1; a.box(m, x, y, -.4, 6.6, 6.2, H + .4, c); a.box('paint', x - 1.6, y + g, 0, 1.1, .16, 2.1, dc).box('concrete', x - 1.6, y + g + f * .4, -.1, 1.5, .9, .2, STONE).box('slate', x - 1.6, y + g + f * .35, 2.35, 1.7, .9, .1, WHITE)
+        sash(a, x + 1.3, y + g, .85, 1.5, 1.3); [sash(a, x + o, y + g, 3, 1, 1.2) for o in (-1.6, 1.3)]; [sash(a, x + o, y - g, z, 1, 1.1) for o in (-1.5, 1.5) for z in (.95, 3.05)]
+        stackpot(a, x + 3.3 if i < 4 else x + 2.7, y, H + 1.4, 1.9, (.9, .7, .6), 3)
+        # a low wall, a gap for the gate, and something growing
+        yy = y + f * 6.4; a.box('brick', x + 1, yy, -.1, 4.2, .24, .75, (.9, .7, .58)).box('concrete', x + 1, yy, .65, 4.3, .34, .1, STONE).box('brick', x + 3.3, y + f * 4.8, -.1, .2, 3.2, .75, (.9, .7, .58)).box('concrete', x - 1.6, y + f * 5, -.12, 1.2, 3, .16, STONE)
+        [a.ball('leaf', x + .1 + k * 1.05, y + f * 5.4, .28, .42, ((.5, .62, .3), (.72, .44, .3), (.62, .66, .34))[(i + k) % 3], (1, 1, .8), 1) for k in range(3)]
+    gable(a, 'slate', -16.5, 16.5, y - 3.1, y + 3.1, H, 2.7, (.8, .84, .9), 'brick', (1, .76, .64))
+    # Monday's washing
+    for i in (0, 2, 3): x = (i - 2) * 6.6; yb = y - f * 5.4; [a.cyl('plank', x + o, yb, -.2, .07, 2.4, OAK, 6) for o in (-2, 2)]; a.rod('plank', (x - 2, yb, 2), (x + 2, yb, 2), .02, CREAM, 4); [a.box('paint', x - 1.4 + k * .95, yb, 1.05 + (k % 2) * .25, .7, .03, .9 - (k % 2) * .25, ((.96, .94, .88), (.7, .3, .24), (.94, .92, .86), (.36, .5, .62))[k]) for k in range(4)]
+    done(a, 4)
+terrace('pl_row', 0, -1); terrace('ex_row', -24, 1)
 a = Asset('pl_poster'); [a.box('plank', x, 0, -.4, .22, .3, 5, OAK) for x in (-3.5, 0, 3.5)]; [a.rod('plank', (x, .1, 3), (x, 1.5, 0), .08, OAK, 5) for x in (-3.5, 3.5)]; a.box('plank', 0, 0, 1, 7.6, .16, 3.5, CREAM).box('paint', 0, 0, 4.5, 7.9, .4, .16, RED).box('paint', 0, 0, .92, 7.9, .34, .14, RED)
 for s in (-1, 1):
     e = lambda k: s * (.085 + k * .012); flat = lambda c, P, k: a.poly('paint', [(x, e(k), z) for x, z in P], [tuple(range(len(P)))] if s < 0 else [tuple(range(len(P)))[::-1]], c)

@@ -31,5 +31,5 @@ function why({ t, p }, j) { const s = S(), k = Object.keys(p).sort((a, b) => p[b
   if (k == 'tea') return { k, s: `Work is waiting while the ${who} are on a break.`, ...s.pl.canteen ? { open: 'changes' } : { buy: 'place:canteen' } };
   if (k == 'home') return { k, s: `The ${who} have gone home for the night.` + (st.w < 3 ? ' The third one you hire works nights.' : ''), ...st.w < 3 ? { buy: 'hire:' + t } : { buy: 'tool:' + t } };
   if (k == 'walk') return { k, s: `The ${who} spend longer getting there than doing the job.`, buy: got('road:') ? 'road:' : null, open: 'changes' };
-  if (k == 'wait') return st.w < 8 ? { k, s: st.w ? `There aren’t enough ${who} to go round.` : `There are no ${who} yet, so you do it all yourself.`, buy: 'hire:' + t } : { k, s: `Every one of the ${who} is busy.`, buy: 'tool:' + t };
+  if (k == 'wait') return st.w < G.most() ? { k, s: st.w ? `There aren’t enough ${who} to go round.` : `There are no ${who} yet, so you do it all yourself.`, buy: 'hire:' + t } : { k, s: `Every one of the ${who} is busy` + (got('place:row') && !s.pl.row || got('more:row') ? ', and there’s nowhere for anyone else to live.' : '.'), buy: !s.pl.row ? 'place:row' : got('more:row') ? 'more:row' : 'tool:' + t };
   return { k, s: 'The job itself takes a long time.', buy: 'tool:' + t }; }

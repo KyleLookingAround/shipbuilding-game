@@ -185,7 +185,7 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 - **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. Still to come: sit-down tea, ladders and tools in hand.
 - **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
-- **More town, more hands.** New cottages lift the limit of eight to a trade. Today the yard stops growing at about 79 people.
+- **More town, more hands.** *In the game.* Eight people to a trade until there's somewhere for more to live. A row of new cottages faces the green, and a second row in the container age. Each lets two more join every trade.
 - **Send a cart yourself.** Tap a pile, then tap where it should go.
 
 *Done when* you can follow one person from their door to their bench and back.

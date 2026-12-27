@@ -42,8 +42,10 @@ export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; T
 export const price = {
   hire: k => Math.round(45 * TRADES[k].k * 1.7 ** S.st[k].w), tool: k => Math.round(70 * TRADES[k].k * 2.3 ** S.st[k].t),
   shop: k => TRADES[k].cost, place: k => PLACES[k].cost, more: k => S.pl[k] == 1 && PLACES[k].more && known(PLACES[k].more) ? PLACES[k].more.cost : null, road: () => known(ROADS[S.road + 1]) ? ROADS[S.road + 1]?.c : null, age: () => ageReady() ? AGES[S.age + 1].cost : null, crane: () => CRANES[S.crane + 1]?.c, rail: () => RAIL[S.rail]?.c, men: () => S.men < 6 ? Math.round(650 * 3.6 ** S.men) : null, cart: () => S.carts < 8 && Object.keys(S.pl).some(k => PLACES[k]?.cart) ? Math.round(700 * 3.3 ** S.carts) : null, moor: () => S.moor < 8 ? Math.round(2500 * 3.4 ** S.moor) : null };
+/* how many can join each trade: eight, and two more for each new row of cottages */
+export const most = () => 8 + 2 * (S.pl.row || 0);
 export function canBuy(a) { const [t, k] = a.split(':'), c = price[t]?.(k); if (c == null || S.cash < c) return false;
-  return t == 'hire' ? S.st[k].own && S.st[k].w < 8 : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] && known(PLACES[k]) : true; }
+  return t == 'hire' ? S.st[k].own && S.st[k].w < most() : t == 'tool' ? S.st[k].own : t == 'shop' ? !S.st[k].own : t == 'place' ? !S.pl[k] && known(PLACES[k]) : true; }
 export function buy(a) { if (!canBuy(a)) return false; const [t, k] = a.split(':'); S.cash -= price[t](k);
   if (t == 'hire') S.st[k].w++; if (t == 'tool') S.st[k].t++; if (t == 'shop') S.st[k].own = true; if (t == 'place') S.pl[k] = 1; if (t == 'more') S.pl[k] = 2; if (t == 'road') S.road++; if (t == 'crane') S.crane++; if (t == 'rail') S.rail++; if (t == 'men') S.men++; if (t == 'moor') S.moor++; if (t == 'cart') S.carts++; if (t == 'age') { S.age++; EV.push(['age', S.age]); }
   EV.push(['buy', a]); return true; }

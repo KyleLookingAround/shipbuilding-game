@@ -3,7 +3,7 @@
 import * as G from './core.js'; import { LINKS } from './content.js'; import { LAYOUT as L } from './layout.js'; import { nights } from './day.js';
 const R = Math.random, S = () => G.S, me = () => G.S.sys.town, words = s => s.split(' ');
 const FIRST = words('Ada Alf Amina Arthur Bea Billie Cass Cyril Daisy Dev Dot Edie Elsie Ernest Fern Frank Gus Hana Hattie Idris Iris Ivy Jack Joan Kit Kofi Len Lottie Mabel Marge Maud Mei Nell Ned Olive Omar Otis Pearl Percy Priya Queenie Ray Rosa Sid Stan Tilly Tom Una Vera Wilf Winnie Yusuf Zadie'), LAST = words('Ashdown Baines Barrow Bell Birch Boon Brine Carr Clegg Cobb Crane Dale Drake Eade Fell Finch Flint Frost Gill Grey Hale Harker Holt Hook Keel Kerr Lamb Locke Marsh Moss Nash Oakes Pike Pitt Quill Reed Rook Rudge Sands Shaw Stone Swann Tarr Thorne Tully Vane Ward Webb Wren Yates');
-export const key = a => a.role + a.n, homes = () => L.homes, counts = a => (!!G.TRADES[a.role] || a.role == 'man') && !a.bot;
+export const key = a => a.role + a.n, /* the doors of the new cottages: five in each row, once it's built */ ROW = [0, 1].flatMap(r => [-2, -1, 0, 1, 2].map(i => G.placeAt('row').at(i * 6.6, r ? 19.4 : 4.6))), homes = () => [...L.homes, ...ROW.slice(0, 5 * (S().pl.row || 0))], counts = a => (!!G.TRADES[a.role] || a.role == 'man') && !a.bot;
 /* When a yard from before anyone had names is opened, nobody knows when its people came: t and c are empty.
    A life: first name, last name, cottage, friends' number and which of the two they are, ships launched when they came, the one on the slip that day, jobs done and mistakes spotted */
 export function life(a) { if (!counts(a)) return null; const m = me(), k = key(a); if (!m.who[k]) { m.who[k] = settle(a, m); if (!m.old) G.EV.push(['joined', k]); } return m.who[k]; }
@@ -18,7 +18,7 @@ export const friend = a => { const p = life(a), e = p && Object.entries(me().who
 /* who has spotted how many mistakes, so a letter can say who did best */
 export const tally = () => Object.fromEntries(Object.entries(me()?.who || {}).map(([k, p]) => [k, p.s])), sharpest = was => { const [k, n] = Object.entries(tally()).map(([k, n]) => [k, n - (was[k] || 0)]).sort((a, b) => b[1] - a[1])[0] || []; return n > 2 ? { name: called(me().who[k]), n } : null; };
 /* the lanes have names, and cottages have numbers */
-const lane = ([x]) => x > 25 ? 'Harbour Lane' : x < -100 ? 'Ropewalk' : 'Mill Lane', DOORS = L.homes.map((h, i) => `${1 + L.homes.filter((o, k) => k < i && lane(o) == lane(h)).length} ${lane(h)}`);
+const lane = ([x]) => x > 25 ? 'Harbour Lane' : x < -100 ? 'Ropewalk' : 'Mill Lane', DOORS = [...L.homes.map((h, i) => `${1 + L.homes.filter((o, k) => k < i && lane(o) == lane(h)).length} ${lane(h)}`), ...ROW.map((_, i) => `${i < 5 ? i * 2 + 1 : i * 2 - 8} Shipwrights’ Row`)];
 export const address = p => DOORS[p.h];
 /* what they're up to, in a few words */
 export function doing(a) { const q = a.q?.[0], j = a.j || S().job, who = o => { const p = o && counts(o) && life(o); return p ? first(p) : o?.role == 'you' ? 'you' : 'someone'; };

@@ -10,11 +10,11 @@ export const SWING = .55, guest = { id: 8006, role: 'guest', look: 2, mine: 1, x
 /* where they stand, where the rope is tied, and where the bottle lands */
 export const bow = ship => { const s = G.SHIPS[ship], x = s.L * .4, z = v => G.berth(ship).z + G.half(ship, x, v); return { x, stand: [x, z(.8) + 2.8], tie: [x, .95 + s.H, z(1)], hit: [x, .95 + s.H * .3, z(.35)] }; };
 let on = null; export const bottle = () => on;
-const close = j => { const n = j.bl.length, end = G.bound(j) ? j.wet : G.last(j); return j.bl.filter(b => b.s >= end && !b.fix && !b.told).length >= n * .8; };
+const close = j => { const n = j.bl.length, end = G.bound(j) ? j.wet : G.last(j); return j.bl.filter(b => b.s >= end && !b.fix && !b.told).length >= n * .65; };
 function naming(dt) { const s = S(), j = s.job, i = GUESTS.indexOf(guest); if (guest.st > 0 && (guest.st -= dt) <= 0) guest.say = null;
   if (!on) { if (j && j.ship > 1 && j.gone == null && close(j)) { on = { id: j.id, name: j.name, ship: j.ship, s: 'walk', t: 0 }; [guest.x, guest.z] = GATE; guest.v = null; guest.wave = false; if (i < 0) GUESTS.push(guest); } else if (i >= 0) GUESTS.splice(i, 1); return; }
   on.t += dt; const b = bow(on.ship), off = [s.job, s.quay].find(j => j?.id == on.id), gone = !off || off.gone != null || off == s.quay;
-  if (on.s == 'walk') { if (go(guest, b.stand, dt, 6)) { on.s = 'wait'; say(guest, pick(['Is this the right end?', 'It’s heavier than it looks', 'I’ve been practising'])); } else if (gone) { on.s = 'bye'; on.t = 0; say(guest, pick(['Have I missed it?', 'Wait for me!'])); } }
+  if (on.s == 'walk') { /* they hurry once she's ready to go */ if (go(guest, b.stand, dt, off?.ready != null ? 9 : 6)) { on.s = 'wait'; say(guest, pick(['Is this the right end?', 'It’s heavier than it looks', 'I’ve been practising'])); } else if (gone) { on.s = 'bye'; on.t = 0; say(guest, pick(['Have I missed it?', 'Wait for me!'])); } }
   else if (on.s == 'wait') { if (gone) { on.s = 'swing'; on.t = 0; say(guest, `I name this ship ${on.name}!`, 3.4); } }
   else if (on.s == 'swing') { if (on.t > SWING) { on.s = 'bye'; on.t = 0; on.hit = 1; guest.wave = true; G.EV.push(['bottle', on.name]); } }
   else if (on.t > 5.5 && go(guest, GATE, dt, 6)) on = null; else if (on.t > 5.5) guest.wave = false; }

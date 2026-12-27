@@ -23,6 +23,7 @@ export const PLACES = {
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
   quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
   loft: { n: 'Mould loft', cost: 3800, with: 'cut', d: 'Chalks every section full size on the floor and makes a wooden pattern of it. Plates cut to a pattern fit first time, and the next ship of that kind is quicker still.' },
+  row: { n: 'New cottages', cost: 8500, d: 'Five cottages in a row, facing the green. With somewhere for them to live, two more people can join every trade.', more: { n: 'The other side of the green', cost: 2.4e6, age: BOXES, d: 'Five more cottages looking back at the first five. Another two people for every trade.' } },
   poster: { n: 'Posters by the gate', cost: 950, d: 'A big painted hoarding where people come in. Half as many again stop to ask about a ship.' },
   front: { n: 'Visitors’ room', cost: 5200, d: 'Somewhere warm to wait, with tea and a model ship in a glass case. It has its own clerk, and people wait twice as long before they go elsewhere.' },
   frames: { n: 'Frame furnace', cost: 6800, with: 'cut', d: 'Two smiths heat steel bars until they glow and bend them into a ship’s ribs. Two more carry them down to her. A section with its ribs waiting goes together a third faster.' },

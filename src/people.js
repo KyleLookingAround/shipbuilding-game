@@ -1,7 +1,7 @@
 /* People: how they stand, walk, carry, talk and work. Reads the agents in core.js and never changes what they do.
    Everyone is drawn as instances of a few jointed parts. A pose is a list of angles: for limbs, positive swings forward. */
 import { FAR } from './content.js';
-const PS = 1.25, MAX = 150, HIP = .86, THIGH = .42, SHIN = .44, ELBOW = .3;
+const PS = 1.25, MAX = 190, HIP = .86, THIGH = .42, SHIN = .44, ELBOW = .3;
 /* the numbers in a pose */
 const LEAN = 0, TWIST = 1, NOD = 2, TURN = 3, HL = 4, KL = 5, HR = 6, KR = 7, SL = 8, EL = 9, SR = 10, ER = 11, OUT = 12, IN = 13, ROLL = 14, N = 15;
 const sin = Math.sin, cos = Math.cos, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
