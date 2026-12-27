@@ -41,13 +41,29 @@ jobs:
           for i in 1 2 3; do echo "::notice title=live ${{ matrix.game }}.$i::$(grep '^end' was$i.log) | container ship $(grep -m1 'Container ship' was$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' was$i.log | awk '{print $1}')"; done
           bad=0
           for i in 1 2 3; do
-            if grep -q STUCK game$i.log || ! grep -q '^end' game$i.log; then bad=1; echo "::error::a game got stuck or didn't finish"; fi
+            if grep -q STUCK game$i.log || ! grep -q '^end' game$i.log; then bad=1; echo "::error::a game got stuck or didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-700 | head -14; tail -3 game$i.log | cut -c1-700; fi
             echo "::notice title=game ${{ matrix.game }}.$i::$(grep '^end' game$i.log) | container ship $(grep -m1 'Container ship' game$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' game$i.log | awk '{print $1}')"
           done
           exit $bad
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'game-${{ matrix.game }}', path: 'game*.log', retention-days: 7 }
+  # forty more games, for something that rarely goes wrong. Runs when the commit message has [hunt] in it. A game that sticks prints its number: SEED=123 node test/bot.mjs 3 plays it again
+  hunt:
+    if: contains(github.event.head_commit.message, '[hunt]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          for i in 1 2 3 4; do SEED=$((${{ matrix.part }} * 4 + i + 1000)) node test/bot.mjs 3 > game$i.log 2>&1 & done; wait
+          bad=0; for i in 1 2 3 4; do grep '^end' game$i.log || { bad=1; echo "::error::game $((${{ matrix.part }} * 4 + i + 1000)) didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-900; tail -2 game$i.log | cut -c1-500; }; done; exit $bad
   ashore:
     runs-on: ubuntu-latest
     timeout-minutes: 15

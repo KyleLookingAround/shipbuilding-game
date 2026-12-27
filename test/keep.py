@@ -20,8 +20,11 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     # drawing in software is slow and nobody looks at these pages, so nothing is really drawn. Without draw, a page also stops after its first few frames
     def person(draw=True):
-        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); c.add_init_script("for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=()=>{}"); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
-    def opened(g): g.wait_for_function('window.SLIPWAY')
+        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); g.on('requestfailed', lambda r: print('NOT FETCHED', r.url[-60:], r.failure, flush=True) if up[0] else None); c.add_init_script("for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=()=>{}"); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
+    # asked by the clock, not by frames: some of these pages stop after two frames, and then a wait that counts frames never ends
+    def opened(g):
+        try: g.wait_for_function('window.SLIPWAY', polling=200)
+        except Exception: print('WRONG a page never opened. It says:', g.evaluate("document.readyState+' '+document.body.innerText.slice(0,300)"), flush=True); raise
     def halt(g): g.evaluate('window.requestAnimationFrame=()=>0')  # drawing in software is slow, and none of this needs it
     if only in ('', 'back'):
         s = json.load(open(os.environ.get('SAVE'))) if os.environ.get('SAVE') else None; ago = lambda h: "t=>{const s=JSON.parse(localStorage.getItem('slipway-6'));s.at=Date.now()-%d;Storage.prototype.setItem.call(localStorage,'slipway-6',JSON.stringify(s))}" % (h * 3600000)

@@ -181,9 +181,9 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
-### 8. The town (M)
+### 8. The town (done, but for ladders)
 
-- **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. Still to come: sit-down tea, ladders and tools in hand.
+- **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. They sit down for tea with a mug, and hold a hammer, spanner, saw, roller or coil of cable while they work. Still to come: ladders.
 - **The town needs things.** *In the game.* A fishmonger, a baker and a coal merchant, filled by your carts. People queue on the way home. A loaf means dinner at the job, a warm cottage means no tea break before dinner, and a fish supper sometimes ends in an idea. Power comes with release 9, when machines start to need it.
 - **More town, more hands.** *In the game.* Eight people to a trade until there's somewhere for more to live. A row of new cottages faces the green, and a second row in the container age. Each lets two more join every trade.
 - **Send a cart yourself.** *In the game.* Tap a pile, or open a works, and choose where it should go. It goes before anything the carts choose for themselves.
@@ -258,7 +258,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 7 are done. 8 is being built, then 9. Upgrades come before the second slip, because a second slip would double whatever is wrong with them. 12 needs everything.
+1 to 8 are done. 9 is next. Upgrades come before the second slip, because a second slip would double whatever is wrong with them. 12 needs everything.
 
 ## Two sessions at once
 

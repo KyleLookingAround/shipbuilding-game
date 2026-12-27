@@ -373,6 +373,13 @@ COALC = [(.3, .32, .4), (.36, .37, .44), (.26, .28, .35)]
 a = Asset('u_coal'); [a.ball('concrete', rn.uniform(-.34, .34), rn.uniform(-.34, .34), .2 + rn.uniform(0, .16), .27, rn.choice(COALC), (1, 1, .85), 1) for i in range(7)]; done(a, 0, ao=False)
 a = Asset('u_flour'); a.ball('strap', 0, 0, .18, .3, (.94, .88, .74), (1.35, .92, .62), 2).cyl('strap', .42, 0, .14, .08, .1, (.94, .88, .74), 8, 'X', r2=.13); done(a, 0, ao=False)
 a = Asset('u_loaf'); a.ball('paint', 0, 0, .1, .15, (.86, .56, .28), (1.3, .9, .75), 2); done(a, 0, ao=False)
+# what people hold while they work. Handles run along y, away from the palm. A mug stands upright
+part('t_hammer', lambda a: a.rod('plank', (0, -.09, 0), (0, .36, 0), .026, PINE, 6).cyl('steel', 0, .35, -.13, .05, .19, (.5, .52, .54), 8).cyl('steel', 0, .35, .06, .038, .07, (.5, .52, .54), 6))
+part('t_spanner', lambda a: a.box('steel', 0, .13, -.012, .045, .42, .024, (.66, .68, .7)).box('steel', -.05, .38, -.016, .04, .12, .032, (.66, .68, .7)).box('steel', .05, .38, -.016, .04, .12, .032, (.66, .68, .7)).box('steel', 0, .33, -.016, .14, .05, .032, (.66, .68, .7)))
+part('t_saw', lambda a: a.box('plank', 0, 0, -.07, .035, .13, .16, (.72, .44, .24)).poly('steel', [(.006, .06, -.08), (.006, .62, -.03), (.006, .62, .02), (.006, .06, .07), (-.006, .06, -.08), (-.006, .62, -.03), (-.006, .62, .02), (-.006, .06, .07)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (3, 2, 6, 7)], (.8, .82, .84)))
+part('t_brush', lambda a: a.rod('steel', (0, -.06, 0), (0, .3, 0), .016, IRON, 5).cyl('paint', -.16, .33, 0, .062, .32, (.96, .93, .84), 10, 'X').cyl('plank', 0, -.05, -.02, .03, .05, OAK, 6))
+part('t_cable', lambda a: [a.ring('paint', 0, .06 + i * .03, -.13, .15 - i * .008, .017, c, 'Y', 14) for i, c in enumerate(((.86, .3, .2), (.9, .7, .24), (.28, .5, .62)))])
+part('t_mug', lambda a: a.cyl('paint', 0, 0, -.05, .058, .13, (.96, .93, .86), 10).cyl('paint', 0, 0, .075, .048, .008, (.5, .32, .2), 10).ring('paint', .075, 0, .015, .035, .011, (.96, .93, .86), 'Y', 8))
 part('i_loaf', lambda a: a.ball('paint', 0, 0, 0, .15, (.86, .56, .28), (1.5, .9, .8), 2)); part('i_sack', lambda a: a.ball('strap', 0, 0, .06, .3, (.46, .43, .42), (.95, .8, 1.1), 2)); part('i_parcel', lambda a: a.box('paint', 0, 0, -.05, .42, .2, .12, (.94, .92, .86), bev=.03))
 a = Asset('pl_poster'); [a.box('plank', x, 0, -.4, .22, .3, 5, OAK) for x in (-3.5, 0, 3.5)]; [a.rod('plank', (x, .1, 3), (x, 1.5, 0), .08, OAK, 5) for x in (-3.5, 3.5)]; a.box('plank', 0, 0, 1, 7.6, .16, 3.5, CREAM).box('paint', 0, 0, 4.5, 7.9, .4, .16, RED).box('paint', 0, 0, .92, 7.9, .34, .14, RED)
 for s in (-1, 1):
