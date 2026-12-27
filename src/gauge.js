@@ -19,7 +19,7 @@ export const off = b => b.mm ? SOURCES.reduce((n, k) => n + (b.mm[k] || 0), 0) :
 /* a whole ship, on average: all of it, or what came from one step. Sections that haven't got that far don't count */
 export const mean = (j, k) => { const L = j.bl.filter(b => k ? b.mm?.[k] != null : b.mm); return L.length ? L.reduce((n, b) => n + (k ? b.mm[k] : off(b)), 0) / L.length : 0; };
 const extra = b => clamp((off(b) - CLOSE) * .006, 0, .25) * (b.mm.k ? .5 : 1), PLAIN = .15;
-Object.assign(G.hooks, {
+Object.assign(G.hooks, { /* a section from another yard: nobody there had your drawings */ gauge(j, b, t) { const k = OF[t]; if (k) (b.mm ??= {})[k] = Math.round(usual(k, j.ship, j.mk, b.i) * (t == 'lift' ? 1 : 1.3) * 10) / 10; },
   made(j, b, t) { const k = OF[t]; if (!k || j.ship < 2 || !j.ch.some(c => c.t == 'lift')) return; b.mm ??= {}; const roll = q => Math.round(usual(q, j.ship, j.mk, b.i) * (.6 + .8 * R()) * 10) / 10; b.mm[k] = roll(k);
     /* drawn ahead of time, or for a sister ship. Those drawings have been put right once already */ if (k != 'draw' && b.mm.draw == null) b.mm.draw = Math.round(roll('draw') * (b.tr.some(e => e.w == 'sister') ? 5 : 10)) / 10; },
   /* how much work joining a section is. Before a crane, or half way through an old save, nobody has measured anything */

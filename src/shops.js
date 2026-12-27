@@ -6,7 +6,7 @@ const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = ()
 /* where each stands along the front, how long it takes to serve someone, how many nights a sack of coal lasts and how many dinners a loaf makes */
 export const FRONT = [-7, 0, 7], SERVE = 1.5, SACK = 4, LOAF = 2, OPEN = [6, 21]; const FISH = 0, BREAD = 1, COAL = 2, OVEN = 3.2, SHELF = 20;
 const P = () => G.placeAt('street'), stock = k => k == BREAD ? me().bread : raw()[k ? 'coal' : 'fish'] || 0, hours = () => clock() >= OPEN[0] && clock() < OPEN[1];
-export const trading = k => !!S().pl.street && hours() && stock(k) >= 1, baking = () => !!S().pl.street && me().bread < SHELF && (raw().flour || 0) > 0, warm = h => !!S().pl.street && (!!S().pl.wind || me().fire[h] > 0);
+export const trading = k => !!S().pl.street && hours() && stock(k) >= 1, baking = () => !!S().pl.street && me().bread < SHELF && (raw().flour || 0) > 0, warm = h => !!S().pl.street && (!!S().pl.wind || G.hooks.gas() || me().fire[h] > 0);
 
 /* ---- the people behind the counters ---- */
 const keepers = [['fishman', 1], ['baker', 0], ['coalman', 3]].map(([role, look], i) => ({ id: 8060 + i, role, look, mine: 1, shop: i, x: 0, z: 0, h: 0, hold: 0, st: 0, carry: null }));
@@ -25,8 +25,10 @@ export const queue = k => line[k].length;
 const stand = (k, i) => P().at(FRONT[k] + 2.3 - i % 6 * 1.12, 5.9 + (i / 6 | 0) * 1.25), say = (a, s, t) => { a.say = s; a.st = t; };
 function choose(a, p) { if (!hours() || clock() > OPEN[1] - .4) return null; const room = k => trading(k) && line[k].length < stock(k);
   if (!warm(p.h) && room(COAL) && !G.AG.some(o => o != a && o.shop == COAL && life(o)?.h == p.h)) return COAL; if (!(p.b > 0) && room(BREAD)) return BREAD; return room(FISH) && R() < .7 ? FISH : null; }
+/* boxes from your own container ship: things from far away. With no number, is there room for more? */
+G.hooks.foreign = n => { const m = me(); if (!S().pl.street || !m) return false; if (n) m.far = (m.far || 0) + n * 6; return (m.far || 0) < 30; };
 function sell(k, a, p) { const m = me(), W = [['parcel', 'Fish for tea'], ['loaf', 'A loaf'], ['sack', 'A sack of coal']][k]; if (k == BREAD) { m.bread--; p.b = LOAF; } else raw()[k ? 'coal' : 'fish']--; /* a sack goes further in summer and not so far in winter */ if (k == COAL) m.fire[p.h] = SACK + [0, 2, 0, -1][season()]; if (k == FISH) p.k = 1;
-  a.bag = W[0]; m.sold[k]++; G.money(G.going(G.top()) * .0012, 'street', W[1]); if (R() < .5) say(keepers[k], pick(LINES[k]), 2); }
+  a.bag = W[0]; m.sold[k]++; { const far = me().far > 0; if (far) me().far--; G.money(G.going(G.top()) * .0012 * (far ? 3 : 1), 'street', far ? W[1] + ' and oranges' : W[1]); } if (R() < .5) say(keepers[k], pick(LINES[k]), 2); }
 function errand(a, dt, v, go) { const p = S().pl.street && life(a); if (!p) return false; const n = S().sys.day.n; if (a.shop == null) { if (a.called === n) return false; a.called = n; const k = choose(a, p); if (k == null) return false; a.shop = k; a.wait = 0; }
   const k = a.shop, L = line[k], i = L.indexOf(a); if (!trading(k)) { a.shop = null; if (!a.say) say(a, pick(LATE), 2); return false; }
   if (i < 0) { if (go(a, stand(k, L.length), dt, v) || L.length && Math.hypot(a.x - stand(k, L.length)[0], a.z - stand(k, L.length)[1]) < 2) { L.push(a); a.path = []; a.to = null; } return true; }
@@ -53,4 +55,4 @@ G.systems.push({ id: 'shops', fresh: () => ({ bread: 0, oven: 0, fire: {}, sold:
 const others = G.hooks.wanted, wanted = () => { if (!S().pl.street) return others(); const W = [...others(), { to: 'street', g: 'flour', have: raw().flour || 0, like: 9, w: .95 }]; if (S().pl.mine && !S().pl.wind) W.push({ to: 'street', g: 'coal', have: raw().coal || 0, like: 14, w: 1 }); return W; };
 const status = G.hooks.status, left = (n, one, many) => n ? `${n} ${n == 1 ? one : many} left.` : 'Sold out.';
 Object.assign(G.hooks, { errand, packed, rested, wanted, status: k => { if (k != 'street') return status(k); const H = new Set(G.AG.map(a => life(a)?.h).filter(h => h != null)), n = [...H].filter(warm).length;
-  return `${hours() ? 'Open.' : 'Shut until six.'} <br>Fishmonger: ${S().pl.fish ? left(Math.floor(stock(FISH)), 'supper', 'suppers') : 'nothing to sell until there’s a fish market.'}<br>Baker: ${left(me().bread, 'loaf', 'loaves')}${baking() ? ' More in the oven.' : raw().flour ? '' : ' Waiting for a cart of flour.'}<br>Coal: ${S().pl.wind ? 'nobody needs it now. The wind farm heats the cottages.' : S().pl.mine ? left(Math.floor(stock(COAL)), 'sack', 'sacks') + (stock(COAL) < 1 ? ' Waiting for a cart.' : '') : 'nothing to sell until there’s a mine.'}<br>${n} of ${H.size} cottages are warm.`; } });
+  return `${hours() ? 'Open.' : 'Shut until six.'} <br>Fishmonger: ${S().pl.fish ? left(Math.floor(stock(FISH)), 'supper', 'suppers') : 'nothing to sell until there’s a fish market.'}<br>Baker: ${left(me().bread, 'loaf', 'loaves')}${baking() ? ' More in the oven.' : raw().flour ? '' : ' Waiting for a cart of flour.'}<br>Coal: ${S().pl.wind ? 'nobody needs it now. The wind farm heats the cottages.' : G.hooks.gas() ? 'nobody needs it while there’s gas in the holders.' : S().pl.mine ? left(Math.floor(stock(COAL)), 'sack', 'sacks') + (stock(COAL) < 1 ? ' Waiting for a cart.' : '') : 'nothing to sell until there’s a mine.'}<br>${n} of ${H.size} cottages are warm.`; } });

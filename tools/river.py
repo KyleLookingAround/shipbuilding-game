@@ -26,3 +26,27 @@ a.box('paint', 30.5, 8.6, 0, 5, 3.4, 2.4, (.24, .44, .42)); gable(a, 'corr', 27.
 a.rod('paint', (27.2, 12, 0), (27.2, 12, 7.5), .07, CREAM, 6); two(a, 'sail', [(27.2, 12, 7.4), (27.2, 12, 6.3), (25.4, 12.1, 6.85)], [(0, 1, 2)], (.86, .3, .16)); export(a)
 # somebody at the tiller
 a = Asset('j_sit'); driver(a, 0, .12, (.86, .4, .18)); a.rod('plank', (-.9, 0, .5), (-.1, .16, .55), .04, OAK, 5); export(a, ao=False)
+# ---- the gas berth: the jetty carried further out to a platform with two arms for a gas ship, posts to lie against, and a pipe ashore to the two holders on the headland. 0, 0 is the jetty's own
+PIPE, HOLD = (.84, .7, .34), (.42, .52, .5)
+a = Asset('j_gas'); a.box('planks', -26.9, 0, -.3, 7.8, 4, .3, (.84, .74, .6)); a.box('steel', -33.2, 0, -.5, 5.6, 17, .5, (.46, .5, .5), bev=.08)
+for x, y in ((-28.5, -1.7), (-28.5, 1.7), (-31.2, -7.6), (-31.2, 0), (-31.2, 7.6), (-35.2, -7.6), (-35.2, 0), (-35.2, 7.6)): a.cyl('steel', x, y, -11, .32, 10.6, (.3, .36, .4), 10)
+for y in (-46, -27, 27, 46):
+    a.cyl('steel', -34.4, y, -11, 1.1, 11.4, (.36, .42, .44), 14).cyl('steel', -34.4, y, .4, 1.3, .35, (.86, .72, .2), 14).cyl('steel', -34.4, y, .75, .22, .6, IRON, 9).cyl('steel', -34.4, y, 1.3, .38, .14, IRON, 9)
+    a.box('paint', -35.7, y, -3.2, .5, 1.6, 3.4, (.2, .2, .22))
+for s_ in (-1, 1):
+    for q, r in ((8.5, 26), (28, 45)): a.box('steel', -34, s_ * (q + r) / 2, -.12, 1.1, r - q, .14, (.5, .54, .54)); [a.rod('steel', (-34 + d, s_ * q, .95), (-34 + d, s_ * r, .95), .04, (.86, .72, .2), 5) for d in (-.5, .5)]; [a.rod('steel', (-34 + d, s_ * (q + (r - q) * i / 5), 0), (-34 + d, s_ * (q + (r - q) * i / 5), .95), .035, (.86, .72, .2), 4) for i in range(6) for d in (-.5, .5)]
+for y in (-4, 4): a.cyl('steel', -34.2, y, 0, .5, 1, (.4, .46, .46), 12); a.rod('steel', (-34.2, y, .5), (-32, y, .5), .22, PIPE, 9)
+a.rod('steel', (-32, -4, .5), (-32, 4, .5), .22, PIPE, 9).rod('steel', (-32, 2.62, .5), (-30, 2.62, -.42), .22, PIPE, 9).rod('steel', (-30, 2.62, -.42), (22.2, 2.62, -.42), .22, PIPE, 9).rod('steel', (22.2, 2.62, -.42), (23.6, 2.62, .5), .22, PIPE, 9).rod('steel', (23.6, 2.62, .5), (35, 2.62, .5), .22, PIPE, 9)
+a.rod('steel', (35, 2.62, .5), (37.2, .6, .5), .22, PIPE, 9).rod('steel', (35, 2.62, .5), (36.4, 15, .5), .22, PIPE, 9)
+for x, y in ((25, 2.62), (30, 2.62), (35, 2.62), (35.7, 9)): a.box('steel', x, y, 0, .5, .5, .34, (.5, .52, .52)); a.ring('paint', x, y, .5, .26, .06, (.8, .3, .2), 'X' if y < 3 else 'Y', 10)
+a.ball('lamp', -31, -7.4, 4.1, .2, n=1).rod('steel', (-31, -7.4, 0), (-31, -7.4, 4), .08, (.16, .26, .3), 6); a.box('paint', -31.6, 6.4, 0, 1.7, 2.2, 2.3, (.8, .3, .2)).box('paint', -31.6, 6.4, 2.3, 2.1, 2.6, .14, CREAM); export(a)
+# the arm that reaches over to her. It points at the ship along -x when she's being emptied, and is swung round along the platform when she isn't
+a = Asset('j_arm'); a.cyl('steel', 0, 0, 1, .3, 5.2, (.9, .88, .8), 12).ball('steel', 0, 0, 6.3, .44, (.8, .3, .2)); a.rod('steel', (1.8, 0, 6.6), (-6.6, 0, 8.4), .2, (.9, .88, .8), 9).box('steel', 2, 0, 6.1, .9, .8, .9, (.36, .42, .44)); a.rod('steel', (-6.6, 0, 8.4), (-7, 0, 4.4), .17, (.9, .88, .8), 9).ball('steel', -6.6, 0, 8.4, .3, (.8, .3, .2)).cyl('steel', -7, 0, 4, .3, .5, (.8, .3, .2), 10); a.rod('steel', (0, 0, 8.6), (-5, 0, 8.05), .05, IRON, 5).rod('steel', (0, 0, 6.3), (0, 0, 8.6), .1, IRON, 6); export(a, ao=False)
+# a gasholder in two parts: the tank with its frame, and the bell that floats up inside it as it fills
+a = Asset('j_holder'); a.cyl('steel', 0, 0, 0, 8.4, 4, (.34, .43, .42), 32); a.ring('steel', 0, 0, 4, 8.4, .16, (.86, .8, .62), 'Z', 32)
+for i in range(10): t = i * math.pi / 5; c, d = math.cos(t), math.sin(t); a.rod('steel', (c * 8.7, d * 8.7, 0), (c * 8.7, d * 8.7, 14.4), .19, HOLD, 7)
+for z in (8, 11.2, 14.2): a.ring('steel', 0, 0, z, 8.7, .12, HOLD, 'Z', 30)
+[a.rod('steel', (math.cos(t) * 8.7, math.sin(t) * 8.7, z), (math.cos(t + math.pi / 5) * 8.7, math.sin(t + math.pi / 5) * 8.7, z + 3.1), .05, HOLD, 4) for i in range(10) for t in (i * math.pi / 5,) for z in (8, 11.1)]; export(a)
+a = Asset('j_bell'); a.cyl('steel', 0, 0, 0, 7.6, 9.2, (.62, .36, .26), 32).cyl('steel', 0, 0, 9.2, 7.6, 1, (.56, .33, .25), 32, r2=1.2)
+for z in (2.6, 5.4, 8.2): a.ring('steel', 0, 0, z, 7.62, .07, (.5, .3, .24), 'Z', 32)
+[a.box('steel', math.cos(i * math.pi / 5) * 7.9, math.sin(i * math.pi / 5) * 7.9, 8.6, .7, .5, .6, IRON, rot=i * math.pi / 5) for i in range(10)]; export(a)
