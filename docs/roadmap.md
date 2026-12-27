@@ -99,7 +99,7 @@ Later, if the day works well:
 
 | Stage | What you'd see | State |
 |---|---|---|
-| Asking price | An owner walks in, looks round and talks to the office | Release 7 |
+| Asking price | An owner walks in, looks round and talks to the office | In the game |
 | Model test | A small model is pulled through a tank of water | In the game |
 | Drawing | Designers draw each section and answer questions | In the game |
 | Approval | A surveyor from the insurers stamps the drawings before steel is cut | In the game |
@@ -165,14 +165,17 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* opening the game after a night away takes under a minute and leaves you with something to do.
 
-### 7. Winning the work (M)
+### 7. Winning the work (done)
 
-Uses the marketing-to-sales handoff chart Kyle shared.
+Uses the marketing-to-sales handoff chart Kyle shared. The chart is in the Orders panel.
 
-- **Orders come from people.** An owner steps off the ferry, walks to the office, looks round the yard and asks for a price.
-- **They get lost on the way.** An enquiry nobody answers goes elsewhere. A promise the yard can't keep becomes a late ship. It's the same lesson as the workshops, one step earlier.
-- **Choose between orders.** Three on the table, each good at something different.
-- **They remember.** Owners come back, bring friends or tell the paper.
+- **Orders come from people.** *In the game.* From the tug up, someone who wants a ship walks in at the gate. A clerk meets them, walks them round the ship on the slip and works out a price.
+- **They get lost on the way.** *In the game.* Nobody met them, they saw a red marker, three orders were ahead of theirs, or they got tired of waiting. The chart shows how far the last forty got and which step loses most.
+- **Choose between orders.** *In the game.* Up to three on the table. Each owner always works the same way: Tidewater Tugs is in a hurry, Rosa Lindqvist wants it perfect, Lord Vale changes their mind. If you don't pick, the yard builds for whoever has waited longest.
+- **They remember.** *In the game.* A good ship on time makes a friend. Friends come back sooner, pay a little more and send other people. A late one keeps people away for a while.
+- **Two places.** Posters by the gate bring half as many again. The visitors' room has its own clerk, and people wait there twice as long.
+
+Still to come: owners who bring news to the paper, orders for two sister ships (with release 9), and telephones and screens in the later ages.
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
@@ -219,7 +222,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 5 are done. 6 to 8 can go in any order. 9 should wait until 7 settles how jobs are chosen. 11 needs everything.
+1 to 5 and 7 are done. 6 and 8 can go in either order, then 9. 11 needs everything.
 
 ## Two sessions at once
 

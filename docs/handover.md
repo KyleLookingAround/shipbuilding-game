@@ -16,6 +16,7 @@ Written 26 December 2026.
 - A fitting-out quay. Bare hulls go down the slip, a tug brings them round to a pier, and they're finished there while the slip builds the next ship.
 - A mould loft, where every section is chalked full size and made into a pattern that the cutters come and collect. A towing tank, where two people test a model of the next ship.
 - Stagers. Up to four people carry planks to each section before it's lifted, build the staging up bit by bit, and take it down when that part of her is finished.
+- Orders from people. Owners walk in, a clerk shows them round, and up to three orders wait on the table for you to choose from. Each owner has their own way of working and remembers how you did. A chart shows where people are lost.
 - A frame furnace. Two smiths heat steel bars and bend them round pins, and two more carry the frames to the sections that will need them next.
 - A buyer who goes to the merchant, the steelworks, the foundry and the ropeworks at the start of each ship. Orders placed early cost less and are made faster. A stockyard hand counts the plates in and brushes the rust off.
 - People on their rounds: the tea trolley at ten, the foreman at four, a surveyor who stamps drawings, two hands filling tanks to find bad welds, two greasing the slip, and four carrying iron across the deck to see how far she leans.
@@ -60,7 +61,7 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 5 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 6 to 8 come next, in any order. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 5 and 7 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 6 and 8 come next, in either order. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

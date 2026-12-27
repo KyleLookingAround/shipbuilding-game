@@ -23,6 +23,8 @@ export const PLACES = {
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
   quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
   loft: { n: 'Mould loft', cost: 3800, with: 'cut', d: 'Chalks every section full size on the floor and makes a wooden pattern of it. Plates cut to a pattern fit first time, and the next ship of that kind is quicker still.' },
+  poster: { n: 'Posters by the gate', cost: 950, d: 'A big painted hoarding where people come in. Half as many again stop to ask about a ship.' },
+  front: { n: 'Visitors’ room', cost: 5200, d: 'Somewhere warm to wait, with tea and a model ship in a glass case. It has its own clerk, and people wait twice as long before they go elsewhere.' },
   frames: { n: 'Frame furnace', cost: 6800, with: 'cut', d: 'Two smiths heat steel bars until they glow and bend them into a ship’s ribs. Two more carry them down to her. A section with its ribs waiting goes together a third faster.' },
   tank: { n: 'Towing tank', cost: 140000, with: 'trial', d: 'People pull a small model of the next ship through a long tank of water. More than half the surprises at her trials are found here first.' },
   prop: { n: 'Propeller foundry', cost: 150000, with: 'fit', d: 'Casts a bronze propeller for each ship, some of them three times your height. Five people pour it, polish it and haul it round to her stern. Owners pay 8% more for a ship with her own propeller.' },
@@ -153,6 +155,10 @@ export const TRAITS = {
   fussy: { n: 'Hard to please', d: 'Pays 60% more for a perfect ship, a third less for anything else.', pay: 1, due: 0 },
   fickle: { n: 'Changes their mind', d: 'Will ask for changes. Each one pays 25% extra.', pay: 1.05, due: 0 },
   navy: { n: 'The Navy', d: 'Tougher build: a third more work in every section.', pay: 1.55, due: 1 } };
+/* people who order ships. tr = how they always are to work for, age = when they start to turn up */
+export const OWNERS = {
+  cod: { n: 'Cod and Sons', tr: 'plain' }, isle: { n: 'The Island Council', tr: 'plain' }, hop: { n: 'Hopkins and Daughter', tr: 'patient' }, tide: { n: 'Tidewater Tugs', tr: 'hurry' }, mail: { n: 'The Mail Office', tr: 'hurry' }, rosa: { n: 'Rosa Lindqvist', tr: 'fussy' }, vale: { n: 'Lord Vale', tr: 'fickle' }, navy: { n: 'The Navy', tr: 'navy' }, coal: { n: 'Black Rock Coal', tr: 'patient' },
+  box: { n: 'Long Haul Boxes', tr: 'hurry', age: BOXES }, fruit: { n: 'Sunrise Fruit', tr: 'fussy', age: BOXES }, sun: { n: 'Sunday Cruises', tr: 'fickle', age: BIG }, gas: { n: 'North Gas', tr: 'fussy', age: BIG }, clear: { n: 'The Clear Water Trust', tr: 'patient', age: CLEAN }, wind: { n: 'Four Winds Freight', tr: 'hurry', age: CLEAN }, far: { n: 'The Far Shore Settlers', tr: 'fickle', age: FAR }, deep: { n: 'Deep Sea Gardens', tr: 'patient', age: FAR } };
 export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: BOXES }, { n: 'Moving walkway', v: 15.5, c: 6e7, age: CLEAN }];
 export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Derrick', c: 380, d: 'Build bare sections on the ground and lift them on.' },

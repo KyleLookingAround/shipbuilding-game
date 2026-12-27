@@ -16,10 +16,10 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread
 def ok(t, v, want=True): print(('ok   ' if v == want else 'WRONG'), t, '' if v == want else f'{v!r}, not {want!r}', flush=True); bad.append(t) if v != want else 0
 bad = []
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    # drawing in software is slow, and most of this needs none of it, so a page may draw only its first few pictures
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    # drawing in software is slow and nobody looks at these pages, so nothing is really drawn. Without draw, a page also stops after its first few frames
     def person(draw=True):
-        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
+        c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); c.add_init_script("for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=()=>{}"); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
     def opened(g): g.wait_for_function('window.SLIPWAY')
     def halt(g): g.evaluate('window.requestAnimationFrame=()=>0')  # drawing in software is slow, and none of this needs it
     if only != 'offline':

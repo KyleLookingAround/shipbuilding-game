@@ -18,9 +18,10 @@ def serve():
     class Files(http.server.SimpleHTTPRequestHandler):
         def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
         def log_message(s, *a): pass
+        def end_headers(s): s.send_header('Cache-Control', 'no-cache'); super().end_headers()   # so a rebuilt model is never the old one
     files = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Files); threading.Thread(target=files.serve_forever, daemon=True).start(); pages = {}; errs = []; last = [time.time()]
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+        b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         def page(phone):
             now = stamp(); g, was = pages.get(phone, (None, 0))
             if not g:

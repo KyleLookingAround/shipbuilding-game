@@ -2,6 +2,7 @@
 Writes assets/ui/ships.webp, assets/ui/places.webp and src/pictures.js. Run it after changing models or textures.
 python3 tools/pictures.py   (needs playwright, like test/shot.py; set CHROME to use an installed browser)"""
 import base64, http.server, io, json, os, sys, threading
+import re, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.makedirs(ROOT + '/assets/ui', exist_ok=True)
@@ -11,20 +12,23 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start()
 def man(c, *x): return [['p_torso', 0, .86, 0, 0, c], ['p_head', 0, 1.48, 0, 0, c], ['p_hat', 0, 1.48, 0, 0, c], ['p_arm', -.25, 1.38, 0, 0, c], ['p_arm', .25, 1.38, 0, 0, c], *x]
 SET = {k: [['room_' + k], ['roof_' + k]] for k in 'build paint draw cut canteen fit power wire school check office trial'.split()}
-SET.update({k: [['pl_' + k]] for k in 'fish pub rope steel forest mine foundry chips drones twin bots fusion landing board stores quay frames'.split()})
+SET.update({k: [['pl_' + k]] for k in 'fish pub rope steel forest mine foundry chips drones twin bots fusion landing board stores quay frames poster front'.split()})
 SET.update(loft=[['pl_loft'], ['i_mould', -3, 1.6, -2.7], ['i_mould', -1, 1.6, -2.7], ['i_mould', 1, 1.6, -2.7]], tank=[['pl_tank']], prop=[['pl_prop'], ['bogie', 5.4, .1, .5], ['screw', 5.4, 2.6, .5, -1.5708]], bed=[['pl_bed'], ['wheel', 2.7, 1.5, 0]], hall=[['pl_hall'], *[['arm', x, .8, 5] for x in (-10, -3, 4, 11)]], breaker=[['pl_breaker'], ['hulk']], kelp=[['pl_kelp']], wind=[['pl_wind', 0, 8], ['blades', 0, 64.4, 3.9]], radar=[['pl_radar'], ['dish', 0, 29]], space=[['pl_space'], ['rocket', 0, 4]], boxes=[['sts'], ['boxes', 6, 0, 26], ['boxes', -34, 0, 26]], museum=['ship', 3, 5], dock=['ship', 4, 4],
     crane1=[['crane1'], ['boom', 0, 1.9, -1.1, 0, None, -.55]], crane2=[['crane2']], crane3=[['crane']], crane4=[['crane4']], **{'road%d' % i: [['street', 0, 0, 0, i]] for i in range(1, 7)}, cart=[['v0']], truck=[['v1']], pod=[['v2']], rail=[['loco', 0, .32], ['wagon', -8.6, .32], ['steelload', -8.6, 1.4]], moor=[['bollard', 0, 0, 0], ['p_ropes', 1.4, 0, .6]])
 for k, c in dict(you='#2aa3ad', men='#e06a2c', h_draw='#7a66a0', h_cut='#8a6a48', h_build='#c08a2e', h_fit='#46699a', h_wire='#6a9a44', h_paint='#e8ece9', h_check='#40525a', h_trial='#23467a').items(): SET[k] = man(c)
 CW, CH, COLS = 240, 168, 8
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY&&SLIPWAY.W3.ready(14)', timeout=180000); shot = lambda *a: g.evaluate('a=>SLIPWAY.W3.snap(...a)', list(a)); img = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')
     # one sheet of ships as each is usually painted, then one for each hull colour, so a picture can match the real ship. The game fetches those as it needs them
-    n = g.evaluate('SLIPWAY.G.SHIPS.length'); ships, y, W = [], 0, 460
-    for i in range(n): _, sx, sy = shot(['ship', i, i], 64, 64, 1); w = min(W, round(190 * sx / sy)); h = round(w * sy / sx); ships.append([0, y, w, h]); y += h + 4
-    for c in range(-1, 9):
-        A = Image.new('RGBA', (W, y)); [A.paste(img(shot(['ship', i, i % 9 if c < 0 else c], w * 2, h * 2, 1)[0]).resize((w, h), Image.LANCZOS), (0, t)) for i, (_, t, w, h) in enumerate(ships)]; A.save(ROOT + '/assets/ui/ships%s.webp' % ('' if c < 0 else c), quality=80, method=6)
-    print('ships', A.size)
+    if 'places' in sys.argv:   # the ships haven't changed, so keep their sheets: python3 tools/pictures.py places
+        t = open(ROOT + '/src/pictures.js').read(); ships = json.loads(re.search(r'SHIP_PICS = (\[.*?\]\]),', t).group(1)); q = json.loads(re.search(r'SHEET = (\{.*?\})', t).group(1)); W, y = q['w'], q['h']
+    else:
+        n = g.evaluate('SLIPWAY.G.SHIPS.length'); ships, y, W = [], 0, 460
+        for i in range(n): _, sx, sy = shot(['ship', i, i], 64, 64, 1); w = min(W, round(190 * sx / sy)); h = round(w * sy / sx); ships.append([0, y, w, h]); y += h + 4
+        for c in range(-1, 9):
+            A = Image.new('RGBA', (W, y)); [A.paste(img(shot(['ship', i, i % 9 if c < 0 else c], w * 2, h * 2, 1)[0]).resize((w, h), Image.LANCZOS), (0, t)) for i, (_, t, w, h) in enumerate(ships)]; A.save(ROOT + '/assets/ui/ships%s.webp' % ('' if c < 0 else c), quality=80, method=6)
+        print('ships', A.size)
     keys = list(SET); B = Image.new('RGBA', (CW * COLS, CH * -(-len(keys) // COLS)))
     for i, k in enumerate(keys): B.paste(img(shot(SET[k], CW * 2, CH * 2)[0]).resize((CW, CH), Image.LANCZOS), (i % COLS * CW, i // COLS * CH))
     B.save(ROOT + '/assets/ui/places.webp', quality=82, method=6); print('places', B.size, len(keys)); b.close()

@@ -11,6 +11,6 @@ SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="10
 <path d="M122 196Q256 232 390 196L388 209Q256 245 124 209Z" fill="#f6faf8"/><circle cx="196" cy="262" r="8" fill="#0c2430"/><circle cx="316" cy="262" r="8" fill="#0c2430"/>
 <path d="M0 404Q64 388 128 404T256 404T384 404T512 404V512H0Z" fill="#17666e"/><path d="M150 412Q206 382 256 418Q306 382 362 412Q312 404 256 436Q200 404 150 412Z" fill="#dff0ee"/><path d="M0 446Q64 432 128 446T256 446T384 446T512 446V512H0Z" fill="#12525b"/></svg>"""
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROME'))
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None))
     for n in (192, 512): g = b.new_page(viewport={'width': n, 'height': n}); g.set_content('<body style="margin:0">' + SVG); g.screenshot(path=f'{ROOT}/assets/ui/icon-{n}.png')
     b.close()
