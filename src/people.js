@@ -73,5 +73,5 @@ export function people({ THREE, geo, mat, scene, mergeGeometries, calm }) {
       if (a.carry && !a.work) { const k = a.carry == 'plate' && (a.j?.ship ?? 0) < 2 ? 'plank' : a.carry, A = items[k], u = use[k] || 0; if (A && u < 50) { at(low, body, 0, .3, -.6, P[LEAN] + (['plan', 'clip', 'bad'].includes(k) ? .5 : 0)); for (const I of A) I.setMatrixAt(u, low); use[k] = u + 1; } }
       if (a.work && ['fit', 'cut', 'build'].includes(a.t) && a.j?.ship > 1) weld.push(a); n++; }
     const done = (I, c) => { I.count = c; I.visible = c > 0; I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true; }; for (const k in B) for (const I of B[k]) done(I, PAIR.has(k) ? n * 2 : n); for (const k in items) for (const I of items[k]) done(I, use[k] || 0); return weld; }
-  return { draw };
+  return { draw, colours: (a, age) => [skin(a), coat(a, age), hat(a, age)] };
 }

@@ -177,20 +177,52 @@ Uses the marketing-to-sales handoff chart Kyle shared. The chart is in the Order
 - **They remember.** *In the game.* A good ship on time makes a friend. Friends come back sooner, pay a little more and send other people. A late one keeps people away for a while.
 - **Two places.** Posters by the gate bring half as many again. The visitors' room has its own clerk, and people wait there twice as long.
 
-Still to come: owners who bring news to the paper, orders for two sister ships (with release 9), and telephones and screens in the later ages.
+Still to come: owners who bring news to the paper, orders for two sister ships (with release 10), and telephones and screens in the later ages.
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
 ### 8. The town (M)
 
-- **People have names and lives.** The same person keeps the same cottage, friends and seat in the pub. Sit-down tea, ladders and tools in hand belong here too.
+- **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. Still to come: sit-down tea, ladders and tools in hand.
 - **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
 - **More town, more hands.** New cottages lift the limit of eight to a trade. Today the yard stops growing at about 79 people.
 - **Send a cart yourself.** Tap a pile, then tap where it should go.
 
 *Done when* you can follow one person from their door to their bench and back.
 
-### 9. The second slip (L)
+### 9. Upgrades that do something (L)
+
+Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that.
+
+It matters more than it sounds. In the steam age a section is only being worked on for about a third of the time. Another third is waiting for someone to walk over. A tool that makes hands quicker can't touch either the walking or the waiting.
+
+**First, a review.** List every upgrade, what it says, what it does in the code and how many seconds it really takes off a section. `speed()` and `care()` in `core.js` hold nearly all of them. Some already work the right way and are the pattern to copy: the guillotine cuts two sections at once, teams carry a section on to its next job, the train brings steel already cut, and the frame furnace has ribs waiting.
+
+**Then change them,** one trade at a time:
+
+| Upgrade | Today | What it could do |
+|---|---|---|
+| Better tools, every trade and level | 25% faster | A new tool you can see at each level. Painters go from brush to roller to spray. Cutters go from hand shears to a punch, then a table that carries on by itself |
+| Power house | 20% faster | Belts turn a machine in every workshop. It keeps going while its person fetches the next piece |
+| Floodlights | 40% faster aboard | Work on the ship stops at dusk without them. With them, the night shift can go aboard |
+| Pipe bender | Fitters 70% faster | Pipes are bent in the shop before the section goes up, so nobody climbs down to measure again |
+| Spray rig | Painters 70% faster | One pass covers a whole section and the one beside it. Everyone else keeps clear until it's dry |
+| X-ray scanner | Surveyors twice as fast | Checks three sections from one spot |
+| Computer drawing | Designers twice as fast | Sections of the same shape share one drawing, and a change redraws them all |
+| Robot welders, robot arms | 50% faster | They run the long seams alone. Someone sets them off and goes on to the next job |
+| Practice bridge | Trials twice as fast | The crew rehearse while she's still on the slip, so there's less to do out on the river |
+| Printed parts | 25% faster | Small parts are made beside the job. Nobody walks to the stores |
+| Swarm crews | 60% faster aboard | They work on every section at once and take up no room |
+| Wind farm, fusion plant | 30% and 40% faster | Machines need power, and stand still when there isn't enough. These end that |
+| A bit quicker, old hands | 6% and 25% faster | People get better at jobs they've done often. You can see it on their page |
+| Piece rates, take your time | Faster or slower | People skip asking first and leave things lying about, or always ask and always tidy up |
+| Training school, templates, hard hats, digital twin, spot it early | Fewer mistakes | Each stops particular mistakes, in a way you can watch: a lesson, a jig, a rehearsal, a warning light |
+
+**Show that it worked.** Each upgrade's page says where a section's time went before and after, using the same bar as the chart.
+
+*Done when* no upgrade is described by a speed percentage alone, you can see each one working from across the harbour, and the bot games finish each age within a tenth of today's times.
+
+### 10. The second slip (L)
 
 Two ships on land at once, side by side. The fitting-out quay in release 4 does half the work first.
 
@@ -200,7 +232,7 @@ Two ships on land at once, side by side. The fitting-out quay in release 4 does 
 
 *Done when* old saves load and two ships build, launch and pay without getting tangled.
 
-### 10. The working ocean and the far shore (M)
+### 11. The working ocean and the far shore (M)
 
 - **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
 - **The floating town goes somewhere.** Each one you launch joins the last, out past the island, until there's a second harbour on the horizon.
@@ -208,7 +240,7 @@ Two ships on land at once, side by side. The fitting-out quay in release 4 does 
 
 *Done when* the last hour of the game looks nothing like the first and you can still find the first shed.
 
-### 11. Other rivers (L)
+### 12. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -224,7 +256,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 7 are done. 8 is next, then 9. 11 needs everything.
+1 to 7 are done. 8 is being built, then 9. Upgrades come before the second slip, because a second slip would double whatever is wrong with them. 12 needs everything.
 
 ## Two sessions at once
 

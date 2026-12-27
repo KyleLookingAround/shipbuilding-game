@@ -1,12 +1,12 @@
 /* Coming back. Time away goes in the bank. When the game is opened again, up to a day of it is played quickly in front of you, and then there's a letter from the foreman: what happened, what's holding the ship up, and one thing to decide.
    If nobody decides, the foreman does. */
-import * as G from './core.js'; import { land, need, unit } from './goods.js'; import { look } from './board.js'; import { OWNERS, GOODS, LINKS, SHIPS } from './content.js';
+import * as G from './core.js'; import { land, need, unit } from './goods.js'; import { look } from './board.js'; import { sharpest, tally } from './town.js'; import { OWNERS, GOODS, LINKS, SHIPS } from './content.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.back, book = () => G.S.sys.orders, list = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1], some = (n, s) => `${['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? n} ${s}${n == 1 ? '' : 's'}`, low = s => s.replace(/^[A-Z][a-z]/, m => m.toLowerCase());
 /* a day in the yard, in seconds. How long you have to be away to get a letter, and to be asked something. How long a question waits */
 export const DAY = 720, LEAST = 120, LONG = 600, WAITS = 900;
 export const howLong = t => t < 5400 ? some(Math.round(t / 60), 'minute').toLowerCase() : `${Math.round(t / 3600)} hours`;
 /* ---- what the foreman makes a note of while you're away ---- */
-export const watch = () => ({ earned: S().earned, ships: [], happy: [], cross: [], lost: 0, offers: 0, bad: 0, mended: 0 });
+export const watch = () => ({ earned: S().earned, ships: [], happy: [], cross: [], lost: 0, offers: 0, bad: 0, mended: 0, sharp: tally() });
 export function hear(w, [k, a, b]) { if (k == 'launch') { w.ships.push(a.name); if (a.who && a.mood) (a.mood > 0 ? w.happy : w.cross).push([OWNERS[a.who].n, a.name]); } if (k == 'lost') w.lost++; if (k == 'offer') w.offers++; if (k == 'problem') w.bad++; if (k == 'repaired') w.mended++; }
 
 /* ---- something to decide. Both answers are good for something ---- */
@@ -25,7 +25,7 @@ export function decide(c) { const m = me(), q = m.ask; if (!q) return false; m.a
 
 /* ---- the letter ---- */
 export function letter(w, gbp, left) { const m = me(), L = [], N = [], l = look(), n = w.ships.length, up = S().earned - w.earned; if (n) L.push(n > 4 ? `We’ve launched ${some(n, 'ship').toLowerCase()}, ${list(w.ships.slice(-3))} among them.` : `We’ve launched ${list(w.ships)}.`); else L.push(`${S().job ? `${S().job.name} is still on the slip` : 'It’s been quiet'}, and nothing has gone to sea.`); if (up > 0) L.push(`${gbp(up)} has come in.`);
-  const h = w.happy.at(-1), c = w.cross.at(-1); if (h) L.push(`${h[0]} loved ${h[1]}.`); if (c) L.push(`${c[0]} wasn’t happy with ${c[1]}.`); if (l?.w) N.push(l.w.t == 'crane' ? 'Everyone is waiting for the crane.' : `The ${G.TRADES[l.w.t].who.toLowerCase()}s are holding us up.`); const T = book().table.length; if (T && !book().next) N.push(`${some(T, 'order')} ${T == 1 ? 'is' : 'are'} on the table, if you want to choose.`); if (left > 60) N.push(`The other ${howLong(left)} went into the time bank.`); m.text = [L.join(' '), N.join(' ')].filter(Boolean); return m.text; }
+  const h = w.happy.at(-1), c = w.cross.at(-1); if (h) L.push(`${h[0]} loved ${h[1]}.`); if (c) L.push(`${c[0]} wasn’t happy with ${c[1]}.`); const e = sharpest(w.sharp); if (e) L.push(`${e.name} spotted ${some(e.n, 'mistake').toLowerCase()} before anyone else did.`); if (l?.w) N.push(l.w.t == 'crane' ? 'Everyone is waiting for the crane.' : `The ${G.TRADES[l.w.t].who.toLowerCase()}s are holding us up.`); const T = book().table.length; if (T && !book().next) N.push(`${some(T, 'order')} ${T == 1 ? 'is' : 'are'} on the table, if you want to choose.`); if (left > 60) N.push(`The other ${howLong(left)} went into the time bank.`); m.text = [L.join(' '), N.join(' ')].filter(Boolean); return m.text; }
 /* called when the letter is written. Short absences don't come with a question */
 export function wonder(gone) { const m = me(); if (gone < LONG || m.ask || !book() || G.top() < 3) return; const K = Object.keys(ASKS).filter(k => k != m.was && ASKS[k].when()); if (!K.length) return; const k = m.was = pick(K); m.ask = { k, x: ASKS[k].x(), until: S().clk + WAITS }; }
 const eyed = G.hooks.eyed; G.hooks.eyed = a => eyed(a) * (me()?.brisk > S().clk ? 1.1 : 1);
