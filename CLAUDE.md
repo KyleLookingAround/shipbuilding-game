@@ -16,6 +16,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/voyages.js`: another plug-in. Your own ships at sea: what they bring home, how they rust and when they come in for a refit, and the rowing boat and three hands that land it. People drawn by `people.js` keep their pose in `P`, so plug-ins must not use that name.
 - `src/rounds.js`: another plug-in. People who go round making things go better: the tea trolley, the foreman's walk, stamped drawings, filling tanks, greasing the slip, the leaning test. Also how long paint takes to dry.
 - `src/gear.js`: another plug-in. Upgrades that change what happens: parts made ahead at the workshop machines, robots, drawing the next ship early, the practice bridge.
+- `src/gauge.js`: another plug-in. How well sections line up: how many millimetres each step leaves a section out (`b.mm`), the trimming before it's joined, who measures it (`CREW`), and what the yard is getting better at. Numbers are `TRUE`, `NEED` and `GAUGES` in `content.js`; `TRUE` needs a number for every age.
 - `src/care.js`: another plug-in. The evening class at the training school, and the surveyor from Lloyd's.
 - `src/supply.js`: another plug-in. Steel before it's a ship: the buyer's orders, the stockyard, and the frame furnace with its smiths and porters.
 - `src/orders.js`: another plug-in. People who want ships: the clerks who meet them, the three orders on the table, what each owner remembers, and how far visitors got.

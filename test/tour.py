@@ -5,7 +5,7 @@ import http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); src = sys.argv[1]; names = sys.argv[2:] or ['start'] + sorted(f[:-5] for f in os.listdir(src) if f.endswith('.json')); OUT = ROOT + '/shots/tour'; os.makedirs(OUT, exist_ok=True)
 # which panels to open at which point. Every point gets the shop list too
-PANELS = {'min5': ['changes'], 'min20': ['shop:cut', 'orders', 'chart', 'chain'], 'min45': ['changes', 'place:pub', 'more'], 'min80': ['build:crew', 'crane', 'place:rope'], 'age1': ['age', 'fleet', 'place:steel'], 'age2': ['age', 'place:hall', 'place:landing', 'chain'], 'age3': ['age', 'orders', 'place:chips'], 'age4': ['fleet', 'shop:fit'], 'end': ['changes', 'orders', 'more']}
+PANELS = {'min5': ['changes'], 'min20': ['shop:cut', 'orders', 'chart', 'chain'], 'min45': ['changes', 'place:pub', 'more'], 'min80': ['build:crew', 'fits', 'crane', 'place:rope'], 'age1': ['age', 'fleet', 'place:steel'], 'age2': ['age', 'place:hall', 'place:landing', 'chain'], 'age3': ['age', 'orders', 'place:chips'], 'age4': ['fleet', 'shop:fit'], 'end': ['changes', 'orders', 'more']}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass

@@ -23,6 +23,7 @@ Written 27 December 2026.
 - A propeller foundry. Two founders cast a bronze propeller for each ship, and three more polish it, haul it over the creek bridge and bolt it on before she's launched.
 - Sea trials. A ship finished at the pier takes the captain, the surveyor and the owner out into the river, once round and back. Your own ships coming home wait at the mouth of the river until she's in. What they find is put right at the pier.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
+- Lining up: every section is so many millimetres out, somebody measures it on the ground, and it's trimmed to fit on the ship. The yard gets better at drawing, cutting, joining or lifting, one at a time, and the charts show it.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.

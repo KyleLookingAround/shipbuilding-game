@@ -376,6 +376,16 @@ def mould(a, w=.8, h=.9, t=.05):
     for (x0, z0), (x1, z1) in zip(P, P[1:]):
         F = [(x0, -t, z0), (x1, -t, z1), (x1 - .13, -t, z1 + .1), (x0 - .1, -t, z0 + .17)]; B = [(x, t, z) for x, _, z in F]; a.poly('plank', F + B, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], (.93, .76, .52))
     a.box('plank', w * .45, 0, h * .62, w * .95, t * 1.6, .1, PINE).box('plank', .02, 0, .08, .1, t * 1.6, h * .95, PINE)
+# measuring: a striped rod carried upright, a brass level on three legs, and the laser that takes its place
+def staff(a):
+    for i in range(8): a.box('paint', 0, 0, -.9 + i * .36, .09, .05, .36, (.86, .22, .14) if i % 2 else (.96, .95, .9))
+part('i_staff', staff)
+def legs(a, top):
+    for i in range(3):
+        t = math.pi / 2 + i * 2 * math.pi / 3; a.rod('plank' if not top else 'paint', (0, 0, 1.3), (.62 * math.cos(t), .62 * math.sin(t), 0), .04, PINE if not top else (.93, .7, .12), 6)
+    if not top: a.cyl('steel', 0, 0, 1.28, .13, .1, (.78, .58, .24), 12).cyl('steel', 0, -.3, 1.5, .085, .62, (.84, .64, .28), 12, 'Y').cyl('steel', 0, .3, 1.5, .11, .08, (.3, .28, .26), 12, 'Y')
+    else: a.box('paint', 0, 0, 1.3, .34, .3, .42, (.95, .72, .12), bev=.05).cyl('steel', 0, .16, 1.52, .09, .06, (.2, .22, .26), 12, 'Y')
+part('legs', lambda a: legs(a, 0)); part('legs2', lambda a: legs(a, 1))
 part('i_mould', lambda a: mould(a, .8, .8)); part('u_mould', lambda a: mould(a))
 # a bent frame: how it's carried, lying flat, and how it leans by the section it's for
 def rib(a, up):

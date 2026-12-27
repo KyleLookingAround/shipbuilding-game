@@ -343,6 +343,19 @@ Yards from before this start with the city their ships have already earned.
 
 Ships earn about a tenth more than before if you leave them to it, and more if you send them where they're wanted.
 
+### 15½. Lining up: another layer to building a ship (done)
+
+Kyle asked for an extra level of complexity to building the ships that you can improve on over time, shown on the same charts.
+
+- **Every section comes out a few millimetres wrong.** The drawing, the cutting, the heat of joining plates and the lift each add some. Bigger ships and later ages add more, so each age makes it messy again.
+- **What's over is trimmed off on the ship** before a section can be joined to its neighbour, and you can see it standing proud until then. Anything within 3 mm goes straight in.
+- **Somebody measures.** First with a striped rod and a chalk line, then two people with a brass level on legs, then a laser, then drones. A gap that's been measured takes half as long to trim, and the yard learns from it.
+- **You choose what to get better at**, one thing at a time, or the foreman goes for the worst. Ten steps for each of the four, and every step takes a fifth off. Things you already have help too, like patterns from the mould loft or robot welders.
+- **What it's worth:** quicker joining, fewer parts that don't fit, and owners who pay up to a tenth more.
+- **On the charts:** each row of "This ship" says how far out that section is, with trimming in yellow. A section's steps say what each one added. "Lining up" has the last thirty ships as a line, coming down.
+
+Layers that could follow in the same way, if this one goes down well: how heavy she turns out against her drawing, and how quietly she runs.
+
 ### 16. The working ocean and the far shore (M)
 
 - **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
@@ -367,7 +380,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. 16 is next.
+1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. 16 is started, and next.
 
 ## Two sessions at once
 

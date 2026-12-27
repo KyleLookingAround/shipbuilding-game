@@ -192,6 +192,20 @@ export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
   { n: 'Gantry crane', c: 11000, d: 'Two trades can finish on the ground.' },
   { n: 'Goliath', c: 60000, d: 'Three trades can finish on the ground.' }];
 export const RAIL = [{ c: 2600, n: 'Reopen the dock railway', d: 'A train from town brings steel that’s already cut. When a ship you’ve sold unloads at the old docks, it brings more.' }, { c: 16000, n: 'Engine wagons', d: 'The train also brings engines, half fitted.' }];
+/* how well sections line up. Each step puts a section a few millimetres out, and what's left over has to be trimmed off before it can be joined to its neighbour. See gauge.js.
+   by = whose work it is, mm = how far out on a big ship in each age, before anyone has practised, help = what makes it better: [what, how much is left, how it's said] */
+export const TRUE = {
+  draw: { n: 'Drawing', by: 'draw', c: '#7a66a0', d: 'The sizes on the drawing are only nearly right.', mm: [7, 10, 14, 20, 28], help: [['loft', .5, 'patterns from the mould loft'], ['cad', .7, 'computer drawing'], ['twin', .6, 'the digital twin']] },
+  cut: { n: 'Cutting', by: 'cut', c: '#8a6a48', d: 'Plates come out a little long or a little short.', mm: [8, 12, 16, 22, 30], help: [['loft', .5, 'patterns from the mould loft'], ['hall', .8, 'the panel hall']] },
+  heat: { n: 'Joining plates', by: 'build', c: '#c8622e', d: 'Hot metal shrinks as it cools and pulls the plates about.', mm: [5, 26, 34, 36, 50], help: [['hall', .8, 'flat panels from the hall'], ['robots', .7, 'robot welders, who never rush'], ['cobots', .8, 'robot arms']] },
+  lift: { n: 'Lifting', by: 'lift', c: '#46699a', d: 'It swings on the hook and never comes down quite where it should.', mm: [10, 16, 34, 36, 46], help: [['radar', .85, 'wind warnings from the radar'], ['predict', .8, 'sensors on the hook']] } };
+/* anything closer than this needs no trimming. need = how many measured sections make each step, and every step takes a fifth off. FITS = the problems that get rarer with it */
+export const FITS = { bd: 'draw', cd: 'draw', fd: 'draw', copy: 'draw', short: 'cut', battery: 'cut', weld: 'heat', pb: 'heat', grown: 'heat' }, CLOSE = 3, NEED = [8, 24, 60, 140, 300, 600, 1100, 1900, 3000, 4500];
+export const GAUGES = [{ n: 'By eye' },
+  { n: 'Rod and chalk line', c: 1400, d: 'Someone walks along each section on the ground, measures it and chalks where to trim. Trimming takes half as long, and the yard learns from every section measured.' },
+  { n: 'Brass level on legs', c: 38000, d: 'Twice as quick to use, and a second person to use it. Far fewer sections go up without being measured.' },
+  { n: 'Laser on legs', c: 3e7, age: BIG, d: 'It measures everywhere at once, so the yard learns twice as much from each section.' },
+  { n: 'Scanning drones', c: 2.2e8, age: CLEAN, d: 'Two of them fly along the sections by themselves, and the yard learns three times as much from each one.' }];
 /* the changes you choose between after a launch. w = what it cuts, book = arrives with the book */
 export const CARDS = {
   copies: { n: 'Blueprint copier', d: 'Every trade gets its own drawing. Drawing mix-ups are halved.', w: 'redo', need: s => s.draw },
@@ -235,7 +249,7 @@ export const CARDS = {
   print: { n: 'Printed parts', d: 'Every part is made right beside the job. Nobody fetches anything from the stores or the workshops.', w: 'work', age: FAR },
   swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. They gather round whoever’s working on the ship and help, so it goes 60% faster.', w: 'work', age: FAR },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
-export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Helping each other' };
+export const WASTE = { work: 'Building', trim: 'Trimming to fit', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Helping each other' };
 /* seconds between high waters */
 export const TIDE = 75;
 export const WANTS = ['a taller mast', 'a different colour', 'a bigger galley', 'brass portholes', 'a new name on the bow', 'a stronger deck', 'one more cabin'];

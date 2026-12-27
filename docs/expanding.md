@@ -14,7 +14,7 @@ First, the rule: nothing earns by itself. Before adding a place, decide what it 
 | A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
 | Room to extend a works (`more` in `PLACES`) | Name, price, age and text. It doubles the speed and holds half as much again. Model the extra buildings as `ex_<place>` in `tools/harbour.py`, in the same coordinates as `pl_<place>`. |
 | A place that only makes sense with a trade (`with` in `PLACES`) | `with: 'trial'` hides it until the yard has that workshop. What it does goes in a plug-in like `before.js`, and it says how it's getting on through `hooks.status`. |
-| An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 4`), then give ships, places, cards, roads and at least three problems its `age`. Use the name everywhere, never the number. `fleet` asks for ships of your own at sea before it opens. Putting one in the middle needs a migration: see number 6 in `core.js`. `names` renames workshops from then on. |
+| An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 4`), then give ships, places, cards, roads and at least three problems its `age`, and each part of `TRUE` its millimetres. Use the name everywhere, never the number. `fleet` asks for ships of your own at sea before it opens. Putting one in the middle needs a migration: see number 6 in `core.js`. `names` renames workshops from then on. |
 
 ## A new thing to make, and somewhere to make it
 
