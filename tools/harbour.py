@@ -348,6 +348,32 @@ def terrace(name, y, f):
     for i in (0, 2, 3): x = (i - 2) * 6.6; yb = y - f * 5.4; [a.cyl('plank', x + o, yb, -.2, .07, 2.4, OAK, 6) for o in (-2, 2)]; a.rod('plank', (x - 2, yb, 2), (x + 2, yb, 2), .02, CREAM, 4); [a.box('paint', x - 1.4 + k * .95, yb, 1.05 + (k % 2) * .25, .7, .03, .9 - (k % 2) * .25, ((.96, .94, .88), (.7, .3, .24), (.94, .92, .86), (.36, .5, .62))[k]) for k in range(4)]
     done(a, 4)
 terrace('pl_row', 0, -1); terrace('ex_row', -24, 1)
+# the shops: fishmonger, baker, coal merchant. Awnings and shutters are separate, because they come and go with the stock
+SHOPS = ((-7, (.32, .56, .64), 'wash', (.9, .95, .96)), (0, (.66, .2, .14), 'wash', (1, .9, .72)), (7, (.24, .32, .3), 'brick', (.86, .64, .54)))
+a = Asset('pl_street'); a.box('concrete', 0, -4.6, -.3, 21.6, 3.2, .36, (.88, .84, .76))
+for u, c, m, w in SHOPS:
+    a.box(m, u, 0, -.4, 7, 6.4, 5.4, w); y = -3.2
+    a.box('paint', u, y - .04, .1, 6.7, .16, 3.1, c).box('glass', u + .9, y - .1, .95, 4, .12, 1.75).box('paint', u - 2.3, y - .14, .1, 1.15, .1, 2.35, tuple(q * .72 for q in c)).box('glass', u - 2.3, y - .2, 1.2, .8, .06, 1)
+    [a.box('paint', u + .9 + o, y - .18, .95, .09, .08, 1.75, CREAM) for o in (-2, -.66, .66, 2)]; a.box('paint', u + .9, y - .18, .88, 4.2, .1, .1, CREAM).box('paint', u + .9, y - .18, 2.68, 4.2, .1, .1, CREAM)
+    a.box('paint', u, y - .2, 3.12, 6.7, .16, .62, c).box('paint', u, y - .28, 3.68, 6.8, .3, .1, CREAM); [sash(a, u + o, y, 4, .95, .85) for o in (-1.9, 0, 1.9)]; [sash(a, u + o, -y, z, 1, 1.1) for o in (-1.6, 1.6) for z in (.95, 3.4)]
+    stackpot(a, u + 3.5 if u < 7 else u + 2.9, 0, 6.5, 2, (.9, .7, .6), 3)
+gable(a, 'slate', -10.5, 10.5, -3.2, 3.2, 5, 2.7, (.78, .82, .86), 'brick', (.9, .66, .54))
+# the slab, the bread table and the coal bunker
+for u, c in ((-7, (.86, .92, .94)), (.6, PINE)): a.box('concrete' if u < 0 else 'planks', u, -4.75, .74, 3.7, 1.7, .1, c); [a.box('plank', u + i * 1.65, -4.75 + j * .65, 0, .12, .12, .76, OAK) for i in (-1, 1) for j in (-1, 1)]
+[a.box('plank', 7 + s * 1.95, -4.9, 0, .14, 2.5, .8, OAK) for s in (-1, 1)]; a.box('plank', 7, -3.72, 0, 3.9, .14, .95, OAK)
+# what hangs over each door: a fish, a loaf and a scuttle
+a.rod('steel', (-9.9, -3.3, 3.95), (-9.9, -4.5, 3.95), .03, IRON, 5).ball('paint', -9.9, -4.1, 3.62, .26, (.7, .82, .88), (.5, 1.7, .8), 2).rod('steel', (-2.9, -3.3, 3.95), (-2.9, -4.5, 3.95), .03, IRON, 5).ball('paint', -2.9, -4.1, 3.62, .26, (.86, .58, .28), (.6, 1.5, .8), 2).rod('steel', (4.1, -3.3, 3.95), (4.1, -4.5, 3.95), .03, IRON, 5).cyl('paint', 4.1, -4.1, 3.36, .2, .42, (.36, .34, .36), 10, r2=.28)
+done(a, 3)
+for i, (u, c, m, w) in enumerate(SHOPS):
+    a = Asset('sh_aw%d' % i); T = ((.3, .56, .68), (.78, .26, .18), (.3, .46, .4))[i]
+    for k in range(10): x = u - 3.25 + k * .65; q = T if k % 2 else (.97, .94, .86); a.poly('paint', [(x, -3.3, 3.1), (x + .65, -3.3, 3.1), (x + .65, -5.75, 2.42), (x, -5.75, 2.42), (x + .65, -5.75, 2.16), (x, -5.75, 2.16)], [(0, 1, 2, 3), (3, 2, 4, 5)], q); a.poly('paint', [(x, -3.3, 3.06), (x + .65, -3.3, 3.06), (x + .65, -5.75, 2.38), (x, -5.75, 2.38)], [(3, 2, 1, 0)], tuple(v * .8 for v in q))
+    [a.rod('steel', (u + s * 3.2, -3.3, 2.1), (u + s * 3.2, -5.7, 2.4), .03, IRON, 5) for s in (-1, 1)]; done(a, 0)
+a = Asset('sh_shut'); [a.box('plank', .9 - 1.75 + i * .5, -3.42, .92, .48, .08, 1.8, (.62, .54, .42)) for i in range(8)]; a.box('plank', .9, -3.5, 1.2, 4, .06, .12, OAK).box('plank', .9, -3.5, 2.3, 4, .06, .12, OAK); done(a, 0)
+COALC = [(.3, .32, .4), (.36, .37, .44), (.26, .28, .35)]
+a = Asset('u_coal'); [a.ball('concrete', rn.uniform(-.34, .34), rn.uniform(-.34, .34), .2 + rn.uniform(0, .16), .27, rn.choice(COALC), (1, 1, .85), 1) for i in range(7)]; done(a, 0, ao=False)
+a = Asset('u_flour'); a.ball('strap', 0, 0, .18, .3, (.94, .88, .74), (1.35, .92, .62), 2).cyl('strap', .42, 0, .14, .08, .1, (.94, .88, .74), 8, 'X', r2=.13); done(a, 0, ao=False)
+a = Asset('u_loaf'); a.ball('paint', 0, 0, .1, .15, (.86, .56, .28), (1.3, .9, .75), 2); done(a, 0, ao=False)
+part('i_loaf', lambda a: a.ball('paint', 0, 0, 0, .15, (.86, .56, .28), (1.5, .9, .8), 2)); part('i_sack', lambda a: a.ball('strap', 0, 0, .06, .3, (.46, .43, .42), (.95, .8, 1.1), 2)); part('i_parcel', lambda a: a.box('paint', 0, 0, -.05, .42, .2, .12, (.94, .92, .86), bev=.03))
 a = Asset('pl_poster'); [a.box('plank', x, 0, -.4, .22, .3, 5, OAK) for x in (-3.5, 0, 3.5)]; [a.rod('plank', (x, .1, 3), (x, 1.5, 0), .08, OAK, 5) for x in (-3.5, 3.5)]; a.box('plank', 0, 0, 1, 7.6, .16, 3.5, CREAM).box('paint', 0, 0, 4.5, 7.9, .4, .16, RED).box('paint', 0, 0, .92, 7.9, .34, .14, RED)
 for s in (-1, 1):
     e = lambda k: s * (.085 + k * .012); flat = lambda c, P, k: a.poly('paint', [(x, e(k), z) for x, z in P], [tuple(range(len(P)))] if s < 0 else [tuple(range(len(P)))[::-1]], c)

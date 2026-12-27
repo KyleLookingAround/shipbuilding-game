@@ -13,5 +13,5 @@ done
 for v in game live; do for j in $(gh api "$R/actions/runs/$id/jobs?per_page=50" --jq '.jobs[]|select(.name|startswith("games"))|.id'); do gh api "$R/check-runs/$j/annotations" --jq '.[]|select((.title//"")|startswith("'$v'"))|.message'; done | python3 -c "
 import re,sys,statistics as t
 L=sys.stdin.read().split('\n'); g=lambda p:[int(m.group(1)) if (m:=re.search(p,l)) else 999 for l in L if l]
-print('$v'.ljust(5), len(g('x')), 'games. Ships', t.median(g(r'ships (\d+)')), ' liner', t.median(g(r'liner (\d+)m')), ' container ship', t.median(g(r'container ship (\d+)m')))" ; done
+c=g(r'container ship (\d+)m'); print('$v'.ljust(5), len(g('x')), 'games. Ships', t.median(g(r'ships (\d+)')), ' liner', t.median(g(r'liner (\d+)m')), ' container ship', (lambda m: m if m < 999 else 'later')(t.median(c)), 'reached by', sum(x < 999 for x in c))" ; done
 gh api "$R/actions/runs/$id" --jq '"\(.conclusion) in \(((.updated_at|fromdate)-(.run_started_at|fromdate)))s"'

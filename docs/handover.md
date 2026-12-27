@@ -26,6 +26,7 @@ Written 27 December 2026.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
+- Village shops filled by your carts, new cottages that let trades grow past eight, and carts you can send yourself.
 - People with names: a cottage, a friend from another trade and a seat in the pub, all kept for good. Tap someone to see what they're doing, and follow them from door to bench.
 - Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
 - Day and night, tide, launches, crane lifts, trains, weather in the turbines.

@@ -9,6 +9,7 @@ for d in ('lib', 'src', 'assets', 'tools'): shutil.copytree(f'{ROOT}/{d}', f'{W}
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=W, **k)
     def log_message(s, *a): pass
+    def end_headers(s): s.send_header('Cache-Control', 'max-age=600'); super().end_headers()  # as GitHub Pages does. Without it the browser guesses from how old each file is
     def do_GET(s):
         if up[0]: hits.append(s.path); super().do_GET()
         else: s.close_connection = True
@@ -65,7 +66,7 @@ with sync_playwright() as p:
         U += '?offline'; boat = 'SLIPWAY.G.SHIPS[0].n'; kept = "caches.open('slipway').then(c=>c.keys()).then(k=>k.length)"; made = ['Rowing boat']
         def write(n): f = W + '/src/content.js'; s = open(f).read(); assert f"n: '{made[-1]}'" in s; open(f, 'w').write(s.replace(f"n: '{made[-1]}'", f"n: '{n}'")); made.append(n); return s
         def push(n): s = write(n); subprocess.check_output(['node', W + '/tools/offline.mjs']); return s
-        g = person(); g.goto(U); opened(g); hits.clear(); g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(500); n = g.evaluate(kept); ok('every file is kept', n > 70); ok('and fetched only once', len(hits), 0)
+        g = person(); hits.clear(); g.goto(U); opened(g); g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); g.wait_for_timeout(500); n = g.evaluate(kept); ok('every file is kept', n > 70); L = [h.split('?')[0] for h in hits]; ok('and fetched only once', sorted({h for h in L if L.count(h) > 1}), [])
         up[0] = False; g.goto(U); opened(g); ok('opens without a signal', g.evaluate(boat), 'Rowing boat'); g.wait_for_function('SLIPWAY.W3.ready(9)'); ok('later ages too', True); ok('and the lettering', g.evaluate("document.fonts.load('16px Barlow').then(f=>f.length)"), 1); up[0] = True
         push('Second boat'); hits.clear(); g.goto(U); g.wait_for_function(f"window.SLIPWAY&&{boat}=='Second boat'"); ok('an update loads by itself on the title screen', True); ok('fetching only what changed', sorted({h.split('?')[0] for h in hits}), ['/src/content.js', '/sw.js']); ok('and drops the old files', g.evaluate(kept), n)
         g.click('#go'); push('Third boat'); g.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>1)'); g.wait_for_function("document.getElementById('say').textContent.includes('newer version')"); ok('while you’re playing it waits', g.evaluate(boat), 'Second boat')

@@ -48,6 +48,7 @@ export const PLACES = {
     more: { n: 'Two more boats', cost: 3e6, age: BOXES, d: 'Five boats on the river, and never an empty slab.' } },
   pub: { n: 'The Launching Arms', cost: 2400, side: 1, d: 'Anyone with nothing to do walks up for a pint. Two trades at one table often work something out.',
     more: { n: 'A beer garden', cost: 2.8e7, age: BIG, d: 'More tables under the lamps. People sitting there have twice as many ideas.' } },
+  street: { n: 'Village shops', cost: 2900, side: 1, d: 'A fishmonger, a baker and a coal merchant. They sell what your carts bring. People call in on the way home. With a loaf in their bag they eat at the job, and after a warm night nobody stops for tea before dinner.' },
   rope: { n: 'Ropeworks', cost: 5200, side: 1, makes: 'rope', sec: 16, cap: 8, cart: 1, d: 'One long shed for one long rope. No ship is launched without some. Comes with a cart.',
     more: { n: 'A second rope shed', cost: 1.6e6, age: BOXES, d: 'Two long sheds, two long ropes.' } },
   steel: { n: 'Steelworks', cost: 65000, side: 1, makes: 'plate', eats: ['scrap', 'ore'], sec: 5, cap: 18, cart: 1, d: 'Melts ore and old ships into plate for the cutting shed. It lights up the night while there’s ore to burn. Comes with a cart.',
@@ -70,7 +71,7 @@ export const PLACES = {
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
 export const GOODS = {
   timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
-  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' } };
+  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, loaf: { n: 'Bread' } };
 /* the supply chain as it's drawn. by = the place that makes it, from = the links before it, xy = where it sits on the chart, ships = which ships need it */
 export const CHAIN = {
   timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => !SHIPS[i].age || i == AT.town },

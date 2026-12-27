@@ -184,9 +184,9 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 ### 8. The town (M)
 
 - **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. Still to come: sit-down tea, ladders and tools in hand.
-- **The town needs things.** Fish, bread, coal, then power. Shops open when carts reach them.
+- **The town needs things.** *In the game.* A fishmonger, a baker and a coal merchant, filled by your carts. People queue on the way home. A loaf means dinner at the job, a warm cottage means no tea break before dinner, and a fish supper sometimes ends in an idea. Power comes with release 9, when machines start to need it.
 - **More town, more hands.** *In the game.* Eight people to a trade until there's somewhere for more to live. A row of new cottages faces the green, and a second row in the container age. Each lets two more join every trade.
-- **Send a cart yourself.** Tap a pile, then tap where it should go.
+- **Send a cart yourself.** *In the game.* Tap a pile, or open a works, and choose where it should go. It goes before anything the carts choose for themselves.
 
 *Done when* you can follow one person from their door to their bench and back.
 
@@ -195,6 +195,8 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that.
 
 It matters more than it sounds. In the steam age a section is only being worked on for about a third of the time. Another third is waiting for someone to walk over. A tool that makes hands quicker can't touch either the walking or the waiting.
+
+Measured with eight people in each trade, building ocean liners: with level 4 tools people spend 10% of their time working and 34% fetching things. With level 8 tools it's 6% and 43%. So upgrades that save a trip, or let one trip do for three jobs, are worth far more than quicker hands.
 
 **First, a review.** List every upgrade, what it says, what it does in the code and how many seconds it really takes off a section. `speed()` and `care()` in `core.js` hold nearly all of them. Some already work the right way and are the pattern to copy: the guillotine cuts two sections at once, teams carry a section on to its next job, the train brings steel already cut, and the frame furnace has ribs waiting.
 
