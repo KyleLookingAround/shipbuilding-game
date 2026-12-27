@@ -23,7 +23,7 @@ export const sailing = (f, i) => { const u = f.t / span(i); return f.due ? 'Wait
 /* what a ship can be sent for */
 export const folk = f => !!SHIPS[f.ship].beds, ways = f => folk(f) ? ['', 'folk'] : f.ship >= AT.cargo ? ['', 'timber', 'plate', 'engine', ...S().age >= CLEAN ? ['chip'] : []] : [''];
 /* she pays half the merchant's price for what she lands */
-export const LOADS = 8, fare = f => G.voyage(f) * G.hooks.fare(f), loads = (f, g = f.way) => !g || g == 'folk' ? 0 : Math.max(1, Math.min(LOADS, Math.floor(fare(f) * .8 / (unit(g) * .5)))), takes = (f, g = f.way) => fare(f) - loads(f, g) * (g && g != 'folk' ? unit(g) * .5 : 0);
+export const LOADS = 8, fare = f => G.voyage(f) * G.hooks.fare(f), loads = (f, g = f.way) => !g || g == 'folk' ? 0 : Math.max(1, Math.min(LOADS + G.hooks.tow(), Math.floor(fare(f) * .8 / (unit(g) * .5)))), takes = (f, g = f.way) => fare(f) - loads(f, g) * (g && g != 'folk' ? unit(g) * .5 : 0);
 /* is one of your ships bringing this in? Then the merchant only fills the gaps */
 export const bringing = g => S().fleet.some(f => f.way == g && !f.away), ashore = g => { const m = me(); return m && m.g == g && m.s == 'land' ? m.n + m.h : 0; };
 const key = f => f.name + '|' + f.ship;

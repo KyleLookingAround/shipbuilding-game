@@ -24,6 +24,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/town.js`: another plug-in. The people themselves: names, cottages, friends, seats in the pub, and what each one is doing in words. Kept by trade and number, because people are made again each time a game is opened.
 - `src/shops.js`: another plug-in. The village shops: what carts bring them, the queue on the way home, and what a loaf, a sack of coal or a fish supper does at work next day.
 - `src/wide.js`: another plug-in. The river beyond the yard: the ferries, the barge, the pilot, the dredger and the lifeboat, where each one is and what it does when it gets there. `afloat()` lists them in words. `src/river.js` draws them, with the buoys, the sailing race, the seals and the white water. Tapping a boat opens `boat:` in `ui.js`.
+- `src/tasks.js`: another plug-in. Your own ships with a job on the river: asking for one, where each is and what she's doing, wear and refits, selling her or sending her to sea. What each kind does is `TASKS` in `content.js` and `DO` in `tasks.js`. `tending()` lists them in words, `river.js` draws them, and `tasks()` in `ui.js` is the page. Their models start `j_` and are in `tools/river.py`.
 - `src/steer.js`: how things afloat keep out of each other's way, as drawn: small boats go round bigger ones and pass behind those that are moving. Everything on the water calls `steer()` once a frame. The shipping lanes bend round the island and under the bridge: `course(lane, x)` in `voyages.js` says where one is. It changes nothing in the simulation.
 - `src/line.js`: another plug-in. The railway: the track to the old docks and town, the three trains that share it and how they keep apart, the ships you've sold that unload at the docks, the lorry there, and the level crossings. `rolling()` lists them in words. The steel train's own state is still `TR` in `core.js`. `src/rails.js` draws it all.
 - `src/traffic.js`: how carts keep out of each other's way. The lane they drive in, the gap behind the one in front, giving way to the tram, and a parking space each. `goods.js` decides where a cart goes, `cartSpot()` says exactly where it is. The tram has the inner side of the street to itself.
@@ -42,7 +43,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 ## Tools
 
-`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`, `ocean.py`, `ways.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last. `icon.py` draws the app icon.
+`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`, `ocean.py`, `ways.py`, `river.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last. `icon.py` draws the app icon.
 
 ## Checks
 

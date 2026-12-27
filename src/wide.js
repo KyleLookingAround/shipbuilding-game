@@ -1,16 +1,19 @@
 /* The river beyond the yard: the ferry, the barge from the old docks, the pilot, the dredger and the lifeboat. Each is a real boat with somewhere to go, and what it does for you happens when it gets there.
    WAYS are the ways they follow and ply() moves a boat along one, there and back. Boats that go where they like are steered by helm(). river.js draws them. Everything keeps out of the way of big ships. */
-import * as G from './core.js'; import { AT, BOXES, GOODS, SHIPS } from './content.js'; import { GUESTS, along, curve, land, measure, need, pay, unit, rowing } from './goods.js'; import { LANES, anchor, course, sailed } from './voyages.js'; import { make, say, show } from './stages.js'; import { open as asking } from './orders.js'; import { clock } from './day.js'; import { trek } from './rounds.js'; import { registered } from './lives.js';
+import * as G from './core.js'; import { AT, BOXES, GOODS, SHIPS } from './content.js'; import { GUESTS, callAt, visitAt, along, curve, land, measure, need, pay, unit, rowing } from './goods.js'; import { LANES, anchor, course, sailed } from './voyages.js'; import { make, say, show } from './stages.js'; import { open as asking } from './orders.js'; import { clock } from './day.js'; import { trek } from './rounds.js'; import { registered } from './lives.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.wide, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const LANDING = [128, -62], CITY = [66, -1405], ISLAND = [-226, -548], WAYS = {
-  ferry: [[128, -83], [146, -126], [214, -196], [250, -330], [240, -520], [160, -900], [84, -1300], CITY],
-  isle: [[128, -83], [146, -126], [214, -196], [250, -330], [210, -500], [40, -640], [-120, -610], [-218, -570]],
+  ferry: [[128, -76], [140, -78], [156, -104], [172, -134], [214, -196], [250, -330], [240, -520], [160, -900], [84, -1300], CITY],
+  isle: [[128, -76], [140, -78], [156, -104], [172, -134], [214, -196], [250, -330], [210, -500], [40, -640], [-120, -610], [-218, -570]],
+  mine: [[128, -73.4], [147, -75], [170, -100], [204, -134], [240, -178], [264, -260], [264, -380], [246, -540], [170, -900], [98, -1300], [80, -1398]],
   barge: [[-68.4, 13], [-69.4, 0], [-72.7, -15], [-72.7, -48], [-71, -70], [-71, -96], [-80, -132], [-104, -178], [-130, -192], [-190, -191], [-330, -190], [-436, -168]] };
 const LINES = {}, line = k => LINES[k] ??= measure(curve(WAYS[k], 6));
+/* the way over to the city, for your own ferries */
+export const crossing = () => line('mine');
 
 /* ---- keeping out of the way ---- */
 /* every big ship that's moving or at anchor, as [x, z, half her length] */
-let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) { const x = sailed(f, i); big.push([x, course(i, x)[0], SHIPS[f.ship].L / 2]); } }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
+let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) { const x = sailed(f, i); big.push([x, course(i, x)[0], SHIPS[f.ship].L / 2]); } }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } const { visit: v, call: c } = S().sys.goods; if (v) { const [x, z] = visitAt(v); big.push([x, z, 62]); } if (c && c.s != 'work') { const [x, z] = callAt(c); big.push([x, z, SHIPS[c.ship].L / 2]); } return big; }
 export const blocked = (x, z, half = 8) => ships().some(([X, Z, l]) => Math.abs(x - X) < l + half + 8 && Math.abs(z - Z) < half + 16);
 /* along a line and back. It slows down to stop, waits at each end, and stops for a ship crossing its bows, though not for ever */
 export function ply(v, w, V, stay, dt) { if (v.wait > 0) { v.wait -= dt; v.s = 0; if (v.wait > 0) return 0; v.dir = v.d > w.L / 2 ? -1 : 1; return 0; }

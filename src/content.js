@@ -195,6 +195,13 @@ export const SHIPS = [
   { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 5568, pay: 1.02e10, due: 17, load: 6, long: 6, min: 15, need: ORDER, age: FAR, after: 3 },
   { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 8960, pay: 4.48e10, due: 20, load: 8, long: 8, beds: 1, min: 18, need: ORDER, age: FAR, after: 3 }];
 export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
+/* what each kind does if you keep her to work on the river. n is the job, d what she does, c what changes because she's there, most how many there's work for, at a place she needs first, miss what somebody in the village says when there isn't one */
+export const TASKS = {
+  rowing: { n: 'Boats for hire', d: 'People on a day off take her out on the river, and pay. When the hands row out to one of your ships she goes with them.', c: 'Three more loads come ashore from every ship.', most: 3, miss: 'Is there a boat anywhere we could take out on Sunday?' },
+  dinghy: { n: 'Sailing school', d: 'A youngster from the village learns to sail in her. Every third day she races, under her own name.', c: 'After four fine days on the water, one of them joins the yard.', most: 4, miss: 'My two want to learn to sail, and there’s nothing to learn in.' },
+  fishing: { n: 'Fishing', d: 'Goes out at dawn. After noon her crew carry the boxes up to the fish market.', c: 'More fish on the slab. With too many boats, fish get scarce.', most: 3, miss: 'I can’t remember when we last had fresh fish.' },
+  tug: { n: 'Towing', d: 'Meets ships that aren’t yours and brings them in, for a fee. When a ship’s ready to launch she stands by off the slip.', c: 'Ships reach the terminal and the landing sooner, and there’s longer to launch each tide.', most: 2, miss: 'That steamer went round in circles for an hour. She wants a tug.' },
+  ferry: { n: 'Ferry', d: 'Goes over to the city and back all day, as well as the old one. You keep the fares.', c: 'More visitors, and more people after a ship. With two, people from the city can work here: one more in every trade.', most: 2, at: 'ferry', miss: 'I missed the ferry again. One boat’s not enough.' } };
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },
   hurry: { n: 'In a hurry', d: 'One tide less to do it in.', pay: 1.35, due: -1 },
