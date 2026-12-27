@@ -1,0 +1,12 @@
+/* How many ships a yard launches in four days, from nine points in the game. Four saved yards for each, played twice, in test/yards.
+   node test/pace.mjs age2 min20       only those points        ROOT=folder node test/pace.mjs    another version of the game
+   PL=lane,trike node test/pace.mjs    with those places bought first
+   On GitHub, [pace] in a commit message plays all nine with this version and the live one, and bash test/pace.sh collects the answers */
+import { readdirSync, readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { spawn } from 'node:child_process'; import { availableParallelism } from 'node:os'; import { fileURLToPath } from 'node:url';
+const D = new URL('./yards/', import.meta.url), ROOT = process.env.ROOT || fileURLToPath(new URL('..', import.meta.url)), DAYS = +process.env.DAYS || 4;
+if (process.argv[2] == 'one') { const [, , , file, n] = process.argv; let s = +n; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const G = await import('file://' + ROOT + '/src/core.js'); await import('file://' + ROOT + '/src/goods.js'); G.load(G.upgrade(JSON.parse(gunzipSync(readFileSync(new URL(file, D)))))); for (const k of (process.env.PL || '').split(',')) if (G.PLACES[k]) G.S.pl[k] = 1;
+  const n0 = G.S.n, c = G.S.clk; while (G.S.clk - c < 720 * DAYS) { G.step(.1); G.EV.length = 0; } console.log(G.S.n - n0); process.exit(); }
+const all = readdirSync(D), points = process.argv.slice(2).length ? process.argv.slice(2) : [...new Set(all.map(f => f.split('-')[0]))], jobs = points.flatMap(p => all.filter(f => f.startsWith(p + '-')).flatMap(f => [1, 2].map(n => ({ p, f, n })))), got = {}, took = {};
+await Promise.all(Array.from({ length: availableParallelism() }, async () => { for (let j; j = jobs.shift();) { const t = Date.now(), out = await new Promise(done => { let s = ''; const c = spawn(process.execPath, [fileURLToPath(import.meta.url), 'one', j.f, j.n]); c.stdout.on('data', d => s += d); c.stderr.on('data', d => process.stderr.write(d)); c.on('close', () => done(s)); }); (got[j.p] ??= []).push(+out); took[j.p] = (took[j.p] || 0) + Date.now() - t; } }));
+for (const p of points) console.log(p.padEnd(6), (got[p].reduce((a, b) => a + b, 0) / got[p].length).toFixed(1).padStart(5), 'ships in', DAYS, 'days', String(Math.round(took[p] / got[p].length / 1000)).padStart(4) + 's a game ', got[p].join(' '));

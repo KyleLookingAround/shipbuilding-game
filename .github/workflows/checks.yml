@@ -82,6 +82,22 @@ jobs:
         run: |
           W=$(printf '%s' "$MSG" | sed -n 's/.*\[worth \([a-z0-9 ]*\)\].*/\1/p' | head -1)
           if [ -n "$W" ]; then FROM=$(( (${{ matrix.part }} - 1) * 2 )) HOURS=2 GAMES=2 node test/worth.mjs $W; else PART=${{ matrix.part }}/12 HOURS=2 GAMES=6 node test/worth.mjs; fi
+  # ships launched in four days from nine points in the game, with this version and the live one. Runs when the commit message has [pace] in it. bash test/pace.sh collects the answers
+  pace:
+    if: contains(github.event.head_commit.message, '[pace]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        point: [min5 min20 min45, min80, age1, age2, age3, age4, age5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: was }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node test/pace.mjs ${{ matrix.point }} | sed 's/^/new  /'; ROOT=$PWD/was node test/pace.mjs ${{ matrix.point }} | sed 's/^/live /'
   ashore:
     runs-on: ubuntu-latest
     timeout-minutes: 15
