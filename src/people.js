@@ -28,6 +28,8 @@ function pose(P, a, { t, sp, calm, cheer, ph }) {
   if (cheer) { const s = sin(t * 9 + id); P[SL] = 2.7 + s * .25; P[SR] = id % 3 ? 2.7 - s * .25 : .2; P[EL] = P[ER] = .3; P[OUT] = .3; P[NOD] = -.25; return 'cheer'; }
   /* guiding the crane: one arm up, the other waving it on */
   if (a.wave) { const s = sin(t * 5 + id); P[SR] = 2.7; P[ER] = .25 + s * .35; P[SL] = 1.5 + s * .35; P[EL] = .3; P[OUT] = .25; P[NOD] = -.35; P[TURN] = sin(t * .9 + id) * .3; return 'wave'; }
+  /* on a ladder, hand over hand, one rung for each half metre */
+  if (a.rise) { const s = sin(a.h * 6.3), u = Math.max(0, s), v = Math.max(0, -s); P[SL] = 1.75 + s * .6; P[SR] = 1.75 - s * .6; P[EL] = .75 - s * .45; P[ER] = .75 + s * .45; P[HL] = .25 + u * 1.05; P[KL] = -.3 - u * 1.2; P[HR] = .25 + v * 1.05; P[KR] = -.3 - v * 1.2; P[LEAN] = .1; P[NOD] = a.rise > 0 ? -.35 : .3; P[TWIST] = s * .08; P[ROLL] = s * .04; return 'climb'; }
   if (a.work) { (WORK[a.t] || spanner)(P, t, id); return 'work' + a.t; }
   const mv = clamp(sp / 2.5, 0, 1), hold = !!a.carry;
   if (mv > .15) { const run = clamp((sp - 5) / 7, 0, 1), A = calm ? 0 : stride(sp) * mv, s = sin(ph), c = cos(ph), k = (.55 + run * .75) * mv * !calm; P[HL] = A * s; P[HR] = -A * s; P[KL] = -.1 - k * Math.max(0, c); P[KR] = -.1 - k * Math.max(0, -c); P[HL] += k * .25 * Math.max(0, c); P[HR] += k * .25 * Math.max(0, -c);
@@ -64,7 +66,8 @@ export function people({ THREE, geo, mat, scene, mergeGeometries, calm }) {
   function draw(all, dt, now, { S, dist, job }) {
     const big = 1.12 + clamp((dist - 45) / 190, 0, 1) * .75, use = {}, near = dist < 130, weld = [], t = calm ? 0 : now / 1000; let n = 0;
     for (const a of all) { if (n >= MAX) break; a.v ??= new THREE.Vector3(a.x, a.h, a.z); a.r ??= 0; const px = a.v.x, pz = a.v.z; a.v.lerp(V.set(a.x, a.h + .03, a.z), a.out ? 1 : Math.min(1, dt * 10)); /* someone aboard a moving ship stands still on her deck */ const dx = a.out ? 0 : a.v.x - px, dz = a.out ? 0 : a.v.z - pz, sp = Math.min(14, Math.hypot(dx, dz) / dt); a.sp = (a.sp ?? sp) + (sp - (a.sp ?? sp)) * Math.min(1, dt * 9);
-      let want = a.r; if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work && !a.out) want = 0; else if (a.sit || a.out) want = a.face; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
+      /* going up or down faster than along: that's a ladder */ const dy = a.h - (a.hh ?? a.h); a.hh = a.h; if (Math.abs(dy) > .002) a.rise = a.out || a.work || Math.abs(dy) < Math.hypot(dx, dz) * 1.2 ? 0 : Math.sign(dy); else if (dt > 0 && a.rise) a.rise = 0;
+      let want = a.r; if (a.rise) want = 0; else if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work && !a.out) want = 0; else if (a.sit || a.out) want = a.face; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
       const cheer = job?.gone != null && a.st > 0, kind = pose(T, a, { t, sp: a.sp, calm, cheer, ph: a.ph }); if (!a.P) { a.P = Float32Array.from(T); a.kind = kind; a.kt = 1; } if (kind != a.kind) { a.kind = kind; a.kt = 0; } a.kt += dt / .35; const k = a.kt >= 1 ? 1 : 1 - Math.exp(-dt * 9) * (1 - a.kt), P = a.P; for (let i = 0; i < N; i++) P[i] += (T[i] - P[i]) * k;
       /* the lower foot stays on the ground, however the knees are bent */
       const hip = Math.max(THIGH * cos(P[HL]) + SHIN * cos(P[HL] + P[KL]), THIGH * cos(P[HR]) + SHIN * cos(P[HR] + P[KR])), hop = cheer && !calm ? Math.abs(sin(now / 140 + a.id)) * .35 : 0;

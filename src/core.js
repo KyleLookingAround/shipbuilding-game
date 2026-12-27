@@ -131,10 +131,10 @@ const rail = (ship, x) => Math.max(.2, half(ship, x) - .9);
 function site(j, b, at, t, a) { const s = SHIPS[j.ship], q = berth(j.ship), side = a.id % 2 ? .9 : -.9;
   if (at == 'ship' && j == S.quay) { const m = moored(j.ship); return t == 'build' || t == 'paint' ? below(j, b.i, side, .6) : [m.x - rail(j.ship, secX(j.ship, b.i) - side), m.z - secX(j.ship, b.i) + side, m.deck]; }
   if (at == 'shop') return [...seat(t, a.bot ? 9 : a.role == t ? a.n : 10 + a.id % 2), 0];
-  if (at == 'pad') { const p = PAD(b.pad ?? 0), up = t == 'paint' || t == 'build' && b.i % 2 ? s.H * .4 : t == 'build' ? 0 : s.H + .1; return [p.x + side, t == 'build' || t == 'paint' ? p.z + s.B / 2 + 1.2 : p.z + s.B * .15, up]; }
-  if (j == S.dock) return [...DOCK.at(secX(j.ship, b.i) + side, s.B / 2 + 1.2), DOCK.deep + (b.i % 2 ? s.H * .4 : 0)];
+  if (at == 'pad') { const p = PAD(b.pad ?? 0), up = t == 'paint' ? lift3(s, 1 + a.id % 2) : t == 'build' ? b.i % 2 ? lift3(s, 1) : 0 : s.H + .55; return [p.x + side, t == 'build' || t == 'paint' ? p.z + s.B / 2 + 1.2 : p.z + s.B * .15, up]; }
+  if (j == S.dock) return [...DOCK.at(secX(j.ship, b.i) + side, s.B / 2 + 1.2), DOCK.deep];
   const x = secX(j.ship, b.i) + (s.L < 10 ? side * .4 : side); if (j.ship < 2) return [x, q.front + .9, 0];
-  if (t == 'build') return [x, q.front + 1.2, b.i % 2 ? s.H * .42 + .9 : 0]; if (t == 'paint') return [x, q.front + 1.2, s.H * .36 + .9]; return [x, q.z + rail(j.ship, x), s.H + 1]; }
+  if (t == 'build') return [x, q.front + 1.2, b.i % 2 ? lift3(s, 1) : 0]; if (t == 'paint') return [x, q.front + 1.2, lift3(s, 1 + a.id % 2)]; return [x, q.z + rail(j.ship, x), s.H + 1]; }
 /* streets: nodes joined by edges, with each workshop door on the nearest corner. People step out to the street, follow it, and step in */
 const N = {}, E = [], QUAY = -4.7, DV = L.dock.W / 2 + 2.5; for (const k in L.nodes) N[k] = L.nodes[k];
 { const a = DOCK.at(-58, DV), b = DOCK.at(58, DV), [p, q] = L.dockway; N.d0 = a; N.d1 = b; E.push(['d0', 'd1', 'dock'], [p, 'd0'], ['d1', q]); for (const e of L.edges) { const [a, b] = e.split(' '); E.push([a, b, a[0] == 'q' && b[0] == 'q' ? 'quay' : '']); } for (const k in ROOMS) { const r = ROOMS[k]; N['in_' + k] = r.at(-r.s * 12.6, 0); E.push(['in_' + k, L.doors[k], 'door']); } }
@@ -150,13 +150,18 @@ function join(p) { for (const k in ROOMS) if (inside(ROOMS[k], p)) { const r = R
   if (p[1] < PIER.z && p[0] < PIER.x + 40) { const e = E.find(e => e[0] == 'q0' && e[1] == 'q1'); const up = S.quay && p[0] > PIER.x + PIER.edge + .5, m = up && moored(S.quay.ship); return { id: up ? 'deck' : 'pier', pre: up ? gangway(S.quay.ship, p[1] < m.z ? 1 : 0).reverse() : [[PIER.x + 1.5, p[1]]], e, q: onto([PIER.x + 1, 0], e) }; }
   const [du, dv] = DOCK.of(p[0], p[1]); let kind = null; if (Math.abs(du) < DOCK.L / 2 + 3 && Math.abs(dv) < DV + 1) kind = 'dock'; else if (p[1] < -4.4 && p[0] < 84) kind = 'quay';
   let best = null, bd = 1e18; for (const o of LINE) { if (kind ? o.k != kind : o.k == 'door') continue; const u = p[0] - o.x, w = p[1] - o.z; let t = (u * o.dx + w * o.dz) / o.n; t = t < 0 ? 0 : t > 1 ? 1 : t; const a = u - o.dx * t, b = w - o.dz * t, d = a * a + b * b; if (d < bd) { bd = d; best = o; } } return { id: kind, pre: [], e: best.e, q: onto(p, best.e) }; }
-export function route(p, q, l) { const A = join(p), B = join(q), o = [], end = q.length > 2 ? q : [...q, 0], add = ([x, z, h = 0], w = 0) => o.push([x + l * .55 * w, z + l * .45 * w, h]);
+/* ladders. There's one up the staging at every section on the slip, and it's the only way up or down. RUNGS says how far out its foot stands and how far it leans */
+export const RUNGS = { foot: 3.35, lean: 1.2 }; const lift3 = (s, n) => (s.H + .9) * n / 3;
+export const climb = p => { const j = S.job; if (!j || j.ship < 2 || j.gone != null || !(p[2] > .5)) return null; const s = SHIPS[j.ship], yard = p[0] < -74, F = yard ? PAD(0).z + s.B / 2 : berth(j.ship).front; if (p[1] > F + RUNGS.foot + .5 || p[1] < F - s.B - 1 || !yard && Math.abs(p[0]) > s.L / 2 + 2) return null;
+  /* at the pads it's the one they're nearest. Those count down from -10, so they're never next to a section on the slip */ let i, x; if (yard) { let n = 0; for (let k = 1; k < 12; k++) if (Math.abs(PAD(k).x - p[0]) < Math.abs(PAD(n).x - p[0])) n = k; if (Math.abs(PAD(n).x - p[0]) > s.L / s.bl) return null; i = -10 - n * 2; x = PAD(n).x; } else { i = Math.max(0, Math.min(s.bl - 1, Math.floor((p[0] / s.L + .5) * s.bl))); x = secX(j.ship, i); } const z = F + RUNGS.foot + .3; return { i, foot: [x, z, 0], top: [x, z - RUNGS.lean * p[2] / (s.H + .9), p[2]] }; };
+export function route(p, q, l) { const U = climb(p), W = climb(q); if (U && W && Math.abs(U.i - W.i) < 2) return [q]; if (U || W) return [...U ? [U.top, U.foot] : [], ...route(U ? U.foot : [p[0], p[1]], W ? W.foot : q, l), ...W ? [W.top, q] : []];
+  const A = join(p), B = join(q), o = [], end = q.length > 2 ? q : [...q, 0], add = ([x, z, h = 0], w = 0) => o.push([x + l * .55 * w, z + l * .45 * w, h]);
   if (A.id && A.id == B.id && ROOMS[A.id]) return [end]; if (['pier', 'deck'].includes(A.id) && ['pier', 'deck'].includes(B.id)) { if (len(p, q) > 3 && (A.id == 'pier' || B.id == 'pier')) { for (const c of A.pre) add(c); for (const c of B.pre.reverse()) add(c); } o.push(end); return o; }
   for (const c of A.pre) add(c); if (A.e == B.e) { if (len(A.q, B.q) > 2 || A.id == 'dock') { add(A.q); add(B.q); } }
   else { let bd = 1e9, bi, bj; for (const i of [0, 1]) for (const j of [0, 1]) { const d = len(A.q, N[A.e[i]]) + DIST[A.e[i]][B.e[j]] + len(N[B.e[j]], B.q); if (d < bd) { bd = d; bi = A.e[i]; bj = B.e[j]; } } if (A.e[2] != 'door') add(A.q); let k = bi; add(N[k], 1); while (k != bj) { k = VIA[k][bj]; add(N[k], 1); } if (B.e[2] != 'door') add(B.q); }
   for (const c of B.pre.reverse()) add(c); o.push(end); return o; }
-export function go(a, to, dt, v) { if (!a.to || Math.hypot(a.to[0] - to[0], a.to[1] - to[1]) > 1.6) { a.to = to; a.path = route([a.x, a.z], to, a.lane); }
-  let d = dt * v; while (d > 0 && a.path.length) { const [x, z, h] = a.path[0], m = Math.hypot(x - a.x, z - a.z, (h - a.h) * .7); if (m <= d) { a.x = x; a.z = z; a.h = h; d -= m; a.path.shift(); } else { const f = d / m; a.x += (x - a.x) * f; a.z += (z - a.z) * f; a.h += (h - a.h) * f; d = 0; } }
+export function go(a, to, dt, v) { if (!a.to || Math.hypot(a.to[0] - to[0], a.to[1] - to[1]) > 1.6) { a.to = to; a.path = route([a.x, a.z, a.h], to, a.lane); }
+  let d = dt * v; while (d > 0 && a.path.length) { const [x, z, h] = a.path[0], m = Math.hypot(x - a.x, z - a.z, (h - a.h) * .5); if (m <= d) { a.x = x; a.z = z; a.h = h; d -= m; a.path.shift(); } else { const f = d / m; a.x += (x - a.x) * f; a.z += (z - a.z) * f; a.h += (h - a.h) * f; d = 0; } }
   if (!a.path.length) { a.to = null; return true; } return false; }
 
 /* ---- people ---- */

@@ -200,6 +200,12 @@ part('upgrades that do something else', async () => {
   /* paid by the piece: no tea and no questions */ { const n = c => { yard(5, 0, s => { if (c) s.cards[c] = 1; }); let cup = 0, asks = 0; go(6000, () => { for (const a of G.AG) { if (a.tired) cup++; if (a.q[0]?.t == 'ask') asks++; } }); return [cup, asks]; }, a = n(''), b = n('rates'); assert(a[0] > 200 && a[1] > 50, 'people have tea and ask ' + a); assert(b[0] == 0 && b[1] == 0, 'but not when they’re paid by the piece ' + [a, b]); }
   /* every trade has a name for every level, and no two the same */ for (const k of G.ORDER) { assert.equal(G.TOOLS[k].length, G.TIERS.length, k); const N = Array.from({ length: 30 }, (_, l) => G.toolName(k, l)); assert.equal(new Set(N).size, 30, k); }
 });
+/* nobody floats up to their work: at the slip people go up and down at the ladders */
+part('ladders', async () => {
+  const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 6, t: 4 }; for (const k of ['forest', 'mine', 'steel', 'foundry', 'canteen', 'stores']) s.pl[k] = 1; s.carts = 6; s.crane = 3; s.road = 3; s.want = 5; s.built.fill(2, 0, 6); s.cash = 1e9; G.load(s); let up = 0, air = 0, pads = 0, was = new Map();
+  for (let i = 0; i < 24000; i++) { G.step(.1); G.EV.length = 0; const j = G.S.job; if (j?.ask) G.answer(true); if (!j || j.gone != null) { was.clear(); continue; } const F = G.berth(j.ship).front, sh = G.SHIPS[j.ship]; for (const a of G.AG) { const h = was.get(a.id) ?? a.h; was.set(a.id, a.h); const pad = a.x < -76 && a.x > -140; if (a.out || a.off || Math.abs(a.h - h) < .05 || !pad && Math.abs(a.x) > sh.L / 2 + 1 || a.z > -4 || a.z < F - sh.B - 12) continue; up++; if (pad) pads++; const off = Math.min(...pad ? [0, 1, 2, 3, 4, 5, 6, 7].map(n => Math.abs(G.PAD(n).x - a.x)) : j.bl.map(b => Math.abs(G.secX(j.ship, b.i) - a.x))); if (off > 1.4) air++; } }
+  assert(up > 3000 && pads > 80, 'people climb ' + [up, pads]); assert(air < up * .02, 'nobody floats ' + [air, up]); assert(G.S.n > 2, 'and ships still get built');
+});
 /* the evening class, and Lloyd's */
 part('lessons and the top rating', async () => {
   const C = await import('../src/care.js'), D = await import('../src/day.js'), s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 6, t: 6 }; for (const k of ['forest', 'mine', 'steel', 'foundry', 'school', 'pub', 'canteen']) s.pl[k] = 1; s.carts = 6; s.crane = 3; s.road = 4; s.want = 5; s.built.fill(2, 0, 6); s.cash = 1e9; s.ashore = ['paint']; s.cards.lloyds = 1; G.load(s); let sat = 0, late = 0, n = G.S.n, seen = new Set();

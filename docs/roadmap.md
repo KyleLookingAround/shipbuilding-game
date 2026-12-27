@@ -181,9 +181,9 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 *Done when* the chart shows where work is lost, and fixing the worst step brings a visible queue to the gate.
 
-### 8. The town (done, but for ladders)
+### 8. The town (done)
 
-- **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. They sit down for tea with a mug, and hold a hammer, spanner, saw, roller or coil of cable while they work. Still to come: ladders.
+- **People have names and lives.** *In the game.* The same person keeps the same cottage, friend and seat in the pub. Tap anyone, or a name on a workshop's page, to see who they are and go along with them. They sit down for tea with a mug, and hold a hammer, spanner, saw, roller or coil of cable while they work. They climb ladders up the staging, on the slip and at the assembly spaces, and stand on its planks.
 - **The town needs things.** *In the game.* A fishmonger, a baker and a coal merchant, filled by your carts. People queue on the way home. A loaf means dinner at the job, a warm cottage means no tea break before dinner, and a fish supper sometimes ends in an idea. Power comes with release 9, when machines start to need it.
 - **More town, more hands.** *In the game.* Eight people to a trade until there's somewhere for more to live. A row of new cottages faces the green, and a second row in the container age. Each lets two more join every trade.
 - **Send a cart yourself.** *In the game.* Tap a pile, or open a works, and choose where it should go. It goes before anything the carts choose for themselves.
@@ -248,17 +248,95 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 
 *Done when* every upgrade that could naturally have something to watch has it, none makes the yard slower, and the bot games finish each age within a tenth of today's times.
 
-### 10. The second slip (L)
+### 10. The second slip (L, being built)
 
 Two ships on land at once, side by side. The fitting-out quay in release 4 does half the work first.
 
-- A second slipway, with crews and cranes to share out.
+- A second slipway outside the first, over the river. When a hull stands complete she's rolled out onto it on rails, and the next keel goes down behind her. She's launched from there.
 - Sister ships: the second of a class goes together faster, because the drawings are proven.
 - A choice of what to put first when both need the same people.
 
 *Done when* old saves load and two ships build, launch and pay without getting tangled.
 
-### 11. The working ocean and the far shore (M)
+## The wide world (releases 11 to 15)
+
+Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy, and work.
+
+**What's there now.** The yard and village are full of people. Outside them is a real map of the river: a city 1.1 km across the water, an island, the old docks to the west, a town of 1,200 buildings and hills behind. It's all scenery. A few ships pass, and nothing else out there moves. Past the edge of the map the fields smear into stripes.
+
+**The idea.** Six districts, each with a job, joined up by things you can follow from one end to the other. Tap a ferry, a train, a barge or a lorry anywhere and it tells you where it's going, what it's carrying and why, and you can ride along.
+
+| District | Where | What it does | What goes to and fro |
+|---|---|---|---|
+| The river | Between us and the city | Brings and takes everything. Tides, pilots, buoys, weather | Ferries, pilot boat, barges, dredger, lifeboat |
+| The old docks | West, x -700 to -200 | Where your ships unload, and other people's | Cranes, lock gates, lorries, trains |
+| The town and the line | Round behind the village | Where more of your people come from | Trains, trams, buses, milk carts |
+| The land behind | Hills and fields to the south | Bread, stone, timber, water | Tractors, sheep, narrowboats, a quarry railway |
+| The city | Over the water | Buys ships, sends owners and visitors, and grows | Ferry, bridge traffic, lights, cranes |
+| The sea | Past the island | Where your ships really go | Storms, convoys, a chart with other ports |
+
+**Four rules for all of it**
+
+1. **It does something.** Anything that moves carries, brings, takes or makes something the yard or the town can feel, or it's weather or wildlife. Nothing out there earns by itself.
+2. **You start it.** Each district wakes up when you do something: build the ferry it needs, lay the line, sell a ship to it. So the world fills up because of you.
+3. **You can follow it.** Every journey has two real ends. Nothing appears from nowhere or vanishes in view.
+4. **It stays cheap.** One way of moving things along a line with stops, used by everything. Each kind of thing is one draw. A phone still draws the whole river at 30 frames a second, and the download grows by less than 2 MB in all.
+
+### 11. The river works (M)
+
+The part you look at most, so it comes first.
+
+- **The engine for all of it**: `src/wide.js`. Lines with stops, and things that go along them, wait, load and unload. Tap one to see where it's going, and ride along.
+- **A ferry** crosses between our landing and the city, every quarter of an hour of yard time. It brings owners, visitors and people looking for work, who walk off it to where they're going. The first is a rowing boat. Later it's one you built: the yard's first ferry sold to the river.
+- **A pilot boat** lies at the island. It meets each ship coming in, and stays with her as far as the pier or the docks.
+- **Buoys and a dredger.** The channel is marked, and silts up slowly. The dredger keeps it open, and dumps its mud past the island. If it stops, big ships wait for the top of the tide.
+- **Barges** carry the coal, ore and plate that carts can't, from the old docks to our quay.
+- **Lifeboat, sailing club, seals.** The lifeboat goes out in a gale. Dinghies you sold race on Sundays. Seals lie on the sandbanks at low water, which show as the tide drops.
+- **The edges of the map** get proper fields, hills and shore out to the haze.
+
+*Done when* there are always at least a dozen things moving on the river, each can be followed from end to end, and it costs a phone less than two frames a second.
+
+### 12. The old docks and the line (M)
+
+- **The railway goes somewhere.** From the yard, round behind the village, over a viaduct to the old docks and off inland. Goods trains bring plate and take engines. Passenger trains bring people from the town in the morning and take them home.
+- **The old docks wake up.** Quay cranes swing, lock gates open at high water, sheds fill and empty. Ships you've sold come here to unload, with their names on. More trade there brings more owners.
+- **Trams and buses** run through the village and the town. They change with the ages: horse, tram, bus, electric.
+- **The road to the bridge** has lorries, and cars later on. What they carry is on the side.
+
+*Done when* you can follow one steel plate from a ship at the old docks to the side of a ship on your slip.
+
+### 13. The land behind (M)
+
+- **Farms**: wheat grows, is cut and goes to a mill, and the flour goes to our bakery. Sheep, cows, hedges and a tractor. The fields change with the seasons.
+- **A canal** with locks and narrowboats, from the hills down to the creek.
+- **A quarry** with a little railway. Its stone builds piers, sea walls and the second slip.
+- **The woods** are replanted after they're felled, and grow back.
+- **A reservoir and a windmill**, and rain that fills one and wind that turns the other.
+- **Seasons**: blossom, dry grass, leaves, snow on the hills. A year lasts about two hours of play.
+
+*Done when* you can tell the season from any picture, and every loaf in the village began in a field you can find.
+
+### 14. The city over the water (M)
+
+- **It grows with what you build.** Every ferry, cargo ship or liner sold there adds something: a warehouse, a street, a pier, a station. It looks different in each age.
+- **It comes on at night**: windows, trams, a pier with a wheel, fireworks for a new mark.
+- **The bridge is built piece by piece**, with your own lifting ship bringing the deck. Then traffic crosses it.
+- **Trips over there**: go and look at your ship tied up at the city, and who's boarding.
+
+*Done when* someone who's played for an hour and someone who's played for twenty have different cities.
+
+### 15. The sea beyond (M)
+
+- **A chart of the sea** you can open: other ports, and each of your ships on her way between them, with the weather in between.
+- **Ports ask for things.** Each sends a different cargo home, and wants a different ship.
+- **Weather crosses the chart** before it gets here, so you can see a gale coming two days off and decide who waits in port.
+- **In the air**: gulls, then a balloon, an airship, an airliner and drones as the ages pass. Each brings somebody.
+
+*Done when* you've a reason to open the chart every day.
+
+## After that
+
+### 16. The working ocean and the far shore (M)
 
 - **A new age, the working ocean (2055).** Floating farms, tidal turbines and ships that clean the sea, between clean and connected and the far shore.
 - **The floating town goes somewhere.** Each one you launch joins the last, out past the island, until there's a second harbour on the horizon.
@@ -266,7 +344,7 @@ Two ships on land at once, side by side. The fitting-out quay in release 4 does 
 
 *Done when* the last hour of the game looks nothing like the first and you can still find the first shed.
 
-### 12. Other rivers (L)
+### 17. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -282,7 +360,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 8 are done. 9 is next. Upgrades come before the second slip, because a second slip would double whatever is wrong with them. 12 needs everything.
+1 to 9 are done. 10 is being built. Then the wide world, 11 to 15, starting with the river because it's in every picture. The river has the engine that 12 to 15 all use, so it has to come first. Those four can be done in any order after it. The working ocean and other rivers wait for them, because both are better with a busy world round them.
 
 ## Two sessions at once
 
