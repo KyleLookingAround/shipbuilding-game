@@ -419,6 +419,10 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 - **The title screen, done.** A liner steams past behind the title in a new yard, and carries on down the river once you've begun.
 - **The drawing at the top, done.** What isn't built yet is a pale drawing of the ship, not a grey slab.
 - **What people say, done.** No two people nearby say the same words at once, and there are more things to say while waiting for a load.
+- **The big ships up close, done.** Towers, gas tanks, funnels, lifeboats and wing masts go up whole. They used to be sliced where two sections meet, so floors hung in the air. A tower rises a floor at a time as the sections under it are fitted out.
+- **Glass you can see through, done.** The floating farm's glasshouses show the crops, and glow at night. They used to be slabs of gold. The sweeper's bins are open and empty until she's working. The hydrogen ferry has a deck inside, not a sheet of light people waded through.
+- **Bicycles on the staging, done.** Anyone starting a journey from up on the staging got on a bicycle there and freewheeled down through the air. Now they climb down first.
+- **Floodlights, done.** The slip after dark is lit evenly. It used to be nearly white under each one.
 - **Leftovers from the look review:** greens for each age, the first plots and the dock, the title screen and the drawing at the top.
 
 *Done when* someone new can watch for ten minutes in each age and not find one.

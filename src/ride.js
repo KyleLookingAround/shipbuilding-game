@@ -53,7 +53,7 @@ function pods(dt) { const n = S().pl.pods ? 14 : 0; while (PODS.length < n) { co
 const TWIST = 1.22; /* how much longer a short walk is than a straight line */
 const OWN = [7, 9.2, 11, 12.5, 13.5, 14.5, 15]; /* a foreman's own bicycle goes with them, and can cope with mud */
 /* bicycles and pods stay outside the door */ const indoor = p => !!p && Object.values(G.ROOMS).some(r => { if (far(p, [r.x, r.z]) > 13.5) return false; const [u, v] = r.of(p[0], p[1]); return Math.abs(u) < 10.9 && Math.abs(v) < 7.2; });
-const flag = (P, g, ok = () => true, from) => { const O = P.map((p, i) => p[2] > .3 || indoor(p) || indoor(P[i - 1] || from) || p[3] || i == P.length - 1 && P.length > 1 && far(p, P[i - 1]) < 5 || !ok(p, P[i - 1]) ? p : [p[0], p[1], p[2] || 0, g]); return O; };
+const flag = (P, g, ok = () => true, from) => { const O = P.map((p, i) => p[2] > .3 || (P[i - 1] || from)?.[2] > .3 /* down the ladder first */ || indoor(p) || indoor(P[i - 1] || from) || p[3] || i == P.length - 1 && P.length > 1 && far(p, P[i - 1]) < 5 || !ok(p, P[i - 1]) ? p : [p[0], p[1], p[2] || 0, g]); return O; };
 /* the walkway runs along the quay and round the green */
 const BELT = [['q0', 'q1'], ['q1', 'q2'], ['q2', 'q3'], ['q3', 'q4'], ['q2', 'a'], ...'abcdefghijklmnb'.split('').map((k, i, A) => [k, A[i + 1]]).filter(e => e[1])].map(([a, b]) => { const p = T[a], q = T[b], dx = q[0] - p[0], dz = q[1] - p[1]; return [p[0], p[1], dx, dz, dx * dx + dz * dz]; });
 export const onBelt = (x, z) => BELT.some(([a, b, dx, dz, n]) => { const t = clamp(((x - a) * dx + (z - b) * dz) / n, 0, 1); return Math.hypot(x - a - dx * t, z - b - dz * t) < 1.6; });
