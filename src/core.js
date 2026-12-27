@@ -70,7 +70,7 @@ export const top = () => { let t = 0; for (let i = 1; i < SHIPS.length; i++) if 
 /* a mark is a whole step up in size: tougher ships, better paid. Launching a liner opens the next one */
 export const mkW = m => 1.42 ** m, mkP = m => 1.95 ** m, linersFor = m => 1 + Math.min(9, m);
 /* what the yard asks of the goods system in goods.js. take can say how much of the job the goods have already done. Without it, there is always enough of everything */
-export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, status: () => '', tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
+export const hooks = { has: () => true, take() {}, launch: () => true, launched() {}, short: () => null, wind: () => .67, supper: () => false, coat: () => false, sold() {}, duty: () => false, born() {}, found() {}, watch: () => false, keeper: () => null, shape: () => false, towed: () => 0, held: () => false, extra: () => 1, status: () => '', tea: (a, k, dt, v, go) => go(a, room(k).at(-8 + (a.id * 7 % 6) * 3.3, 5), dt, v) };
 export const quote = (ship, mk = S.mk, tr = 'plain') => Math.round(SHIPS[ship].pay * 1.12 * mkP(mk) * TRAITS[tr].pay * (has('lloyds') ? 1.2 : 1)  * 1.08 ** lv('name') * 1.3 ** perk('purse'));
 export function offer() { const t = top(), ship = S.want == null ? t : Math.min(S.want, t), T = Object.keys(TRAITS).filter(k => t > 1 || k == 'plain' || k == 'hurry' || k == 'patient'); return { ship, mk: S.mk, tr: S.n ? pick(T) : 'plain' }; }
 /* which of the nine hull colours a ship has. It goes with the name, so she keeps it from the slip to the sea */
@@ -101,7 +101,7 @@ export const SPACE = i => ({ x: -86.5 - i * 17.5, z: -24 }), PAD = i => S?.age ?
 export const DOCK = { ...turn(L.dock.x, L.dock.z, -L.dock.a), L: L.dock.L, W: L.dock.W, y: -8.05, deep: -9 };
 export const secX = (ship, i) => { const s = SHIPS[ship]; return ((i + .5) / s.bl - .5) * s.L; };
 /* a pier runs out into the river west of the creek. The ship being finished lies along it, bow to the river, and rises and falls with the tide. DRAFT is how deep each one sits, as in tools/ships.py */
-const DRAFT = [.25, .3, 1.7, 2.6, 3.6, 5.2, 5.6, 6.2, 5, 6, 5.4, 5, 3.8, 5.4, 6]; export const PIER = { ...turn(...L.sites.quay), edge: 3.2, L: 132, SAIL: 16 };
+export const DRAFT = [.25, .3, 1.7, 2.6, 3.6, 5.2, 5.6, 6.2, 5, 6, 5.4, 5, 3.8, 5.4, 6]; export const PIER = { ...turn(...L.sites.quay), edge: 3.2, L: 132, SAIL: 16 };
 export const moored = ship => { const s = SHIPS[ship]; return { x: PIER.x + PIER.edge + .8 + s.B / 2, z: PIER.z - 5 - s.L / 2, deck: tideNow() * 1.65 - 3.5 - DRAFT[ship] + s.H }; };
 /* two gangways, from the pier up over the rail: foot, then top */
 export const gangway = (ship, n) => { const m = moored(ship), z = m.z + (n ? -1 : 1) * SHIPS[ship].L * .24; return [[PIER.x + PIER.edge - .9, z + 4, .05], [m.x - SHIPS[ship].B / 2 + .3, z - 4, m.deck + 1.1]]; };
@@ -290,7 +290,7 @@ export function step(dt) { S.clk += dt; crew(); office(dt);  for (const y of sys
   for (const a of AG) { tick(a, dt); if (a.use && j && a.role != 'owner' && !a.free) j.use[a.use] = (j.use[a.use] || 0) + dt; } for (let i = AG.length; i--;) if (AG[i].dead) AG.splice(i, 1);
   if (!j) return; if (j.gone != null) { j.gone += dt; if (j.gone > 5.5) { S.job = null; take(offer()); } return; }
   /* ready to go down the slip as a bare hull? */
-  if (bound(j) && j.bl.every(b => b.s >= j.wet && !b.fix && !b.told)) { j.bare ??= S.clk; if (slack() && S.clk - j.bare > 5 && hooks.launch(j)) { hooks.launched(j); slide(j); return; } } else j.bare = null;
+  if (bound(j) && j.bl.every(b => b.s >= j.wet && !b.fix && !b.told)) { j.bare ??= S.clk; if (slack() && S.clk - j.bare > 5 && hooks.launch(j) && !hooks.held(j)) { hooks.launched(j); slide(j); return; } } else j.bare = null;
   tend(j, dt); }
 export const ended = j => j.bl.filter(b => b.s >= last(j) && !b.fix && !b.told).length;
 /* the ship whose owner is asking for something */
@@ -300,7 +300,7 @@ function tend(j, dt) { const D = ended(j);
   if (j.ask && S.clk - j.askT > 40) answer(false);
   if (!asking()) for (const a of AG) if (a.role == 'owner') a.bye = 1;
   if (D == j.bl.length && tryout(j) >= 0) { j.ask = null; muster(j); return; }
-  if (D == j.bl.length) { j.ask = null; j.ready ??= S.clk; /* a few seconds for everyone to gather. From the pier she can go on any tide */ if (S.clk - j.ready > (j.ship > 1 ? 5 : 0) && (j == S.quay || slack() && hooks.launch(j))) { if (j != S.quay) hooks.launched(j); for (const a of AG) if (a.role != 'owner' && R() < .6) say(a, pick(['Hooray!', 'There she goes', 'Well done all']), 4); pay(j); } } }
+  if (D == j.bl.length) { j.ask = null; j.ready ??= S.clk; /* a few seconds for everyone to gather. From the pier she can go on any tide */ if (S.clk - j.ready > (j.ship > 1 ? 5 : 0) && (j == S.quay || slack() && hooks.launch(j) && !hooks.held(j))) { if (j != S.quay) hooks.launched(j); for (const a of AG) if (a.role != 'owner' && R() < .6) say(a, pick(['Hooray!', 'There she goes', 'Well done all']), 4); pay(j); } } }
 /* the captain and the surveyor are called, everyone else gets off, and she goes */
 const sails = a => a.q.some(q => q.t == 'sail'), deckhand = a => a.z < PIER.z && a.x > PIER.x + PIER.edge + .5 && a.x < PIER.x + 40;
 function muster(j) { if (j.call == null) { j.call = S.clk; EV.push(['muster', j.name]); } const t = S.clk - j.call, n = j.bl.length, m = moored(j.ship);
@@ -317,7 +317,7 @@ function slide(j) { for (const a of AG) { if (a.j == j) drop(a); if (a.run && j.
   for (const b of j.bl) { b.c = 0; b.by = null; for (const o of [b.kit, b.asked]) for (const k in o) if (o[k] < 0) delete o[k]; for (const k in b.todo || {}) b.todo[k].c = 0; shut(b); } j.slid = S.clk; j.bare = null; S.quay = j; S.job = null; EV.push(['slide', j.name]); take(offer()); }
 export function answer(y) { const j = asking(); if (!j) return; if (y) { j.extra += has('cabin') ? .5 : .25; j.bl.filter(b => b.s >= last(j) && !b.fix).slice(0, j.ask.n).forEach(b => { b.s = j.ch.length - 1; b.fix = { t: 'paint', more: 'build', p: 0, c: 0, t0: S.clk, own: 1 }; }); } j.ask = null; }
 function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100 * j.missed / j.bl.length)), left = tidesLeft(j), time = left > 0 ? 1 + .2 * Math.min(4, left) : Math.max(.4, 1 + .2 * left);
-  const p = Math.round(quote(j.ship, j.mk, j.tr) * time * (1 + j.extra) * (j.tr == 'fussy' ? (q == 100 ? 1.6 : .67) : .6 + .4 * q / 100)); const kept = j.keep = S.keep && j.ship > 1; promise(j, kept ? 0 : p * .4 * (1 - q / 100) / (.6 + .4 * q / 100));
+  const p = Math.round(quote(j.ship, j.mk, j.tr) * time * (1 + j.extra) * hooks.extra(j) * (j.tr == 'fussy' ? (q == 100 ? 1.6 : .67) : .6 + .4 * q / 100)); const kept = j.keep = S.keep && j.ship > 1; promise(j, kept ? 0 : p * .4 * (1 - q / 100) / (.6 + .4 * q / 100));
   if (kept) { S.fleet.push({ ship: j.ship, mk: j.mk, name: j.name }); S.fleet.sort((a, b) => voyage(b) - voyage(a)); while (S.fleet.length > berths()) { const o = S.fleet.pop(); hooks.sold(o); S.cash += quote(o.ship, o.mk) * .4; } S.cash += p * .1; } else { S.cash += p; S.earned += p; }
   S.built[j.ship]++; const lessons = 2 + j.ship + j.mk + (q == 100 ? 1 : 0); S.ins += lessons;
   const T = Object.values(j.use).reduce((a, b) => a + b, 0) || 1, av = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;

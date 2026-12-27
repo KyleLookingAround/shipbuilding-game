@@ -318,3 +318,35 @@ def mould(a, w=.8, h=.9, t=.05):
         F = [(x0, -t, z0), (x1, -t, z1), (x1 - .13, -t, z1 + .1), (x0 - .1, -t, z0 + .17)]; B = [(x, t, z) for x, _, z in F]; a.poly('plank', F + B, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], (.93, .76, .52))
     a.box('plank', w * .45, 0, h * .62, w * .95, t * 1.6, .1, PINE).box('plank', .02, 0, .08, .1, t * 1.6, h * .95, PINE)
 part('i_mould', lambda a: mould(a, .8, .8)); part('u_mould', lambda a: mould(a))
+# ---- the propeller foundry: a pit of sand to pour into, a furnace with a chimney through the roof, and rails for the trolley out of the east end
+PB = (.86, .62, .5); PG = (.24, .4, .4); a = Asset('pl_prop'); a.box('concrete', 0, 0, -.3, 18.9, 10, .4, (.74, .7, .64))
+a.box('brick', 0, 4.75, .1, 18.6, .36, 6.6, PB).box('brick', -9.15, 0, .1, .36, 9.7, 6.6, PB).box('concrete', 0, 4.75, 6.6, 18.9, .6, .16, (.9, .87, .8)); [sash(a, x, 4.66, z, 1.7, 1.7, 'x') for x in (-3.6, -.6, 2.4, 5.4, 8) for z in (1.3, 4)]; sash(a, -9.1, -2.6, 1.6, 1.6, 2, 'y')
+[a.box('steel', x, -4.75, .1, .3, .3, 6.5, PG).box('concrete', x, -4.75, 0, .6, .6, .3, STONE) for x in (-9.1, -4.6, 0, 4.6, 9.1)]; a.box('steel', 9.1, 4.75, .1, .3, .3, 6.5, PG).box('steel', 0, -4.75, 6.3, 18.6, .26, .5, PG).box('steel', 9.1, 0, 6.3, .26, 9.7, .5, PG); [a.rod('steel', (x + s * .1, -4.75, 5.2), (x + s * 1.2, -4.75, 6.4), .08, PG, 5) for x, s in ((-9.1, 1), (-4.6, -1), (-4.6, 1), (0, -1), (0, 1), (4.6, -1), (4.6, 1), (9.1, -1))]
+[a.box('steel', 0, y, 5.86, 18.2, .2, .26, IRON) for y in (-4.4, 4.4)]                                                                                # what the hoist runs on
+a.cyl('brick', -1.4, -.5, 0, 3.15, .42, (.8, .5, .4), 28).cyl('paper', -1.4, -.5, .02, 2.86, .42, (.3, .19, .1), 28)
+a.cyl('brick', -6.7, 1.9, 0, 1.6, 1.1, (.72, .46, .38), 18).cyl('steel', -6.7, 1.9, 1.1, 1.35, 4.2, (.42, .36, .34), 18).cyl('steel', -6.7, 1.9, 5.3, 1.35, .9, (.38, .33, .31), 18, r2=.62).cyl('steel', -6.7, 1.9, 6.2, .6, 5, (.36, .31, .3), 14).cyl('steel', -6.7, 1.9, 11, .74, .3, (.3, .27, .26), 14)
+[a.ring('steel', -6.7, 1.9, z, 1.37, .07, (.28, .26, .26), 'Z', 18) for z in (1.6, 3, 4.6)]; a.box('ember', -5.62, 1.3, 1.5, .5, .46, .5, WHITE, rot=-.5).box('ember', -6.9, .52, .4, .7, .2, .4)
+a.poly('steel', [(-5.4, 1.45, 1.35), (-5.1, 1, 1.35), (-3.3, .1, .72), (-3.6, .5, .72), (-5.4, 1.45, 1.65), (-5.1, 1, 1.65), (-3.3, .1, 1), (-3.6, .5, 1)], [(0, 1, 2, 3), (0, 3, 7, 4), (1, 5, 6, 2)], (.32, .29, .28)); [a.rod('steel', (x, y, 0), (x, y, z), .06, IRON, 5) for x, y, z in ((-4.4, .7, 1.05), (-3.7, .35, .8))]
+[a.box('steel', 5.5, -.5 + s * .7, .08, 7.8, .1, .1, (.6, .56, .52)) for s in (-1, 1)]; [a.box('plank', 2 + i * .92, -.5, .06, .26, 2, .08, OAK) for i in range(9)]
+a.ball('paper', -7.6, -3.3, -.1, 1.25, (.33, .21, .11), (1, .85, .62), 2); a.rod('plank', (-6.9, -3.8, .1), (-6.5, -3.4, 1.5), .035, PINE, 5)
+for i in range(3):
+    for j in range(4 - i): a.box('bronze', -8.3 + j * .34 + i * .17, -.9, .1 + i * .18, .28, .9, .17, (1, .9, .74))
+[a.poly('plank', [(x, 4.5, 1.2), (x + .5, 4.5, 1.7), (x + .62, 4.5, 2.7), (x + .3, 4.5, 3.3), (x - .1, 4.5, 2.6)], [(4, 3, 2, 1, 0)], [PINE, OAK][i % 2]) for i, x in enumerate((-4.9, -2.3, .7, 3.7))]    # old wooden patterns of blades
+a.box('plank', 7.6, 3.9, .1, 2, .8, 1, OAK).box('steel', 7.2, 3.9, 1.1, .5, .4, .2, IRON).cyl('steel', 8.1, 3.9, 1.1, .16, .3, (.8, .3, .2), 10); [a.cyl('lamp', x, 0, 5.3, .24, .3, WHITE, 10).cyl('steel', x, 0, 5.6, .36, .14, (.24, .4, .36), 12, r2=.12).rod('steel', (x, 0, 5.6), (x, 0, 6.6), .025, IRON, 4) for x in (-3.4, 4.4)]; done(a, 1.4)
+a = Asset('roof_prop'); gable(a, 'corr', -9.35, 9.35, -4.8, 4.8, 6.75, 2.5, (.74, .5, .42), 'brick', PB)
+for s in (-1, 1):
+    for i in range(4): x = -3 + i * 3.1; q = lambda y: 6.75 - .1 + 2.6 * (1 - abs(y) / 5.25) + .1; a.poly('glass', [(x - 1, s * 4, q(4)), (x + 1, s * 4, q(4)), (x + 1, s * 1.6, q(1.6)), (x - 1, s * 1.6, q(1.6))], [(0, 1, 2, 3)] if s < 0 else [(3, 2, 1, 0)], WHITE)
+[a.cyl('steel', x, 0, 9.05, .42, .8, (.5, .52, .5), 12).cyl('steel', x, 0, 9.95, .62, .3, (.44, .46, .45), 12, r2=.1) for x in (0, 5)]; done(a, 1.4)
+a = Asset('gantry'); [a.box('steel', s * .5, 0, 0, .2, 8.9, .42, (.86, .66, .26)) for s in (-1, 1)]; [a.cyl('steel', s * .5, y, .06, .2, .16, IRON, 12, 'Y') for s in (-1, 1) for y in (-4.4, 4.4)]; a.box('steel', 0, -.5, .4, 1.3, 1, .4, (.3, .28, .28)).cyl('steel', -.5, -.5, .3, .26, 1, IRON, 12, 'X'); done(a, 1.4)
+# four metres across, turning about x. World and pictures scale it to suit the ship
+a = Asset('screw'); BZ = (1, .94, .82); a.cyl('bronze', -.02, 0, 0, .46, .9, BZ, 20, 'X').cyl('bronze', -.72, 0, 0, .12, .5, BZ, 20, 'X', r2=.45).cyl('steel', .5, 0, 0, .3, .2, IRON, 14, 'X')
+for q in range(4):
+    V = [[], []]
+    for i in range(9):
+        t = i / 8; r = .36 + 1.64 * t; th = q * math.pi / 2 + .32 * t ** 1.6; ph = math.atan2(3.1, 2 * math.pi * r); w = 1.5 * math.sin(math.pi * (.16 + .8 * t)) ** .62; T = Vector((0, -math.sin(th), math.cos(th))); X = Vector((1, 0, 0)); C = Vector((0, math.cos(th) * r, math.sin(th) * r))
+        for g, s in ((0, 1), (1, -1)): V[g].append([C + (X * math.sin(ph) + T * math.cos(ph)) * (e * w) + (X * math.cos(ph) - T * math.sin(ph)) * (s * .085 * (1 - .65 * t) * (1 - (2 * e) ** 2)) for e in (-.5, -.3, -.1, .1, .3, .5)])
+    for g in (0, 1):
+        P = [p for r in V[g] for p in r]; F = [(i * 6 + j, i * 6 + j + 1, i * 6 + j + 7, i * 6 + j + 6) for i in range(8) for j in range(5)]; a.poly('bronze', P, F if g else [f[::-1] for f in F], BZ)
+export(a, sub=0, reach=2, ground=False, smooth=50)
+a = Asset('bogie'); a.box('plank', 0, 0, .56, 5.2, 1.7, .2, (.62, .46, .32)); [a.box('steel', 0, y, .36, 5, .16, .24, IRON) for y in (-.6, .6)]; [a.cyl('steel', x, y, .38, .38, .16, (.36, .34, .34), 16, 'Y') for x in (-1.8, 1.8) for y in (-.72, .72)]; [a.rod('steel', (x, -.8, .38), (x, .8, .38), .07, IRON, 6) for x in (-1.8, 1.8)]
+[a.poly('plank', [(s * .5, y, .76), (s * 1.5, y, .76), (s * 1.5, y, 1.5), (s * 1.2, y, 1.5), (s * .5, y + d, .76), (s * 1.5, y + d, .76), (s * 1.5, y + d, 1.5), (s * 1.2, y + d, 1.5)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (3, 2, 6, 7), (1, 5, 6, 2)], OAK) for s in (-1, 1) for y, d in ((-.7, .3), (.4, .3))]; a.ring('steel', 2.7, 0, .5, .16, .04, IRON, 'Y', 10); done(a, 1.4)

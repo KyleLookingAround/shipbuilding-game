@@ -11,6 +11,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 - `src/day.js`: another plug-in. One clock for the light, the people and the yard: shifts, the walk to work, meetings, dinner, the pub, and watching a launch. Its times are at the top.
 - `src/stages.js`: another plug-in. People who come and go with each ship: riggers, the owner, the signwriter, the crew. They never hold the yard up.
 - `src/before.js`: another plug-in. The mould loft and the towing tank, and what the yard remembers from each kind of ship.
+- `src/cast.js`: another plug-in. The propeller foundry: the pit, the trolley, and the way round to the ship's stern.
 - `src/board.js`: another plug-in. Works out what's holding the ship up, by watching where sections wait. `node test/advice.mjs save.json` checks its advice is worth taking.
 - `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/people.js`: how people stand, walk, carry, talk and work. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
 - `src/ui.js`: everything over the map, plus input, sound, saving and time away.
