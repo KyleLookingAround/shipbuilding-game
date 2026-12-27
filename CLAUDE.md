@@ -18,6 +18,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/supply.js`: another plug-in. Steel before it's a ship: the buyer's orders, the stockyard, and the frame furnace with its smiths and porters.
 - `src/orders.js`: another plug-in. People who want ships: the clerks who meet them, the three orders on the table, what each owner remembers, and how far visitors got.
 - `src/back.js`: another plug-in. Coming back after time away: the day that's played quickly (the loop in `ui.js` runs it), the foreman's letter, and the one thing in it to decide.
+- `src/town.js`: another plug-in. The people themselves: names, cottages, friends, seats in the pub, and what each one is doing in words. Kept by trade and number, because people are made again each time a game is opened.
 - `src/board.js`: another plug-in. Works out what's holding the ship up, by watching where sections wait. `node test/advice.mjs save.json` checks its advice is worth taking.
 - `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/people.js`: how people stand, walk, carry, talk and work. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
 - `src/ui.js`: everything over the map, plus input, sound, saving and time away. `src/saves.js`: copies of the yard in files, and the yard you had before.

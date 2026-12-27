@@ -13,8 +13,8 @@ export const START = 7, END = 19, TALK = [14, 14.7], DINNER = [12, 12.55, 13.1];
 export const nights = a => a.role == 'man' ? a.n % 3 == 2 : !!G.TRADES[a.role] && !a.bot && a.n > 1 && a.n % 2 == 0;
 const daytime = () => { const t = clock(); return t >= START && t < END; }, working = a => nights(a) != daytime(), until = t => (sunAt(t) - me().h + 1) % 1 * LEN, since = t => (me().h - sunAt(t) + 1) % 1 * LEN;
 /* the crowd: everyone gets the lowest free place of a kind, so nobody stands inside anyone else */
-const spot = (a, k) => { if (a.sk != k) { const u = new Set(G.AG.filter(o => o.sk == k).map(o => o.si)); let i = 0; while (u.has(i)) i++; a.sk = k; a.si = i; } return a.si; };
-const door = k => { const r = G.ROOMS[k]; return [-r.s * 16.6, 1.5]; }, HOMES = L.homes, home = a => HOMES[(a.id * 7 + a.n) % HOMES.length];
+const spot = (a, k) => { if (a.sk != k) { const u = new Set(G.AG.filter(o => o.sk == k).map(o => o.si)); let i = G.hooks.regular(a, k) ?? 0; while (u.has(i)) i++; a.sk = k; a.si = i; } return a.si; };
+const door = k => { const r = G.ROOMS[k]; return [-r.s * 16.6, 1.5]; }, HOMES = L.homes, home = a => G.hooks.home(a) || HOMES[(a.id * 7 + a.n) % HOMES.length];
 const ring = a => { const r = G.ROOMS[a.role], [u, v] = door(a.role), w = a.n * .7 + .3; return r.at(u + Math.cos(w) * 1.9, v + Math.sin(w) * 1.9); };
 const span = P => P.reduce((n, p, i) => i ? n + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0), stroll = v => Math.min(v, 7), pace = () => stroll(G.ROADS[S().road].v);
 const sleep = a => { [a.x, a.z] = home(a); a.h = 0; a.off = a.free = true; a.path = []; a.to = a.sk = a.say = null; a.st = 0; a.cup = a.in = false; a.carry = null; };
@@ -28,7 +28,7 @@ function duty(a, dt, v, go) { if (a.bot || a.role == 'you' || a.role == 'owner')
   /* the way in, and a word outside the workshop before anyone starts */
   if (a.in) { const ago = since(start), late = ago < LEN / 2; if (a.role == 'man' || late && ago > 11) { a.in = a.free = false; return false; } if (go(a, ring(a), dt, stroll(v)) && late && !a.say && !(m.word?.[a.role] > 0)) { (m.word ??= {})[a.role] = 2.2; const l = worst(m); chat(a, pick(l && LINKS[l].b == a.role ? [`${LINKS[l].n} again`, 'Same trouble as last time'] : ['Mind the wet planks', 'Same again today', 'Who left the lamp on?', 'Right, off we go', 'Tide’s early', 'Easy on the paint']), 2.1); } a.use = null; return true; }
   if (!on) { a.free = true; a.use = null; a.carry = null; a.tired = false;
-    if (S().pl.pub && !N && (a.id + m.n) % 3 == 0 && t >= END && t < 21.3 + a.id % 5 * .25) { if (!settle(a, 'pub', dt, stroll(v), go)) return true; a.hold = 5; a.why = 'idle'; const o = G.AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role && Math.hypot(o.x - a.x, o.z - a.z) < 14); if (o && R() < (S().pl.pub > 1 ? .3 : .18)) { S().ins++; chat(a, 'Here’s an idea…', 2.5); G.EV.push(['idea']); } else chat(a, pick(['Same again', 'Cheers', 'You’ll never guess', 'My round']), 2); if (R() < .3) G.money(G.quote(G.top()) * .003, 'pub', 'A round'); return true; }
+    if (S().pl.pub && !N && (G.hooks.night(a) + m.n) % 3 == 0 && t >= END && t < 21.3 + a.id % 5 * .25) { if (!settle(a, 'pub', dt, stroll(v), go)) return true; a.hold = 5; a.why = 'idle'; const o = G.AG.find(o => o != a && o.cup && o.hold > 0 && o.role != a.role && Math.hypot(o.x - a.x, o.z - a.z) < 14); if (o && R() < (S().pl.pub > 1 ? .3 : .18)) { S().ins++; chat(a, 'Here’s an idea…', 2.5); G.EV.push(['idea']); } else chat(a, pick(['Same again', 'Cheers', 'You’ll never guess', 'My round']), 2); if (R() < .3) G.money(G.quote(G.top()) * .003, 'pub', 'A round'); return true; }
     if (a.sk) { a.sk = null; a.cup = false; } if (!a.path?.length && !a.say && R() < .05) chat(a, pick(['Night, all', 'See you tomorrow', 'Home time']), 2.4); if (go(a, home(a), dt, stroll(v))) sleep(a); return true; }
   a.free = false;
   /* dinner: half at a time, in the canteen if there is one, or at the bench with a sandwich */
