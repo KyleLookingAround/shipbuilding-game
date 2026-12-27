@@ -72,6 +72,7 @@ else:
         from PIL import Image
         I = [Image.open(f'{SHOTS}/{A[1]}-{v[0]}.png') for v in V]; n = len(I) if phone else min(2, len(I)); W, H = I[0].size; o = Image.new('RGB', (W * n, H * -(-len(I) // n)))
         for i, m in enumerate(I): o.paste(m, (W * (i % n), H * (i // n)))
+        if not phone: o = o.resize((o.width * 3 // 4, o.height * 3 // 4))  # quicker to look at. Each picture is still there at full size
         o.save(f'{SHOTS}/{A[1]}.png')
     except (ImportError, FileNotFoundError): pass
     sys.exit(bool(errs) or any('WRONG' in l for l in out))
