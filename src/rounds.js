@@ -36,9 +36,9 @@ const duty = G.hooks.duty; G.hooks.duty = (a, dt, v, go) => duty(a, dt, v, go) |
 /* ---- the surveyor from the insurers reads each drawing before steel is cut, for every ship from the ferry up. A drawing they've been over has fewer than half the mistakes left in it ---- */
 const stamp = make(8007, 'stamp', 2, ...GATE), READ = 3.2; const desk = () => G.room('draw').at(5.4, 1.2);
 export const stamping = () => stamp.work && stamp.t == 'draw' && GUESTS.includes(stamp) ? stamp : null;
-function approve(j, dt, m) { const c = j ? j.ch.findIndex(q => q.t == 'cut') : -1, on = j && j.ship > 3 && j.gone == null && c > 0; if (!on || !j.bl.some(b => b.s < c)) return false; begin(stamp); stamp.work = false; stamp.carry = stamp.x < -20 ? 'clip' : null; if (!trek(stamp, desk(), dt, 6.5)) return true;
+function approve(j, dt, m) { const c = j ? j.ch.findIndex(q => q.t == 'cut') : -1, on = j && j.ship > 3 && c > 0 && (j.gone == null && j.bl.some(b => b.s < c) || /* they turn up as the last ship is finished, ready for the next one's drawings */ j.bl.every(b => b.s >= (j.wet || j.ch.length) - 1)); if (!on) return false; begin(stamp); stamp.work = false; stamp.carry = stamp.x < -20 ? 'clip' : null; if (!trek(stamp, desk(), dt, 6.5)) return true;
   /* whichever is furthest along and not stamped yet */ const b = j.bl.filter(b => b.s < c && !b.ok && !b.fix && !b.told).sort((p, q) => q.p - p.p || p.i - q.i)[0]; if (!b || !b.p) { m.read = 0; if (!stamp.say && R() < dt * .05) say(stamp, pick(['Next, please', 'Is there any tea?', 'Take your time'])); return true; }
-  stamp.work = true; stamp.t = 'draw'; if ((m.read += dt) < READ) return true; m.read = 0; b.ok = 1; if (R() < .5) say(stamp, pick(['Approved', 'Stamped', 'Very neat', 'That’ll do', 'This doesn’t add up', 'Look at this bit again'])); return true; }
+  stamp.work = true; stamp.t = 'draw'; if ((m.read += dt * (1 + S().age * .25)) < READ) return true; m.read = 0; b.ok = 1; if (R() < .5) say(stamp, pick(['Approved', 'Stamped', 'Very neat', 'That’ll do', 'This doesn’t add up', 'Look at this bit again'])); return true; }
 
 /* ---- tanks: a hose from the tap on the quay, up into her bottom. Water finds a bad weld before the painters or the river do ---- */
 export const TAP = [23, -5.6]; const FILL = 7, STARE = 3, hands = [make(8020, 'hose', 1, ...GATE), make(8021, 'hose', 3, ...GATE)];

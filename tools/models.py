@@ -1,6 +1,6 @@
 """Slipway models, built in Blender. X = east, Y = north, Z = up, metres.
 Every asset is written to models.bin or later.bin (see pack.py) as one mesh per material, with box-projected UVs and baked ambient occlusion."""
-import bpy, bmesh, math, json, base64, random, sys
+import array, bpy, bmesh, hashlib, math, json, base64, os, pickle, random, sys
 import numpy as np
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
@@ -57,9 +57,17 @@ for i in range(28):
 def q16(a):
     lo, hi = a.min(0), a.max(0); s = np.maximum(hi - lo, 1e-5) / 65535
     return base64.b64encode(np.round((a - lo) / s).astype('<u2').tobytes()).decode(), [round(float(v), 5) for v in lo], [float('%.6g' % v) for v in s]
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.cache'); os.makedirs(CACHE, exist_ok=True); SHADE = 1   # raise SHADE after changing anything in export()
 def export(a, name=None, ao=True, sub=0, reach=5, ground=True, smooth=35, bvh=None):
     """merge by material, split long edges so shading has somewhere to live, bake AO, write"""
     name = name or a.name
+    # working out the shading is the slow part, so a shape that hasn't changed since last time is read back from tools/.cache
+    k = None if bvh else hashlib.sha1(repr((SHADE, ao, sub, reach, ground, smooth)).encode())
+    if k:
+        for (m, c), b in a.bm.items():
+            b.verts.index_update(); k.update(repr((m, tuple(c))).encode()); k.update(array.array('d', [q for v in b.verts for q in v.co]).tobytes()); k.update(array.array('i', [q for f in b.faces for q in (len(f.verts), *(v.index for v in f.verts))]).tobytes())
+        k = os.path.join(CACHE, k.hexdigest())
+        if os.path.exists(k): OUT[name] = pickle.load(open(k, 'rb')); return
     if sub:
         for (m, c), b in a.bm.items():
             for _ in range(4):
@@ -102,6 +110,7 @@ def export(a, name=None, ao=True, sub=0, reach=5, ground=True, smooth=35, bvh=No
         idx = inv.astype('<u2' if len(first) < 65536 else '<u4')
         out.append(dict(m=m, p=P, po=po, ps=ps, t=T, to=to, ts=ts, n=base64.b64encode(np.round(np.clip(no[first], -1, 1) * 127).astype('i1').tobytes()).decode(),
                         c=base64.b64encode(col[first].astype('u1').tobytes()).decode(), i=base64.b64encode(idx.tobytes()).decode(), w=2 if idx.dtype.itemsize == 2 else 4))
+    if k: pickle.dump(out, open(k, 'wb'))
     OUT[name] = out; print(name, sum(len(base64.b64decode(o['i'])) // o['w'] // 3 for o in out))
 def tree(a, ground=True):
     V, F = [], []

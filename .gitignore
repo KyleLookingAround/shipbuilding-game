@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 tools/map/debug.png
 /shots/
+tools/.cache/
