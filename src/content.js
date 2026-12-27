@@ -55,6 +55,13 @@ export const PLACES = {
   hall: { n: 'Block hall', cost: 6e7, age: BIG, side: 1, makes: 'panel', eats: ['plate'], sec: 6, cap: 12, cart: 1, d: 'Robots weld flat plate into whole panels, under one big roof. A section that starts with a panel starts half built. Comes with a truck.',
     more: { n: 'A second bay', cost: 1e9, age: CLEAN, d: 'Another bay and three more robots. Panels come out twice as fast.' } },
   /* side businesses round the harbour */
+  lane: { n: 'The lane by the cutting shed', cost: 210, with: 'cut', d: 'People squeeze between the paint shop and the cutting shed, through the mud. Pave it, and there’s a second way down to the ship, wide enough for bicycles.' },
+  path: { n: 'A path over the grass', cost: 340, with: 'canteen', d: 'Everyone cuts across to the canteen, whatever the sign says. Pave it, and dinner’s half as far away.' },
+  trike: { n: 'Carrier tricycles', cost: 480, with: 'cut', d: 'A big box on three wheels. Whoever fetches for the next job brings three things at once. They push it through mud, and ride it once there are cobbles.' },
+  trolley: { n: 'Trolley round', cost: 240000, age: BOXES, d: 'Two electric tugs pull trolleys round the yard all day. They leave small parts at every workshop and beside the ship, before anyone has to fetch them.' },
+  hoist: { n: 'Lifts up the ship', cost: 9000000, age: BIG, d: 'A cage goes up the staging beside every section. Nobody climbs a ladder, so getting aboard takes a third as long.' },
+  cable: { n: 'Cable cars', cost: 900000000, age: OCEAN, d: 'Cabins go over the rooftops, from the far workshops down to the quay and along to the pier. There’s another every few seconds.' },
+  pods: { n: 'Pods', cost: 60000000000, age: FAR, d: 'Fourteen of them. One comes when it’s called, carries you to where you’re going, and goes on to the next person.' },
   fish: { n: 'Fish market', cost: 700, side: 1, d: 'Three boats row out on the river and sell what they land. While there’s fish on the slab, tea breaks are shorter.',
     more: { n: 'Two more boats', cost: 3e6, age: BOXES, d: 'Five boats on the river, and never an empty slab.' } },
   pub: { n: 'The Launching Arms', cost: 2400, side: 1, d: 'Anyone with nothing to do walks up for a pint. Two trades at one table often work something out.',
@@ -198,12 +205,15 @@ export const TRAITS = {
 export const OWNERS = {
   cod: { n: 'Cod and Sons', tr: 'plain' }, isle: { n: 'The Island Council', tr: 'plain' }, hop: { n: 'Hopkins and Daughter', tr: 'patient' }, tide: { n: 'Tidewater Tugs', tr: 'hurry' }, mail: { n: 'The Mail Office', tr: 'hurry' }, rosa: { n: 'Rosa Lindqvist', tr: 'fussy' }, vale: { n: 'Lord Vale', tr: 'fickle' }, navy: { n: 'The Navy', tr: 'navy' }, coal: { n: 'Black Rock Coal', tr: 'patient' },
   box: { n: 'Long Haul Boxes', tr: 'hurry', age: BOXES }, fruit: { n: 'Sunrise Fruit', tr: 'fussy', age: BOXES }, sun: { n: 'Sunday Cruises', tr: 'fickle', age: BIG }, gas: { n: 'North Gas', tr: 'fussy', age: BIG }, clear: { n: 'The Clear Water Trust', tr: 'patient', age: CLEAN }, wind: { n: 'Four Winds Freight', tr: 'hurry', age: CLEAN }, blue: { n: 'The Blue Water Fund', tr: 'fussy', age: OCEAN }, melon: { n: 'Saltwater Farms', tr: 'patient', age: OCEAN }, far: { n: 'The Far Shore Settlers', tr: 'fickle', age: FAR }, deep: { n: 'Deep Sea Gardens', tr: 'patient', age: FAR }, /* only ever asks in the foreman's letter */ school: { n: 'The village school', tr: 'patient', odd: 1 } };
-export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60 }, { n: 'Boards', v: 7, c: 320 }, { n: 'Cobbles', v: 8.4, c: 1500 }, { n: 'Tramway', v: 10.5, c: 7000 }, { n: 'Smooth tarmac', v: 12.5, c: 150000, age: BOXES }, { n: 'Moving walkway', v: 15.5, c: 6e7, age: CLEAN }];
+/* v is how fast people walk on it, and nobody goes faster than 8.4. After that they ride: bike is how fast a bicycle goes. See ride.js */
+export const ROADS = [{ n: 'Mud', v: 4.4 }, { n: 'Cinders', v: 5.8, c: 60, d: 'Boots don’t stick, so everyone walks a third faster.' }, { n: 'Boards', v: 7, c: 320, d: 'Dry underfoot. Everyone walks a fifth faster.' },
+  { n: 'Cobbles', v: 8.4, bike: 12, c: 1500, d: 'Hard enough for bicycles, so everyone gets one. They ride to the job and leave it leaning on something.' }, { n: 'Tramway', v: 8.4, bike: 14.5, c: 7000, d: 'Trams go round the workshops and the village. People ride to work, to dinner and home again. Bicycles go a little faster too.' },
+  { n: 'Smooth tarmac', v: 8.4, bike: 17.5, c: 150000, age: BOXES, d: 'Bicycles fly along on it, and so do the trolleys.' }, { n: 'Moving walkway', v: 8.4, bike: 18, belt: 14.5, c: 6e7, age: CLEAN, d: 'Stand still and the street carries you, nearly twice as fast as walking.' }];
 export const CRANES = [{ n: 'No crane', d: 'Everything is built on the ship.' },
-  { n: 'Derrick', c: 380, d: 'Build bare sections on the ground and lift them on.' },
-  { n: 'Tower crane', c: 3200, d: 'One trade can finish its work on the ground before the lift.' },
-  { n: 'Gantry crane', c: 11000, d: 'Two trades can finish on the ground.' },
-  { n: 'Goliath', c: 60000, d: 'Three trades can finish on the ground.' }];
+  { n: 'Derrick', v: 1, c: 380, d: 'Build bare sections on the ground and lift them on.' },
+  { n: 'Tower crane', v: .85, c: 3200, d: 'One trade can finish its work on the ground before the lift. It lifts a little quicker too.' },
+  { n: 'Gantry crane', v: .7, c: 11000, d: 'Two trades can finish on the ground, and each lift is over sooner.' },
+  { n: 'Goliath', v: .5, c: 60000, d: 'Three trades can finish on the ground. It lifts twice as fast as the old derrick.' }];
 export const RAIL = [{ c: 2600, n: 'Reopen the dock railway', d: 'A train from town brings steel that’s already cut. When a ship you’ve sold unloads at the old docks, it brings more.' }, { c: 16000, n: 'Engine wagons', d: 'The train also brings engines, half fitted.' }];
 /* how well sections line up. Each step puts a section a few millimetres out, and what's left over has to be trimmed off before it can be joined to its neighbour. See gauge.js.
    by = whose work it is, mm = how far out on a big ship in each age, before anyone has practised, help = what makes it better: [what, how much is left, how it's said] */

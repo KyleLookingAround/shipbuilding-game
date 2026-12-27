@@ -23,7 +23,7 @@ Three gaps are left:
 
 1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. Releases 3 and 4 have things to fill it.
 2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 5 is about that.
-3. **People still wait about** (more in `people.md`, and releases 17 and 19 are about it). It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
+3. **People still wait about** (more in `people.md`, and releases 17 and 23 are about it). It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
 
 One more comes from reading the code. Nothing happens while you're away: the time is only saved for fast mode.
 
@@ -366,7 +366,7 @@ Layers that could follow in the same way, if this one goes down well: how heavy 
 - **The spaceport's cargo comes by your own ships**, from Hamburg and Port Said. A drone lifts it off their decks.
 - **Two changes:** seaweed glue, which halves the time to join a section, and ships that write home about what went wrong out there.
 
-## The land and its people (releases 17 to 20)
+## The land and its people (releases 17 to 24)
 
 Kyle asked for better buildings, upgrades for buildings, and better ways for people to get around, based on tests of what everybody is doing. `people.md` has the tests. In short:
 
@@ -378,29 +378,101 @@ Kyle asked for better buildings, upgrades for buildings, and better ways for peo
 
 These are rough models, in `tools/shops.py`. They aren't in the game yet, and `models.py` doesn't load them.
 
-### 17. Getting about (L)
+### 17. Getting about (done)
 
-**People stop turning into sprinters. They get faster because they ride something.** Walking tops out at a brisk run, and everything after that is something you can see, wait for and climb on. The totals stay the same, so the pace of the game doesn't change by accident.
+**People stop turning into sprinters. They get faster because they ride something.** Walking tops out at a brisk run, and everything after that is something you can see, wait for and climb on.
 
-| From | What | What you'd see | What it's for |
-|---|---|---|---|
-| 1888 | **Handcarts** | One person brings three things. Empties and offcuts go back on the return trip | Fetching |
-| 1888 | **Yard bicycles** | A rack outside every workshop and one by the slip. Take one, ride, leave it. When a rack's empty you walk, and a lad wheels them back | The walk to the job, which is the walk that counts |
-| 1888 | **The yard tram**, instead of rails nobody uses | A loop round the green and along the quay, with four stops. People wait, hop on and ring the bell. Horse first, then electric | Everyone, and heavy loads |
-| 1968 | **Electric tugs with trolleys** | A milk round from the stores to every workshop | Fetching |
-| 1968 | **The works bus** | Picks people up in the village and drops them at the gate | The start and end of a shift |
-| 1995 | **Lifts up the staging** | A cage on the side of the ship instead of ladders | Getting aboard |
-| 2025 | **The moving walkway**, properly | People stand still on it and it carries them | The street and the quay |
-| 2055 | **Cable cars** | Cabins over the rooftops, from the far workshops to the ship's deck | The whole yard at once |
-| 2090 | **Pods** | They come when you need one, and queue politely | Door to deck |
+| From | What | What it's for |
+|---|---|---|
+| 1888 | **A lane by the cutting shed** and **a path over the grass**, worn to mud by feet before you pave them | A shorter way to the ship and to dinner |
+| 1888 | **Carrier tricycles** | Whoever fetches brings three things at once. Pushed through mud, ridden on cobbles |
+| Cobbles | **Bicycles** | Everyone has one. They ride to a job and leave it in a rack or leaning on something |
+| Tramway | **Trams** | A loop past every workshop and round the village. For anyone who isn't in a hurry: to work, to dinner, home |
+| 1968 | **Trolley round** | Two tugs leave small parts where they'll be wanted |
+| 1995 | **Lifts** beside every section | Getting aboard without a ladder |
+| 2055 | **Cable cars** | The far workshops to the quay and the pier |
+| 2090 | **Moving walkway** and **pods** | Door to deck |
 
-- **A second way through.** Open a lane past the cutting shed and a footbridge over the creek, so everyone isn't in one gap. You choose which to build first.
-- **Paths people make.** Grass wears to earth where people really cut across it. Then you can pave it, and it's quicker for everyone.
-- **Where the day goes.** A new chart with the tables from `people.md`, live, and a map of today's footsteps drawn on the ground. It says which walk is holding the ship up, so you know what to build next. Tap a person to see their own day: jobs, miles, cups of tea.
+**Where the day goes** is a new chart: what everyone's hours went on, how they got about, the longest walk, and a map that's darker where more feet have been. Tap a person for their own day.
 
-*Done when* nobody runs faster than a person can, as many ships are launched as now, and you can say what each thing did for the yard by watching it.
+**What changed on the way.** Bicycles in shared racks, with a lad wheeling them back, launched a quarter fewer ships: people spent the time walking to and from racks. So everyone has their own. The works bus went, because the tram does its job. The footbridge moved to the ground and the village: it made few walks shorter.
 
-### 18. Workshops that grow (L)
+**What it did** (ships launched in four days, the average of eight games, before and after, with nothing new bought): 19 and 19 at five minutes, 9.6 and 9.4 at twenty, 10.1 and 10 at forty-five, 8.5 and 8.6 at eighty, 27 and 25 in 1995, 28 and 28 in 2090.
+
+### 18. Small details (M)
+
+Kyle's idea. **Nothing should make you stop and think "that's not right".** Go through the game slowly, close up, one thing at a time, and fix what doesn't make sense.
+
+- **How to find them.** Follow one ship from the first plate to the open sea in every age, then one person for a day, then each place, vehicle and boat. Take pictures from as close as a phone lets you get, and list everything odd before fixing anything.
+- **Already fixed:** ships that carry cargo are built and launched empty. Boxes leave a ship one at a time as the cranes lift them. The reflective strip fits the jacket, and nobody wears one before 1995. People, carts and boats now move on every frame; before, it was every second one.
+- **Already on the list:** the sailing boat has her sails up while she's still being built. Ships unloading at the old docks and the city quay should empty too. Carts, trams and bicycles go through each other on the street. People carry a long pipe across the handlebars. Nobody puts a coat on when it snows.
+- **Leftovers from the look review:** greens for each age, the first plots and the dock, the title screen and the drawing at the top.
+
+*Done when* someone new can watch for ten minutes in each age and not find one.
+
+### 19. Every ship has a job (L)
+
+Kyle's idea. **Every kind of ship you build does something you can see, and the world is different because she's there.** The ferry already works like this: the last one you built is the one that runs, and people come ashore from her. Now all seventeen do.
+
+When a ship is finished you choose: hand her to her owner, send her to sea to earn, or **give her a job on the river**. One job each, and the job shows on her page, on the river and in what changes.
+
+| Ship | Her job | What changes |
+|---|---|---|
+| Rowing boat | Lands cargo, and is for hire at the steps | With two or three, ships unload sooner, and people row on their day off |
+| Sailing dinghy | A sailing school, and the race every third day | Youngsters from the village learn to sail. Some join the yard, and the race has your boats' names in it |
+| Fishing boat | Goes out at dawn, back with the tide | Fish for the market and the canteen. Gulls follow her in. Too many boats and the fish get scarce |
+| Harbour tug | Meets big ships, and stands by at launches | Ships tie up sooner and launches don't wait for the wind |
+| Mersey ferry | Carries people over the river | A second and third boat mean more visitors, and people who live in the city can work for you |
+| Cargo ship | Fetches what you're short of | Timber, steel or parts, by the shipload, without a merchant |
+| Ocean liner | Calls at your landing stage | A crowd for the pub and the shops, and people off to live abroad. Later she's tied up as a hotel |
+| Container ship | A weekly run to the terminal | The cranes have steady work, and the shops sell things from further away |
+| Lifting ship | Carries what no lorry can | Brings a whole second-hand crane, a bridge span or an old ship for the museum |
+| Gas carrier | Feeds the gasworks | Kilns, furnaces and street lamps burn cheaper gas, until you go clean |
+| Cruise ship | Stops for a day in summer | Tourists for the museum and the village |
+| Wind farm ship | Puts up turbines at sea, one by one | You can count them from the yard, and each one powers a workshop |
+| Hydrogen ferry | Takes over from the old ferry | Quieter and twice as quick, and she runs at night. The river gets cleaner |
+| Sea sweeper | Clears litter and weed | The water goes from brown to green to clear, and seals and dolphins come back |
+| Floating farm | Anchored off the island | Food for the canteen and the village, tended by people who row out |
+| Crewless wing ship | Sails on her own, day and night | Fetches for you like the cargo ship, only faster when it's windy |
+| Floating town | People live on her | A new place on the river that sends you workers, customers and children for the school |
+
+- **They change each other.** A cleaner river has more fish. More ferries bring more visitors to the museum. A tug makes room for a liner. This is the part that makes a second one of something a real choice.
+- **They need looking after.** A ship with a job rusts, comes in for a refit and gets old, and the job stops while she's away, so a second one is worth having.
+- **Somebody asks.** The village says what it's missing: "There's been no fish since the *Mary* went for scrap." It's never a must.
+- **Money only when something happens:** a fare paid, a catch sold, a ship towed.
+
+*Done when* you'd build one of every kind because of what she does, and you can tell what a yard has built by looking at its river.
+
+### 20. Friends (L)
+
+Kyle's idea. Today everyone has one friend, for good, and they go to the pub together every third night. **People should know lots of people, and what they do together should change who they're close to.**
+
+- **Friendship grows and fades.** Working on the same section, getting the same tram, living next door and helping each other out all count. So does falling out: a wrong part, a borrowed hammer. Everyone ends up with a few close friends, some they nod to and perhaps one they avoid.
+- **An evening is a choice.** People ask each other, and go if they get on and aren't too tired:
+
+| What | When | What you'd see |
+|---|---|---|
+| The pub | Any night | Three or four round a table, not always the same ones |
+| A birthday | Each person's own day, every year | Bunting on the cottage, a cake from the baker, friends arriving with parcels, singing. The canteen does one at dinner if they're at work |
+| Working late | When their ship's nearly ready | One lamp on in the workshop. A friend brings supper over and stays to help |
+| Supper at someone's house | Any night | Two people walk to a third one's door, and the window lights up |
+| Cards, darts and dominoes | Wet evenings | The pub, or a kitchen |
+| Fishing off the quay | Summer | Two people on the edge, not saying much |
+| Football on the green | Light evenings | Whoever's about. Trade against trade before a holiday |
+| A row, a sail or a swim | Days off | The boats you've built, if you kept one (release 19) |
+| Allotments and gardens | Spring to autumn | Swapping beans over the fence |
+| The band, the choir, a dance | Once a week | Practice you can hear, then a night when everyone comes |
+| Off to the city | Days off | The last ferry home, carrying shopping |
+
+- **Going to work together.** People wait for each other at the gate, walk in pairs or in a line of bicycles, and save a seat on the tram.
+- **Bigger days.** A wedding, a new baby, a retirement with a clock, a leaving party, someone home from sea. Most of the village comes, and each one goes in the register of the yard.
+- **It helps the work, and you can see how.** Friends ask each other sooner, so fewer mistakes get built in. They lend a hand without being told. People who've had a good evening start brighter. People who've fallen out take the long way round, until someone sits them down with a cup of tea.
+- **Tap a person** to see who they're close to, what they did last night, and what they've got planned. "Kit's birthday tomorrow. Six people are coming."
+- **You can join in.** Buy the cake, lend the hall, or send everyone home early. Never a must.
+
+*Done when* you can follow one person for a week and every evening is different, and you can guess who their friends are by watching.
+
+### 21. Workshops that grow (L)
 
 **Each workshop is a building you look after, not a shed that stays the same for 200 years.** Five looks, each with its own shape against the sky:
 
@@ -423,7 +495,29 @@ What you can add to one, each with a reason you can watch:
 
 *Done when* you can tell the age, and whose yard it is, from the rooftops alone.
 
-### 19. A gang for every job (M)
+### 22. The museum (L)
+
+Kyle's idea. **A museum of your own yard, and you can walk round it as one of the visitors.**
+
+- **What's in it is what you did.** A model of the first ship of each kind, in a glass case. The derrick, when you replace it. The first bicycle, a rivet hammer, the old board from the quay. A wall of names of people who've retired. A corner for the worst mistake, and what the yard learnt from it.
+- **It grows.** One room in an old workshop, then a hall, then a wing for each age, then a dry dock with a whole ship in it, then a gallery on the water. The old steamer that's tied up now becomes part of it. If you kept an old brick shed (release 21), it can go in there.
+- **See it through their eyes.** Tap a visitor and choose "See what they see". The view drops to their eye level and walks with them: through the door, past the desk, from one thing to the next. Drag to look round. A line of words says what they think, and it depends on who they are.
+- **Who comes, and what they leave behind:**
+
+| Visitor | How they come | What happens after |
+|---|---|---|
+| Tourists | Ferry, cruise ship, tram | They buy a ticket and a cup of tea, and tell people at home, so more come |
+| Shipbuilders from other yards | By sea, in twos and threes | They stop at the tools, talk to your people, and both sides learn something |
+| School parties | The tram, holding hands | One of them comes back years later as an apprentice |
+| Owners | The visitor boat | They look at a model for a long time, then ask for one like it |
+| Your own old hands | On foot | They stand by the ship they built |
+
+- **It needs looking after.** A curator dusts, mends and swaps what's on show. Things nobody looks at go into the store. A tired museum gets quieter.
+- **Money only when someone walks in,** the same as everywhere else.
+
+*Done when* you can follow three different visitors round and each walk is worth watching, and you can tell one yard's museum from another's.
+
+### 23. A gang for every job (M)
 
 **The ship should look busy, and hiring should matter all game.**
 
@@ -436,16 +530,17 @@ What you can add to one, each with a reason you can watch:
 
 *Done when* at least twenty people are on the ship at any moment from 1968, and sending half the yard home costs you a third of your ships.
 
-### 20. The ground and the village (M)
+### 24. The ground and the village (M)
 
 - **The green has its own look in every age:** a paddock and pond, a bandstand, a car park with one brave tree, a wild meadow, then an orchard with lights in it. The start is cinders, weeds and pegs, not lawn.
 - **The empty half of the yard fills up:** a football pitch, allotments, washing lines, a works garden, and bikes, then cars, then chargers. People use them after work, and what they grow goes to the canteen.
 - **The village keeps up.** Cottages get porches and extensions, then flats over the shops, then timber terraces. Gas lamps, then electric, then lights that follow you home. Shop fronts change with what they sell.
+- **A footbridge over the creek,** from the old plan for getting about.
 - **Small things that move:** a cat on the canteen roof, post, a window cleaner, puddles after rain, and trees you plant that take an hour to grow up.
 
 *Done when* pictures of the same corner in all six ages are easy to put in order.
 
-### 21. Other rivers (L)
+### 25. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -455,7 +550,7 @@ What makes it last for months. Today, moving yards gives you perks and the same 
 
 *Done when* a second yard makes you play differently, and not just faster.
 
-### 22. Review every feature (L)
+### 26. Review every feature (L)
 
 Kyle's idea, for when everything above is done: stop adding, and look at everything that's already there.
 
@@ -483,7 +578,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 16 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. Then the land and its people, 17 to 20, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 17 is next. 22, the review of every feature, comes last because Kyle asked for it once the rest is done.
+1 to 17 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
 
 ## Two sessions at once
 

@@ -123,12 +123,11 @@ def tops(a, i, s):
         rails(a, s, .84, .97, .9); a.box('steel', -28, 0, H, 5, 9, .3, IRON)
     if i == 5:
         cabin(a, -33, H, 13, 12.6, 3, CREAM, 1, 1.9, .8, .8); cabin(a, -33.6, H + 3, 11, 11.8, 2.8, CREAM, 1, 1.9, .8, .8); cabin(a, -33.6, H + 5.8, 10, 11.4, 2.8, CREAM, 1, 1.9, .8, .8); cabin(a, -32, H + 8.6, 6.4, 14.6, 2.7, CREAM, 1, 1.2, 1, 1.1)
-        funnel(a, -37, H + 8.6, 1.5, 4.8, (.1, .3, .42), .08); cs = [(.68, .16, .1), (.12, .36, .46), (.8, .55, .16), (.35, .42, .4), (.72, .72, .68), (.2, .28, .5)]; rr = random.Random(5)
-        for bx in range(4):
-            x0 = -19 + bx * 13.6; a.box('steel', x0 + 4.5, 0, H, 13, 12, .7, (.35, .16, .13))
-            for cx in range(2):
-                for cy in range(5):
-                    for cz in range(rr.choice([2, 3, 3]) - (bx == 3)): a.box('corr', x0 + 1.4 + cx * 6.3, -4.9 + cy * 2.46, H + .7 + cz * 2.5, 6.05, 2.38, 2.44, rr.choice(cs))
+        funnel(a, -37, H + 8.6, 1.5, 4.8, (.1, .3, .42), .08)
+        for bx in range(4): x0 = -19 + bx * 13.6; a.box('steel', x0 + 4.5, 0, H, 13, 12, .7, (.35, .16, .13)); [a.box('steel', x0 + 4.5 + d, 0, H + .7, .16, 12, .12, (.5, .28, .22)) for d in (-4, 0, 4)]
+        for x in (-7.7, 19.5):                                            # her own derricks, stowed
+            for sg in (1, -1): a.cyl('steel', x, sg * 6.5, H, .34, 13, (.86, .62, .3), 10, r2=.24).rod('steel', (x, sg * 6.5, H + 1.4), (x - 10.4, sg * 6.6, H + 9.4), .16, (.86, .62, .3), 6).rod('steel', (x, sg * 6.5, H + 1.4), (x + 10.4, sg * 6.6, H + 9.4), .16, (.86, .62, .3), 6).rod('steel', (x, sg * 6.5, H + 12.8), (x - 10.4, sg * 6.6, H + 9.4), .04, IRON, 4).rod('steel', (x, sg * 6.5, H + 12.8), (x + 10.4, sg * 6.6, H + 9.4), .04, IRON, 4)
+            a.box('steel', x, 0, H + 11.6, .5, 13, .5, (.86, .62, .3))
         rails(a, s, .9, .985, 1.0); a.cyl('steel', 38, 0, H + 1, .2, 9, CREAM, 8)
     if i == 6:
         Lh = [(0, 98, 14.6, 3), (-1, 92, 14, 2.9), (-2, 86, 13.4, 2.9), (-1, 72, 12.4, 2.8), (2, 60, 11, 2.7)]; z = H
@@ -144,9 +143,6 @@ def later(a, i, s):
     if i == 7:                                                            # feeder container ship, bridge aft
         for bx in range(6):
             x0 = -30 + bx * 14
-            for cy in range(7 if bx < 5 else 5):
-                n = rr.choice([3, 4, 4, 5]) - (bx > 4)
-                for cz in range(n): a.box('corr', x0 + 6.4, (cy - (3 if bx < 5 else 2)) * 2.5, H + .5 + cz * 2.6, 12.2, 2.42, 2.55, rr.choice(CC_))
             a.box('steel', x0 - .4, 0, H, .5, B - 2, 9, (.62, .64, .64)); a.box('steel', x0 + 6.4, 0, H, 13, B - 2, .5, (.35, .2, .17))
         for r in range(6): cabin(a, -42, H + r * 2.9, 11, 14 - (r > 4), 2.8, W_, 1, 1.9, .9, .9)
         cabin(a, -41, H + 17.4, 9, B + 1, 2.7, W_, 1, 1.2, 1, 1.2); funnel(a, -51, H, 2.3, 17, (.12, .32, .5), 0); a.cyl('steel', -41, 0, H + 20, .25, 7, W_, 8).box('paint', -41, 0, H + 24, 3.4, .3, .5, W_); rails(a, s, .9, .97, 1); lifeboat(a, -47, 6.8, H + 9, 6); a.cyl('steel', 55, 0, H + 1, .2, 11, W_, 8)
@@ -156,15 +152,13 @@ def later(a, i, s):
         a.box('deck', -10, 0, H + .1, 78, B - 1.6, .15)
         for x, d in ((14, -1), (-30, 1)):
             y = 7.4; a.cyl('steel', x, y, H, 2.1, 13, (.95, .72, .12), 20).box('paint', x, y, H + 13, 5, 4.6, 4.4, (.95, .72, .12), bev=.2).box('glass', x + d * 2, y - 2, H + 13.6, 1.4, 1, 1.6); lattice(a, (x + d * 2, y, H + 14), (x + d * 34, y - 6, H + 26), 1.8, (.95, .72, .12), 12); a.rod('steel', (x + d * 33, y - 6, H + 26), (x + d * 33, y - 6, H + 9), .08, IRON, 4)
-        a.cyl('steel', -12, -2.5, H + 3.6, 3.3, 22, (.72, .72, .7), 24, 'X').box('steel', -20, -2.5, H, 1.4, 5, 2, (.4, .3, .27)).box('steel', -5, -2.5, H, 1.4, 5, 2, (.4, .3, .27)); a.box('corr', -44, -3, H, 12.2, 2.5, 2.6, CC_[0]).box('corr', -44, 2, H, 12.2, 2.5, 2.6, CC_[1]); [funnel(a, 32, H, 1.5, 12, (.2, .5, .3), 0, y) for y in (-6.5, 6.5)]; rails(a, s, .92, .98, 1)
+        [funnel(a, 32, H, 1.5, 12, (.2, .5, .3), 0, y) for y in (-6.5, 6.5)]; rails(a, s, .92, .98, 1)
     if i == 9:                                                            # turbine installer: four legs, a ring crane, blades on deck
         for x in (-34, 16):
             for y in (-7.4, 7.4): lattice(a, (x, y, H - 1), (x, y, H + 32), 2.6, (.95, .78, .2), 14); a.box('paint', x, y, H, 5, 3.6, 4.4, (.95, .78, .2), bev=.15)
         for r in range(4): cabin(a, 32, H + r * 2.9, 14, 15, 2.8, W_, 1, 1.9, .9, .9)
         cabin(a, 32, H + 11.6, 11, B, 2.8, W_, 1, 1.2, 1, 1.2); a.cyl('concrete', 40, 0, H + 14.6, 7, .4, (.2, .45, .3), 24); a.box('deck', -14, 0, H + .1, 58, B - 1.8, .15)
         a.cyl('steel', -24, 0, H, 3, 9, W_, 22).box('paint', -24, 0, H + 9, 7, 6, 5, (.1, .45, .4), bev=.3); lattice(a, (-22, 0, H + 13), (18, 0, H + 38), 2, (.1, .45, .4), 16); a.rod('steel', (-26, 0, H + 24), (18, 0, H + 38), .12, IRON, 5).rod('steel', (-26, 0, H + 14), (-26, 0, H + 24), .4, (.1, .45, .4), 6)
-        for j in range(3): a.cyl('wash', -4 + j * 6, 0, H, 2, 17, WHITE, 18, r2=1.6)
-        for j in range(4): a.box('wash', -6, -5.4 + j * .1, H + 1 + j * 1.6, 44, 1.8 - j * .1, .4, WHITE, bev=.15)
     if i == 10:                                                           # hydrogen ferry: white, wide, glassy, tanks on the roof
         cabin(a, -2, H, 88, B - 2.2, 4.6, W_, 0); a.box('glass', -2, 0, H + 1.4, 84, B - 2, 2.2); a.box('glow', -2, 0, H + .5, 88.1, B - 2.05, .16, (.4, 1, .8)); cabin(a, -4, H + 4.6, 76, B - 4, 3.6, W_, 0); a.box('glass', -4, 0, H + 5.4, 72, B - 3.8, 1.9)
         a.box('paint', 24, 0, H + 8.2, 14, B + 1, 2.8, W_, bev=.8).box('glass', 27, 0, H + 8.8, 9, B + 1.1, 1.4)
@@ -175,7 +169,6 @@ def later(a, i, s):
         a.box('paint', 0, 0, H, 104, B - 3, 1.4, W_, bev=.4)
         for j in range(5):
             x = -40 + j * 19; a.cyl('steel', x, 0, H + 1.4, 1.7, 2, (.6, .64, .68), 20); q = [(x - 3.2, -.35), (x + .6, -1.05), (x + 3, 0), (x + .6, 1.05), (x - 3.2, .35)]; P = [(px, py, H + 3.4) for px, py in q] + [(x + (px - x) * .72, py * .6, H + 36) for px, py in q]; a.poly('wash', P, [(k, (k + 1) % 5, (k + 1) % 5 + 5, k + 5) for k in range(5)] + [(5, 6, 7, 8, 9)], WHITE).box('panel', x, 0, H + 8, 3, 2.02, 18, WHITE)
-        for j in range(4): a.box('corr', -30.5 + j * 19, 0, H + 1.4, 11.5, B - 5, 4.4, [(.9, .92, .94), (.3, .7, .72)][j % 2])
         a.box('glow', 0, 0, H + .7, 104.2, B - 2.9, .18, G_).ball('wash', 52, 0, H + 2.4, 2.2, WHITE, (1.5, 1.6, .8), 3).box('glow', 54.4, 0, H + 2.4, .8, 3, .3, G_)
     if i == 12:                                                           # a town afloat: terraces, trees, domes
         a.box('concrete', 0, 0, H, 108, B - 1.6, 1, (.93, .95, .95), bev=.3).box('leaf', 0, 0, H + 1, 104, B - 3.4, .12, (.75, 1, .65))
@@ -211,7 +204,7 @@ def later(a, i, s):
         for sg in (1, -1): a.box('steel', 40, sg * 9.4, H - .2, 13, 1.1, 1.4, YL); lattice(a, (45, sg * 8.6, H + 1.2), (34, sg * 26, H - 1.6), 1.6, YL, 9); a.box('steel', 40.4, sg * 17, H - 6.4, 1, 17, 4.6, (.2, .24, .26), rot=sg * .56); a.rod('steel', (39, sg * 7, H + 9.6), (35.2, sg * 24, H - .4), .1, IRON, 4)
         a.cyl('steel', 39, 7, H, .5, 10, YL, 10).cyl('steel', 39, -7, H, .5, 10, YL, 10).box('steel', 39, 0, H + 9.6, 1, 15, .9, YL); a.poly('steel', [(51, -3, H - .6), (51, 3, H - .6), (24, 3, H + 8.4), (24, -3, H + 8.4), (51, -3, H - 1.4), (51, 3, H - 1.4), (24, 3, H + 7.6), (24, -3, H + 7.6)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2)], (.2, .23, .25)); [a.box('paint', 49 - k * 2.4, 0, H + .3 + k * .8, .3, 5.8, .5, YL, tilt=('Y', .32)) for k in range(10)]
         for j, c in enumerate(((.12, .4, .62), (.9, .5, .12), (.3, .56, .3), (.86, .84, .76))):
-            x = 17 - j * 11.4; a.box('corr', x, 0, H + .1, 10.4, B - 6, 6.4, c); [a.box('steel', x + d, 0, H + .1, .5, B - 5.6, 6.9, (.3, .36, .38)) for d in (-5.2, 5.2)]; [a.ball('paint' if k % 2 else 'plank', x + rr.uniform(-3.6, 3.6), rr.uniform(-6.4, 6.4), H + 6.4, rr.uniform(.9, 1.7), c, (1.2, 1, .5), 1) for k in range(9)]
+            x = 17 - j * 11.4; a.box('corr', x, 0, H + .1, 10.4, B - 6, 6.4, c); [a.box('steel', x + d, 0, H + .1, .5, B - 5.6, 6.9, (.3, .36, .38)) for d in (-5.2, 5.2)]
         a.box('steel', 0, 0, H + 8.6, 50, 1.8, .4, (.78, .8, .78)); [a.box('steel', x, 0, H + .1, .7, .7, 8.6, YL) for x in (22.9, 11.4, 0, -11.4, -22.9)]
         for r in range(4): cabin(a, -37, H + r * 2.9, 14 - (r > 2) * 2, B - 5, 2.8, W_, 1, 1.9, .9, .9)
         cabin(a, -36, H + 11.6, 10, B + .6, 2.7, W_, 1, 1.2, 1, 1.2); a.box('panel', -37, 0, H + 14.5, 9, B - 4, .12, WHITE).cyl('concrete', -48, 0, H + 5.4, 5.2, .35, TE, 24).cyl('steel', -48, 0, H, .8, 5.4, W_, 10).cyl('steel', -33, 0, H + 14.4, .22, 6, W_, 8).box('paint', -33, 0, H + 18, .3, 4, .4, W_); [funnel(a, -45, H, 1.1, 10, TE, 0, y) for y in (-7, 7)]; [lifeboat(a, -41, 8.6 * sg, H + 6.2, 6) for sg in (1, -1)]; rails(a, s, .9, .97, 1)
@@ -227,6 +220,27 @@ def later(a, i, s):
             for k in range(3): q = k * 2.094 + sg * .5; a.rod('wash', (-36.8, sg * 8.4, H + 20.2), (-36.8, sg * 8.4 + math.cos(q) * 7, H + 20.2 + math.sin(q) * 7), .2, WHITE, 6)
         for r in range(4): cabin(a, -47, H + .9 + r * 2.9, 11 - r * .8, 15 - r * 1.6, 2.8, [(.96, .94, .86), (.93, .82, .6)][r % 2], 1, 1.9, .9, .9)
         cabin(a, -46, H + 12.5, 7.4, 11, 2.6, W_, 1, 1.2, 1, 1.2); a.box('panel', -46.6, 0, H + 15.2, 6.4, 9, .12, WHITE).cyl('steel', -44, 0, H + 15.2, .2, 5, W_, 8); a.box('glow', -1, 0, H + .3, 108.1, B - 1.7, .2, G_); rails(a, s, .92, .98, 1)
+# what she carries once she's working. She's built and launched without it
+def load(a, i, s):
+    H, L, B = s['H'], s['L'], s['B']; rr = random.Random(5 if i == 5 else i); CS = [(.68, .16, .1), (.12, .36, .46), (.8, .5, .14), (.32, .42, .38), (.72, .72, .68), (.2, .28, .5)]
+    if i == 5:
+        for bx in range(4):
+            for cx in range(2):
+                for cy in range(5):
+                    for cz in range(rr.choice([2, 3, 3]) - (bx == 3)): a.box('corr', -17.6 + bx * 13.6 + cx * 6.3, -4.9 + cy * 2.46, H + .82 + cz * 2.5, 6.05, 2.38, 2.44, rr.choice(CS))
+    if i == 7:
+        for bx in range(6):
+            for cy in range(7 if bx < 5 else 5):
+                n = rr.choice([3, 4, 4, 5]) - (bx > 4)
+                for cz in range(n): a.box('corr', -23.6 + bx * 14, (cy - (3 if bx < 5 else 2)) * 2.5, H + .5 + cz * 2.6, 12.2, 2.42, 2.55, rr.choice(CS))
+    if i == 8: a.cyl('steel', -12, -2.5, H + 3.6, 3.3, 22, (.72, .72, .7), 24, 'X').box('steel', -20, -2.5, H, 1.4, 5, 2, (.4, .3, .27)).box('steel', -5, -2.5, H, 1.4, 5, 2, (.4, .3, .27)); a.box('corr', -44, -3, H, 12.2, 2.5, 2.6, CS[0]).box('corr', -44, 2, H, 12.2, 2.5, 2.6, CS[1])
+    if i == 9:
+        for j in range(3): a.cyl('wash', -4 + j * 6, 0, H, 2, 17, WHITE, 18, r2=1.6)
+        for j in range(4): a.box('wash', -6, -5.4 + j * .1, H + 1 + j * 1.6, 44, 1.8 - j * .1, .4, WHITE, bev=.15)
+    if i == 11:
+        for j in range(4): a.box('corr', -30.5 + j * 19, 0, H + 1.4, 11.5, B - 5, 4.4, [(.9, .92, .94), (.3, .7, .72)][j % 2])
+    if i == 15:
+        for j, c in enumerate(((.12, .4, .62), (.9, .5, .12), (.3, .56, .3), (.86, .84, .76))): [a.ball('paint' if k % 2 else 'plank', 17 - j * 11.4 + rr.uniform(-3.6, 3.6), rr.uniform(-6.4, 6.4), H + 6.4, rr.uniform(.9, 1.7), c, (1.2, 1, .5), 1) for k in range(9)]
 def cut(src, x0, x1, first, last):
     """a slice of an asset, with plated ends"""
     o = Asset('slice')
@@ -257,6 +271,10 @@ for i, s in enumerate(SHIP):
         export(c, 'h%d_%d' % (i, j), bvh=T, reach=2.5, smooth=40)
         c = cut(t, x0, x1, f, l)
         if c.bm: export(c, 't%d_%d' % (i, j), bvh=T, reach=3, smooth=40)
+    l = Asset('l'); load(l, art, s)
+    if l.bm:
+        for k, b in l.bm.items(): whole.bm[(k[0] + '_l', k[1])] = b
+        export(l, 'l%d_0' % i, bvh=tree(whole, False), reach=3, smooth=40)
     r = Asset('ribs%d' % i); w = .05 if i < 2 else .12 + s['B'] * .008; m, c = ('plank', PINE) if i < 2 else ('steel', (.5, .33, .27))
     r.box(m, 0, 0, 0, s['L'] * .9, w * 2, w * 2.4, c); n = s['n'] * (3 if i < 4 else 2)
     for k in range(1, n):

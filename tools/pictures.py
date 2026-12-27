@@ -18,6 +18,9 @@ SET.update(loft=[['pl_loft'], ['i_mould', -3, 1.6, -2.7], ['i_mould', -1, 1.6, -
 for k, c in dict(you='#2aa3ad', men='#e06a2c', h_draw='#7a66a0', h_cut='#8a6a48', h_build='#c08a2e', h_fit='#46699a', h_wire='#6a9a44', h_paint='#e8ece9', h_check='#40525a', h_trial='#23467a').items(): SET[k] = man(c)
 SET.update(gauge1=man('#3f7257', ['i_staff', .42, 1.05, .12]), gauge2=[['legs']], gauge3=[['legs2']], gauge4=[['drone']])
 SET.update(tide=[['o_tower'], ['o_arm', 0, 11.5, 0], ['o_rotor', 2.9, 11.5, 11], ['o_rotor', 2.9, 11.5, -11]], litter=[['o_works'], ['o_sweep', 6, 0, 15]], reef=[['o_glass', 0, 0, 0], ['o_dolphin', 5, 1.6, 6], ['o_dolphin', -1, .9, 7.4]])
+def bikes(*x): return [['y_bike', x0, .02, z, a, c] for x0, z, a, c in x]
+SET.update(lane=[['street', 0, 0, 0, 3, [3, 5]], *bikes((-.7, .7, .1, '#c8412f'), (.7, -.8, 3.2, '#2f7f86'))], path=[['street', 0, 0, 0, 3, [2.4, 7]], ['bush', -2.6, 0, -2], ['bench', 2, 0, .6, 1.5]], trike=[['y_trike', 0, 0, 0, 0, '#e0a92c'], ['y_load']], trolley=[['y_tug', 0, 0, -3], ['y_trol'], ['y_crate'], ['y_trol', 0, 0, 2.6], ['y_crate', 0, 0, 2.6]], hoist=[*[['y_mast', 1, y, 0] for y in (0, 4)], ['y_cage', 0, 3, 0]], cable=[['y_cab', 0, 4.4, 0, 0, '#c8412f'], ['y_stn', 0, 0, 0]], pods=[['y_pod', 0, 0, 0], ['y_pod', 2.6, 0, 2.6]],
+    road3=[['street', 0, 0, 0, 3, [5, 6]], *bikes((-1.3, .6, .15, '#c8412f'), (.2, -1.4, .1, '#e0a92c'), (1.5, 1.2, 3.2, '#2f7f86'))], road4=[['street', 0, 0, 0, 4], ['y_tram', 0, .05, 0]], road5=[['street', 0, 0, 0, 5], ['y_tram2', 1.8, .05, 0], *bikes((-2.2, 1.4, 0, '#c8412f'))])
 CW, CH, COLS = 240, 168, 8
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'

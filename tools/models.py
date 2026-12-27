@@ -362,13 +362,22 @@ a = Asset('light'); a.cyl('paint', 0, 0, 0, 2.6, 15, (.95, .94, .9), 22, r2=1.7)
 
 # ---------------------------------------------------------------- people, in parts so they can walk and work
 def part(name, f): a = Asset(name); f(a); export(a, ao=False, smooth=70)
+RINGS = [(.0, .17, .125), (.12, .185, .13), (.3, .2, .135), (.46, .225, .14), (.54, .2, .125), (.6, .09, .08)]
+def girth(z): p, q = next((p, q) for p, q in zip(RINGS, RINGS[1:]) if z <= q[0] + 1e-6); f = (z - p[0]) / (q[0] - p[0]); return p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f
+def band(a, z0, z1, c, out=.007, n=16):   # goes round the body and follows its shape
+    P = [(math.cos(i * 2 * math.pi / n) * (girth(z)[0] * 1.02 + out), math.sin(i * 2 * math.pi / n) * (girth(z)[1] * 1.02 + out), z) for z in (z0, z1) for i in range(n)]; a.poly('strap', P, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n, 2 * n))], c)
+def over(a, x, w, z0, c, out=.008):       # up the front, over the shoulder and down the back
+    def y(u, z): rx, ry = girth(z); return ry * math.sqrt(max(0, 1 - (u / rx) ** 2)) + out
+    Z = [z0, .3, .4, .47, .54]; Z = [z for z in Z if z >= z0]; L = [(u, y(u, z), z) for z in Z for u in (x - w / 2, x + w / 2)]; T = [(u, 0, .605) for u in (x - w / 2, x + w / 2)]; B = [(u, -y(u, z), z) for z in reversed(Z) for u in (x - w / 2, x + w / 2)]; P = L + T + B; F = [(k, k + 1, k + 3, k + 2) for k in range(0, len(P) - 2, 2)]; a.poly('strap', P, F, c).poly('strap', P, [f[::-1] for f in F], c)
 def torso(a):
-    b = a.get('cloth'); rings = [(.0, .17, .125), (.12, .185, .13), (.3, .2, .135), (.46, .225, .14), (.54, .2, .125), (.6, .09, .08)]; n = 12; V = []
+    b = a.get('cloth'); rings = RINGS; n = 12; V = []
     for z, rx, ry in rings: V.append([b.verts.new((math.cos(i * 2 * math.pi / n) * rx, math.sin(i * 2 * math.pi / n) * ry, z)) for i in range(n)])
     for r, s in zip(V, V[1:]):
         for i in range(n): b.faces.new((r[i], r[(i + 1) % n], s[(i + 1) % n], s[i]))
-    b.faces.new(V[0][::-1]); b.faces.new(V[-1]); a.box('strap', 0, 0, 0, .39, .285, .05, (.2, .15, .12)); a.box('strap', 0, 0, .3, .43, .3, .045, (.95, .95, .85))
+    b.faces.new(V[0][::-1]); b.faces.new(V[-1]); band(a, 0, .045, (.2, .15, .12))
 part('p_torso', torso)
+part('p_brace', lambda a: [over(a, x, .034, .04, (.42, .2, .14)) for x in (-.085, .085)])
+part('p_vest', lambda a: [band(a, .235, .285, (.95, .96, .88)), *[over(a, x, .042, .28, (.95, .96, .88)) for x in (-.09, .09)]])
 part('p_head', lambda a: a.ball('skin', 0, 0, .14, .115, WHITE, (.92, 1, 1.12), 2).cyl('skin', 0, 0, -.03, .055, .1, WHITE, 8))
 part('p_hat', lambda a: a.ball('hat', 0, 0, .2, .128, WHITE, (1, 1.05, .8), 2).cyl('hat', 0, .03, .185, .16, .025, WHITE, 14))
 part('p_leg', lambda a: a.cyl('trouser', 0, 0, -.42, .068, .42, (.2, .23, .27), 8, r2=.085).cyl('trouser', 0, 0, -.8, .055, .4, (.2, .23, .27), 8, r2=.068).box('trouser', 0, .04, -.86, .11, .27, .09, (.12, .1, .09), bev=.02))
@@ -386,8 +395,9 @@ part('gull', lambda a: a.ball('paint', 0, 0, 0, .16, WHITE, (.8, 2.2, .8), 1).po
 if 'noships' not in sys.argv: exec(open(__file__.replace('models.py', 'ships.py')).read())
 exec(open(__file__.replace('models.py', 'harbour.py')).read())
 exec(open(__file__.replace('models.py', 'ocean.py')).read())
+exec(open(__file__.replace('models.py', 'ways.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play
-def late(k): return k[0] in 'ht' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_') or k in ('u_stone', 'pl_quarry', 'u_reel')
-LATE = 'legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
+def late(k): return k[0] in 'htl' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_') or k in ('u_stone', 'pl_quarry', 'u_reel')
+LATE = 'y_tram2 y_tug y_trol y_crate y_mast y_cage y_pole y_cab y_stn y_pod legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
 import pack
 for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): pack.pack(D, name)

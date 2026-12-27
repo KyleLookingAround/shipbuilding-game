@@ -32,6 +32,7 @@ Written 27 December 2026.
 - Village shops filled by your carts, new cottages that let trades grow past eight, and carts you can send yourself.
 - People with names: a cottage, a friend from another trade and a seat in the pub, all kept for good. Tap someone to see what they're doing, and follow them from door to bench.
 - Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
+- Getting about: nobody runs faster than a person can. Everyone rides their own bicycle once the streets are cobbled, there's a tram round the yard and the village, a trolley round, lifts up the ships, cable cars, a moving walkway and pods. Two short cuts are worn to mud by feet until you pave them. A chart shows where everyone's day goes, with a map of their footsteps.
 - Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
@@ -81,6 +82,8 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 **After lining up and the working ocean (release 16).** Lining up took 37 minutes and the ocean about 45. Tests cost most in the second, at six and a half minutes, because one check that fails about once in a thousand games had to be tracked down. It puts more for a sea trial to find now, so it isn't left to luck. Working out who's nearest which path was a twentieth of the simulation's work, and looks at far fewer paths now: the same games come out the same, about 3% sooner.
 
+**After getting about (release 17).** 131 minutes, the longest yet, and four of Kyle's ideas were planned along the way. Measuring how many ships each version launches took over 40 of them, because the pace had to be put back several times after a change to how people travel, at four minutes a go on this computer. Pictures and browser checks took 30 and looking at pictures 32. The bug that took longest to find was old: three.js only moved people every second frame, so anything worn seemed to lag behind. Looking from straight above the tram's route found a laboratory built through the shops, which is in the live game too. A quick check now looks for buildings standing in each other.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -89,7 +92,7 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 15 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 17 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
