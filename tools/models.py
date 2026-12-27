@@ -126,13 +126,13 @@ ly = lambda y: -(y - 44) * U
 OAK, PINE, IRON, RED, TEAL, CREAM = (.62, .45, .3), (.9, .72, .5), (.36, .38, .4), (.72, .16, .1), (.1, .36, .38), (.95, .9, .78)
 SKIN = {'build': 'plank', 'paint': 'corr', 'draw': 'brick', 'cut': 'corr', 'canteen': 'wash', 'fit': 'brick', 'power': 'brick', 'wire': 'wash', 'school': 'wash', 'check': 'wash', 'office': 'wash', 'trial': 'plank'}
 TINT = {'build': (.42, .33, .27), 'paint': (.5, .66, .66), 'cut': (.42, .55, .58), 'wire': (.86, .9, .88), 'trial': (.93, .95, .94), 'draw': (1, .8, .68), 'canteen': (1, .98, .92), 'fit': (.8, .56, .48), 'power': (.72, .56, .5), 'school': (.8, .74, .62), 'check': (.74, .76, .76), 'office': (.96, .88, .7)}
-def window(a, x, y, z, w, h, along='x', bars=3):
+def window(a, x, y, z, w, h, along='x', bars=3, m='paint', c=CREAM):
     dx, dy = (w, .12) if along == 'x' else (.12, w)
     a.box('glass', x, y, z, dx * (1 if along == 'x' else 1.6), dy * (1.6 if along == 'x' else 1), h)
     for i in range(bars + 1):
         o = -w / 2 + i * w / bars
-        a.box('paint', x + (o if along == 'x' else 0), y + (0 if along == 'x' else o), z, .07 if along == 'x' else .3, .3 if along == 'x' else .07, h, CREAM)
-    for zz in (z - .06, z + h / 2, z + h): a.box('paint', x, y, zz, w + .1 if along == 'x' else .3, .3 if along == 'x' else w + .1, .07, CREAM)
+        a.box(m, x + (o if along == 'x' else 0), y + (0 if along == 'x' else o), z, .07 if along == 'x' else .3, .3 if along == 'x' else .07, h, c)
+    for zz in (z - .06, z + h / 2, z + h): a.box(m, x, y, zz, w + .1 if along == 'x' else .3, .3 if along == 'x' else w + .1, .07, c)
 def bench(a, x, y, w, d, h=.95, c=OAK):
     a.box('plank', x, y, h - .1, w, d, .1, c)
     for sx in (-1, 1):
@@ -154,7 +154,7 @@ BLIND = {'school': (1, 2, 3), 'office': (0, 1, 2), 'check': (0, 1, 2, 3, 4)}
 TRADE = 'build paint draw cut fit wire check trial'.split()
 def shed(k, side):
     """side -1: west of the road, open to the east. +1: the other way round"""
-    a = Asset('wall_' + k); room = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3
+    a = Asset('wall_' + k); room = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3; own = dict(m='coat', c=WHITE) if k in TRADE else {}    # the window frames and the beam over the door are whatever colour the shop's painted
     room.box('planks' if k in ('draw', 'school', 'office', 'canteen', 'check') else 'concrete', 0, 0, -.12, W, D, .16)
     for y in (D / 2, -D / 2):
         a.box(m, 0, y, 0, W, t, 1.1, c); a.box(m, 0, y, 3.1, W, t, Hh - 3.1, c)
@@ -162,13 +162,13 @@ def shed(k, side):
         for i in range(5):       # no window where something stands or hangs against the back wall
             x = -W / 2 + W * (i + .5) / 5 * .93 + W * .035
             if y > 0 and i in BLIND.get(k, ()): a.box(m, x, y, 1.1, W / 5 * .93 - 1.4, t, 2, c)
-            else: window(a, x, y, 1.15, W / 5 * .93 - 1.5, 1.9)
+            else: window(a, x, y, 1.15, W / 5 * .93 - 1.5, 1.9, **own)
     if k in TRADE:           # a doorway through the back, for a second bay
         for s in (-1, 1): a.box(m, side * W / 2, s * (D / 4 + .75), 0, t, D / 2 - 1.5, Hh, c)
         a.box(m, side * W / 2, 0, 2.9, t, 3, Hh - 2.9, c)
     else: a.box(m, side * W / 2, 0, 0, t, D, Hh, c)
     for y in (-D / 2, -D / 6, D / 6, D / 2): a.box('steel' if m == 'corr' else m, -side * W / 2, y, 0, .45, .45, Hh, IRON if m == 'corr' else c)
-    a.box('steel', -side * W / 2, 0, Hh - .5, .3, D, .5, (.3, .34, .36))
+    a.box(own['m'] if own else 'steel', -side * W / 2, 0, Hh - .5, .3, D, .5, own['c'] if own else (.3, .34, .36))
     for y in (-D / 2, D / 2): a.box('concrete', 0, y, Hh, W + .3, .45, .14)
     export(a, sub=1.6, name='wall_' + k); a = room
     X, Y = lx, ly

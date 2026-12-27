@@ -1,6 +1,6 @@
 # Expanding the game
 
-Run `node test/check.mjs` after each change. It catches most mismatches between content, layout and models.
+Run `node test/check.mjs all` after each change. It catches most mismatches between content, layout and models.
 
 First, the rule: nothing earns by itself. Before adding a place, decide what it makes, uses, carries or attracts, and what the player will see.
 

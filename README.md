@@ -21,7 +21,7 @@ To put it online with GitHub Pages: Settings, Pages, "Deploy from a branch", `ma
 ## Test it
 
 ```
-node test/check.mjs          # content fits together, saves survive
+node test/check.mjs all      # content fits together, saves survive
 node test/bot.mjs 2          # plays two hours and prints the pacing
 node test/ashore.mjs         # does moving work off the ship still pay?
 python3 test/shot.py late    # pictures of a late-game yard, in shots/

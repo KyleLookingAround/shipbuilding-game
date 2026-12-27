@@ -399,7 +399,7 @@ These are rough models, in `tools/shops.py`. They aren't in the game yet, and `m
 
 **What it did** (ships launched in four days, the average of eight games, before and after, with nothing new bought): 19 and 19 at five minutes, 9.6 and 9.4 at twenty, 10.1 and 10 at forty-five, 8.5 and 8.6 at eighty, 27 and 25 in 1995, 28 and 28 in 2090.
 
-### 18. Small details (M)
+### 18. Small details (done)
 
 Kyle's idea. **Nothing should make you stop and think "that's not right".** Go through the game slowly, close up, one thing at a time, and fix what doesn't make sense.
 
@@ -433,7 +433,7 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 
 *Done when* someone new can watch for ten minutes in each age and not find one.
 
-### 19. Every ship has a job (L)
+### 19. Every ship has a job (done)
 
 Kyle's idea. **Every kind of ship you build does something you can see, and the world is different because she's there.** The ferry already works like this: the last one you built is the one that runs, and people come ashore from her. Now all seventeen do.
 
@@ -470,7 +470,7 @@ When a ship is finished you choose: hand her to her owner, send her to sea to ea
 
 *Done when* you'd build one of every kind because of what she does, and you can tell what a yard has built by looking at its river.
 
-### 20. Friends (L)
+### 20. Friends (done)
 
 Kyle's idea. Today everyone has one friend, for good, and they go to the pub together every third night. **People should know lots of people, and what they do together should change who they're close to.**
 
@@ -503,28 +503,34 @@ Kyle's idea. Today everyone has one friend, for good, and they go to the pub tog
 
 *Done when* you can follow one person for a week and every evening is different, and you can guess who their friends are by watching.
 
-### 21. Workshops that grow (L)
+### 21. Workshops that grow (done)
 
-**Each workshop is a building you look after, not a shed that stays the same for 200 years.** Five looks, each with its own shape against the sky:
+**Each workshop is a building you look after, not a shed that stays the same for 200 years.** Five looks, each with its own shape against the sky, bought one workshop at a time from its own page:
 
-| | Building | What's new |
-|---|---|---|
-| 1 | **Lean-to** | Rough timber and canvas, open at the front. Where you start |
-| 2 | **Brick shed** | What everyone has now, with a proper chimney and the trade's sign |
-| 3 | **Long shop** | A second bay, a saw-tooth roof and sliding doors |
-| 4 | **Glass hall** | Two floors with a gallery, solar panels and trees in tubs |
-| 5 | **Grown hall** | Curved timber and glass with a meadow on the roof |
+| | Building | From | What it's like |
+|---|---|---|---|
+| 1 | **Lean-to** | The start | Rough posts and old canvas. The first four trades begin in one, 5% slower than in a shed |
+| 2 | **Brick shed** | The start | What everyone had before this, each with its own walls |
+| 3 | **Long shop** | 1968 | Steel windows from end to end, and daylight through the roof. 6% faster |
+| 4 | **Glass hall** | Clean seas | You can see in and out, with trees in tubs and a roof that makes power. 12% faster |
+| 5 | **Grown hall** | 2055 | Bent timber and glass with a meadow on top. 20% faster |
 
-What you can add to one, each with a reason you can watch:
+The last three have three kinds of roof each, dealt out so that neighbours never match. Four masons put each one up, behind scaffolding, while work goes on inside.
 
-- **A second bay:** two more benches, so twice as many people make parts ahead when it's quiet.
-- **Big doors and rails:** a finished section rolls straight out to the slip, so the crane has less to do.
-- **A gallery** for a designer or surveyor. A question gets answered over the rail instead of across the yard.
-- **A yard out front:** a bicycle rack, benches, a tap and window boxes. Tea breaks happen here, near the work.
-- **Keep it or rebuild it.** Keep an old brick shop and visitors come to photograph it. Rebuild it and it works better. No answer is wrong, so yards end up looking different.
-- **Pick its colour.** Soot darkens the walls in the steam age, and painters with nothing to do repaint them in spring.
+What you can add to one:
 
-*Done when* you can tell the age, and whose yard it is, from the rooftops alone.
+- **A second bay** through the back wall: two more benches, and tools for two more people at once.
+- **Big doors and a trolley.** Parts made ahead go on the trolley, up to four loads at a time, and whoever made them goes straight back to work. It needs power for the machines.
+- **A gallery** with a designer on it. When a drawing's wrong, whoever finds the mistake calls up, and it's put right there and then.
+- **A yard out front:** benches, a kettle, a tap and flowers. On dry days four people have their dinner and their tea there, and don't walk to the canteen.
+- **Keep it or rebuild it.** A shed that's kept as it was gets a plaque. People come to photograph it, and each one buys a postcard. You can still rebuild it if you change your mind.
+- **Its colour.** Eight to choose from. A painter does it when there's one free. Walls get sooty, faster in the early ages, and painters see to them in spring.
+
+You can tell the age, and whose yard it is, from the rooftops: the colours and roofs are yours, and grass or glass says when.
+
+**What came out of checking it.** A new test follows everyone for a day and finds anybody who goes through a wall. It found an old fault: the way along the dry dock began inside the wiring shop, so everyone going to the dock walked through it, and thirty metres out of their way. They don't now.
+
+**Later:** looks for the canteen, the power station, the school and the offices.
 
 ### 22. The museum (L)
 

@@ -25,6 +25,7 @@ Written 27 December 2026.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
 - Lining up: every section is so many millimetres out, somebody measures it on the ground, and it's trimmed to fit on the ship. The yard gets better at drawing, cutting, joining or lifting, one at a time, and the charts show it.
 - The working ocean, 2055: turbines that work with the tide, boats that pick up litter and a works that makes parts of it, a reef people pay to see, and the floating towns you've sold, tied together past the island.
+- Workshops that grow, from a lean-to to a hall with a meadow on the roof. A second bay, big doors with a trolley, a gallery for a designer and a yard out front can be added. Each has its own colour, and an old shed can be kept for people to photograph.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
@@ -101,7 +102,7 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 20 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 21 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
