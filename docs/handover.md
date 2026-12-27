@@ -91,6 +91,8 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 **After every ship has a job (release 19).** 110 minutes, against 288 for the one before: pictures and browser checks 25, quick tests 22, reading files and pictures 22, thinking 20, editing 18, bot games 2. The slowest thing left was the first picture after a change to the code, at 19 seconds, because the browser drew every frame while the game loaded and nobody was looking. `test/look.py` draws nothing until it's ready now, and that picture takes 11.
 
+**After friends (release 20).** 56 minutes, against 110: editing and looking things up 13, pictures and browser checks 9, thinking and writing 10, reading files and pictures 6, quick tests 6, bot games 1. The slowest thing left was GitHub, which took over 13 minutes to check it. Eleven and a half of one job were spent on installing system packages for the browser, which the computers there already have, and the quick tests took eight and a half on one computer. The packages are no longer asked for, the quick tests run on four computers (`node test/check.mjs 2/4` is the second quarter) and the twelve bot games on six.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.

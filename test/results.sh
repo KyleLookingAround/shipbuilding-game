@@ -6,6 +6,7 @@ for i in $(seq 90); do
 done
 [ "$st" = completed ] || { echo "not finished: $st"; exit 2; }
 gh api "$R/actions/runs/$id/jobs?per_page=50" --jq '.jobs[]|"\(.id) \(.conclusion) \(((.completed_at|fromdate)-(.started_at|fromdate)))s \(.name)"' | while read -r j c t n; do
+  [ "$c" = skipped ] && continue
   echo "$c $t $n"; gh api "$R/check-runs/$j/annotations" --jq '.[]|select((.title//"")|test("^(game|live) ")|not)|select(.message|test("Node.js 20")|not)|select(.message|test("exit code")|not)|"    \(.title // ""): \(.message)"' | cut -c1-260
   [ "$c" = success ] || gh api "$R/actions/jobs/$j/logs" 2>/dev/null | cut -c30- | grep -E "WRONG|Error|STUCK|assert|errors \[" | head -8 | sed 's/^/    /'
 done

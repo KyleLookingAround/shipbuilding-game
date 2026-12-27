@@ -14,20 +14,24 @@ jobs:
   quick:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save --no-audit --no-fund eslint@9 typescript@5.6
       - run: node test/names.mjs
-      - run: node test/check.mjs
+      - run: node test/check.mjs ${{ matrix.part }}/4
   games:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        game: [1, 2, 3, 4]
+        game: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,12 +39,12 @@ jobs:
       # the same number of games with the version people are playing now, so the two can be compared
       - uses: actions/checkout@v4
         with: { ref: main, path: was }
-      - name: Three games of this version and three of the live one, side by side
+      - name: Two games of this version and two of the live one, side by side
         run: |
-          for i in 1 2 3; do node test/bot.mjs 3 > game$i.log 2>&1 & (cd was && node test/bot.mjs 3 > ../was$i.log 2>&1) & done; wait
-          for i in 1 2 3; do echo "::notice title=live ${{ matrix.game }}.$i::$(grep '^end' was$i.log) | container ship $(grep -m1 'Container ship' was$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' was$i.log | awk '{print $1}')"; done
+          for i in 1 2; do node test/bot.mjs 3 > game$i.log 2>&1 & (cd was && node test/bot.mjs 3 > ../was$i.log 2>&1) & done; wait
+          for i in 1 2; do echo "::notice title=live ${{ matrix.game }}.$i::$(grep '^end' was$i.log) | container ship $(grep -m1 'Container ship' was$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' was$i.log | awk '{print $1}')"; done
           bad=0
-          for i in 1 2 3; do
+          for i in 1 2; do
             if grep -q STUCK game$i.log || ! grep -q '^end' game$i.log; then bad=1; echo "::error::a game got stuck or didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-700 | head -14; tail -3 game$i.log | cut -c1-700; fi
             echo "::notice title=game ${{ matrix.game }}.$i::$(grep '^end' game$i.log) | container ship $(grep -m1 'Container ship' game$i.log | awk '{print $1}') | liner $(grep -m1 'Ocean liner' game$i.log | awk '{print $1}')"
           done
@@ -129,7 +133,7 @@ jobs:
       - run: pip install -q playwright==1.66.1
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: playwright-1.66.1 }
-      - run: playwright install --with-deps chromium
+      - run: playwright install chromium
       - name: Look
         run: |
           set -o pipefail
