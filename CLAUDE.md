@@ -22,6 +22,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/orders.js`: another plug-in. People who want ships: the clerks who meet them, the three orders on the table, what each owner remembers, and how far visitors got.
 - `src/back.js`: another plug-in. Coming back after time away: the day that's played quickly (the loop in `ui.js` runs it), the foreman's letter, and the one thing in it to decide.
 - `src/town.js`: another plug-in. The people themselves: names, cottages, friends, seats in the pub, and what each one is doing in words. Kept by trade and number, because people are made again each time a game is opened.
+- `src/friends.js`: another plug-in. Who gets on with whom (`tie()`, from -100 to 100), and what everyone does of an evening: `plan()` makes the list a little before the shift ends, `DO` is what each kind of evening looks like while it's happening, `credit()` settles up at the end of the day. People on nights have theirs in the afternoon (`d: 1`, and `hour(o)` gives both the same clock). `tonight()` lists it in words. `src/evening.js` draws the green, the bandstand, the allotments and what people bring, and `src/village.js` is its panel. Its models start `n_` and are in `tools/village.py`.
 - `src/shops.js`: another plug-in. The village shops: what carts bring them, the queue on the way home, and what a loaf, a sack of coal or a fish supper does at work next day.
 - `src/wide.js`: another plug-in. The river beyond the yard: the ferries, the barge, the pilot, the dredger and the lifeboat, where each one is and what it does when it gets there. `afloat()` lists them in words. `src/river.js` draws them, with the buoys, the sailing race, the seals and the white water. Tapping a boat opens `boat:` in `ui.js`.
 - `src/tasks.js`: another plug-in. Your own ships with a job on the river: asking for one, where each is and what she's doing, wear and refits, selling her or sending her to sea. What each kind does is `TASKS` in `content.js` and `DO` in `tasks.js`. `tending()` lists them in words, `river.js` draws them, and `tasks()` in `ui.js` is the page. The big ones (`trader()`) take turns at the berths `goods.js` keeps, `m.call` at the east quay and `m.visit` at anchor, through the hooks `next` and `visitor`. The lifting ship and the gas carrier have berths of their own. Their models start `j_` and are in `tools/river.py`.
@@ -44,7 +45,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 ## Tools
 
-`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`, `ocean.py`, `ways.py`, `river.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last. `icon.py` draws the app icon.
+`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`, `ocean.py`, `ways.py`, `river.py`, `village.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last. `icon.py` draws the app icon.
 
 ## Checks
 

@@ -30,7 +30,7 @@ Written 27 December 2026.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
 - Upgrades you can watch. Idle people make parts at the workshop machines and leave them beside the ship, electric trucks do it when there's power to spare, robots weld new sections on, captains practise at a screen, apprentices stand by someone and pass them things, and floodlights keep both shifts on at dawn and dusk. The training school runs an evening class, and Lloyd's look over each ship. Each upgrade says how long ships took before it and since. Tools have names, and people hold them.
 - Village shops filled by your carts, new cottages that let trades grow past eight, and carts you can send yourself.
-- People with names: a cottage, a friend from another trade and a seat in the pub, all kept for good. Tap someone to see what they're doing, and follow them from door to bench.
+- People with names: a cottage, a birthday, and friends who come and go. Each evening they decide what to do: there are fourteen things, from fishing to a dance on the green, and now and then a wedding. Tap someone to see what they're doing, and follow them from door to bench.
 - Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
 - Getting about: nobody runs faster than a person can. Everyone rides their own bicycle once the streets are cobbled, there's a tram round the yard and the village, a trolley round, lifts up the ships, cable cars, a moving walkway and pods. Two short cuts are worn to mud by feet until you pave them. A chart shows where everyone's day goes, with a map of their footsteps.
 - A job on the river for every kind of ship you can build, from a rowing boat for hire to a town at anchor. They rust, come in for refits and get old, and the village says what it's missing. How clean the river is depends on the age, and on whether anyone's sweeping it.
@@ -89,6 +89,8 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 **After small details (release 18).** 288 minutes, with longer builds for big ships in the middle of it: quick tests 97, looking at pictures 69, pictures and browser checks 63, editing 38, bot games 15, waiting 10, models 7. The quick tests were run in full 40 times on this computer, two and a half minutes each, when GitHub runs the same ones on every push. Now only the parts a change touches are run here. The simulation was measured again too, and no one part of it is slow any more. Pictures side by side are three quarters of the size, so they're quicker to look at. The best find was that a script sees more than eyes do: `test/touch.py` found in four minutes what an hour of looking at pictures had missed.
 
+**After every ship has a job (release 19).** 110 minutes, against 288 for the one before: pictures and browser checks 25, quick tests 22, reading files and pictures 22, thinking 20, editing 18, bot games 2. The slowest thing left was the first picture after a change to the code, at 19 seconds, because the browser drew every frame while the game loaded and nobody was looking. `test/look.py` draws nothing until it's ready now, and that picture takes 11.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -97,7 +99,7 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 19 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 20 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

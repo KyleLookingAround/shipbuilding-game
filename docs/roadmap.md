@@ -497,6 +497,10 @@ Kyle's idea. Today everyone has one friend, for good, and they go to the pub tog
 - **Tap a person** to see who they're close to, what they did last night, and what they've got planned. "Kit's birthday tomorrow. Six people are coming."
 - **You can join in.** Buy the cake, lend the hall, or send everyone home early. Never a must.
 
+- **Done.** Everyone has a number for how they get on with everyone they know, from working beside them, living next door, travelling in together and going out together. It fades, so most end up with three to six friends, and now and then two fall out over something small until a friend of both takes them to the pub. Fourteen ways to spend an evening, on a green with a bandstand, allotments and racks for bicycles. People on nights have theirs in the afternoon, so the village is busy by day too. More, then "The village" says what's on tonight, whose birthday it is and who isn't speaking.
+- **What it does at work.** Friends are asked first and give better answers, people who aren't speaking don't ask each other at all, a good evening makes for a quicker morning, and supper brought to someone working late keeps them going.
+- **Left for later:** retirements and leaving parties, darts, a choir, days out in the boats you've built, and prams that grow up into children at the school.
+
 *Done when* you can follow one person for a week and every evening is different, and you can guess who their friends are by watching.
 
 ### 21. Workshops that grow (L)
