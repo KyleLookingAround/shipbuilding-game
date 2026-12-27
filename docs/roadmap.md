@@ -123,7 +123,7 @@ Later, if the day works well:
 | Leaning test | Weights carried across the deck to see how far she leans | New |
 | Sea trials | Out past the island and back with the captain, surveyor and owner | New |
 | Handover | The crew climb aboard with their bags, the flag goes up, the owner says what they think | In the game |
-| Guarantee | She comes back if something was missed | Release 4 |
+| Guarantee | She comes back if something was missed | In the game |
 | Repairs, then the breaker | Dry dock, then her steel goes into the next ship | In the game |
 
 New people: storekeeper, crane driver, rigger, stager, joiner, buyer, signwriter, harbour master. They turn up as the yard grows and each has one place to be found.
@@ -142,10 +142,10 @@ Kyle asked what could help with shipbuilding itself, all along the chain. Each o
 | Stores | **Kits.** Everything for one section on one trolley, from a stockyard with a magnet crane. | Nobody walks back for a missing pipe. | Trolleys that go to the job |
 | Checking (done) | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
 | Launching (done) | **Fitting-out quay.** Launch the bare hull and finish her afloat. | The slip is free for the next ship: 7% to 23% more ships, and a third fewer people waiting. | Two jobs at once, like the dry dock now |
-| After delivery | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, and the yard learns. | `missed` already counts them |
+| After delivery (done) | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, the yard learns, and the owner pays what they held back. | The dry dock |
 | Over all of it (done) | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
 
-The board, the test bed and the fitting-out quay are live. Next comes guarantee work, then the rest. The first two teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
+The board, the test bed, the fitting-out quay and guarantee work are live. Next come the mould loft and the towing tank, then the rest. The first two teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
 
 *Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
 

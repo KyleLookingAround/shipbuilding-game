@@ -17,7 +17,7 @@ export const PLACES = {
   power: { n: 'Power house', cost: 1800, d: 'Machines everywhere. Everyone works 20% faster.' },
   school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
-  dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Anyone with no job works on them.' },
+  dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Your own come home too, if they sailed with faults nobody found. You put those right for nothing, then the owner pays what they held back.' },
   /* things that help one step of building a ship. What the board says comes from board.js */
   board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
