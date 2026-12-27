@@ -48,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'game-${{ matrix.game }}', path: 'game*.log', retention-days: 7 }
-  # forty more games, for something that rarely goes wrong. Runs when the commit message has [hunt] in it. A game that sticks prints its number: SEED=123 node test/bot.mjs 3 plays it again
+  # forty more games, and the quick checks with ten other numbers, for something that rarely goes wrong. Runs when the commit message has [hunt] in it. A game that sticks prints its number: SEED=123 node test/bot.mjs 3 plays it again
   hunt:
     if: contains(github.event.head_commit.message, '[hunt]')
     runs-on: ubuntu-latest
@@ -61,9 +61,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: |
-          for i in 1 2 3 4; do SEED=$((${{ matrix.part }} * 4 + i + 1000)) node test/bot.mjs 3 > game$i.log 2>&1 & done; wait
-          bad=0; for i in 1 2 3 4; do grep '^end' game$i.log || { bad=1; echo "::error::game $((${{ matrix.part }} * 4 + i + 1000)) didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-900; tail -2 game$i.log | cut -c1-500; }; done; exit $bad
+      - shell: bash {0}
+        run: |
+          N=$((${{ github.run_number }} * 100 + ${{ matrix.part }} * 4)); for i in 1 2 3 4; do SEED=$((N + i)) node test/bot.mjs 3 > game$i.log 2>&1 & done; wait
+          SEED=$((${{ matrix.part }} + 1)) node test/check.mjs; bad=$?; for i in 1 2 3 4; do grep '^end' game$i.log || { bad=1; echo "::error::game $((N + i)) didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-900; tail -2 game$i.log | cut -c1-500; }; done; exit $bad
   ashore:
     runs-on: ubuntu-latest
     timeout-minutes: 15

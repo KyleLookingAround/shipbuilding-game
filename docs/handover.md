@@ -60,6 +60,10 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 
 **After orders (release 7).** The slowest checks were the ones for saving, at six minutes on GitHub. Almost all of that was one drawing the game makes as it opens: the map of what the ground is made of, with 260 patches blurred one at a time. They're gradients now. The first picture arrives in 0.55 seconds instead of 3.4 on this computer, so players gain too. To see what a page is waiting for, record it with Playwright's `start_tracing` and list the longest events.
 
+**After the town (release 8).** 77 minutes in all: pictures and browser checks 20, quick tests 13, looking things up and editing 12, waiting 10, looking at pictures 8, bot games 7. The part worth fixing was checks that failed by bad luck. Three did, each cost a round of four minutes, and none could be made to fail again. Now every game and check prints a number, and `SEED=number` plays it again in seconds. `[hunt]` in a commit message plays forty more games on GitHub, and the quick checks ten more times, so an unlucky one shows up all at once and not one push at a time.
+
+One bot game in about 110 stopped before its end, and it was before the numbers, so it couldn't be played again. If one does it now, its number will be in the log.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
