@@ -23,7 +23,7 @@ Three gaps are left:
 
 1. **Saving up for the far shore is still a wait.** Up to 46 minutes with nothing new, against a target of 25. Releases 3 and 4 have things to fill it.
 2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 5 is about that.
-3. **People still wait about.** It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
+3. **People still wait about** (more in `people.md`, and releases 17 and 19 are about it). It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
 
 One more comes from reading the code. Nothing happens while you're away: the time is only saved for fast mode.
 
@@ -366,7 +366,82 @@ Layers that could follow in the same way, if this one goes down well: how heavy 
 - **The spaceport's cargo comes by your own ships**, from Hamburg and Port Said. A drone lifts it off their decks.
 - **Two changes:** seaweed glue, which halves the time to join a section, and ships that write home about what went wrong out there.
 
-### 17. Other rivers (L)
+## The land and its people (releases 17 to 20)
+
+Kyle asked for better buildings, upgrades for buildings, and better ways for people to get around, based on tests of what everybody is doing. `people.md` has the tests. In short:
+
+- Until the big ships, how fast people walk to their job decides almost everything, but a better road only makes them run faster. In 2090 they average 36 miles an hour on foot.
+- From 1995, two thirds of the people make no difference. One person does each job, so two to four people out of 118 are using tools at any moment.
+- The workshops, the village and the green look the same from 1888 to 2090.
+
+### 17. Getting about (L)
+
+**People stop turning into sprinters. They get faster because they ride something.** Walking tops out at a brisk run, and everything after that is something you can see, wait for and climb on. The totals stay the same, so the pace of the game doesn't change by accident.
+
+| From | What | What you'd see | What it's for |
+|---|---|---|---|
+| 1888 | **Handcarts** | One person brings three things. Empties and offcuts go back on the return trip | Fetching |
+| 1888 | **Yard bicycles** | A rack outside every workshop and one by the slip. Take one, ride, leave it. When a rack's empty you walk, and a lad wheels them back | The walk to the job, which matters most |
+| 1888 | **The yard tram**, instead of rails nobody uses | A loop round the green and along the quay, with four stops. People wait, hop on and ring the bell. Horse first, then electric | Everyone, and heavy loads |
+| 1968 | **Electric tugs with trolleys** | A milk round from the stores to every workshop | Fetching |
+| 1968 | **The works bus** | Picks people up in the village and drops them at the gate | The start and end of a shift |
+| 1995 | **Lifts up the staging** | A cage on the side of the ship instead of ladders | Getting aboard |
+| 2025 | **The moving walkway**, properly | People stand still on it and it carries them | The street and the quay |
+| 2055 | **Cable cars** | Cabins over the rooftops, from the far workshops to the ship's deck | The whole yard at once |
+| 2090 | **Pods** | They come when you need one, and queue politely | Door to deck |
+
+- **A second way through.** Open a lane past the cutting shed and a footbridge over the creek, so everyone isn't in one gap. You choose which to build first.
+- **Paths people make.** Grass wears to earth where people really cut across it. Then you can pave it, and it's quicker for everyone.
+- **Where the day goes.** A new chart with the tables from `people.md`, live, and a map of today's footsteps drawn on the ground. It says which walk is holding the ship up, so you know what to build next. Tap a person to see their own day: jobs, miles, cups of tea.
+
+*Done when* nobody runs faster than a person can, as many ships are launched as now, and you can say what each thing did for the yard by watching it.
+
+### 18. Workshops that grow (L)
+
+**Each workshop is a building you look after, not a shed that stays the same for 200 years.** Five looks, each with its own shape against the sky:
+
+| | Building | What's new |
+|---|---|---|
+| 1 | **Lean-to** | Rough timber and canvas, open at the front. Where you start |
+| 2 | **Brick shed** | What everyone has now, with a proper chimney and the trade's sign |
+| 3 | **Long shop** | A second bay, a saw-tooth roof and sliding doors |
+| 4 | **Glass hall** | Two floors with a gallery, solar panels and trees in tubs |
+| 5 | **Grown hall** | Curved timber and glass with a meadow on the roof |
+
+What you can add to one, each with a reason you can watch:
+
+- **A second bay:** two more benches, so twice as many people make parts ahead when it's quiet.
+- **Big doors and rails:** a finished section rolls straight out to the slip, so the crane has less to do.
+- **A gallery** for a designer or surveyor. A question gets answered over the rail instead of across the yard.
+- **A yard out front:** a bicycle rack, benches, a tap and window boxes. Tea breaks happen here, near the work.
+- **Keep it or rebuild it.** Keep an old brick shop and visitors come to photograph it. Rebuild it and it works better. No answer is wrong, so yards end up looking different.
+- **Pick its colour.** Soot darkens the walls in the steam age, and painters with nothing to do repaint them in spring.
+
+*Done when* you can tell the age, and whose yard it is, from the rooftops alone.
+
+### 19. A gang for every job (M)
+
+**The ship should look busy, and hiring should matter all game.**
+
+- **Gangs.** A rivet squad is four people: one heats, one throws, one holds, one hammers. Lifts have someone waving the crane in. Up to four can share any job, and it goes faster with each.
+- **Cranes that differ.** Each lifts faster than the last, and the Goliath can carry two sections at once. A second crane later. This is the only thing found so far that speeds up the last age.
+- **Site huts.** People wait beside the ship with a brazier and a kettle, not back at their workshop.
+- **Labourers with a round:** sweeping, stacking, moving staging, pushing the handcart, painting lines. Now they stand still for four fifths of the day.
+- **Apprentices** who follow one person about, carry for them and take over when they retire.
+- **At a launch,** people nearby come and the rest lean out of windows and wave.
+
+*Done when* at least twenty people are on the ship at any moment from 1968, and sending half the yard home costs you a third of your ships.
+
+### 20. The ground and the village (M)
+
+- **The green has its own look in every age:** a paddock and pond, a bandstand, a car park with one brave tree, a wild meadow, then an orchard with lights in it. The start is cinders, weeds and pegs, not lawn.
+- **The empty half of the yard fills up:** a football pitch, allotments, washing lines, a works garden, and bikes, then cars, then chargers. People use them after work, and what they grow goes to the canteen.
+- **The village keeps up.** Cottages get porches and extensions, then flats over the shops, then timber terraces. Gas lamps, then electric, then lights that follow you home. Shop fronts change with what they sell.
+- **Small things that move:** a cat on the canteen roof, post, a window cleaner, puddles after rain, and trees you plant that take an hour to grow up.
+
+*Done when* pictures of the same corner in all six ages are easy to put in order.
+
+### 21. Other rivers (L)
 
 What makes it last for months. Today, moving yards gives you perks and the same place again.
 
@@ -382,7 +457,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. 17 is next.
+1 to 16 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. Then the land and its people, 17 to 20, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 17 is next.
 
 ## Two sessions at once
 

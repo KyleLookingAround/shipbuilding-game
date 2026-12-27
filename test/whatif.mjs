@@ -1,0 +1,13 @@
+/* What would happen if? Plays three days from a saved yard with one thing changed, and counts the ships launched.
+   node test/whatif.mjs save.json now slow fast …      Four saves from four games give an answer worth trusting; one can be out by a ship or two.
+   now       nothing changed            jobfast   only the walk to a job is twice as fast     half, third   that share of the people
+   slow      everyone walks at half     fetchfast only fetching is                            near          stores beside the ship
+   fast      everyone walks at double   idlefast  only people with nothing to do are          nofetch       nobody fetches anything
+   tools     tools three times as fast  nowatch   nobody goes to watch a launch               nomen         no labourers */
+import { readFileSync } from 'fs';
+const saves = process.argv.slice(2).filter(a => a.endsWith('.json')), asks = process.argv.slice(2).filter(a => !a.endsWith('.json'));
+if (saves.length * asks.length != 1) { const { spawn } = await import('child_process'), jobs = asks.flatMap(w => saves.map(s => [w, s])), got = {}; const next = async () => { for (let j; j = jobs.shift();) await new Promise(ok => { let t = ''; const p = spawn(process.execPath, [process.argv[1], j[1], j[0]]); p.stdout.on('data', d => t += d); p.on('close', () => { (got[j[0]] ??= []).push(+t); ok(); }); }); }; await Promise.all([1, 2, 3, 4].map(next)); for (const w of asks) console.log(w.padEnd(10), (got[w].reduce((a, b) => a + b, 0) / got[w].length).toFixed(1), 'ships in three days ', got[w].join(' ')); process.exit(); }
+let seed = 5; Math.random = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; }; const G = await import('../src/core.js'); await import('../src/goods.js');
+const s = G.upgrade(JSON.parse(readFileSync(saves[0]))), w = asks[0], v = G.hooks.vim, quick = { slow: [() => 1, .5], fast: [() => 1, 2], jobfast: [a => a.b, 2], fetchfast: [a => !a.b && a.run, 2], idlefast: [a => !a.b && !a.run, 2] }[w];
+if (quick) G.hooks.vim = a => v(a) * (quick[0](a) ? quick[1] : 1); if (w == 'half' || w == 'third') for (const k of G.ORDER) s.st[k].w = Math.max(1, Math.round(s.st[k].w / (w == 'half' ? 2 : 3))); if (w == 'nowatch') G.hooks.watch = () => false; if (w == 'nomen') s.men = 0; if (w == 'near') G.LAYOUT.sites.stores = [20, -2.4, 0]; if (w == 'nofetch') s.cards.print = 1; if (w == 'tools') for (const k in G.TRADES) G.TRADES[k].sec /= 3;
+G.load(s); let n = 0; for (let i = 0; i < 21600; i++) { G.step(.1); for (const [k] of G.EV.splice(0)) if (k == 'launch') n++; if (G.asking()) G.answer(true); } console.log(n);
