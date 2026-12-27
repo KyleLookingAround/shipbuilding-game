@@ -1,4 +1,4 @@
-"""Can anyone lose a yard, or be left with half an update? python3 test/keep.py [copies|offline]
+"""Can anyone lose a yard, or be left with half an update? python3 test/keep.py [copies|offline|back]
 Serves a copy of the game, then tries copies in files, a damaged save, no signal, an update on the title screen, an update while playing, and an update that only half arrived.
 Set CHROME to use an installed Chrome."""
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
@@ -22,7 +22,19 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width': 390, 'height': 700}, accept_downloads=True); c.set_default_timeout(180000); g = c.new_page(); c.add_init_script("for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=()=>{}"); draw or c.add_init_script('{let n=0;const r=requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>n++<2?r(f):0}'); g.on('pageerror', lambda e: bad.append(str(e)) or print('ERROR', e)); return g
     def opened(g): g.wait_for_function('window.SLIPWAY')
     def halt(g): g.evaluate('window.requestAnimationFrame=()=>0')  # drawing in software is slow, and none of this needs it
-    if only != 'offline':
+    if only in ('', 'back'):
+        s = json.load(open(os.environ.get('SAVE'))) if os.environ.get('SAVE') else None; ago = lambda h: "t=>{const s=JSON.parse(localStorage.getItem('slipway-6'));s.at=Date.now()-%d;Storage.prototype.setItem.call(localStorage,'slipway-6',JSON.stringify(s))}" % (h * 3600000)
+        g = person(); g.goto(U); opened(g)
+        if not s: g.evaluate("()=>{const {G}=SLIPWAY,s=G.fresh();for(const k of G.ORDER)s.st[k]={own:true,w:5,t:6};for(const k of ['forest','rope','stores','canteen'])s.pl[k]=1;s.crane=3;s.road=4;s.carts=4;s.men=2;s.want=3;s.built=s.built.map((n,i)=>i<5?1:0);s.cash=1e6;G.load(s);for(let i=0;i<9000;i++){G.step(.1);G.EV.length=0}}")
+        g.click('#go'); s = s or g.evaluate('JSON.parse(JSON.stringify(SLIPWAY.G.S))'); s['bank'] = 0
+        def back(hours):
+            s['at'] = time.time() * 1000 - hours * 3600000; c = person(); c.context.add_init_script('if(!localStorage.getItem("slipway-6"))localStorage.setItem("slipway-6",%s)' % json.dumps(json.dumps(s))); c.goto(U); opened(c); return c
+        h = back(8); ok('it says there’s a letter', 'written to you' in h.inner_text('#it')); clk = h.evaluate('SLIPWAY.G.S.clk'); t = time.time(); h.click('#go'); h.wait_for_selector('#lapse:not([hidden])'); h.wait_for_selector('.let'); took = time.time() - t; n = h.evaluate('SLIPWAY.G.S.clk') - clk; bank = h.evaluate('SLIPWAY.G.S.bank')
+        print(f'     {n:.0f} s of the yard went by in {took:.0f} s'); ok('some of the day is played, and quickly', 5 < n < 760 and took < 40); ok('the rest is in the bank', abs(bank + n - 8 * 3600) < 90); ok('the letter says something', len(h.inner_text('.let')) > 60); ok('there’s one thing to decide', len(h.query_selector_all('[data-reply]')), 2)
+        h.evaluate("SLIPWAY.show('')"); h.evaluate("SLIPWAY.show('more')"); ok('the letter can be found again', h.query_selector('[data-p=letter]') is not None); h.click('[data-p=letter]'); h.click('[data-reply=a]'); ok('an answer is taken once', h.evaluate('SLIPWAY.G.S.sys.back.ask'), None); ok('and the letter is put away', h.is_hidden('#panel'))
+        h = back(8); h.click('#go'); h.click('#lapse'); h.wait_for_selector('.let'); ok('a tap skips it, and nothing is lost', h.evaluate('SLIPWAY.G.S.bank') > 8 * 3600 - 700)
+        h = back(.01); h.click('#go'); h.wait_for_timeout(1500); ok('a minute away is nothing to write about', h.query_selector('.let'), None); g.context.close(); h.context.close()
+    if only in ('', 'copies'):
         g = person(False); g.goto(U); opened(g); g.evaluate("SLIPWAY.G.S.cash=123456"); g.click('#go'); g.evaluate("SLIPWAY.show('copy')"); halt(g)
         with g.expect_download() as d: g.click('[data-copy=save]')
         f = W + '/' + d.value.suggested_filename; d.value.save_as(f); s = json.load(open(f)); ok('a copy lands in the downloads', s['cash'] >= 123456 and d.value.suggested_filename.startswith('slipway'))
@@ -44,7 +56,7 @@ with sync_playwright() as p:
         h.click('#go'); halt(h); h.evaluate("SLIPWAY.show('copy')")
         with h.expect_download() as d: h.click('[data-copy=lost]')
         ok('and can be saved to a file', bool(d.value.suggested_filename)); g.context.close(); h.context.close()
-    if only != 'copies':
+    if only in ('', 'offline'):
         U += '?offline'; boat = 'SLIPWAY.G.SHIPS[0].n'; kept = "caches.open('slipway').then(c=>c.keys()).then(k=>k.length)"; made = ['Rowing boat']
         def write(n): f = W + '/src/content.js'; s = open(f).read(); assert f"n: '{made[-1]}'" in s; open(f, 'w').write(s.replace(f"n: '{made[-1]}'", f"n: '{n}'")); made.append(n); return s
         def push(n): s = write(n); subprocess.check_output(['node', W + '/tools/offline.mjs']); return s

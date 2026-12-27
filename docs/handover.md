@@ -1,6 +1,6 @@
 # Handover
 
-Written 26 December 2026.
+Written 27 December 2026.
 
 ## What works
 
@@ -26,6 +26,7 @@ Written 26 December 2026.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
+- Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
 - Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
@@ -53,6 +54,10 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 | Bot games | 34 | On GitHub, twelve at once, with twelve of the live version beside them |
 | Waiting on slow jobs | 35 | Browser checks run on GitHub, all at once |
 
+**After the working day (release 3).** Its last two updates took 34 minutes, against 41 for the two before. Rebuilding the models went from 27 seconds to 14, and the pictures for new places from two minutes to 38 seconds.
+
+**After orders (release 7).** The slowest checks were the ones for saving, at six minutes on GitHub. Almost all of that was one drawing the game makes as it opens: the map of what the ground is made of, with 260 patches blurred one at a time. They're gradients now. The first picture arrives in 0.55 seconds instead of 3.4 on this computer, so players gain too. To see what a page is waiting for, record it with Playwright's `start_tracing` and list the longest events.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -61,7 +66,7 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 5 and 7 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 6 and 8 come next, in either order. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 7 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 8 comes next. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

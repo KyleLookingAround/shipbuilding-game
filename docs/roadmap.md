@@ -157,13 +157,15 @@ Turns the biggest earner into the thing you care about.
 
 *Done when* you can name a ship you were sorry to scrap.
 
-### 6. Coming back (M)
+### 6. Coming back (done)
 
-- **While you were away.** The yard plays a stretch of the missed time quickly, in front of you. An hour takes about 12 seconds to work out on a computer, so a phone gets a shorter stretch. The rest goes in the bank as now.
-- **A letter from the foreman.** What was launched, what went wrong, who's waiting on you.
-- **Something to decide.** Each return has one choice worth making, such as an odd order or a ship in trouble.
+- **While you were away.** *In the game.* After two minutes or more away, up to a day of what you missed goes by in about 12 seconds, in front of you. A tap skips it. Whatever hasn't been played goes in the bank as before.
+- **A letter from the foreman.** *In the game.* What was launched, what came in, who was pleased or cross, what's holding the ship up, and who's waiting at the table. It's kept under More until it's answered.
+- **Something to decide.** *In the game.* After ten minutes or more, the letter asks one thing: a trawler adrift, a barge of cheap goods, someone from the newspaper, a dinghy for the village school, or a school leaver who wants a trade. Both answers are good for something. If you don't say, the foreman picks the second.
 
-*Done when* opening the game after a night away takes under a minute and leaves you with something to do.
+Still to come: more questions, some for the later ages, and answers that turn up again weeks later.
+
+*Done when* opening the game after a night away takes under a minute and leaves you with something to do. It takes about 15 seconds.
 
 ### 7. Winning the work (done)
 
@@ -222,7 +224,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 5 and 7 are done. 6 and 8 can go in either order, then 9. 11 needs everything.
+1 to 7 are done. 8 is next, then 9. 11 needs everything.
 
 ## Two sessions at once
 

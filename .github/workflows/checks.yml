@@ -68,6 +68,7 @@ jobs:
           - { name: late, run: 'test/shot.py late 1000 640' }
           - { name: copies, run: 'test/keep.py copies' }
           - { name: offline, run: 'test/keep.py offline' }
+          - { name: back, run: 'test/keep.py back' }
           - { name: perf, run: 'test/perf.py late' }
     steps:
       - uses: actions/checkout@v4
