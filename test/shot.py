@@ -1,6 +1,5 @@
 """Looks at the game in a real browser and saves pictures to shots/. python3 test/shot.py [new|late] [width] [height]
-Needs: pip install playwright && playwright install chromium. Set CHROME to use an installed Chrome.
-If three.js cannot be fetched from the CDN, run `npm i three@0.170.0` here and the local copy is used."""
+Needs: pip install playwright && playwright install chromium. Set CHROME to use an installed Chrome."""
 import http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); mode = (sys.argv + ['new'])[1]; w, h = int((sys.argv + [0] * 3)[2] or 390), int((sys.argv + [0] * 4)[3] or 844)
@@ -12,8 +11,6 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_context(viewport={'width': w, 'height': h}).new_page(); errs = []
     g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
-    local = ROOT + '/node_modules/three/'
-    if os.path.exists(local): g.route('**/npm/three@*/**', lambda r: r.fulfill(path=local + r.request.url.split('three@0.170.0/')[1], content_type='text/javascript'))
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.click('#go')
     if mode == 'late': g.evaluate(LATE)
     for name, hour, view in [('ship', .2, 'ship'), ('yard', .35, 'yard'), ('dusk', .62, 'all'), ('night', .8, 'yard')]:

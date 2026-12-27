@@ -12,7 +12,9 @@ There is no build step.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. The page loads three.js and its fonts from the web.
+Then open http://localhost:8000. Everything it needs is in the repo.
+
+After any change, run `node tools/offline.mjs` before you commit. It lists the files that phones keep for playing without a signal, and `test/check.mjs` fails if the list is behind.
 
 To put it online with GitHub Pages: Settings, Pages, "Deploy from a branch", `main`, `/ (root)`.
 
@@ -23,6 +25,7 @@ node test/check.mjs          # content fits together, saves survive
 node test/bot.mjs 2          # plays two hours and prints the pacing
 node test/ashore.mjs         # does moving work off the ship still pay?
 python3 test/shot.py late    # pictures of a late-game yard, in shots/
+python3 test/keep.py         # copies, damaged saves, no signal, updates
 ```
 
 ## Read next
@@ -37,5 +40,7 @@ python3 test/shot.py late    # pictures of a late-game yard, in shots/
 The shape of the river, the town and the hills comes from Birkenhead. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. Heights are from the public Terrain Tiles set. The yard and its town are invented.
 
 The sky is [Immenstadter Horn](https://polyhaven.com/a/immenstadter_horn) from Poly Haven and the grass starts from Grass001 by [ambientCG](https://ambientcg.com). Both are CC0.
+
+[three.js](https://threejs.org) draws the picture (MIT licence, in `lib/three`). The lettering is [Big Shoulders Stencil](https://github.com/xotypeco/big_shoulders), [Barlow](https://github.com/jpt/barlow) and [Literata](https://github.com/googlefonts/literata), all under the SIL Open Font License (in `lib/fonts`).
 
 Ships, buildings, people and all other textures were made for this game with Blender and Python. See `tools/`.

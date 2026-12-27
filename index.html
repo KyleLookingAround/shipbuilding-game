@@ -2,9 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Slipway</title>
 <meta name="claude:search" content="Slipway, an idle shipbuilding tycoon in 3D. Watch little people build ships on a tidal river, from a rowing boat to ocean liners, container ships, wind farm ships and floating towns. Tap problems to run to them, buy workshops, cranes and people on the map, own the supply chain from forest and iron mine to steelworks, launch at high water, and keep a fleet that earns. Harbour town with day and night, four ages from steam to the far future. Incremental, management, automation, long-running.">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700&family=Barlow:wght@400;500;600&family=Literata:ital,wght@0,500;1,400&display=swap">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/ui/icon-192.png"><link rel="apple-touch-icon" href="assets/ui/icon-192.png"><meta name="theme-color" content="#12303e"><meta name="apple-mobile-web-app-title" content="Slipway">
+<link rel="preload" href="lib/three/three.module.min.js" as="script" crossorigin><link rel="preload" href="lib/fonts/big-shoulders-stencil-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(lib/fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(lib/fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(lib/fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Stencil";font-weight:700;font-style:normal;font-display:swap;src:url(lib/fonts/big-shoulders-stencil-700.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:italic;font-display:swap;src:url(lib/fonts/literata-400i.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:500;font-style:normal;font-display:swap;src:url(lib/fonts/literata-500.woff2) format("woff2")}
 /* Colours come from the yard: hull navy, red lead below the waterline, brass, and the pale blue linen that ships were drawn on */
 :root{color-scheme:light;--hull:#12303e;--hull2:#1d4557;--lead:#c4432b;--brass:#f4ba3c;--linen:#e6eeed;--linen2:#d5e1e1;--ink:#10303c;--soft:#4d6873;--line:#b3c6c9;--sea:#1f7f88;--white:#f6faf8}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -13,7 +20,7 @@ h1,h2,h3,.num{font-family:"Big Shoulders Stencil",Impact,sans-serif;font-weight:
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .s{font-size:14px;color:#a9c4c9}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body data-mb="9.5">
+</style></head><body data-mb="3.7">
 <style>
 #host{position:fixed;inset:0;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
 #over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -39,6 +46,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #goal{position:fixed;left:8px;top:calc(126px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;background:var(--linen);color:var(--ink);border-radius:6px;padding:5px 6px 5px 5px;width:min(300px,calc(100vw - 72px));box-shadow:0 2px 8px #0004;text-align:left}#goal .go{flex:1;display:block;text-align:left}#goal .go b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goal .bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}#goal .bar i{display:block;height:100%;background:var(--sea)}#goal .btn{min-width:0;padding:0 12px;min-height:40px}#goal .go .s{display:block;color:var(--soft);font-size:13px;line-height:1.25}
 #views{position:fixed;right:8px;top:calc(126px + env(safe-area-inset-top,0px));display:grid;gap:1px;background:#ffffff30;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px #0004}#views button{width:46px;height:44px;background:var(--hull);display:grid;place-items:center}#views button:active{background:var(--hull2)}#views svg{width:24px;height:24px;fill:none;stroke:#e8f2f0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #bar{position:fixed;left:50%;translate:-50% 0;bottom:0;display:flex;width:min(560px,100vw);background:var(--hull);border-radius:10px 10px 0 0;padding:4px 4px env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px #0005;z-index:6}#bar button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;position:relative;border-radius:7px;color:#d3e3e4}#bar svg,#speed span{height:24px;width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#speed span{width:auto;font:700 24px/24px "Big Shoulders Stencil",Impact,sans-serif}#bar button[aria-pressed=true]{background:var(--linen);color:var(--ink)}#bar em{position:absolute;top:3px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--brass);color:#22190a;font:600 13px/19px Barlow,sans-serif;font-style:normal}#speed.hot{color:var(--brass)}
+#fps{position:fixed;left:8px;bottom:calc(68px + env(safe-area-inset-bottom,0px));background:#12303ecc;font-size:13px;padding:3px 8px;border-radius:4px;pointer-events:none;font-variant-numeric:tabular-nums}
 #say{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));translate:-50% 0;max-width:min(520px,calc(100vw - 20px));width:max-content;background:var(--hull);padding:9px 14px;border-radius:6px;text-align:center;font-size:15px;pointer-events:none;transition:opacity .4s;box-shadow:0 2px 8px #0004;border-left:4px solid var(--brass)}
 @media(max-width:560px){#ship{flex:1 1 0}#tide{flex:0 0 88px;margin:0}#cash .num{font-size:25px}#top{gap:5px}#top>*{padding:7px 8px 10px}#pips{height:38px}#goal,#views{top:calc(118px + env(safe-area-inset-top,0px))}#tide svg{height:24px;width:calc(100% - 42px)}#ct{right:8px;font-size:13px}#tide p{font-size:13px}}
 @media(max-width:899px){.po #views{display:none}}#views [aria-pressed=true] svg{stroke:var(--brass)}
@@ -68,5 +76,6 @@ body:not(.on) :is(#top,#views,#bar,#say,#goal,#tags){visibility:hidden}#intro{po
 <p id="say" aria-live="polite"></p>
 <nav id="bar"><button data-p="build:yard" id="bb"><svg viewBox="0 0 24 24"><path d="M14 6l4-3 3 3-3 4zM15 8L4 19l1 2 2-1L17 9M3 7h7M6.500 3.500v7"/></svg>Build<em hidden></em></button><button data-p="orders" id="bo"><svg viewBox="0 0 24 24"><path d="M3 14h18l-3 6H6zM7 14V8h7v6M10 8V4"/></svg>Orders</button><button data-p="changes" id="bc"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 2 1 2.500h6c0-.5 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg>Changes<em hidden></em></button><button data-p="chart"><svg viewBox="0 0 24 24"><path d="M3 5h7v5H3zM14 14h7v5h-7zM10 7.500h4q3 0 3 3V14"/></svg>Chart</button><button data-p="more"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button><button id="speed"><span>1×</span>Speed</button></nav>
 <section id="panel" hidden aria-live="off"></section>
+<div id="fps" hidden></div>
 <div id="intro"><div><h1>Slipway</h1><p class="sub">Build ships on a tidal river</p></div><div><p id="it"></p><div class="pb"><i id="ib"></i></div><button class="btn" id="go" hidden>Start work</button></div></div>
 <script type="module" src="src/ui.js"></script></body></html>

@@ -1,5 +1,5 @@
 """Slipway models, built in Blender. X = east, Y = north, Z = up, metres.
-Every asset is written to models.json as one mesh per material, with box-projected UVs and baked ambient occlusion."""
+Every asset is written to models.bin or later.bin (see pack.py) as one mesh per material, with box-projected UVs and baked ambient occlusion."""
 import bpy, bmesh, math, json, base64, random, sys
 import numpy as np
 from mathutils import Vector, Matrix
@@ -301,10 +301,13 @@ export(a, ao=False)
 a = Asset('lamp'); a.cyl('steel', 0, 0, 0, .16, .6, (.12, .2, .2), 10, r2=.1).cyl('steel', 0, 0, .6, .07, 4.2, (.12, .2, .2), 8).box('lamp', 0, 0, 4.8, .4, .4, .55, (1, .93, .75)).cyl('steel', 0, 0, 5.35, .4, .3, (.12, .2, .2), 8, r2=.05).box('steel', 0, 0, 4.3, .9, .06, .06, (.12, .2, .2)); export(a, ao=False)
 a = Asset('bollard'); a.cyl('steel', 0, 0, 0, .28, .7, IRON, 12, r2=.22).cyl('steel', 0, 0, .7, .36, .22, IRON, 12); export(a, reach=1)
 a = Asset('trestle'); a.box('plank', 0, 0, 0, 1, 1, .5, OAK, bev=.02).box('plank', 0, 0, .5, .7, .8, .5, OAK, bev=.02); export(a, reach=1)
-a = Asset('stage')                      # one bay of staging, 1 wide by 1 high, stretched to suit the ship
-for x in (-.5, .5):
-    for y in (-.5, .5): a.rod('plank', (x, y, 0), (x, y, 1), .035, PINE, 5)
-a.box('plank', 0, 0, .33, 1, 1, .02, PINE).box('plank', 0, 0, .66, 1, 1, .02, PINE).box('plank', 0, 0, .98, 1, 1, .02, PINE).rod('plank', (-.5, -.5, .02), (.5, -.5, .33), .02, PINE, 4).rod('plank', (.5, -.5, .35), (-.5, -.5, .66), .02, PINE, 4)
+a = Asset('stage')                      # one bay of staging, 1 wide by 1 high, stretched to suit the ship. Three lifts, each in its own pieces, because stagers put it up bit by bit
+for l in range(3):
+    lo, hi, f = l / 3, (l + 1) / 3, 1 if l % 2 else -1
+    for x in (-.5, .5):
+        for y in (-.5, .5): a.rod('plank', (x, y, lo), (x, y, hi), .035, PINE, 5)
+    a.rod('plank', (.5 * f, -.5, lo + .02), (-.5 * f, -.5, hi - .01), .02, PINE, 4)
+    for y in (-.33, 0, .33): a.box('plank', 0, y, hi - .02, 1, .31, .02, PINE)
 export(a, ao=False)
 
 # ---------------------------------------------------------------- the town and the harbour
@@ -376,4 +379,5 @@ exec(open(__file__.replace('models.py', 'harbour.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play
 def late(k): return k[0] in 'ht' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_')
 LATE = 'v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city1a city1b city1c city2a city2b city3a city3b pl_hall arm u_panel pl_landing pier gangway launch bridge'.split()
-for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): json.dump(D, open(__file__.replace('models.py', '../assets/%s.json' % name), 'w'), separators=(',', ':')); print(name, len(json.dumps(D)) / 1e6)
+import pack
+for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): pack.pack(D, name)

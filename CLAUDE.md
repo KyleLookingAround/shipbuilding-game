@@ -1,6 +1,6 @@
 # Slipway
 
-An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build step. Start with `docs/handover.md` for the current state and next steps, then `docs/roadmap.md` for what to build and `docs/design.md` for why.
+An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no build step. Start with `docs/handover.md` for the current state and next steps, then `docs/roadmap.md` for what to build and `docs/design.md` for why.
 
 ## Where things are
 
@@ -14,14 +14,17 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 from a CDN, no build s
 - `src/cast.js`: another plug-in. The propeller foundry: the pit, the trolley, and the way round to the ship's stern.
 - `src/board.js`: another plug-in. Works out what's holding the ship up, by watching where sections wait. `node test/advice.mjs save.json` checks its advice is worth taking.
 - `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/people.js`: how people stand, walk, carry, talk and work. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
-- `src/ui.js`: everything over the map, plus input, sound, saving and time away.
-- `src/pictures.js` and `assets/`: generated. Edit `tools/` and re-run instead.
+- `src/ui.js`: everything over the map, plus input, sound, saving and time away. `src/saves.js`: copies of the yard in files, and the yard you had before.
+- `src/offline.js` and `sw.js`: playing without a signal, and how an update arrives. `sw.js` holds a list of every file and its fingerprint. `src/pack.js` reads the models that `tools/pack.py` packs.
+- `src/pictures.js`, the list in `sw.js` and `assets/`: generated. Edit `tools/` and re-run instead.
 
 ## Tools
 
-`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last.
+`models.py` (loads `roofs.py`, `ships.py`, `harbour.py`; needs `pip install bpy`), `textures.py`, `map_trace.py`, `sky.py`, and `pictures.py`, which photographs the models for the panels. Run `pictures.py` last. `icon.py` draws the app icon.
 
 ## Checks
+
+**Before every commit, run `node tools/offline.mjs`.** People who have played before get the version that list describes, so if it's behind they never see the change. `check.mjs` fails when it's behind. After changing saving, updating or the file list, also run `python3 test/keep.py`.
 
 Run `node test/check.mjs` after any change to `src/`. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
 

@@ -18,7 +18,6 @@ for k, c in dict(you='#2aa3ad', men='#e06a2c', h_draw='#7a66a0', h_cut='#8a6a48'
 CW, CH, COLS = 240, 168, 8
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'
-    if os.path.exists(local): g.route('**/npm/three@*/**', lambda r: r.fulfill(path=local + r.request.url.split('three@0.170.0/')[1], content_type='text/javascript')); g.route('**/css2*', lambda r: r.abort())
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY&&SLIPWAY.W3.ready(14)', timeout=180000); shot = lambda *a: g.evaluate('a=>SLIPWAY.W3.snap(...a)', list(a)); img = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')
     # one sheet of ships as each is usually painted, then one for each hull colour, so a picture can match the real ship. The game fetches those as it needs them
     n = g.evaluate('SLIPWAY.G.SHIPS.length'); ships, y, W = [], 0, 460

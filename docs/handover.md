@@ -15,12 +15,14 @@ Written 26 December 2026.
 - People ask the trade that would find a mistake before they start. A rigger guides each lift, the owner puts a coin under the keel, a signwriter paints the ship's name on her bow, and the crew climb aboard before she goes.
 - A fitting-out quay. Bare hulls go down the slip, a tug brings them round to a pier, and they're finished there while the slip builds the next ship.
 - A mould loft, where every section is chalked full size and made into a pattern that the cutters come and collect. A towing tank, where two people test a model of the next ship.
+- Stagers. Up to four people carry planks to each section before it's lifted, build the staging up bit by bit, and take it down when that part of her is finished.
 - A propeller foundry. Two founders cast a bronze propeller for each ship, and three more polish it, haul it over the creek bridge and bolt it on before she's launched.
 - Sea trials. A ship finished at the pier takes the captain, the surveyor and the owner out into the river, once round and back. Your own ships coming home wait at the mouth of the river until she's in. What they find is put right at the pier.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
-- Saving, time away, old saves brought up to date. Day and night, tide, launches, crane lifts, trains, weather in the turbines.
+- Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
+- Day and night, tide, launches, crane lifts, trains, weather in the turbines.
 
 ## What was measured
 
@@ -38,13 +40,13 @@ Written 26 December 2026.
 
 ## Not checked
 
-- **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
+- **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
 - **Safari**, and any browser but Chrome.
 - **Whether it's fun.** Watch the first ten minutes.
 
 ## Next
 
-`roadmap.md` has the plan. Release 3 is mostly in. Left in it: staging, water tests, the leaning test, the approval stamp, the buyer, the stockyard and the tea trolley. Release 4 is finished. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Release 3 is mostly in. Left in it: water tests, the leaning test, the approval stamp, the buyer, the stockyard and the tea trolley. Release 4 is finished, and so is release 1 but for a number from a real phone and a try in Safari. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

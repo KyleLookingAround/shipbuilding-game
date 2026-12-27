@@ -25,23 +25,20 @@ Three gaps are left:
 2. **The fleet matters most and does least.** It's the biggest earner late on, and all you can do is keep ships or sell them. Release 5 is about that.
 3. **People still wait about.** It was more than eight in ten late in the game. Now three to five in ten people at work are waiting, some of them beside their next job. The rest of release 3 should bring it down.
 
-Two more come from reading the code. Nothing happens while you're away: the time is only saved for fast mode. And a yard lives in one browser, with no copy.
+One more comes from reading the code. Nothing happens while you're away: the time is only saved for fast mode.
 
 ## The releases
 
 Each one can be played and put live by itself. Size: S is a small change, M touches several files, L changes how the yard works underneath.
 
-### 1. Safe and smooth (S)
+### 1. Safe and smooth (done, but for two checks on real devices)
 
-Nobody should put a hundred hours into a yard they can lose.
+- **Keep a copy.** More, then "Keep a copy": save the yard to a file, send it, or open one from another device. Whatever a copy, a wipe or a move replaces is set aside and can be brought back. A save that won't open is kept too, not written over.
+- **Works without a signal.** Everything the game needs is in the repo, three.js and the lettering included. A phone keeps the whole game and can put it on the home screen. An update loads by itself on the title screen, and waits to be asked while you're playing.
+- **Smaller download.** The models are 2.2 MB, down from 18.7 (6.3 on the wire). The game opens after about 4 MB in all.
+- **Speed on a real phone.** More, then "Picture speed", shows frames a second.
 
-- **Keep a copy.** Save the yard to a file and load it on another device.
-- **Works without a signal.** Keep three.js and the fonts in the repo, and let the phone install the game.
-- **Smaller download.** Models are 8.9 MB before play and 8.5 MB after. Pack them properly.
-- **Speed on a real phone.** A switch in More that shows frames a second, so Kyle can read out a number.
-- **Safari.** Never tried.
-
-*Done when* a yard moves from phone to computer, the game opens in flight mode, and we have a real speed from a real phone.
+*Still to check:* the number from Kyle's phone, and whether Safari runs it at all.
 
 ### 2. The long middle (done)
 
@@ -113,7 +110,7 @@ Later, if the day works well:
 | Laying the keel | The first piece goes down and the owner puts a coin under it | In the game |
 | Building sections | Plates joined on the ground, riveted then welded | In the game |
 | Lifting | A rigger hooks on, waves to the crane driver and guides it down | In the game |
-| Ladders and staging | Stagers put planks up before the work and take them down after | New |
+| Ladders and staging | Stagers put planks up before the work and take them down after | In the game |
 | Pipes, engines, cables | Fitted ashore if you can, aboard if you can't | In the game |
 | Testing | Tanks filled with water, welds checked, engines run ashore | Tanks are new |
 | Cabins | Beds and doors carried from the stores | In the game |

@@ -1,6 +1,6 @@
 """Photographs saved games on a phone and a computer, to look the whole game over. python3 test/tour.py folder [name ...]
 folder holds saves from test/bot.mjs (SAVE=folder). Pictures go to shots/tour/. Give some of the names to do only those, so several can run side by side.
-Set CHROME to use an installed Chrome, and SCALE=2 for pictures to show people. three.js comes from node_modules when it's there."""
+Set CHROME to use an installed Chrome, and SCALE=2 for pictures to show people."""
 import http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); src = sys.argv[1]; names = sys.argv[2:] or ['start'] + sorted(f[:-5] for f in os.listdir(src) if f.endswith('.json')); OUT = ROOT + '/shots/tour'; os.makedirs(OUT, exist_ok=True)
@@ -11,10 +11,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start(); bad = []
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); local = ROOT + '/node_modules/three/'
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for n in names:
         c = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=float(os.environ.get('SCALE', 1)), has_touch=True, is_mobile=True); g = c.new_page(); g.on('pageerror', lambda e: bad.append(n + ' ' + str(e)[:200]))
-        if os.path.exists(local): g.route('**/npm/three@*/**', lambda r: r.fulfill(path=local + r.request.url.split('three@0.170.0/')[1], content_type='text/javascript'))
         if n != 'start': g.add_init_script("{const s=%s;s.at=Date.now();localStorage.setItem('slipway-6',JSON.stringify(s));}" % open(f'{src}/{n}.json').read())
         shot = lambda k: g.screenshot(path=f'{OUT}/{n}-{k}.jpg', type='jpeg', quality=82)
         def still():

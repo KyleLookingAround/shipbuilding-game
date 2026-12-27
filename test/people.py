@@ -10,8 +10,6 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_context(viewport={'width': w, 'height': h}).new_page(); errs = []
     g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
-    local = ROOT + '/node_modules/three/'
-    if os.path.exists(local): g.route('**/npm/three@*/**', lambda r: r.fulfill(path=local + r.request.url.split('three@0.170.0/')[1], content_type='text/javascript'))
     g.add_init_script('const r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>r(t=>window.halt||f(t))'); g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.click('#go')
     g.add_style_tag(content='#top,#views,#bar,#say,#goal,#tags,#over{visibility:hidden!important}')
     g.evaluate("""()=>{window.halt=1;const {G,W3}=SLIPWAY;const A=G.AG;A.length=0;
