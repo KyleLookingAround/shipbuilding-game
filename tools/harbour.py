@@ -373,6 +373,26 @@ COALC = [(.3, .32, .4), (.36, .37, .44), (.26, .28, .35)]
 a = Asset('u_coal'); [a.ball('concrete', rn.uniform(-.34, .34), rn.uniform(-.34, .34), .2 + rn.uniform(0, .16), .27, rn.choice(COALC), (1, 1, .85), 1) for i in range(7)]; done(a, 0, ao=False)
 a = Asset('u_flour'); a.ball('strap', 0, 0, .18, .3, (.94, .88, .74), (1.35, .92, .62), 2).cyl('strap', .42, 0, .14, .08, .1, (.94, .88, .74), 8, 'X', r2=.13); done(a, 0, ao=False)
 a = Asset('u_loaf'); a.ball('paint', 0, 0, .1, .15, (.86, .56, .28), (1.3, .9, .75), 2); done(a, 0, ao=False)
+# parts made in a workshop beforehand, left on the ground beside the section they're for
+def pipes(a):
+    for i in range(3): a.rod('paint', (-1.2, -.2 + i * .2, .1), (.7, -.2 + i * .2, .1), .075, (.74, .44, .26), 8).rod('paint', (.7, -.2 + i * .2, .1), (1.1, -.2 + i * .2, .75), .075, (.74, .44, .26), 8).cyl('steel', -1.2, -.2 + i * .2, .1, .12, .06, (.8, .64, .3), 10, 'X')
+    for x in (-.8, .3): a.box('plank', x, 0, 0, .12, .75, .05, OAK).ring('paint', x, 0, .12, .3, .02, CREAM, 'X', 10)
+part('u_pipes', pipes)
+part('u_loom', lambda a: [a.ring('paint', 0, 0, .06 + i * .07, .62 - i * .05, .05, c, 'Z', 18) for i, c in enumerate(((.86, .3, .2), (.9, .7, .24), (.28, .5, .62)))] + [a.box('paper', .62 * math.cos(q), .62 * math.sin(q), .2, .22, .02, .16, CREAM, rot=q) for q in (.4, 2.4, 4.5)])
+part('u_holes', lambda a: [a.box('steel', 0, 0, .04 + i * .09, 2.3, 1, .06, (.62, .5, .44), rot=i * .05) for i in range(3)] + [a.cyl('dark', -1.05 + i * .3, s * .42, .28, .045, .012, WHITE, 8) for i in range(8) for s in (-1, 1)])
+part('u_pots', lambda a: [a.cyl('paint', x, y, 0, .2, .42, c, 12).cyl('paint', x, y, .42, .17, .012, d, 12) for x, y, c, d in ((-.3, 0, (.78, .8, .8), RED), (.2, .15, (.78, .8, .8), RED), (.05, -.32, (.78, .8, .8), CREAM))] + [a.rod('plank', (.2, .15, .3), (.42, .2, .8), .025, PINE, 6)])
+# a robot that holds on to the hull and welds along the seam, and the mast that lights her up at night
+def crawler(a):
+    a.box('steel', 0, 0, .22, 1.3, .9, .5, (.93, .66, .16), bev=.08).box('dark', 0, -.47, .4, .7, .03, .2, WHITE).cyl('lamp', .45, .1, .72, .09, .16, (1, .45, .2), 10)
+    for x in (-.42, .42): a.cyl('dark', x, .5, .22, .22, .14, WHITE, 12, 'Y').cyl('dark', x, -.5, .22, .22, .14, WHITE, 12, 'Y')
+    a.rod('steel', (0, .2, .7), (0, .75, 1.25), .08, (.93, .66, .16), 8).rod('steel', (0, .75, 1.25), (0, 1.25, .9), .06, IRON, 8).cyl('steel', 0, 1.3, .78, .05, .2, (.8, .82, .84), 8)
+part('crawler', crawler)
+def flood(a):
+    a.box('concrete', 0, 0, 0, 1.5, 1.5, .5); lattice(a, (0, 0, .5), (0, 0, 15), .9, (.2, .34, .36), 9); a.box('steel', 0, 0, 15, 3.4, .5, .25, IRON).box('steel', 0, 0, 16.2, 3.4, .5, .2, IRON)
+    for x in (-1.2, 0, 1.2):
+        for z in (15.35, 16.5): a.box('steel', x, .1, z, .95, .5, .75, (.2, .22, .24), tilt=('X', -.35)).box('lamp', x, .42, z + .02, .8, .06, .6, (1, .95, .8), tilt=('X', -.35))
+part('flood', flood)
+part('mach_sim', lambda a: [a.box('plank', 0, 0, 0, 3.2, 1, 1, OAK, bev=.05).box('steel', 0, .1, 1, 3, .7, .1, IRON)] + [a.box('dark', x, .55, 1.25, 1.35, .1, .95, WHITE, rot=r).box('screen', x, .48, 1.32, 1.2, .03, .8, rot=r) for x, r in ((-1.35, .35), (0, 0), (1.35, -.35))] + [a.ring('plank', 0, -.62, 1.15, .42, .05, OAK, 'Y', 16)] + [a.rod('plank', (-.5 * math.cos(q), -.62, 1.15 - .5 * math.sin(q)), (.5 * math.cos(q), -.62, 1.15 + .5 * math.sin(q)), .025, OAK, 5) for q in (0, .785, 1.57, 2.36)])
 # what people hold while they work. Handles run along y, away from the palm. A mug stands upright
 part('t_hammer', lambda a: a.rod('plank', (0, -.09, 0), (0, .36, 0), .026, PINE, 6).cyl('steel', 0, .35, -.13, .05, .19, (.5, .52, .54), 8).cyl('steel', 0, .35, .06, .038, .07, (.5, .52, .54), 6))
 part('t_spanner', lambda a: a.box('steel', 0, .13, -.012, .045, .42, .024, (.66, .68, .7)).box('steel', -.05, .38, -.016, .04, .12, .032, (.66, .68, .7)).box('steel', .05, .38, -.016, .04, .12, .032, (.66, .68, .7)).box('steel', 0, .33, -.016, .14, .05, .032, (.66, .68, .7)))

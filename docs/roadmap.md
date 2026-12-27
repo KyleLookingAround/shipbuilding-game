@@ -192,7 +192,7 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 ### 9. Upgrades that do something (L)
 
-Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that.
+Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that. The same goes for anything that gives a percentage, not only speed: better pay, fewer mistakes and longer launches need a reason you can watch too.
 
 It matters more than it sounds. In the steam age a section is only being worked on for about a third of the time. Another third is waiting for someone to walk over. A tool that makes hands quicker can't touch either the walking or the waiting.
 
@@ -219,6 +219,16 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 | A bit quicker, old hands | 6% and 25% faster | People get better at jobs they've done often. You can see it on their page |
 | Piece rates, take your time | Faster or slower | People skip asking first and leave things lying about, or always ask and always tidy up |
 | Training school, templates, hard hats, digital twin, spot it early | Fewer mistakes | Each stops particular mistakes, in a way you can watch: a lesson, a jig, a rehearsal, a warning light |
+
+| Top rating, a better name, deep pockets | Ships pay 20%, 8% and 30% more | A surveyor from Lloyd's comes to look her over and hangs a plate on the yard wall. Owners who hear about it walk in and offer more. Someone who got rich on your old ships comes to order another |
+| Two more tugs, harbour radar, local knowledge | Longer to launch in | The tugs are out on the river and hold her against the tide. The radar mast finds a gap in the fog. An old pilot tells you when it's safe |
+| Steam whistle, canteen | Shorter tea breaks | Already real: people hear it and go back. Keep |
+
+**What the review found** (27 December, seconds a ship, with and without each one):
+
+- Half of the upgrades changed nothing you'd notice. The pipe bender's "70% faster" took 2% off a ship, because fitters are hardly ever what a ship is waiting for.
+- Four made the yard slower. Limit work in progress: 38%. Teams that finish the job: 22%. Learn each other's work: 12%. Speaking tubes: 10%. Helpers took the last places aboard, so the captain couldn't get on, and people wandered off just before their own job came up.
+- A ship's time is ten steps in a row for each section, and most of each step is someone walking over. Saving a trip, or having the next job's parts there already, beats quicker hands.
 
 **Show that it worked.** Each upgrade's page says where a section's time went before and after, using the same bar as the chart.
 

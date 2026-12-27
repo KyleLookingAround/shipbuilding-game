@@ -65,6 +65,20 @@ jobs:
         run: |
           N=$((${{ github.run_number }} * 100 + ${{ matrix.part }} * 4)); for i in 1 2 3 4; do SEED=$((N + i)) node test/bot.mjs 3 > game$i.log 2>&1 & done; wait
           SEED=$((${{ matrix.part }} + 1)) node test/check.mjs; bad=$?; for i in 1 2 3 4; do grep '^end' game$i.log || { bad=1; echo "::error::game $((N + i)) didn't finish"; grep -E -A6 "STUCK|BROKE" game$i.log | cut -c1-900; tail -2 game$i.log | cut -c1-500; }; done; exit $bad
+  # what every upgrade really saves, in an ordinary yard. Runs when the commit message has [worth] in it. bash test/worth.sh collects the answers
+  worth:
+    if: contains(github.event.head_commit.message, '[worth]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: PART=${{ matrix.part }}/12 HOURS=2 GAMES=6 node test/worth.mjs
   ashore:
     runs-on: ubuntu-latest
     timeout-minutes: 15

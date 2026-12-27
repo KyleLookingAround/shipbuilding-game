@@ -15,6 +15,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/lives.js`: another plug-in. The bottle at the launch, and the register of every ship you've built.
 - `src/voyages.js`: another plug-in. Your own ships at sea: what they bring home, how they rust and when they come in for a refit, and the rowing boat and three hands that land it. People drawn by `people.js` keep their pose in `P`, so plug-ins must not use that name.
 - `src/rounds.js`: another plug-in. People who go round making things go better: the tea trolley, the foreman's walk, stamped drawings, filling tanks, greasing the slip, the leaning test. Also how long paint takes to dry.
+- `src/gear.js`: another plug-in. Upgrades that change what happens: parts made ahead at the workshop machines, robots, drawing the next ship early, the practice bridge.
 - `src/supply.js`: another plug-in. Steel before it's a ship: the buyer's orders, the stockyard, and the frame furnace with its smiths and porters.
 - `src/orders.js`: another plug-in. People who want ships: the clerks who meet them, the three orders on the table, what each owner remembers, and how far visitors got.
 - `src/back.js`: another plug-in. Coming back after time away: the day that's played quickly (the loop in `ui.js` runs it), the foreman's letter, and the one thing in it to decide.
@@ -49,6 +50,7 @@ In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPW
 ## Rules
 
 - **Nothing earns by itself.** No "+£ per minute", ever. A new place must make, use, carry or attract something you can see, and money arrives through `money()` when a real thing happens there.
+- **No upgrade is only a percentage.** If something makes the yard faster, better paid or less prone to mistakes, there must be a reason in the yard that you can watch: someone or something does its job differently, and the gain comes from that. Say what happens, not "20% faster". `node test/worth.mjs` checks that it really helps.
 - **The look is an old railway poster made as a scale model:** low warm sun, long shadows, hazy distance, painted textures, no black. Colours for the interface are at the top of `index.html`: hull navy, red lead, brass, pale drawing linen.
 - Ids in `content.js` are stored in saves. Add new ones; never rename or remove old ones.
 - When the shape of a save changes, raise `VERSION` in `core.js` and add a migration.

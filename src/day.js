@@ -11,7 +11,8 @@ export const time = () => { const t = clock(); return `${String(t | 0).padStart(
 /* the day's plan, in hours. Dinner has two sittings */
 export const START = 7, END = 19, TALK = [14, 14.7], DINNER = [12, 12.55, 13.1];
 export const nights = a => a.role == 'man' ? a.n % 3 == 2 : !!G.TRADES[a.role] && !a.bot && a.n > 1 && a.n % 2 == 0;
-const daytime = () => { const t = clock(); return t >= START && t < END; }, working = a => nights(a) != daytime(), until = t => (sunAt(t) - me().h + 1) % 1 * LEN, since = t => (me().h - sunAt(t) + 1) % 1 * LEN;
+/* floodlights let each shift start an hour early and stay an hour late, so both are on at dawn and at dusk */
+const over = () => G.has('lights') ? 1 : 0, working = a => { const t = clock(), o = over(); return nights(a) ? t >= END - o || t < START + o : t >= START - o && t < END + o; }, until = t => (sunAt(t) - me().h + 1) % 1 * LEN, since = t => (me().h - sunAt(t) + 1) % 1 * LEN;
 /* the crowd: everyone gets the lowest free place of a kind, so nobody stands inside anyone else */
 const spot = (a, k) => { if (a.sk != k) { const u = new Set(G.AG.filter(o => o.sk == k).map(o => o.si)); let i = G.hooks.regular(a, k) ?? 0; while (u.has(i)) i++; a.sk = k; a.si = i; } return a.si; };
 const door = k => { const r = G.ROOMS[k]; return [-r.s * 16.6, 1.5]; }, HOMES = L.homes, home = a => G.hooks.home(a) || HOMES[(a.id * 7 + a.n) % HOMES.length];
@@ -22,7 +23,7 @@ const chat = (a, s, t) => { a.say = s; a.st = t; };
 /* someone new. Hired at night, they start at once and go home with the next shift. When a game is opened, everyone is where they'd be at that hour */
 function born(a, opening) { if (a.role == 'you' || a.bot) return; if (!opening) { a.keen = 1; return; } if (!working(a)) sleep(a); else if (G.TRADES[a.role]) [a.x, a.z] = G.seat(a.role, a.n); }
 /* what someone does when they aren't building. Gives back true when they're busy with it */
-function duty(a, dt, v, go) { if (a.bot || a.role == 'you' || a.role == 'owner') return false; a.sit = false; const m = me(), on = working(a), t = clock(), N = nights(a), start = N ? END : START;
+function duty(a, dt, v, go) { if (a.bot || a.role == 'you' || a.role == 'owner') return false; a.sit = false; const m = me(), on = working(a), t = clock(), N = nights(a), start = (N ? END : START) - over();
   if (a.keen) { if (!on) return false; a.keen = 0; }
   if (a.off) { a.use = null; const w = until(start); if (!on && w > (a.trip ??= span([[a.x, a.z], ...G.route([a.x, a.z], a.role == 'man' ? [0, 7] : ring(a), 0)]) / pace()) + 5 + a.id * 37 % 50 / 4) return true; a.off = false; a.in = 1; a.trip = null; if (R() < .3) chat(a, pick(['Morning', 'Cold one', 'Is that rain?', 'Up already?']), 2.5); }
   /* the way in, and a word outside the workshop before anyone starts */
