@@ -102,7 +102,7 @@ Later, if the day works well:
 | Asking price | An owner walks in, looks round and talks to the office | Release 7 |
 | Model test | A small model is pulled through a tank of water | In the game |
 | Drawing | Designers draw each section and answer questions | In the game |
-| Approval | The surveyor stamps the drawings before steel is cut | New |
+| Approval | A surveyor from the insurers stamps the drawings before steel is cut | In the game |
 | Buying | A buyer goes to the merchant, the foundry and the ropeworks | New |
 | Patterns | Full-size shapes chalked on the mould loft floor | In the game |
 | Stockyard | Plates arrive, are counted, stacked and cleaned | New |
@@ -112,12 +112,12 @@ Later, if the day works well:
 | Lifting | A rigger hooks on, waves to the crane driver and guides it down | In the game |
 | Ladders and staging | Stagers put planks up before the work and take them down after | In the game |
 | Pipes, engines, cables | Fitted ashore if you can, aboard if you can't | In the game |
-| Testing | Tanks filled with water, welds checked, engines run ashore | Tanks are new |
+| Testing | Tanks filled with water, welds checked, engines run ashore | In the game |
 | Cabins | Beds and doors carried from the stores | In the game |
-| Painting | Coats need to dry. A signwriter paints the name last | Name is in the game, drying is new |
-| Launch | Ways greased, chains laid, a bottle broken, tugs waiting | In the game, but for greasing the ways |
+| Painting | Coats need to dry. A signwriter paints the name last | In the game |
+| Launch | Ways greased, chains laid, a bottle broken, tugs waiting | In the game |
 | Finishing afloat | Pipes, cables and checks at the quay | In the game |
-| Leaning test | Weights carried across the deck to see how far she leans | New |
+| Leaning test | Weights carried across the deck to see how far she leans | In the game |
 | Sea trials | Flat out, once round the river and back, with the captain, surveyor and owner aboard | In the game |
 | Handover | The crew climb aboard with their bags, the flag goes up, the owner says what they think | In the game |
 | Guarantee | She comes back if something was missed | In the game |

@@ -14,6 +14,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 - `src/cast.js`: another plug-in. The propeller foundry: the pit, the trolley, and the way round to the ship's stern.
 - `src/lives.js`: another plug-in. The bottle at the launch, and the register of every ship you've built.
 - `src/voyages.js`: another plug-in. Your own ships at sea: what they bring home, how they rust and when they come in for a refit, and the rowing boat and three hands that land it. People drawn by `people.js` keep their pose in `P`, so plug-ins must not use that name.
+- `src/rounds.js`: another plug-in. People who go round making things go better: the tea trolley, the foreman's walk, stamped drawings, filling tanks, greasing the slip, the leaning test. Also how long paint takes to dry.
 - `src/board.js`: another plug-in. Works out what's holding the ship up, by watching where sections wait. `node test/advice.mjs save.json` checks its advice is worth taking.
 - `src/world.js`: scene, light, ships, people, camera. `src/ground.js`: land, streets, village, places. `src/people.js`: how people stand, walk, carry, talk and work. `src/life.js`: draws what `goods.js` holds. None of them change the simulation.
 - `src/ui.js`: everything over the map, plus input, sound, saving and time away. `src/saves.js`: copies of the yard in files, and the yard you had before.
@@ -28,15 +29,17 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 **Before every commit, run `node tools/offline.mjs`.** People who have played before get the version that list describes, so if it's behind they never see the change. `check.mjs` fails when it's behind. After changing saving, updating or the file list, also run `python3 test/keep.py`.
 
-Every push to a `claude/` branch runs all of the checks below at once on GitHub (`.github/workflows/checks.yml`): quick tests, twelve bot games and the browser checks, in about three minutes. Work on something else meanwhile, then read the results with `gh api repos/{owner}/{repo}/actions/runs/{id}/jobs` and each job's `/check-runs/{id}/annotations`. Move `main` only when they pass.
+Every push to a `claude/` branch runs all of the checks below at once on GitHub (`.github/workflows/checks.yml`): quick tests, twelve bot games and the browser checks, in about three minutes. Run `bash test/results.sh` in the background: it waits, says how each went, and sets this version's bot games beside the live one's. Move `main` only when they pass.
 
 **To look at something, use `python3 test/look.py`.** It keeps one browser open with the game stopped, so a picture takes about three seconds. The other picture scripts start a browser and wait for every frame, about one a second here.
 
-Run `node test/check.mjs` after any change to `src/` (`node test/check.mjs rust` runs only the parts with that word in their name), and `node test/names.mjs`, which finds a name used for two things. After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
+Run `node test/check.mjs` after any change to `src/` (`node test/check.mjs wear` runs only the parts with that word in their name), and `node test/names.mjs`, which finds a name used for two things (`npm i --no-save eslint@9 typescript@5.6` first). After changing numbers, also run `node test/bot.mjs 2` and `node test/ashore.mjs`. One bot run varies by 10 to 15 minutes, so compare several before trusting a difference. After changing visuals, run `python3 test/shot.py new` and `python3 test/shot.py late 1000 640` and look at the pictures. `python3 test/perf.py late` counts draw calls and triangles, shadows included; `R.info` alone leaves shadows out. After changing how people move, run `python3 test/people.py`. To look the whole game over, play one with `SAVE=folder node test/bot.mjs 6` and run `python3 test/tour.py folder`.
 
 In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPWAY.show('chart')` opens a panel.
 
 `block()` and `flat()` make things that never move: `settle()` joins them into one mesh per texture. Set `still = false` on any that will move or hide. Use `flock()` for several of one thing that move separately.
+
+**After every release on the roadmap, measure where the time went** since the last one (looking at pictures, tests, waiting, thinking), speed up whatever cost most, and tell Kyle before and after. The first round is in `docs/handover.md`.
 
 ## Rules
 

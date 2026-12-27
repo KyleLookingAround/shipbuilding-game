@@ -1,14 +1,16 @@
 """Takes pictures quickly. One browser stays open between runs with the game stopped, and it only draws the frames a picture needs.
    python3 test/look.py save.json out "name | when | seconds | looking at x,y,z | from x,y,z" ...
      when: any test of S, the saved state, such as  S.sys.voyages.s=='land'  The yard is run until it's true. Leave it empty for now
+     looking at can also be someone, such as  who('tea')  and a camera that starts with + is measured from there, such as  +5,4,9
    python3 test/look.py save.json out --phone "name | code to run | seconds"     a phone, with the interface, such as  show('fleet')
    python3 test/look.py stop
 save.json can be - for a new game. Pictures go to shots/out-name.png, and all of them side by side to shots/out.png.
 Changed files are picked up by themselves. The browser closes after 20 minutes with nothing to do. Set CHROME to use an installed Chrome."""
-import http.client, http.server, json, os, subprocess, sys, threading, time
+import http.client, http.server, json, os, re, subprocess, sys, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8931; SHOTS = ROOT + '/shots'
 GAME = "S=>{const {G}=SLIPWAY;G.load(S?G.upgrade(S):G.fresh())}"
 RUN = "([w,x])=>{const {G}=SLIPWAY,f=w?(0,eval)('S=>'+w):()=>1;let n=0;while(!f(G.S)&&n<40000){G.step(.1);n++}for(let i=0;i<x*10;i++)G.step(.1);G.EV.length=0;return n<40000?n/10:-1}"
+AIM = "async([S0,l,e])=>{const {G}=SLIPWAY,{GUESTS}=await import('/src/goods.js'),S=G.S,who=k=>{const a=[...GUESTS,...G.AG].find(a=>a.id==k||a.role==k);return a?[a.x,a.h+1.2,a.z]:[0,0,0]};const p=/^[-\\d., ]+$/.test(l)?l.split(',').map(Number):eval(l);const r=e.startsWith('+'),q=e.replace(/^\\+/,'').split(',').map(Number);return [p,r?q.map((v,i)=>v+p[i]):q]}"
 DRAW = """([t,c,n])=>{const {G,W3}=SLIPWAY;for(const a of G.AG)a.v=null;if(t){W3.ctl.maxPolarAngle=3;W3.ctl.minPolarAngle=0;W3.to(W3.V(...t),W3.V(...c),.03)}window.tick(n)}"""
 def stamp(): return max(os.stat(os.path.join(d, f)).st_mtime for r in ('src', 'lib', 'assets') for d, _, F in os.walk(f'{ROOT}/{r}') for f in F) + os.stat(ROOT + '/index.html').st_mtime
 def serve():
@@ -38,7 +40,7 @@ def serve():
                     for v in q['views']:
                         t = time.time(); n, w, x, look, eye = (v + [''] * 5)[:5]
                         if q['phone']: g.evaluate("c=>{const {G,W3,show}=SLIPWAY;window.tick(2);eval(c)}", w); g.evaluate(RUN, ['', float(x or 0)]); g.evaluate(DRAW, [None, None, 3]); ran = 0
-                        else: ran = g.evaluate(RUN, [w, float(x or 0)]); f = lambda k: [float(i) for i in k.split(',')]; g.evaluate(DRAW, [f(look), f(eye), 3])
+                        else: ran = g.evaluate(RUN, [w, float(x or 0)]); g.evaluate(DRAW, [*g.evaluate(AIM, [0, look, eye]), 3])
                         g.screenshot(path=f"{SHOTS}/{q['out']}-{n}.png"); out.append(f"{n}: {'never happened' if ran < 0 else f'after {ran:.0f}s in the yard'}, {time.time() - t:.1f}s")
                 except Exception as e: out.append('WRONG ' + str(e)[:600]); pages.clear()
                 r = json.dumps([out, sorted(set(errs))]).encode(); s.send_response(200); s.send_header('content-length', str(len(r))); s.end_headers(); s.wfile.write(r)
@@ -57,7 +59,7 @@ if not A: print(__doc__)
 elif A[0] == 'serve': serve()
 elif A[0] == 'stop': subprocess.run(['pkill', '-f', 'test/look.py serve'])
 else:
-    phone = '--phone' in A; A = [a for a in A if a != '--phone']; t = time.time(); V = [[k.strip() for k in v.split(' | ')] for v in A[2:]]; out, errs = ask({'save': None if A[0] == '-' else json.load(open(A[0])), 'out': A[1], 'phone': phone, 'views': V})
+    phone = '--phone' in A; A = [a for a in A if a != '--phone']; t = time.time(); V = [[k.strip() for k in re.split(r' \|(?= |$)', v)] for v in A[2:]]; out, errs = ask({'save': None if A[0] == '-' else json.load(open(A[0])), 'out': A[1], 'phone': phone, 'views': V})
     print('\n'.join(out)); print('errors', errs, f'{time.time() - t:.1f}s in all')
     try:
         from PIL import Image

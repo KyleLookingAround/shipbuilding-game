@@ -9,7 +9,7 @@ function seen(j) { const L = [], full = G.AG.filter(a => a.j == j && a.at == 'sh
   const on = {}; for (const a of G.AG) if (G.TRADES[a.role] && !a.free) { on[a.role] = 1; if (a.use == 'idle') tea[a.role] = 1; }
   const who = (t, id, n = 1) => { const a = boss(j, id); L.push([t, a?.work ? a.fx ? 'redo' : 'work' : 'walk', n]); }, none = (t, st, b, n = 1) => L.push([t, G.hooks.short(t) && !b.mat ? 'goods' : st?.at == 'ship' && !st.join && full ? 'room' : st?.at == 'pad' && b.pad == null && pads ? 'pads' : !on[t] && S().st[t].w ? 'home' : tea[t] ? 'tea' : 'wait', n]);
   for (const b of j.bl) { const st = j.ch[b.s]; if (b.told) L.push([LINKS[b.told].b, 'talk', 1]); else if (b.fix) b.fix.c ? who(b.fix.t, b.fix.c) : none(b.fix.t, null, b); else if (!st || G.later(j, b.s)) continue; else if (st.t == 'lift') L.push(['crane', j.lift?.i == b.i ? 'work' : 'wait', 1]);
-    else if (st.set) { const K = Object.keys(b.todo || {}); for (const k of K) b.todo[k].c ? who(k, b.todo[k].c, 1 / K.length) : none(k, { at: 'pad' }, { pad: 0, mat: b.todo[k].mat }, 1 / K.length); } else if (b.c) who(st.t, b.c); else if (b.s || b.p || busy < 3) none(st.t, st, b); }
+    else if (st.set) { const K = Object.keys(b.todo || {}); for (const k of K) b.todo[k].c ? who(k, b.todo[k].c, 1 / K.length) : none(k, { at: 'pad' }, { pad: 0, mat: b.todo[k].mat }, 1 / K.length); } else if (b.c) who(st.t, b.c); else if (b.dry > S().clk) L.push([st.t, 'dry', 1]); else if (b.s || b.p || busy < 3) none(st.t, st, b); }
   return L; }
 let gap = 0;
 G.systems.push({ id: 'board', fresh, step(dt, m) { const j = S().job; if (!j || j.gone != null || (gap += dt) < .3) return; const f = .5 ** (gap / HALF); m.on = m.on * f + gap; for (const t in m.at) for (const k in m.at[t]) if ((m.at[t][k] *= f) < 1e-3) delete m.at[t][k]; for (const [t, k, n] of G.jobs().flatMap(seen)) { const o = m.at[t] ??= {}; o[k] = (o[k] || 0) + gap * n; } gap = 0; } });
@@ -26,6 +26,7 @@ function why({ t, p }, j) { const s = S(), k = Object.keys(p).sort((a, b) => p[b
   if (k == 'room') return { k, s: `Only ${G.aboard(j.ship)} people fit aboard at once.`, ...aloft ? s.ashore.length < G.lifts() ? { open: 'shop:' + aloft } : { buy: got('crane:') ? 'crane:' : null, open: 'crane' } : { buy: 'tool:' + t } };
   if (k == 'pads') return { k, s: 'There’s no space left on the ground to start another section.', ...s.crane < 2 && got('crane:') ? { buy: 'crane:' } : { buy: 'tool:' + t } };
   if (k == 'talk') return { k, s: 'Problems are waiting for someone to sort them out. Tap the red markers.', buy: s.n > 3 && got('men:') ? 'men:' : null, open: 'shop:' + t };
+  if (k == 'dry') return { k, s: 'The paint has to dry first. It’s slower at night.', ...G.has('spray') ? { buy: 'tool:' + t } : { open: 'changes' } };
   if (k == 'redo') return { k, s: 'Most of their time goes on putting mistakes right.', open: 'shop:' + t };
   if (k == 'tea') return { k, s: `Work is waiting while the ${who} are on a break.`, ...s.pl.canteen ? { open: 'changes' } : { buy: 'place:canteen' } };
   if (k == 'home') return { k, s: `The ${who} have gone home for the night.` + (st.w < 3 ? ' The third one you hire works nights.' : ''), ...st.w < 3 ? { buy: 'hire:' + t } : { buy: 'tool:' + t } };
