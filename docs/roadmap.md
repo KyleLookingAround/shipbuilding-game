@@ -374,6 +374,10 @@ Kyle asked for better buildings, upgrades for buildings, and better ways for peo
 - From 1995, two thirds of the people make no difference. One person does each job, so two to four people out of 118 are using tools at any moment.
 - The workshops, the village and the green look the same from 1888 to 2090.
 
+![Ideas for workshops and for getting about](ideas.png)
+
+These are rough models, in `tools/shops.py`. They aren't in the game yet, and `models.py` doesn't load them.
+
 ### 17. Getting about (L)
 
 **People stop turning into sprinters. They get faster because they ride something.** Walking tops out at a brisk run, and everything after that is something you can see, wait for and climb on. The totals stay the same, so the pace of the game doesn't change by accident.
@@ -451,13 +455,35 @@ What makes it last for months. Today, moving yards gives you perks and the same 
 
 *Done when* a second yard makes you play differently, and not just faster.
 
+### 22. Review every feature (L)
+
+Kyle's idea, for when everything above is done: stop adding, and look at everything that's already there.
+
+Each feature gets six questions:
+
+1. Is it good?
+2. Do we need it?
+3. Can we improve it?
+4. Should we remove it?
+5. Should it work with more of the other systems?
+6. Should something about it change?
+
+- **One list of everything:** every ship, trade, place, change, tool, crane, road, problem, order, boat, train, port, panel and button. One line each, in `docs/review.md`.
+- **Measure before judging.** For each: when it arrives, how many games ever buy or use it, what it does to ships launched and money (`test/worth.mjs`, `test/whatif.mjs`), who uses it (`test/doing.mjs`), and what else it touches. Then a picture of it on a phone.
+- **A map of what works with what.** A line between any two features that affect each other. Anything with one line or none is a candidate to join up or remove.
+- **One answer each:** keep, improve, join up, change or remove, with the reason in a sentence.
+- **Kyle sees the list first.** Nothing is removed until they've said yes. Old saves must still open, so a removed feature is hidden, paid back and its name kept in the code.
+- **Then build it** in order of what makes the most difference, a few at a time.
+
+*Done when* every feature has an answer and a reason, and the ones that needed work have had it.
+
 ### Sound, any time (S)
 
 Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom out. CC0 clips only, each one listed in the README. It touches little else, so it fits any gap.
 
 ## Order
 
-1 to 16 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. Then the land and its people, 17 to 20, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 17 is next.
+1 to 16 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. Then the land and its people, 17 to 20, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 17 is next. 22, the review of every feature, comes last because Kyle asked for it once the rest is done.
 
 ## Two sessions at once
 
