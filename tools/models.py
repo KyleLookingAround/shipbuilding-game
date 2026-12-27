@@ -388,6 +388,13 @@ def torso(a):
 part('p_torso', torso)
 part('p_brace', lambda a: [over(a, x, .034, .04, (.42, .2, .14)) for x in (-.085, .085)])
 part('p_vest', lambda a: [band(a, .235, .285, (.95, .96, .88)), *[over(a, x, .042, .28, (.95, .96, .88)) for x in (-.09, .09)]])
+def coat(a):          # for the winter: a heavy coat to the knee, and a scarf with one end hanging down
+    b = a.get('cloth'); n = 14; V = []
+    for z, rx, ry in [(-.36, .235, .215), (-.18, .222, .19), (.0, .2, .155), (.12, .205, .152), (.3, .222, .16), (.46, .246, .165), (.55, .215, .148), (.62, .11, .1)]: V.append([b.verts.new((math.cos(i * 2 * math.pi / n) * rx, math.sin(i * 2 * math.pi / n) * ry, z)) for i in range(n)])
+    for r, s in zip(V, V[1:]):
+        for i in range(n): b.faces.new((r[i], r[(i + 1) % n], s[(i + 1) % n], s[i]))
+    a.cyl('hat', 0, 0, .585, .125, .075, WHITE, 12, r2=.105).box('hat', .07, .165, .28, .075, .03, .32, WHITE)
+part('p_coat', coat)
 part('p_head', lambda a: a.ball('skin', 0, 0, .14, .115, WHITE, (.92, 1, 1.12), 2).cyl('skin', 0, 0, -.03, .055, .1, WHITE, 8))
 part('p_hat', lambda a: a.ball('hat', 0, 0, .2, .128, WHITE, (1, 1.05, .8), 2).cyl('hat', 0, .03, .185, .16, .025, WHITE, 14))
 part('p_leg', lambda a: a.cyl('trouser', 0, 0, -.42, .068, .42, (.2, .23, .27), 8, r2=.085).cyl('trouser', 0, 0, -.8, .055, .4, (.2, .23, .27), 8, r2=.068).box('trouser', 0, .04, -.86, .11, .27, .09, (.12, .1, .09), bev=.02))
