@@ -10,7 +10,7 @@ const LINES = {}, line = k => LINES[k] ??= measure(curve(WAYS[k], 6));
 
 /* ---- keeping out of the way ---- */
 /* every big ship that's moving or at anchor, as [x, z, half her length] */
-let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away) big.push([sailed(f, i), LANES[i], SHIPS[f.ship].L / 2]); }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
+let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) big.push([sailed(f, i), LANES[i], SHIPS[f.ship].L / 2]); }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
 const blocked = (x, z, half = 8) => ships().some(([X, Z, l]) => Math.abs(x - X) < l + half + 8 && Math.abs(z - Z) < half + 16);
 /* along a line and back. It slows down to stop, waits at each end, and stops for a ship crossing its bows, though not for ever */
 function ply(v, w, V, stay, dt) { if (v.wait > 0) { v.wait -= dt; v.s = 0; if (v.wait > 0) return 0; v.dir = v.d > w.L / 2 ? -1 : 1; return 0; }

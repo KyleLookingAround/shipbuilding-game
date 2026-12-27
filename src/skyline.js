@@ -1,5 +1,5 @@
 /* Draws the city over the water, and the bridge: whatever city.js says is there. Everything there's more than one of is drawn in one go. */
-import { CARS, HALL, KIND, LOTS, QUAY, SECTIONS, TRAM, caller, car, legs, lifter, marks, parts, rise, sights, span, tram, wheel } from './city.js'; import { along } from './goods.js'; import { clock } from './day.js';
+import { CARS, HALL, KIND, LOTS, QUAY, SECTIONS, TRAM, caller, car, legs, lifter, marks, parts, rise, sights, span, tram, wheel } from './city.js'; import { along } from './goods.js'; import { CRAFT, MAST, above, aloft } from './air.js'; import { clock } from './day.js';
 export function skyline({ THREE, T, G, scene, put, geo, vessel, mat, V, M, clamp, ground }) {
   const D = new THREE.Object3D(), seen = new Map(), ease = (o, k, to, f) => o[k] = (o[k] ?? to) + (to - (o[k] ?? to)) * f, F32 = (a, n) => new THREE.Float32BufferAttribute(a, n);
   /* the city's windows are smaller than a ship's, fewer are lit, and no two buildings have the same ones */
@@ -44,7 +44,10 @@ export function skyline({ THREE, T, G, scene, put, geo, vessel, mat, V, M, clamp
 
   /* a ship at the quay, or one under the bridge with its deck on the hook */
   const ship = (slot, o, k, level, bob) => { let g = C[slot]; if (!o) { if (g) g.visible = false; return; } if (g?.nm != o.n || g.kd != k) { if (g) scene.remove(g); g = C[slot] = vessel(k, G.hue({ name: o.n })); g.nm = o.n; g.kd = k; scene.add(g); } g.visible = true; g.position.set(o.x, level - M.ships[k].T + bob, o.z); g.rotation.y = o.a ?? Math.PI / 2; };
-  function tick(dt, now, { S, level, calm, ready, eye }) { late(); const m = S.sys.city; if (!C || !m?.set) return; town.emissiveIntensity = mat.pane.emissiveIntensity * 1.5; const bob = calm ? 0 : Math.sin(now / 1300) * .1;
+  /* whatever's in the air */
+  const sky = {}; function air(now, calm, S) { if (!geo.a_balloon) return; const o = aloft(); if (!sky.mast) { sky.mast = put('a_mast', MAST[0], ground(MAST[0], MAST[2]), MAST[2]); sky.mast.scale.set(1.5, 2.05, 1.5); for (const k in CRAFT) { sky[k] = put(CRAFT[k].m); sky[k].rotation.order = 'YXZ'; } sky.jet.scale.setScalar(1.3); } sky.mast.visible = S.age < G.BOXES && S.n > 9; for (const k in CRAFT) { const g = sky[k], on = o?.k == k; g.visible = on; if (!on) continue; const s = calm ? 0 : Math.sin(now / 1700), y = k == 'balloon' || k == 'taxi' ? Math.max(o.y, ground(o.x, o.z)) : o.y; g.position.set(o.x, y, o.z); if (k == 'balloon') g.rotation.set(s * .02, now / 60000, s * .015); else { let d = (o.a - (g.r ?? o.a)) % (Math.PI * 2); d = d > Math.PI ? d - Math.PI * 2 : d < -Math.PI ? d + Math.PI * 2 : d; g.r = Math.abs(d) > 1.5 ? o.a : (g.r ?? o.a) + d * .04; g.rotation.set(k == 'taxi' ? 0 : -d * .5, g.r, clampTo(o.tip, k == 'jet' ? .1 : .16)); } } }
+  const clampTo = (v, a) => Math.max(-a, Math.min(a, v));
+  function tick(dt, now, { S, level, calm, ready, eye }) { late(); air(now, calm, S); const m = S.sys.city; if (!C || !m?.set) return; town.emissiveIntensity = mat.pane.emissiveIntensity * 1.5; const bob = calm ? 0 : Math.sin(now / 1300) * .1;
     const s = m.b.map(b => b[0] + b[1]).join(); if (s != sig) { sig = s; const n = {}; for (const [i, k] of m.b) { const [x, z] = LOTS[i], tall = KIND[k].h > 45, q = tall ? 1 + (i * 37 % 11 - 5) * .045 : 1; stand(C.by[k], n[k] = (n[k] ?? -1) + 1, x, 0, z, i * 7 % 3 && !tall ? 0 : Math.PI, 0, [1, q, 1], new THREE.Color(TINT[i * 5 % 7])); } for (const k in C.by) done(C.by[k], (n[k] ?? -1) + 1); }
     /* the one going up, with a tower crane beside it */
     const u = m.up; for (const k in C.up) C.up[k].visible = u?.k == k; C.crane.visible = !!u; if (u) { const [x, z] = LOTS[u.i], h = KIND[u.k].h, g = C.up[u.k], y = Math.max(.03, u.p); g.position.set(x, 0, z); g.scale.set(1, y, 1); const t = (h * y + 16) / 30, a = calm ? 1 : Math.sin(now / 5200) * 1.5 + .4; C.crane.scale.set(.8, t, .8); C.crane.rotation.y = a; const q = 12.8; C.crane.position.set(x + 13.5 - Math.sin(a) * q, 0, z + 11 - Math.cos(a) * q); }
@@ -57,5 +60,5 @@ export function skyline({ THREE, T, G, scene, put, geo, vessel, mat, V, M, clamp
     const c = caller(), l = lifter(); ship('call', c && ready(c.k) ? c : null, c?.k, level, bob); ship('lift', l && ready(G.AT.lifter) ? l : null, G.AT.lifter, level, bob); C.hang.visible = !!l; if (l) { const v = Math.min(1, l.up * 1.25), e = v * v * (3 - 2 * v); C.hang.position.set(l.x - 34 * e, level + 9 + (60 - level - 9) * e, l.at); C.hang.rotation.y = Math.PI / 2 + .02; }
     bang(m.show > 0 && !calm, dt); }
   /* what can be tapped. Buildings only from close to, or every tap on the horizon would open one */
-  return { tick, seen: () => C ? sights().map(o => { const p = seen.get(o.id) || {}; seen.set(o.id, p); return Object.assign(p, o, { y: o.h * .6, h: 3, off: 1, near: o.move || o.id == 'bridge' ? 1e9 : 520, far: o.id == 'call' ? 120 : 46 }); }) : [] };
+  return { tick, seen: () => C ? [...sights(), ...above()].map(o => { const p = seen.get(o.id) || {}; seen.set(o.id, p); return Object.assign(p, o, { y: o.y ?? o.h * .6, h: 3, off: 1, near: o.move || o.id == 'bridge' ? 1e9 : 520, far: o.id == 'call' || o.id == 'sky' ? 120 : 46 }); }) : [] };
 }

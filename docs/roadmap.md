@@ -333,16 +333,15 @@ Yards from before this start with the city their ships have already earned.
 
 *Done when* someone who's played for an hour and someone who's played for twenty have different cities. (They do: sixteen low buildings against sixty-five.)
 
-### 15. The sea beyond (M)
+### 15. The sea beyond (done)
 
-- **A chart of the sea** you can open: other ports, and each of your ships on her way between them, with the weather in between.
-- **Ports ask for things.** Each sends a different cargo home, and wants a different ship.
-- **Weather crosses the chart** before it gets here, so you can see a gale coming two days off and decide who waits in port.
-- **In the air**: gulls, then a balloon, an airship, an airliner and drones as the ages pass. Each brings somebody.
+- **A chart of the sea**, with real coasts and eleven ports from Dublin to Port Said. Your ships cross it as they go, and when one's out there she isn't in the river. More, then "The sea", or the tab beside your fleet.
+- **You choose where each ship goes**, just next time or every time. Left alone, a captain picks. A longer trip pays more, each port likes a certain sort of ship, and what a ship brings home depends on where she's been: pine from Bergen, plate from Bilbao, engine parts from Hamburg, people from Lisbon and New York, chips from Port Said.
+- **Ports ask for things**: a lifting ship to move a church, anything at all to bring the mail. The first of yours to get there is paid two and a half times as much, and the port remembers. Nothing's lost by ignoring one.
+- **Weather crosses the chart** from the west four minutes or so before it reaches the yard. Ships wait in port or sail anyway, as you like. One that's caught is slowed, rusts and is paid 15% less.
+- **In the air**: a balloon that lands on the common, an airship that ties up on the hill, an airliner, and an air taxi at the end. Each has somebody aboard who wants a ship. Ports you've helped send their own people, who pay a little more.
 
-*Done when* you've a reason to open the chart every day.
-
-## After that
+Ships earn about a tenth more than before if you leave them to it, and more if you send them where they're wanted.
 
 ### 16. The working ocean and the far shore (M)
 
@@ -368,7 +367,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 9 are done. 10 is being built. Then the wide world, 11 to 15, starting with the river because it's in every picture. The river has the engine that 12 to 15 all use, so it has to come first. Those four can be done in any order after it. The working ocean and other rivers wait for them, because both are better with a busy world round them.
+1 to 15 are done. The wide world, 11 to 15, before the working ocean and other rivers, because both are better with a busy world round them. 16 is next.
 
 ## Two sessions at once
 

@@ -12,21 +12,21 @@ const MOUTH = -378, clear = () => { const q = S().quay; return !(G.calling(q) ||
 /* everyone keeps out of the way of a ship on trials: they slow down before they reach her, then make up the time */
 function pace(f, i, T, dt) { const stop = T * .42 * (1 - Math.sqrt((anchor(i) - MOUTH) / 1150)), v = f.v ?? 1, to = !clear() && f.t < stop ? Math.min(1, (stop - f.t) / 5) : (f.lag > 0 ? 1.5 : 1) * (f.t < T * .42 ? G.hooks.going(f) : 1); f.v = to < v ? to : Math.min(to, v + dt * .4); f.lag = Math.max(0, (f.lag || 0) + ((f.t < T * .42 ? G.hooks.going(f) : 1) - f.v) * dt); return f.v * dt; }
 /* in words, for her panel */
-export const sailing = (f, i) => { const u = f.t / span(i); return f.due ? 'Waiting for your dry dock.' : u < .42 ? f.pil ? 'Coming home, with a pilot aboard.' : 'Coming home up the river.' : u < .52 ? 'At anchor, being paid off.' : 'Outward bound.'; };
+export const sailing = (f, i) => { const u = f.t / span(i); return f.due ? 'Waiting for your dry dock.' : f.sea != null || f.held ? G.hooks.doing(f) : u < .42 ? f.pil ? 'Coming home, with a pilot aboard.' : 'Coming home up the river.' : u < .52 ? 'At anchor, being paid off.' : 'Outward bound.'; };
 /* what a ship can be sent for */
 export const folk = f => !!SHIPS[f.ship].beds, ways = f => folk(f) ? ['', 'folk'] : f.ship >= AT.cargo ? ['', 'timber', 'plate', 'engine', ...S().age >= CLEAN ? ['chip'] : []] : [''];
 /* she pays half the merchant's price for what she lands */
-export const LOADS = 6, loads = (f, g = f.way) => !g || g == 'folk' ? 0 : Math.max(1, Math.min(LOADS, Math.floor(G.voyage(f) * .8 / (unit(g) * .5)))), takes = (f, g = f.way) => G.voyage(f) - loads(f, g) * (g && g != 'folk' ? unit(g) * .5 : 0);
+export const LOADS = 8, fare = f => G.voyage(f) * G.hooks.fare(f), loads = (f, g = f.way) => !g || g == 'folk' ? 0 : Math.max(1, Math.min(LOADS, Math.floor(fare(f) * .8 / (unit(g) * .5)))), takes = (f, g = f.way) => fare(f) - loads(f, g) * (g && g != 'folk' ? unit(g) * .5 : 0);
 /* is one of your ships bringing this in? Then the merchant only fills the gaps */
 export const bringing = g => S().fleet.some(f => f.way == g && !f.away), ashore = g => { const m = me(); return m && m.g == g && m.s == 'land' ? m.n + m.h : 0; };
 const key = f => f.name + '|' + f.ship;
-function sail(m, dt) { S().fleet.forEach((f, i) => { if (f.away) return; const T = span(i), met = m.f == key(f) && (m.s == 'out' || m.s == 'load'); f.t ??= i * 17 % 80; if (!(met && f.t >= T * .48)) f.t += pace(f, i, T, dt); if (f.t > T * .42 && !f.paid) { f.paid = 1; f.trips = (f.trips || 0) + 1; G.money(met ? takes(f, m.g) : G.voyage(f), 'ship:' + i, f.name); } if (S().sys.goods.rough > .6) f.blown = 1; if (f.t > T) { f.t = 0; f.paid = 0; weather(f); } }); }
+function sail(m, dt) { S().fleet.forEach((f, i) => { if (f.away) return; const T = span(i), met = m.f == key(f) && (m.s == 'out' || m.s == 'load'); f.t ??= i * 17 % 80; if (f.sea != null) { if (G.hooks.leg(f, dt)) return; f.sea = null; f.t = 0; f.paid = 0; weather(f); if (f.away) return; } /* in a gale she may stay at anchor. She looks again every second */ if (f.t >= T * .5 && f.t < T * .52 && (f.look = (f.look || 0) - dt) <= 0) f.look = G.hooks.stay(f, T * .48) ? 1 : -.01; if (!(met && f.t >= T * .48) && !(f.t >= T * .5 && f.look > 0)) f.t += pace(f, i, T, dt); if (f.t > T * .52) f.look = 0; if (f.t > T * .42 && !f.paid) { f.paid = 1; f.trips = (f.trips || 0) + 1; G.money(met ? takes(f, m.g) : fare(f), 'ship:' + i, f.name); f.won = 0; } if (S().sys.goods.rough > .6 && f.sea == null) f.blown = 1; if (f.t > T) { G.hooks.depart(f); if (f.sea == null) weather(f); } }); }
 
 /* ---- rust ---- */
 /* every voyage wears her a little, and a gale wears her more. Past TIRED she's due in your dry dock, which is kept free for her. Until it is, she goes on working. Each refit leaves some rust behind, so after a few there's no saving her */
 export const TIRED = .6, REFITS = 4, old = f => (f.refits || 0) >= REFITS;
 function weather(f) { f.wear = Math.min(1, (f.wear || 0) + .025 + (f.blown ? .03 : 0)); f.blown = 0; if (f.wear >= TIRED && !old(f) && S().pl.dock && !S().dock && !S().fleet.some(o => o.due)) f.due = f.away = 1; }
-G.hooks.refit = () => S().fleet.find(f => f.due); G.hooks.booked = () => S().fleet.some(f => f.wear >= TIRED - .03 && !old(f)); G.hooks.refitted = f => { f.refits = (f.refits || 0) + 1; f.wear = f.refits * .1; f.due = 0; f.t = 0; f.paid = 0; };
+G.hooks.refit = () => S().fleet.find(f => f.due); G.hooks.booked = () => S().fleet.some(f => f.wear >= TIRED - .03 && !old(f)); G.hooks.refitted = f => { f.refits = (f.refits || 0) + 1; f.wear = f.refits * .1; f.due = 0; f.t = 0; f.paid = 0; f.sea = null; };
 
 /* ---- the boat ---- */
 /* the steps go down the creek wall, half a metre for every metre along */
@@ -50,7 +50,7 @@ function crew(m, dt) { const on = m.on; if (!on) { for (const g of hands) { cons
       else if (g.s == 'down') { if (walk(g, dt)) g.s = m.n > 0 ? 'boat' : 'done'; } else if (g.s == 'done') { stand(g); walk(g, dt); } return; }
     if (g.s != 'rest') { stand(g); g.s = 'rest'; g.path = g.h < -.1 ? [TOP[0], REST[i]] : [REST[i]]; } if (walk(g, dt) && !g.say && R() < dt * .012) say(g, pick(['Quiet today', 'Any sign of her?', 'Tide’s turning', 'Good weather for it'])); }); }
 /* the next ship to meet: on her way in, with something you've room for */
-function next() { const F = S().fleet, m = S().sys.goods; if (m.rough > .15) return -1; return F.findIndex((f, i) => { if (!f.way || f.away || i > 7) return false; const T = span(i); if (f.t < T * .1 || f.t > T * .34) return false; if (f.way == 'folk') return trippers.length < 5; const w = need(f.way); return !!w && w.have + 2 <= w.like; }); }
+function next() { const F = S().fleet, m = S().sys.goods; if (m.rough > .15) return -1; return F.findIndex((f, i) => { if (!f.way || f.away || i > 7) return false; const T = span(i); if (f.sea != null || f.t < T * .1 || f.t > T * .34) return false; if (f.way == 'folk') return trippers.length < 5; const w = need(f.way); return !!w && w.have + 2 <= w.like; }); }
 function row(m, dt) { const F = S().fleet; m.on ||= F.some(f => f.way); if (m.on && m.s == 'home' && !F.some(f => f.way)) m.on = false; const i = F.findIndex(f => key(f) == m.f), f = F[i], w = lane(m.i);
   if (m.s == 'home') { m.d = 0; if (!m.on) return; const n = next(); if (n >= 0) Object.assign(m, { s: 'call', f: key(F[n]), i: n, g: F[n].way, n: 0, h: 0, t: 0 }); }
   else if (m.s == 'call') { m.t += dt; if (hands.every(g => g.s == 'boat')) { m.s = 'out'; m.t = 0; } else if (m.t > 30) m.s = 'home'; }

@@ -39,6 +39,8 @@ python3 test/keep.py         # copies, damaged saves, no signal, updates
 
 The shape of the river, the town and the hills comes from Birkenhead. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. Heights are from the public Terrain Tiles set. The yard and its town are invented.
 
+The coasts on the sea chart are from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain.
+
 The sky is [Immenstadter Horn](https://polyhaven.com/a/immenstadter_horn) from Poly Haven and the grass starts from Grass001 by [ambientCG](https://ambientcg.com). Both are CC0.
 
 [three.js](https://threejs.org) draws the picture (MIT licence, in `lib/three`). The lettering is [Big Shoulders Stencil](https://github.com/xotypeco/big_shoulders), [Barlow](https://github.com/jpt/barlow) and [Literata](https://github.com/googlefonts/literata), all under the SIL Open Font License (in `lib/fonts`).
