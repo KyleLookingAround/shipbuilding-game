@@ -16,7 +16,13 @@ export const LOADS = 6, loads = (f, g = f.way) => !g || g == 'folk' ? 0 : Math.m
 /* is one of your ships bringing this in? Then the merchant only fills the gaps */
 export const bringing = g => S().fleet.some(f => f.way == g && !f.away), ashore = g => { const m = me(); return m && m.g == g && m.s == 'land' ? m.n + m.h : 0; };
 const key = f => f.name + '|' + f.ship;
-function sail(m, dt) { S().fleet.forEach((f, i) => { if (f.away) return; const T = span(i), met = m.f == key(f) && (m.s == 'out' || m.s == 'load'); f.t ??= i * 17 % 80; if (!(met && f.t >= T * .48)) f.t += pace(f, i, T, dt); if (f.t > T * .42 && !f.paid) { f.paid = 1; f.trips = (f.trips || 0) + 1; G.money(met ? takes(f, m.g) : G.voyage(f), 'ship:' + i, f.name); } if (f.t > T) { f.t = 0; f.paid = 0; } }); }
+function sail(m, dt) { S().fleet.forEach((f, i) => { if (f.away) return; const T = span(i), met = m.f == key(f) && (m.s == 'out' || m.s == 'load'); f.t ??= i * 17 % 80; if (!(met && f.t >= T * .48)) f.t += pace(f, i, T, dt); if (f.t > T * .42 && !f.paid) { f.paid = 1; f.trips = (f.trips || 0) + 1; G.money(met ? takes(f, m.g) : G.voyage(f), 'ship:' + i, f.name); } if (S().sys.goods.rough > .6) f.blown = 1; if (f.t > T) { f.t = 0; f.paid = 0; weather(f); } }); }
+
+/* ---- rust ---- */
+/* every voyage wears her a little, and a gale wears her more. Past TIRED she's due in your dry dock, which is kept free for her. Until it is, she goes on working. Each refit leaves some rust behind, so after a few there's no saving her */
+export const TIRED = .6, REFITS = 4, old = f => (f.refits || 0) >= REFITS;
+function weather(f) { f.wear = Math.min(1, (f.wear || 0) + .025 + (f.blown ? .03 : 0)); f.blown = 0; if (f.wear >= TIRED && !old(f) && S().pl.dock && !S().dock && !S().fleet.some(o => o.due)) f.due = f.away = 1; }
+G.hooks.refit = () => S().fleet.find(f => f.due); G.hooks.booked = () => S().fleet.some(f => f.wear >= TIRED - .03 && !old(f)); G.hooks.refitted = f => { f.refits = (f.refits || 0) + 1; f.wear = f.refits * .1; f.due = 0; f.t = 0; f.paid = 0; };
 
 /* ---- the boat ---- */
 /* the steps go down the creek wall, half a metre for every metre along */

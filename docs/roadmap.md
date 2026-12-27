@@ -115,7 +115,7 @@ Later, if the day works well:
 | Testing | Tanks filled with water, welds checked, engines run ashore | Tanks are new |
 | Cabins | Beds and doors carried from the stores | In the game |
 | Painting | Coats need to dry. A signwriter paints the name last | Name is in the game, drying is new |
-| Launch | Ways greased, chains laid, a bottle broken, tugs waiting | Release 5. The tug is in the game |
+| Launch | Ways greased, chains laid, a bottle broken, tugs waiting | In the game, but for greasing the ways |
 | Finishing afloat | Pipes, cables and checks at the quay | In the game |
 | Leaning test | Weights carried across the deck to see how far she leans | New |
 | Sea trials | Flat out, once round the river and back, with the captain, surveyor and owner aboard | In the game |
@@ -146,12 +146,12 @@ Everything here is live. Kits, with everything for one section on one trolley, w
 
 *Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
 
-### 5. Ships with lives (M)
+### 5. Ships with lives (done)
 
 Turns the biggest earner into the thing you care about.
 
 - **Cargo comes home.** *In the game.* Pick what each ship brings: timber, steel, engine parts, chips or passengers. Three hands row out to meet her, bring it up the creek to the landing steps and carry it to the pile. Still to come: ore, which would need a cart from the steps to the steelworks.
-- **They wear out.** Gales and years leave rust. A ship limps in, goes through your dry dock and sails out fresh. In the end she goes to the breaker, and her steel goes into the next one.
+- **They wear out.** *In the game.* Voyages and gales leave rust you can see, and a rusty ship earns less, down to half. She comes in for a refit in your dry dock, and the rust goes as people work round her. After four refits she's past saving, and you can send her to the breaker for her steel.
 - **The register.** *In the game.* Every ship you've built, with her picture, how the build went, how many voyages she made for you and what became of her.
 - **A proper launch.** *In the game.* She's dressed with flags, people gather, someone names her and breaks a bottle on her bow, and everyone cheers.
 

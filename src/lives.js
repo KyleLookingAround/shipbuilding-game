@@ -23,9 +23,9 @@ function naming(dt) { const s = S(), j = s.job, i = GUESTS.indexOf(guest); if (g
 /* one line for each ship: number, name, kind, size, price, tides to spare, problems, how sound she was, which yard, and what became of her: 0 sold, 1 in your fleet, 2 broken up, 3 sold on after sailing for you */
 const line = r => ({ i: r.id, n: r.name, k: r.ship, m: r.mk, p: Math.round(r.pay || 0), l: r.left, b: r.back, q: r.q, y: S().yard, f: r.kept ? 1 : 0, v: 0 }), MOST = 900;
 function register(m) { const L = S().log, z = L.at(-1), F = S().fleet; if (z && z.id != m.last) { m.last = z.id; for (const r of L) if (!m.reg.some(e => e.i == r.id && e.y == S().yard)) m.reg.push(line(r)); while (m.reg.length > MOST) { const i = m.reg.findIndex(e => e.f != 1); m.reg.splice(Math.max(0, i), 1); } }
-  const at = F.map(f => [f.id, f.name, f.trips]).join(); if (at == m.at) return; m.at = at; const mine = new Set();
+  const at = F.map(f => [f.id, f.name, f.trips, f.refits]).join(); if (at == m.at) return; m.at = at; const mine = new Set();
   /* names come round again, so go by her number. Ships kept before the register began have none */
-  for (const f of F) { let e = f.id && m.reg.find(e => e.i == f.id && e.y == S().yard) || m.reg.findLast(e => e.n == f.name && e.k == f.ship && !mine.has(e)); if (!e) m.reg.push(e = line({ id: 0, name: f.name, ship: f.ship, mk: f.mk })); e.f = 1; e.v = f.trips || 0; mine.add(e); }
+  for (const f of F) { let e = f.id && m.reg.find(e => e.i == f.id && e.y == S().yard) || m.reg.findLast(e => e.n == f.name && e.k == f.ship && !mine.has(e)); if (!e) m.reg.push(e = line({ id: 0, name: f.name, ship: f.ship, mk: f.mk })); e.f = 1; e.v = f.trips || 0; if (f.refits) e.r = f.refits; mine.add(e); }
   for (const e of m.reg) if (e.f == 1 && !mine.has(e)) e.f = S().pl.breaker ? 2 : 3; }
 export const registered = () => me()?.reg || [];
 G.systems.push({ id: 'lives', fresh: () => ({ reg: [], last: 0, at: '' }), step(dt, m) { naming(dt); register(m); } });
