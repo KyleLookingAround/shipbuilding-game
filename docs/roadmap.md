@@ -121,7 +121,7 @@ Later, if the day works well:
 | Launch | Ways greased, chains laid, a bottle broken, tugs waiting | Release 5. The tug is in the game |
 | Finishing afloat | Pipes, cables and checks at the quay | In the game |
 | Leaning test | Weights carried across the deck to see how far she leans | New |
-| Sea trials | Out past the island and back with the captain, surveyor and owner | New |
+| Sea trials | Flat out, once round the river and back, with the captain, surveyor and owner aboard | In the game |
 | Handover | The crew climb aboard with their bags, the flag goes up, the owner says what they think | In the game |
 | Guarantee | She comes back if something was missed | In the game |
 | Repairs, then the breaker | Dry dock, then her steel goes into the next ship | In the game |
@@ -139,13 +139,13 @@ Kyle asked what could help with shipbuilding itself, all along the chain. Each o
 | Before drawing (done) | **Towing tank.** People pull a small model of the next ship through a long tank of water. | About half as many problems at trials. | Six runs for each kind of ship, remembered |
 | Drawing to cutting (done) | **Mould loft.** Full-size patterns chalked on a floor, then hung on the wall. | About 5% more ships and up to a quarter fewer problems. | Patterns kept for each kind of ship |
 | Materials | **Big castings.** One propeller and one main engine for each ship, slow to make and carried whole. | Order early, or a finished hull waits for its propeller. | A good that's used once, at launch, like rope |
-| Stores | **Kits.** Everything for one section on one trolley, from a stockyard with a magnet crane. | Nobody walks back for a missing pipe. | Trolleys that go to the job |
+| Finishing (done) | **Sea trials.** A ship finished at the pier goes out into the river before she's handed over. | Everything trials would find is found in one trip of about a minute. | A trip the whole river makes room for |
 | Checking (done) | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
 | Launching (done) | **Fitting-out quay.** Launch the bare hull and finish her afloat. | The slip is free for the next ship: 7% to 23% more ships, and a third fewer people waiting. | Two jobs at once, like the dry dock now |
 | After delivery (done) | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, the yard learns, and the owner pays what they held back. | The dry dock |
 | Over all of it (done) | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
 
-Everything here is live except big castings and kits. The board and the test bed teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
+Everything here is live except big castings. Kits, with everything for one section on one trolley, were measured and dropped: even perfect ones built only 5% to 15% more ships, and left about half the yard standing about with nobody to go and see. The board and the test bed teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
 
 *Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
 

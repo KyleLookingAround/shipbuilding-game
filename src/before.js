@@ -11,7 +11,7 @@ const say = (g, s, t = 2.2) => { g.say = s; g.st = t; }, hush = (g, dt) => { if 
 const post = (g, k, u, v, h = 0) => { const i = GUESTS.indexOf(g); if (!S().pl[k]) { if (i >= 0) GUESTS.splice(i, 1); return false; } if (i < 0) { [g.x, g.z] = G.placeAt(k).at(u, v); g.h = h; g.v = null; GUESTS.push(g); } return true; };
 
 /* ---- the mould loft ---- */
-const CHALK = 4.5, lofts = make(8010, 'loft', 1); export const patterns = ship => me()?.pat[ship] || 0;
+const CHALK = 4.5, lofts = make(8020, 'loft', 1); export const patterns = ship => me()?.pat[ship] || 0;
 /* the next pattern to make: a section that has been drawn, of a ship that's on the go */
 const want = m => { for (const j of [S().job, S().quay]) { if (!j || j.gone != null || j.ship < 2) continue; const n = m.pat[j.ship] || 0, d = j.ch.findIndex(c => c.t == 'draw'); if (d >= 0 && n < j.bl.length && j.bl[n].s > d) return { ship: j.ship, i: n }; } return null; };
 /* where on the floor each section is chalked, and where its pattern hangs */
@@ -22,7 +22,7 @@ function loft(m, dt) { if (!post(lofts, 'loft', 0, 1.4, .08)) return; hush(lofts
   const [u, v] = peg(w.i); if (go(g, P.at(u, v + .9), dt, 3)) { g.carry = null; if ((m.pat[w.ship] || 0) == w.i) m.pat[w.ship] = w.i + 1; m.on = null; if (m.pat[w.ship] == n) { say(g, 'That’s the whole ship', 3); G.EV.push(['patterns', w.ship]); } } }
 
 /* ---- the towing tank ---- */
-export const RUNS = 6, TOW = { u: 2, half: 9.6, v: 2, h: .52 }; const key = (ship, mk) => ship + '.' + mk, tow = make(8011, 'crew', 2), note = make(8012, 'trial', 0); note.carry = 'clip';
+export const RUNS = 6, TOW = { u: 2, half: 9.6, v: 2, h: .52 }; const key = (ship, mk) => ship + '.' + mk, tow = make(8021, 'crew', 2), note = make(8022, 'trial', 0); note.carry = 'clip';
 export const runs = (ship, mk) => me()?.run[key(ship, mk)] || 0;
 /* the ship on the slip if she hasn't been tested, then the one ordered next */
 const next = m => { const s = S(), j = s.job, L = [j && j.gone == null && [j.ship, j.mk], [s.want == null ? G.top() : Math.min(s.want, G.top()), s.mk]]; return L.find(o => o && o[0] > 1 && !(m.run[key(...o)] >= RUNS)); };

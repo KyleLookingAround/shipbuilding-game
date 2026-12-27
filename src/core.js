@@ -36,7 +36,7 @@ export function fresh(old) {
 }
 /* problems teach the yard. Each stage of a procedure takes a fifth off how often that problem happens */
 export const STAGES = [4, 12, 30, 70, 150, 320, 700, 1500], stage = l => STAGES.filter(n => (S.exp[l] || 0) >= n).length;
-export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.dock, S.quay]) if (j) for (const b of j.bl) { b.c = 0; for (const o of [b.kit, b.asked]) for (const k in o) if (o[k] < 0) delete o[k]; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (!S.job) take(offer()); }
+export function load(s) { S = s; AG.length = 0; EV.length = 0; opening = true; TR.s = 'away'; TR.t = 12; id = 0; for (const j of [S.job, S.dock, S.quay]) if (j) for (const b of j.bl) { b.c = 0; for (const o of [b.kit, b.asked]) for (const k in o) if (o[k] < 0) delete o[k]; for (const e of b.tr) e.t1 ??= S.clk; for (const k in b.todo || {}) b.todo[k].c = 0; if (b.fix) b.fix.c = 0; if (b.told) { b.fix ??= { t: LINKS[b.told].b, l: b.told, p: 0, c: 0 }; b.told = null; } } if (S.quay && !atSea(S.quay)) S.quay.call = null; if (!S.job) take(offer()); }
 
 /* ---- prices and buying ---- */
 export const price = {
@@ -105,11 +105,19 @@ const DRAFT = [.25, .3, 1.7, 2.6, 3.6, 5.2, 5.6, 6.2, 5, 6, 5.4, 5, 3.8, 5.4, 6]
 export const moored = ship => { const s = SHIPS[ship]; return { x: PIER.x + PIER.edge + .8 + s.B / 2, z: PIER.z - 5 - s.L / 2, deck: tideNow() * 1.65 - 3.5 - DRAFT[ship] + s.H }; };
 /* two gangways, from the pier up over the rail: foot, then top */
 export const gangway = (ship, n) => { const m = moored(ship), z = m.z + (n ? -1 : 1) * SHIPS[ship].L * .24; return [[PIER.x + PIER.edge - .9, z + 4, .05], [m.x - SHIPS[ship].B / 2 + .3, z - 4, m.deck + 1.1]]; };
-export const alongside = () => S.quay && S.quay.gone == null && S.clk - S.quay.slid > PIER.SAIL;
+/* sea trials. A ship finished at the pier takes the captain, the surveyor and the owner out into the river: flat out, once round, and back in stern first. If they've practised on a screen, she skips the circle */
+export const SEA = [16, 32, 22]; const CIRCLE = 75, FAR_OUT = -292, soft = u => u * u * (3 - 2 * u), inn = u => Math.max(0, Math.min(1, u));
+export const outFor = j => SEA[0] + (j.brief ? 0 : SEA[1]) + SEA[2], atSea = j => !!j && j.sea != null && !j.tried, calling = j => !!j && j.call != null && j.sea == null && !j.tried;
+export const trip = j => { const m = moored(j.ship), t = S.clk - j.sea, [A, B, C] = SEA; if (t < A) { const u = inn(t / A); return { x: m.x, z: m.z + (FAR_OUT - m.z) * (j.brief ? soft(u) : u * u), r: Math.PI / 2, v: u }; } const b = j.brief ? 0 : B;
+  if (t < A + b) { const u = (t - A) / b, f = 2 * Math.PI * (u * 1.6 - u * u * .6); return { x: m.x - CIRCLE + CIRCLE * Math.cos(f), z: FAR_OUT - CIRCLE * Math.sin(f), r: Math.PI / 2 + f, v: 1 - u * .7 }; } return { x: m.x, z: FAR_OUT + (m.z - FAR_OUT) * soft(inn((t - A - b) / C)), r: Math.PI / 2, v: 0, back: 1 }; };
+/* the step where a section is as finished as it can be for now. At the pier, the trials come after everything else and are done all at once */
+const tryout = j => j == S.quay && !j.tried ? j.ch.findIndex(c => c.t == 'trial') : -1;
+export const last = j => { const i = tryout(j); return i < 0 ? j.ch.length : i; };
+export const alongside = () => S.quay && S.quay.gone == null && S.clk - S.quay.slid > PIER.SAIL && !atSea(S.quay);
 /* will she go to the pier? Not if there's a ship there already, or she's nearly finished here. What's done afloat waits until she's in the water, so the slip is free sooner */
-export const bound = j => !!j.wet && j == S.job && !!S.pl.quay && !S.quay && ended(j) < j.bl.length * .8, later = (j, i) => i >= j.wet && bound(j);
+export const bound = j => !!j.wet && j == S.job && !!S.pl.quay && !S.quay && ended(j) < j.bl.length * .8, later = (j, i) => i >= j.wet && bound(j) || i >= last(j) && i < j.ch.length;
 /* the ships being built: first the one that's nearly done */
-export const jobs = () => [alongside() ? S.quay : null, S.job].filter(j => j && j.gone == null);
+export const jobs = () => [alongside() && !calling(S.quay) ? S.quay : null, S.job].filter(j => j && j.gone == null);
 /* on the ground beside a section, whether she's on the slip or at the pier */
 const below = (j, i, dx = 0, out = 2.6) => { if (j != S.quay) return [secX(j.ship, i) + dx, berth(j.ship).front + out, 0]; const m = moored(j.ship); return [PIER.x + PIER.edge - out, m.z - secX(j.ship, i) + dx, 0]; };
 /* half her width at deck level, x metres forward of the middle. BOW and STERN are how full each end is, as in tools/ships.py. People aboard stand just inside the rail, where you can see them */
@@ -176,12 +184,12 @@ const stop = ({ src }, a) => src == 'loft' ? placeAt('loft').at(-4.6 + a.id % 5 
 const gap = j => { const u = new Set(j.bl.map(b => b.pad)); let i = 0; while (u.has(i)) i++; return i; };
 /* spare hands. With nothing to build, and someone else of the same trade standing by, people fetch what the next jobs will need */
 function fetch(a) { if (a.role == 'you' || a.wait > S.clk) return false; a.wait = S.clk + .6; if (!AG.some(o => o != a && o.role == a.role && !o.free && !o.in && !o.b && !o.q.length)) return false; const J = jobs();
-  for (const j of J) for (const b of [...j.bl].sort((p, q) => q.s - p.s || p.i - q.i)) { if (b.told || b.fix) continue; for (let s = b.s; s < Math.min(j.ch.length, b.s + 3); s++) { const st = j.ch[s]; if (st.at == 'crane' || st.at != 'ship' && b.s == 0 && !b.c && !b.p && open(j) > 4) break; for (const t of st.set ? Object.keys(s == b.s ? b.todo || {} : Object.fromEntries(st.set.map(k => [k, 1]))) : [st.t]) { if (s == b.s && (b.c || b.todo?.[t]?.c)) continue;
+  for (const j of J) for (const b of [...j.bl].sort((p, q) => q.s - p.s || p.i - q.i)) { if (b.told || b.fix) continue; for (let s = b.s; s < Math.min(j.ch.length, b.s + 3); s++) { const st = j.ch[s]; if (st.at == 'crane' || later(j, s) || st.at != 'ship' && b.s == 0 && !b.c && !b.p && open(j) > 4) break; for (const t of st.set ? Object.keys(s == b.s ? b.todo || {} : Object.fromEntries(st.set.map(k => [k, 1]))) : [st.t]) { if (s == b.s && (b.c || b.todo?.[t]?.c)) continue;
       const w = list(j, b, st, t, st.at).find(w => w.src != t && !b.kit?.[w.k]) || list(j, b, st, t, st.at).find(w => !b.kit?.[w.k]); if (!w) continue; (b.kit ??= {})[w.k] = -a.id;
       const [x, z] = st.at == 'shop' ? tray(t) : st.at == 'pad' ? [PAD(b.pad ?? gap(j)).x + a.id % 4 - 1.5, PAD(0).z + SHIPS[j.ship].B / 2 + 2.4] : below(j, b.i, a.id % 5 * .6 - 1.2); a.q = [{ t: 'go', to: stop(w, a) }, { t: 'take', item: w.i, src: w.src }, { t: 'go', to: [x, z, 0] }, { t: 'put', b, k: w.k }]; a.run = true; a.by = null; return true; } } } return J.some(j => enquire(a, j)); }
 /* nothing to carry, so they ask the person who'd find the mistake, before anyone makes it. That halves the chance of it in that section */
 function enquire(a, j) { for (const b of j.bl) { if (b.told || b.fix) continue; for (let s = b.s; s < Math.min(j.ch.length, b.s + 3); s++) { const st = j.ch[s]; if (st.join || !(st.t == a.role && !(s == b.s && b.c) || st.set?.includes(a.role) && (s > b.s || b.todo?.[a.role] && !b.todo[a.role].c))) continue;
-      for (const l in LINKS) { const k = LINKS[l]; if (k.b != a.role || b.asked?.[l] || !applies(l, j.ship) || !j.ch.slice(s).some(q => q.t == k.a || q.set?.includes(k.a))) continue; const o = AG.filter(o => o.role == k.a && !o.free && !o.in && o.q[0]?.t != 'tell' && !o.asks).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (!o) continue;
+      for (const l in LINKS) { const k = LINKS[l]; if (k.b != a.role || b.asked?.[l] || !applies(l, j.ship) || !j.ch.slice(s).some(q => q.t == k.a || q.set?.includes(k.a))) continue; const o = AG.filter(o => o.role == k.a && !o.free && !o.in && !o.out && o.q[0]?.t != 'tell' && !o.asks).sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0]; if (!o) continue;
         (b.asked ??= {})[l] = -a.id; o.asks = a.id; a.q = [{ t: 'ask', who: o.id, l, b }]; a.run = true; a.by = null; return true; } } } return false; }
 /* waiting beside the next job, so there's nobody to send for when it's ready. On the quay below, if the section isn't up yet */
 function standby(a, dt, v) { if (a.role == 'you' || a.bot) return false; return jobs().some(j => stand(a, j, dt, v)); }
@@ -231,7 +239,7 @@ function next(j, b) { if (b.todo) { if (Object.keys(b.todo).length || b.fix || b
 /* you get to the person with the problem before the slow way finishes */
 export const learn = l => { if (!l) return; const a = stage(l); S.exp[l] = (S.exp[l] || 0) + 1; if (stage(l) > a) EV.push(['procedure', l, a + 1]); };
 function settle(a) { const b = a.b; shut(b); const e = b.tr[b.tr.length - 1]; if (e) e.you = 1; b.told = null; b.c = 0; a.carry = null; a.q = []; S.ins++; learn(b.tr[b.tr.length - 1]?.l); if (a.j && a.j != S.dock) a.j.saved++; next(a.j, b); a.b = a.j = null; say(a, 'Of course. Thanks', 1.6); EV.push(['saved']); }
-export function rescue(aid) { const y = you(), a = AG.find(o => o.id == aid); if (!y || !a || a == y || a.q[0]?.t != 'tell' || y.q[0]?.t == 'tell') return; if (y.b) drop(y); y.hold = 0; y.q = [{ t: 'help', who: aid }]; }
+export function rescue(aid) { const y = you(), a = AG.find(o => o.id == aid); if (!y || !a || a == y || y.out || a.q[0]?.t != 'tell' || y.q[0]?.t == 'tell') return; if (y.b) drop(y); y.hold = 0; y.q = [{ t: 'help', who: aid }]; }
 function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt) <= 0) a.say = null;
   const run = (a.role == 'you' && has('bike') || a.role == 'man' ? 1.6 : a.role == 'you' ? 1.35 : 1) * (has('lamps') && (a.fx || a.q[0]?.t == 'tell') ? 1.7 : 1), v = ROADS[S.road].v * run;
   if (a.hold > 0) { a.hold -= dt; a.use = a.why || 'talk'; if (a.hold <= 0) { a.why = null; a.cup = false; } return; }
@@ -245,15 +253,16 @@ function tick(a, dt) { a.use = null; a.work = false; if (a.st > 0 && (a.st -= dt
   const s = a.q[0]; if (!s) return; a.use = a.run ? 'fetch' : 'walk';
   if (s.t == 'go') { if (go(a, s.to, dt, v)) a.q.shift(); }
   else if (s.t == 'take') { const shelf = s.src == 'stores' && S.pl.stores || s.src == 'loft'; a.carry = s.item; a.q.shift(); a.hold = shelf ? 1.1 : (has('pallets') ? .1 : has('boards') ? .4 : 2.3) * (.6 + R() * .8); a.why = shelf ? 'talk' : 'hunt'; if (a.hold > 1.8) say(a, pick(['Where did I put it?', 'It was here…', 'Not that one']), a.hold); else ask(a, s.src); }
-  else if (s.t == 'ask') { const o = AG.find(o => o.id == s.who), end = ok => { if (ok) s.b.asked[s.l] = 1; else delete s.b.asked[s.l]; if (o) o.asks = 0; a.q = []; a.run = false; a.to = null; }; if (!o || o.free) return end(false); a.use = 'fetch';
+  else if (s.t == 'ask') { const o = AG.find(o => o.id == s.who), end = ok => { if (ok) s.b.asked[s.l] = 1; else delete s.b.asked[s.l]; if (o) o.asks = 0; a.q = []; a.run = false; a.to = null; }; if (!o || o.free || sails(o)) return end(false); a.use = 'fetch';
     if (s.left == null) { if (!go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 1.8) return; a.to = null; s.left = 3.2; say(a, LINKS[s.l].ask[0], 1.7); } a.why = 'talk'; a.chat = 1; s.left -= dt; if (s.left < 1.5 && !s.r) { s.r = 1; a.say = null; say(o, LINKS[s.l].ask[1], 1.6); } if (s.left <= 0) { a.chat = 0; end(true); } }
+  else if (s.t == 'sail') { const j = S.quay; if (!j || j.tried || j.gone != null) { a.q = []; a.out = null; a.run = false; return; } if (!a.out) { a.use = 'wait'; return; } const p = trip(j), c = Math.cos(p.r), n = Math.sin(p.r), [u, w] = a.out; a.use = 'work'; a.x = p.x + u * c + w * n; a.z = p.z - u * n + w * c; a.h = moored(j.ship).deck; a.face = Math.atan2(-c, n); if (!a.say && R() < dt * .12) say(a, pick(p.back ? ['Gently now', 'Slow astern', 'A bit to port'] : ['Full ahead!', 'Hard over', 'Listen to that engine', 'She handles well', 'Hold on to your hats', 'What’s that rattle?']), 2.2); }
   else if (s.t == 'put') { a.q.shift(); a.carry = null; a.run = false; if (s.b.kit?.[s.k] < 0) s.b.kit[s.k] = 1; a.hold = .5; a.why = 'talk'; const o = AG.find(o => o != a && !o.free && !o.say && Math.hypot(o.x - a.x, o.z - a.z) < 6); if (o && R() < .5) { say(a, pick(ASKING.drop[0]), 1.6); say(o, pick(ASKING.drop[1]), 2.4); } }
   else if (s.t == 'work') { const { b, j, t, at, fx } = a, need = ['cut', 'build', 'fit', 'wire', 'paint'].includes(t);
     if (need && !a.tool) { if (AG.filter(o => o.tool && o.t == t).length >= sets(t)) { a.use = 'wait'; if (!a.say && R() < dt * .3) say(a, pick(["Who's got the tools?", 'Still waiting', 'After you, then']), 2); return; } a.tool = true; }
     a.work = true; if (j == S.quay && at == 'ship' && t != 'build' && t != 'paint') a.h = moored(j.ship).deck; a.use = fx ? 'redo' : 'work'; if (!a.ev) log(b, a.ev = { k: t, w: a.role, r: fx ? 1 : 0, t0: S.clk, at });
     const W = TRADES[t].sec * j.w * (fx ? 1.1 * (has('small') ? .34 : 1) : a.stp.join ? .22 : 1) * (at == 'ship' && (j.ship < 2 || j == S.dock) ? 1 : LOC[at] ?? 1), o = fx || a.part || b, did = dt * speed(a, t, at); (j.did ??= {})[t] = (j.did[t] || 0) + did; o.p += Math.min(did / W, dt / (a.stp?.join ? 1.2 : 2)); /* nothing is too quick to see */ a.p = o.p; if (o.p >= 1) done(a); }
   else if (s.t == 'help') { const o = AG.find(o => o.id == s.who); if (!o || o.q[0]?.t != 'tell') { a.q = []; return; } if (go(a, [o.x + .8, o.z, o.h], dt, v) || Math.hypot(a.x - o.x, a.z - o.z) < 2.4) { a.to = null; a.hold = .7; say(a, 'Try it like this', 1.6); settle(o); a.q = []; } }
-  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0 && !has('mail')) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a && !has('mail')) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
+  else if (s.t == 'tell') { const o = AG.find(o => o.id == s.who) || you(), ph = has('phone'); if (s.left == null) { if (o.out && !ph) { a.use = 'wait'; return; } if (o != a && !ph && !go(a, [o.x + (a.x < o.x ? -1.2 : 1.2), o.z, o.h], dt, v) && Math.hypot(a.x - o.x, a.z - o.z) > 2) return; a.to = null; if (o != a && o.hold > 0 && !has('mail')) { a.use = 'wait'; return; } s.left = s.d = has('headset') ? 3 : 6; s.ph = ph && o != a; if (o != a && !has('mail')) { o.hold = s.d; o.why = 'talk'; o.to = null; } say(a, LINKS[s.l].s[0], 2.2); }
     a.use = 'talk'; s.left -= dt; if (!s.r && s.left < 1.9) { s.r = 1; a.say = null; say(o, LINKS[s.l].s[1], 1.9); }
     if (s.left <= 0) { const b = a.b, T = LINKS[s.l].b; shut(b); b.told = null; b.c = 0; b.fix = { t: T, l: s.l, p: 0, c: 0, t0: b.t2, more: T == 'draw' ? a.t : null }; a.carry = null; a.b = a.j = null; a.q = []; } } }
 function train(dt) { if (!S.rail) return; const T = TR, j = S.job; if (T.s == 'away') { if ((T.t -= dt) <= 0) { T.s = 'in'; T.x = -300; T.load = 3; T.eng = S.rail > 1 ? 3 : 0; T.w = 0; EV.push(['toot']); } }
@@ -276,25 +285,37 @@ export const money = (n, at, why) => { n = Math.max(1, Math.round(n)); S.cash +=
 let shop = 0;
 function office(dt) { if (!S.pl.office || !S.auto || (shop += dt) < 3) return; shop = 0; const A = []; for (const k of ORDER) if (S.st[k].own) A.push('hire:' + k, 'tool:' + k); A.push('road:', 'men:', 'rail:'); const c = a => { const [t, k] = a.split(':'); return price[t](k) ?? 1e99; }, b = A.filter(a => canBuy(a) && c(a) < S.cash * .3).sort((a, b) => c(a) - c(b))[0]; if (b) buy(b); }
 export function step(dt) { S.clk += dt; crew(); office(dt);  for (const y of systems) y.step?.(dt, S.sys[y.id]); const j = S.job;
-  const k = S.quay; if (k?.gone != null) { k.gone += dt; if (k.gone > 5.5) S.quay = null; } else if (alongside()) tend(k, dt);
+  const k = S.quay; if (k?.gone != null) { k.gone += dt; if (k.gone > 5.5) S.quay = null; } else if (atSea(k)) { if (!AG.some(a => a.out)) steer(k); if (S.clk - k.sea >= outFor(k)) docked(k); } else if (alongside()) tend(k, dt);
   if (S.dock?.gone != null) { S.dock.gone += dt; if (S.dock.gone > 6) S.dock = null; } train(dt); crane(dt); dock();
   for (const a of AG) { tick(a, dt); if (a.use && j && a.role != 'owner' && !a.free) j.use[a.use] = (j.use[a.use] || 0) + dt; } for (let i = AG.length; i--;) if (AG[i].dead) AG.splice(i, 1);
   if (!j) return; if (j.gone != null) { j.gone += dt; if (j.gone > 5.5) { S.job = null; take(offer()); } return; }
   /* ready to go down the slip as a bare hull? */
   if (bound(j) && j.bl.every(b => b.s >= j.wet && !b.fix && !b.told)) { j.bare ??= S.clk; if (slack() && S.clk - j.bare > 5 && hooks.launch(j)) { hooks.launched(j); slide(j); return; } } else j.bare = null;
   tend(j, dt); }
-export const ended = j => j.bl.filter(b => b.s >= j.ch.length && !b.fix && !b.told).length;
+export const ended = j => j.bl.filter(b => b.s >= last(j) && !b.fix && !b.told).length;
 /* the ship whose owner is asking for something */
 export const asking = () => [S.job, S.quay].find(j => j?.ask && j.gone == null);
 function tend(j, dt) { const D = ended(j);
   if (j.asks && !asking() && D >= 2 && D < j.bl.length && R() < dt * .15) { j.asks--; j.ask = { w: pick(WANTS), n: has('cabin') ? 1 : 2 }; AG.push({ id: ++id, role: 'owner', n: 0, x: -60, z: -4.7, h: 0, q: [], hold: 0, lane: 0, look: 1 }); EV.push(['ask']); j.askT = S.clk; }
   if (j.ask && S.clk - j.askT > 40) answer(false);
   if (!asking()) for (const a of AG) if (a.role == 'owner') a.bye = 1;
+  if (D == j.bl.length && tryout(j) >= 0) { j.ask = null; muster(j); return; }
   if (D == j.bl.length) { j.ask = null; j.ready ??= S.clk; /* a few seconds for everyone to gather. From the pier she can go on any tide */ if (S.clk - j.ready > (j.ship > 1 ? 5 : 0) && (j == S.quay || slack() && hooks.launch(j))) { if (j != S.quay) hooks.launched(j); for (const a of AG) if (a.role != 'owner' && R() < .6) say(a, pick(['Hooray!', 'There she goes', 'Well done all']), 4); pay(j); } } }
+/* the captain and the surveyor are called, everyone else gets off, and she goes */
+const sails = a => a.q.some(q => q.t == 'sail'), deckhand = a => a.z < PIER.z && a.x > PIER.x + PIER.edge + .5 && a.x < PIER.x + 40;
+function muster(j) { if (j.call == null) { j.call = S.clk; EV.push(['muster', j.name]); } const t = S.clk - j.call, n = j.bl.length, m = moored(j.ship);
+  ['trial', 'check', 'trial', 'trial', 'trial'].forEach((k, i) => { if (!S.st[k].own || AG.some(a => sails(a) && a.q.at(-1).k == i)) return; const L = AG.filter(o => o.role == k && !o.free && !o.in && !o.half && o.q[0]?.t != 'tell' && !(o.hold > 0) && (t > 6 && i < 2 || !o.q.length && !o.b)).sort((p, q) => Math.hypot(p.x - m.x, p.z - m.z) - Math.hypot(q.x - m.x, q.z - m.z)), o = L[0] || (i || t < 10 ? null : you()); if (!o || o.q[0]?.t == 'tell') return; if (o.b) drop(o); o.by = null; o.run = true; o.carry = i == 1 ? 'clip' : null; o.q = [{ t: 'go', to: site(j, j.bl[Math.max(0, Math.round(n * .72) - (i >> 1) - 1)], 'ship', 'trial', { id: i }) }, { t: 'sail', k: i }]; });
+  const R1 = AG.filter(sails), set = R1.every(a => a.q[0].t == 'sail' || a.q.at(-1).k > 1 && t > 12), off = AG.filter(a => deckhand(a) && !sails(a)); if (t < 6 || !(set && R1.length && !off.length) && t < 45) return;
+  for (const a of off) { drop(a); a.x = PIER.x + 1; a.h = 0; a.path = []; a.to = null; } for (const a of R1) if (a.q[0].t == 'sail' || deckhand(a) && a.h > m.deck - .3) { a.q = a.q.slice(-1); a.out = [m.z - a.z, a.x - m.x]; a.to = null; } else { a.q = []; a.run = false; } j.brief = has('sim') ? 1 : 0; j.sea = S.clk; EV.push(['sea', j.name]); }
+/* a game opened while she's out: whoever took her is still at the wheel */
+function steer(j) { ['trial', 'check'].forEach((k, i) => { const a = AG.find(o => o.role == k && !o.b) || (i ? null : you()); if (!a) return; if (a.b) drop(a); a.off = a.free = a.in = false; a.keen = 1; a.q = [{ t: 'sail', k: i }]; a.path = []; a.to = null; a.out = [-SHIPS[j.ship].L * .2 + i * 2, -rail(j.ship, -SHIPS[j.ship].L * .2)]; }); }
+/* back at the pier. What they found out there goes straight to whoever can put it right */
+function docked(j) { const i = tryout(j); let n = 0; for (const b of j.bl) { if (b.s != i || b.fix) continue; log(b, { k: 'trial', w: 'trial', t0: j.sea, t1: S.clk, at: 'ship' }); const f = b.hid.find(l => LINKS[l].a == 'trial'); if (!f) { next(j, b); continue; } n++; b.hid = b.hid.filter(l => l != f); b.bad = 1; j.back++; S.ins += has('noblame') ? 2 : 1; hooks.found(f); b.fix = { t: LINKS[f].b, l: f, p: 0, c: 0, t0: S.clk, more: LINKS[f].b == 'draw' ? 'build' : null }; }
+  j.tried = 1; for (const a of AG) if (a.out) { a.out = null; a.q = []; a.run = false; a.carry = null; } EV.push(['home', j.name, n]); }
 /* down the slip and round to the pier. Everyone aboard gets off first, and picks the job up again when she's tied up */
 function slide(j) { for (const a of AG) { if (a.j == j) drop(a); if (a.run && j.bl.includes(a.q.at(-1)?.b)) { a.q = []; a.run = false; a.carry = null; } a.by = null; a.asks = 0; if (R() < .5) say(a, pick(['Hooray!', 'There she goes', 'She floats!']), 4); }
   for (const b of j.bl) { b.c = 0; b.by = null; for (const o of [b.kit, b.asked]) for (const k in o) if (o[k] < 0) delete o[k]; for (const k in b.todo || {}) b.todo[k].c = 0; shut(b); } j.slid = S.clk; j.bare = null; S.quay = j; S.job = null; EV.push(['slide', j.name]); take(offer()); }
-export function answer(y) { const j = asking(); if (!j) return; if (y) { j.extra += has('cabin') ? .5 : .25; j.bl.filter(b => b.s >= j.ch.length && !b.fix).slice(0, j.ask.n).forEach(b => { b.s = j.ch.length - 1; b.fix = { t: 'paint', more: 'build', p: 0, c: 0, t0: S.clk, own: 1 }; }); } j.ask = null; }
+export function answer(y) { const j = asking(); if (!j) return; if (y) { j.extra += has('cabin') ? .5 : .25; j.bl.filter(b => b.s >= last(j) && !b.fix).slice(0, j.ask.n).forEach(b => { b.s = j.ch.length - 1; b.fix = { t: 'paint', more: 'build', p: 0, c: 0, t0: S.clk, own: 1 }; }); } j.ask = null; }
 function pay(j) { const s = SHIPS[j.ship], q = Math.max(30, Math.round(100 - 100 * j.missed / j.bl.length)), left = tidesLeft(j), time = left > 0 ? 1 + .2 * Math.min(4, left) : Math.max(.4, 1 + .2 * left);
   const p = Math.round(quote(j.ship, j.mk, j.tr) * time * (1 + j.extra) * (j.tr == 'fussy' ? (q == 100 ? 1.6 : .67) : .6 + .4 * q / 100)); const kept = j.keep = S.keep && j.ship > 1; promise(j, kept ? 0 : p * .4 * (1 - q / 100) / (.6 + .4 * q / 100));
   if (kept) { S.fleet.push({ ship: j.ship, mk: j.mk, name: j.name }); S.fleet.sort((a, b) => voyage(b) - voyage(a)); while (S.fleet.length > berths()) { const o = S.fleet.pop(); hooks.sold(o); S.cash += quote(o.ship, o.mk) * .4; } S.cash += p * .1; } else { S.cash += p; S.earned += p; }

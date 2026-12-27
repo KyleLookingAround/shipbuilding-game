@@ -8,7 +8,7 @@ const boss = (j, id) => G.AG.find(a => a.id == id && a.j == j);
 function seen(j) { const L = [], full = G.AG.filter(a => a.j == j && a.at == 'ship' && a.b && !a.fx && !a.stp?.join).length >= G.aboard(j.ship), used = new Set(j.bl.map(b => b.pad)), pads = [...Array(G.pads()).keys()].every(i => used.has(i)), busy = G.open(j), tea = {};
   const on = {}; for (const a of G.AG) if (G.TRADES[a.role] && !a.free) { on[a.role] = 1; if (a.use == 'idle') tea[a.role] = 1; }
   const who = (t, id, n = 1) => { const a = boss(j, id); L.push([t, a?.work ? a.fx ? 'redo' : 'work' : 'walk', n]); }, none = (t, st, b, n = 1) => L.push([t, G.hooks.short(t) && !b.mat ? 'goods' : st?.at == 'ship' && !st.join && full ? 'room' : st?.at == 'pad' && b.pad == null && pads ? 'pads' : !on[t] && S().st[t].w ? 'home' : tea[t] ? 'tea' : 'wait', n]);
-  for (const b of j.bl) { const st = j.ch[b.s]; if (b.told) L.push([LINKS[b.told].b, 'talk', 1]); else if (b.fix) b.fix.c ? who(b.fix.t, b.fix.c) : none(b.fix.t, null, b); else if (!st) continue; else if (st.t == 'lift') L.push(['crane', j.lift?.i == b.i ? 'work' : 'wait', 1]);
+  for (const b of j.bl) { const st = j.ch[b.s]; if (b.told) L.push([LINKS[b.told].b, 'talk', 1]); else if (b.fix) b.fix.c ? who(b.fix.t, b.fix.c) : none(b.fix.t, null, b); else if (!st || G.later(j, b.s)) continue; else if (st.t == 'lift') L.push(['crane', j.lift?.i == b.i ? 'work' : 'wait', 1]);
     else if (st.set) { const K = Object.keys(b.todo || {}); for (const k of K) b.todo[k].c ? who(k, b.todo[k].c, 1 / K.length) : none(k, { at: 'pad' }, { pad: 0, mat: b.todo[k].mat }, 1 / K.length); } else if (b.c) who(st.t, b.c); else if (b.s || b.p || busy < 3) none(st.t, st, b); }
   return L; }
 let gap = 0;
