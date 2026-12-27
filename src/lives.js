@@ -30,4 +30,4 @@ function register(m) { const L = S().log, z = L.at(-1), F = S().fleet; if (z && 
 export const registered = () => me()?.reg || [];
 G.systems.push({ id: 'lives', fresh: () => ({ reg: [], last: 0, at: '' }), step(dt, m) { naming(dt); register(m); } });
 /* the register goes with you to a new yard */
-G.hooks.moved = old => { const m = old?.sys?.lives; return m ? { lives: { reg: m.reg.map(e => e.f == 1 ? { ...e, f: 3 } : e), last: 0, at: '' } } : {}; };
+const moved = G.hooks.moved; G.hooks.moved = old => { const m = old?.sys?.lives; return m ? { ...moved(old), lives: { reg: m.reg.map(e => e.f == 1 ? { ...e, f: 3 } : e), last: 0, at: '' } } : moved(old); };

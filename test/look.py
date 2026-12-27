@@ -1,6 +1,7 @@
 """Takes pictures quickly. One browser stays open between runs with the game stopped, and it only draws the frames a picture needs.
    python3 test/look.py save.json out "name | when | seconds | looking at x,y,z | from x,y,z" ...
-     when: any test of S, the saved state, such as  S.sys.voyages.s=='land'  The yard is run until it's true. Leave it empty for now
+     when: any test of S, the saved state, such as  S.sys.voyages.s=='land'  The yard is run until it's true. Leave it empty for now.
+           pass(4)  lets four seconds go by on screen without drawing them, for things that move only when they're drawn
      looking at can also be someone, such as  who('tea')  and a camera that starts with + is measured from there, such as  +5,4,9
    python3 test/look.py save.json out --phone "name | code to run | seconds"     a phone, with the interface, such as  show('fleet')
    python3 test/look.py stop
@@ -26,7 +27,7 @@ def serve():
             now = stamp(); g, was = pages.get(phone, (None, 0))
             if not g:
                 g = b.new_context(viewport={'width': 390, 'height': 844} if phone else {'width': 760, 'height': 560}).new_page(); g.on('pageerror', lambda e: errs.append(str(e)[:300])); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' else None)
-                g.add_init_script("{let w=[],t0=performance.now();const r=window.requestAnimationFrame.bind(window);window.halt=0;window.requestAnimationFrame=f=>window.halt?(w.push(f),0):r(t=>{t0=t;window.halt?w.push(f):f(t)});window.tick=n=>{for(let i=0;i<n;i++){t0+=33;const q=w;w=[];for(const f of q)f(t0)}}}")
+                g.add_init_script("{let w=[],t0=performance.now();const r=window.requestAnimationFrame.bind(window);window.halt=0;window.requestAnimationFrame=f=>window.halt?(w.push(f),0):r(t=>{t0=t;window.halt?w.push(f):f(t)});window.tick=n=>{for(let i=0;i<n;i++){t0+=33;const q=w;w=[];for(const f of q)f(t0)}};window.pass=s=>{const R=SLIPWAY.W3.R,d=R.render;R.render=()=>{};try{window.tick(s*30)}finally{R.render=d}return 1}}")
             if was != now:
                 g.goto(f'http://127.0.0.1:{files.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.wait_for_function('SLIPWAY.W3.ready(14)', timeout=120000); g.evaluate("()=>{window.halt=1;document.getElementById('go').click()}"); g.wait_for_timeout(300)
                 if not phone: g.add_style_tag(content='#tags,#top,#bar,#views,#goal,#say{display:none!important}')

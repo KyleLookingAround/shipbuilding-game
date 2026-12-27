@@ -71,6 +71,10 @@ The rare game that seemed to stop before its end was found with its number (SEED
 
 **After the land behind (release 13).** About 45 minutes: looking at pictures and deciding what to change 14, pictures and browser checks 11, quick tests 4, editing 2, waiting 2. The three slowest quick tests each played the yard twice, once with the new places and once without. The river, the railway and the land now share one yard that has everything and one that has nothing: 30 seconds of work instead of 55 for two of them, with the land thrown in. Playing them together also found something the separate tests never could: with no station, the passenger train turned round at the old docks by hopping across to the other line, sometimes in front of the steel train. It waits for a gap now and crosses over on its own piece of track.
 
+**After the city (release 14).** About 35 minutes: pictures and browser checks 13, looking at them 10, quick tests and bot games 8, editing 2. Two things were a waste. The save checks were run here (three minutes) when GitHub runs them on every push. And pictures of something that takes time, such as fireworks, drew every frame on the way, at half a second each. `look.py` can now let time pass without drawing: put `pass(4)` in the "when" part for four seconds. Fifty seconds became two.
+
+Four times now, one plug-in had silently thrown away another's answer to the same hook, and it only showed when the loading order changed. The quick check "plug-ins that share a hook" finds that in a second.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -79,7 +83,7 @@ The rare game that seemed to stop before its end was found with its number (SEED
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 13 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 14 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

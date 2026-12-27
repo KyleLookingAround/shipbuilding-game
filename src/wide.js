@@ -2,7 +2,7 @@
    WAYS are the ways they follow and ply() moves a boat along one, there and back. Boats that go where they like are steered by helm(). river.js draws them. Everything keeps out of the way of big ships. */
 import * as G from './core.js'; import { AT, BOXES, GOODS, SHIPS } from './content.js'; import { GUESTS, along, curve, land, measure, need, pay, unit } from './goods.js'; import { LANES, anchor, sailed } from './voyages.js'; import { make, say, show } from './stages.js'; import { open as asking } from './orders.js'; import { clock } from './day.js'; import { trek } from './rounds.js'; import { registered } from './lives.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.wide, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-export const LANDING = [128, -62], CITY = [66, -1440], ISLAND = [-226, -548], WAYS = {
+export const LANDING = [128, -62], CITY = [66, -1405], ISLAND = [-226, -548], WAYS = {
   ferry: [[128, -83], [146, -126], [214, -196], [250, -330], [240, -520], [160, -900], [84, -1300], CITY],
   isle: [[128, -83], [146, -126], [214, -196], [250, -330], [210, -500], [40, -640], [-120, -610], [-218, -570]],
   barge: [[-69.3, 13], [-69.6, -20], [-70.4, -52], [-76, -120], [-98, -196], [-190, -232], [-330, -210], [-436, -168]] };
@@ -34,7 +34,7 @@ function stroll(dt, m) { for (let i = day.length; i--;) { const g = day[i]; if (
 /* the last ferry you built works the river, once you've built one. Until then it's an old one */
 export const ferryName = i => { const L = registered().filter(e => e.k == AT.ferry); return L.length > i ? L[L.length - 1 - i].n : ['Old Faithful', 'Second Best'][i]; };
 function ferries(m, dt) { const n = S().pl.ferry || 0; while (m.ferry.length < n) m.ferry.push({ d: 0, dir: 1, wait: 14, s: 0, n: 4, k: m.ferry.length ? 'isle' : 'ferry' }); if (S().sys.goods.gale > 0) { for (const v of m.ferry) if (v.wait > 0 && v.wait < 2) v.wait = 2; }
-  for (const v of m.ferry) { const at = ply(v, line(v.k), 15, 16, dt); if (at < 0) { const o = S().sys.orders, t = clock(); G.money(pay(.0016) * v.n, 'ferry', 'Fares'); comeOff(Math.min(6, v.n)); if (asking() && t > 7.5 && t < 17 && R() < .6) o.sea = 1; m.trips = (m.trips || 0) + 1; v.n = 0; } if (at > 0) v.n = 0; if (v.wait > 0 && v.wait < 9 && !v.n) v.n = v.d > 1 ? (clock() > 21 || clock() < 5 ? 1 : 3) + (R() * 4 | 0) : 1 + (R() * 3 | 0); } }
+  for (const v of m.ferry) { const at = ply(v, line(v.k), 15, 16, dt); if (at < 0) { const o = S().sys.orders, t = clock(); G.money(pay(.0016) * v.n, 'ferry', 'Fares'); comeOff(Math.min(6, v.n)); if (asking() && t > 7.5 && t < 17 && R() < .6) o.sea = 1; m.trips = (m.trips || 0) + 1; v.n = 0; } if (at > 0) v.n = 0; if (v.wait > 0 && v.wait < 9 && !v.n) v.n = v.d > 1 ? (clock() > 21 || clock() < 5 ? 1 : 3 + G.hooks.crowd()) + (R() * 4 | 0) : 1 + (R() * 3 | 0); } }
 
 /* ---- the barge, its crane and its porters ---- */
 export const CARGO = ['plate', 'engine', 'timber', 'chip', 'rope'], HOLD = 12, HOOK = [-62.4, 11], HEAP = [-57, 9.5]; const DEAL = .65, ITEM = { timber: 'plank', plate: 'plate', engine: 'pipe', chip: 'box', rope: 'box' }, porters = [0, 1, 2].map(i => make(8076 + i, 'crew', i + 1, -55, 3)), STAND = [HEAP[0] + 2, 3], rest = i => [HEAP[0] + 4.6, 1 + i * 2];

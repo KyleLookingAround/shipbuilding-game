@@ -51,7 +51,7 @@ function milk(dt, m) { const c = m.milk, w = milkway(), n = S().sys.day.n; if (!
   if (c.s == 'out') { if (!G.hooks.gate(w, c.d) && (c.d += CART * dt) >= w.L) { c.s = 'stop'; c.t = 5; if (c.to == 'west') G.money(pay(.01), 'stop:west', 'Corn'); else m.larder = Math.min(80, m.larder + c.n); c.n = 0; } } else if (c.s == 'stop') { if ((c.t -= dt) <= 0) c.s = 'back'; } else if ((c.d -= CART * dt) <= 0) { c.s = null; c.d = 0; } }
 /* a farm dinner keeps you going until the evening */
 const dish = a => { const m = me(); if (S().pl.farm && m.larder > 0 && a.fed !== S().sys.day.n) { m.larder--; a.fed = S().sys.day.n; } }, rest0 = G.hooks.rested; G.hooks.dish = dish;
-G.hooks.rested = a => rest0(a) || !!S().pl.farm && a.fed === S().sys.day.n;
+const full = a => !!S().pl.farm && a.fed === S().sys.day.n; G.hooks.rested = a => rest0(a) || full(a); G.hooks.vim = a => full(a) ? 1.1 : 1;
 
 /* ---- the canal ---- */
 /* it runs straight down from the quarry at TOP to the old dock at END. A lock is a box between lo and hi, and the water in it is between the levels of the two sides. The bottom one goes down to the tide */
@@ -95,7 +95,7 @@ function roller(dt, m) { const r = m.roll, day = light(); gang.forEach((g, i) =>
 /* where the roller is and which way it points. It goes back and forth over the piece it's on */
 export function whereRoll() { const r = me().roll; if (r.s == 'go') { const w = way(r.at, r.to), [x, z, a] = along(w, r.d); return [x + Math.sin(a) * 1.35, z + Math.cos(a) * 1.35, a]; } if ((r.s == 'roll' || r.s == 'lay') && r.p >= 0) { const w = pieces()[r.p].m ??= measure(pieces()[r.p].P), f = r.s == 'lay' ? 0 : (1 - Math.cos(r.t / ROLL * Math.PI * 4)) / 2; return along(w, f * w.L); } const q = r.at && r.at != HOME && pieces()[+r.at.slice(1)]; return q ? [q.x, q.z, 0] : [351, 210.5, 0]; }
 export const mended = () => { const U = Object.keys(me().use).filter(i => me().use[i] > 1), n = U.filter(i => me().road[i] > 0).length; return [n, U.length]; };
-G.hooks.smooth = c => S().pl.quarry && c.sm ? SMOOTH : 1;
+const bump = G.hooks.smooth; G.hooks.smooth = c => bump(c) * (S().pl.quarry && c.sm ? SMOOTH : 1);
 
 /* ---- the woods ---- */
 /* the trees by the sawmill. One comes down for every few logs that are sawn, and a sapling goes in where it stood */

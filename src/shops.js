@@ -40,7 +40,7 @@ function packed(a, dt) { const p = S().pl.street && life(a); if (!p) return 0; c
   if (a.lunch > 0) return 1; finish(a, p); return -1; }
 function finish(a, p) { a.lunch = a.carry = null; p.b--; a.ate = S().sys.day.n; me().tins++; G.hooks.dish(a); }
 /* nobody who slept in a warm cottage stops for tea before dinner */
-const rested = a => { const p = S().pl.street && life(a), t = clock(); return !!p && (nights(a) ? t >= END || t < 1 : t >= START && t < 12) && warm(p.h); };
+const fed = G.hooks.rested, rested = a => { const p = S().pl.street && life(a), t = clock(); return fed(a) || !!p && (nights(a) ? t >= END || t < 1 : t >= START && t < 12) && warm(p.h); };
 
 G.systems.push({ id: 'shops', fresh: () => ({ bread: 0, oven: 0, fire: {}, sold: [0, 0, 0], tins: 0, day: 0 }), step(dt, m) { const on = !!S().pl.street; for (const g of keepers) { const i = GUESTS.indexOf(g); if (on) keep(g, dt); else if (i >= 0) GUESTS.splice(i, 1); } if (!on) return;
   line = line.map((L, k) => L.filter(a => a.shop == k && a.free && !a.off && G.AG.includes(a)));

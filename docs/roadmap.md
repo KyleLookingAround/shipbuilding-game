@@ -318,15 +318,20 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 
 *Done when* you can tell the season from any picture (you can), and every loaf in the village began in a field you can find (it does, once you own the farm).
 
-### 14. The city over the water (M)
+### 14. The city over the water (done)
 
-- **It grows with what you build.** Every ferry, cargo ship or liner sold there adds something: a warehouse, a street, a pier, a station. It looks different in each age.
-- **It comes on at night**: windows, trams, a pier with a wheel, fireworks for a new mark.
-- **The bridge is built piece by piece**, with your own lifting ship bringing the deck. Then traffic crosses it.
-- **Trams and buses** in the town and the city, and lorries on the bridge road. They change with the ages: horse, tram, bus, electric.
-- **Trips over there**: go and look at your ship tied up at the city, and who's boarding.
+- **It grows with your ships.** Each ship you sell ties up at the city's quay for stores before her first voyage, and a building goes up there with her name on it, under its own tower crane. Small boats bring markets and terraces, cargo ships warehouses and offices, liners hotels, cruise ships and later ones the towers. When the plots are full, something small comes down to make room. Tap a building to see which ship it's named after.
+- **More people over there** means more on every ferry.
+- **The bridge.** After your first container ship they start on it: legs, two towers, cables, then the deck a section at a time. It's slow by itself. With a lifting ship of yours it goes four times as fast, and you can watch her hoist each piece. When it opens, the merchant's lorries come half as fast again.
+- **The quay**: a ferry stage, a pleasure pier, a big wheel, cranes that change when container ships start calling, trams (horses, then double-deckers, then electric), and people out for a walk, most of them in the evening.
+- **Night**: lit windows, and fireworks for a new kind of ship, a new mark, or the bridge.
+- **Go and look**: More, then "The city over the water".
 
-*Done when* someone who's played for an hour and someone who's played for twenty have different cities.
+Yards from before this start with the city their ships have already earned.
+
+*Left for later:* people seen boarding your ship at the quay, trams and buses on our side of the river, and a railway station over there.
+
+*Done when* someone who's played for an hour and someone who's played for twenty have different cities. (They do: sixteen low buildings against sixty-five.)
 
 ### 15. The sea beyond (M)
 
