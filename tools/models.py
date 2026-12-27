@@ -319,6 +319,16 @@ for l in range(3):
     for y in (-.33, 0, .33): a.box('plank', 0, y, hi - .02, 1, .31, .02, PINE)
 export(a, ao=False)
 
+a = Asset('stage2')                     # the same in steel tube, from the big ships on, with a red board along the edge of each lift
+for l in range(3):
+    lo, hi, f = l / 3, (l + 1) / 3, 1 if l % 2 else -1; T = (.7, .73, .74)
+    for x in (-.5, .5):
+        for y in (-.5, .5): a.rod('steel', (x, y, lo), (x, y, hi), .018, T, 6)
+    a.rod('steel', (.5 * f, -.5, lo + .02), (-.5 * f, -.5, hi - .01), .012, T, 5)
+    for y in (-.5, .5): a.rod('steel', (-.5, y, hi - .14), (.5, y, hi - .14), .011, T, 5) if l else None
+    a.box('steel', 0, 0, hi - .02, 1, .98, .018, (.8, .62, .38)).box('steel', 0, .49, hi, 1, .02, .05, (.85, .3, .14))
+export(a, ao=False)
+
 # ---------------------------------------------------------------- the town and the harbour
 def house(name, w, n, c, h=5.4, roofc=WHITE):
     a = Asset(name); d = 7.5
