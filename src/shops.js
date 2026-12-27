@@ -47,7 +47,7 @@ G.systems.push({ id: 'shops', fresh: () => ({ bread: 0, oven: 0, fire: {}, sold:
   if (baking() && (m.oven += dt) > OVEN) { m.oven = 0; raw().flour--; m.bread += 4; }
   if (S().sys.day.n != m.day) { m.day = S().sys.day.n; for (const h in m.fire) if (--m.fire[h] <= 0) delete m.fire[h]; }
   /* fish is good for the brain */
-  for (const a of G.AG) { const p = a.free || a.off || a.role == 'you' ? null : life(a); if (a.shop != null && !a.free) a.shop = null; /* dinner cut short still counts */ if (a.lunch != null && S().clk - a.bite > .5) finish(a, life(a)); if (p?.k) { p.k = 0; if (R() < .35) { S().ins++; say(a, 'It came to me over supper…', 2.6); G.EV.push(['idea']); } } } } });
+  for (const a of G.AG) { const p = a.free || a.off || a.role == 'you' ? null : life(a); if (a.shop != null && !a.free) a.shop = null; /* dinner cut short still counts */ if (a.lunch != null && S().clk - a.bite > .5) finish(a, life(a)); if (p?.k) { p.k = 0; if (R() < .35) { S().ins++; say(a, ['It came to me over supper…', 'I thought of something last night', 'I woke up knowing how', 'My neighbour had an idea'][a.id % 4], 2.6); G.EV.push(['idea']); } } } } });
 
 /* what the carts are asked for. The town waits its turn behind the ship */
 const others = G.hooks.wanted, wanted = () => { if (!S().pl.street) return others(); const W = [...others(), { to: 'street', g: 'flour', have: raw().flour || 0, like: 9, w: .95 }]; if (S().pl.mine && !S().pl.wind) W.push({ to: 'street', g: 'coal', have: raw().coal || 0, like: 14, w: 1 }); return W; };

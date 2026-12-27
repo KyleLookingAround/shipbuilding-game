@@ -293,7 +293,7 @@ const HEAVY = { cut: 1, build: 1, fit: 1, wire: 1 }, trips = a => a.fx || a.stp?
 /* the next load. True while they're off to get it, or waiting for it to come */
 function again(a, o) {
   const n = trips(a), l = Math.floor(o.p * n + 1e-6); if (n < 2 || (o.ld ??= l) >= l) return false; const { b, j, t, at } = a;
-  if (!hooks.has(t, j.ship)) { a.use = 'wait'; a.tool = false; b.out = t; if (!a.say && R() < .02) say(a, pick(['Waiting for the next load', 'We’ve run out', 'More on its way']), 2); return true; }
+  if (!hooks.has(t, j.ship)) { a.use = 'wait'; a.tool = false; b.out = t; if (!a.say && R() < .02) say(a, pick(['Waiting for the next load', 'We’ve run out', 'More on its way', 'Any sign of that cart?', 'That’s the last of it', 'Take five', 'Who’s fetching?', 'Soon as it’s here']), 2); return true; }
   b.out = null; o.ld = l; hooks.take(t, j.ship, o, 1); if (t == 'fit' || t == 'wire') a.reel = hooks.reel(); const w = list(j, b, a.stp, t, at)[0]; if (!w || has('carts') && R() < .7 || S.pl.drones && R() < .85 || R() > .9 ** lv('knack')) return false;
   a.tool = false; a.q = [{ t: 'go', to: stop(w, a) }, { t: 'take', item: w.i, src: w.src }, { t: 'go', to: site(j, b, at, t, a) }, { t: 'work' }]; return true;
 }

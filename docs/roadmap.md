@@ -415,6 +415,10 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 - **More things standing in each other, done.** Every lamp, tree, bush, bench and bollard was checked against everything else. Bushes were growing through the drone deck and trees through the solar panels, lamps stood in a floodlight, a tram stop and the bandstand, and grass grew inside the paint shop.
 - **Inside the workshops, done.** With the roof off after dark, a workshop is lit inside: the nearest street lamps move in to whichever ones you're looking at. Windows no longer hide behind the blackboard, the wall chart and the filing shelves. The coal is outside the power house, not in the classroom.
 - **Trees in winter, done.** Bare trees have twigs with snow on them. They used to have scraps of leaf.
+- **Wet weather, done.** People put on oilskins when it rains and take them off indoors. The collar and the hat keep the colour of their trade.
+- **The title screen, done.** A liner steams past behind the title in a new yard, and carries on down the river once you've begun.
+- **The drawing at the top, done.** What isn't built yet is a pale drawing of the ship, not a grey slab.
+- **What people say, done.** No two people nearby say the same words at once, and there are more things to say while waiting for a load.
 - **Leftovers from the look review:** greens for each age, the first plots and the dock, the title screen and the drawing at the top.
 
 *Done when* someone new can watch for ten minutes in each age and not find one.
