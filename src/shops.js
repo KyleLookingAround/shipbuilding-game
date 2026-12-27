@@ -1,7 +1,7 @@
 /* The shops: a fishmonger, a baker and a coal merchant, across from the fish market. Carts bring flour and coal, and the fishmonger fetches his own crates from over the way.
    People call in on the way home, wait their turn and carry one thing away. Each does something real at work the next day:
    a loaf is dinner at the job, so there's no walk to the canteen. A warm cottage means no tea break before dinner. A fish supper sometimes ends in an idea. */
-import * as G from './core.js'; import { GUESTS } from './goods.js'; import { life } from './town.js'; import { clock, nights, START, END } from './day.js';
+import * as G from './core.js'; import { GUESTS } from './goods.js'; import { life } from './town.js'; import { clock, nights, START, END } from './day.js'; import { season } from './land.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.shops, raw = () => (G.S.sys.goods.at.street ??= { out: 0, in: {}, p: 0, on: false }).in;
 /* where each stands along the front, how long it takes to serve someone, how many nights a sack of coal lasts and how many dinners a loaf makes */
 export const FRONT = [-7, 0, 7], SERVE = 1.5, SACK = 4, LOAF = 2, OPEN = [6, 21]; const FISH = 0, BREAD = 1, COAL = 2, OVEN = 3.2, SHELF = 20;
@@ -25,7 +25,7 @@ export const queue = k => line[k].length;
 const stand = (k, i) => P().at(FRONT[k] + 2.3 - i % 6 * 1.12, 5.9 + (i / 6 | 0) * 1.25), say = (a, s, t) => { a.say = s; a.st = t; };
 function choose(a, p) { if (!hours() || clock() > OPEN[1] - .4) return null; const room = k => trading(k) && line[k].length < stock(k);
   if (!warm(p.h) && room(COAL) && !G.AG.some(o => o != a && o.shop == COAL && life(o)?.h == p.h)) return COAL; if (!(p.b > 0) && room(BREAD)) return BREAD; return room(FISH) && R() < .7 ? FISH : null; }
-function sell(k, a, p) { const m = me(), W = [['parcel', 'Fish for tea'], ['loaf', 'A loaf'], ['sack', 'A sack of coal']][k]; if (k == BREAD) { m.bread--; p.b = LOAF; } else raw()[k ? 'coal' : 'fish']--; if (k == COAL) m.fire[p.h] = SACK; if (k == FISH) p.k = 1;
+function sell(k, a, p) { const m = me(), W = [['parcel', 'Fish for tea'], ['loaf', 'A loaf'], ['sack', 'A sack of coal']][k]; if (k == BREAD) { m.bread--; p.b = LOAF; } else raw()[k ? 'coal' : 'fish']--; /* a sack goes further in summer and not so far in winter */ if (k == COAL) m.fire[p.h] = SACK + [0, 2, 0, -1][season()]; if (k == FISH) p.k = 1;
   a.bag = W[0]; m.sold[k]++; G.money(G.quote(G.top()) * .0012, 'street', W[1]); if (R() < .5) say(keepers[k], pick(LINES[k]), 2); }
 function errand(a, dt, v, go) { const p = S().pl.street && life(a); if (!p) return false; const n = S().sys.day.n; if (a.shop == null) { if (a.called === n) return false; a.called = n; const k = choose(a, p); if (k == null) return false; a.shop = k; a.wait = 0; }
   const k = a.shop, L = line[k], i = L.indexOf(a); if (!trading(k)) { a.shop = null; if (!a.say) say(a, pick(LATE), 2); return false; }
@@ -38,7 +38,7 @@ function errand(a, dt, v, go) { const p = S().pl.street && life(a); if (!p) retu
 /* dinner out of a tin, wherever they've got to. 0 is no tin, 1 is still eating and -1 is finished */
 function packed(a, dt) { const p = S().pl.street && life(a); if (!p) return 0; const n = S().sys.day.n; if (a.ate === n) return -1; if (!(p.b > 0)) return 0; a.lunch = (a.lunch ?? 7) - dt; a.bite = S().clk; a.use = a.why = 'idle'; a.tired = false; a.carry = 'loaf'; if (!a.say && R() < dt * .12) say(a, pick(['Cheese and pickle', 'Best bit’s the crust', 'No queue out here', 'Swap you half']), 2);
   if (a.lunch > 0) return 1; finish(a, p); return -1; }
-function finish(a, p) { a.lunch = a.carry = null; p.b--; a.ate = S().sys.day.n; me().tins++; }
+function finish(a, p) { a.lunch = a.carry = null; p.b--; a.ate = S().sys.day.n; me().tins++; G.hooks.dish(a); }
 /* nobody who slept in a warm cottage stops for tea before dinner */
 const rested = a => { const p = S().pl.street && life(a), t = clock(); return !!p && (nights(a) ? t >= END || t < 1 : t >= START && t < 12) && warm(p.h); };
 

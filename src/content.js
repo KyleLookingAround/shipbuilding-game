@@ -78,6 +78,9 @@ export const PLACES = {
   /* the railway. See line.js */
   station: { n: 'Yard station', cost: 36000, side: 1, d: 'A train from town, past the old docks and over the water. One more person can join every trade, and they come to work on it. It brings visitors as well, and people who’ve seen your ships at the docks.' },
   sidings: { n: 'Goods sidings', cost: 62000, side: 1, d: 'When your forest, mine or works fill up, carts bring what you can’t use here. A goods train comes for it and it’s sold in town, so the works never stand idle.' },
+  /* the land behind. See land.js */
+  farm: { n: 'Home Farm', cost: 9400, side: 1, d: 'Four fields, some cows and sheep, and a windmill. The flour goes to your baker and the milk cart goes to your canteen each morning. After a farm dinner nobody stops for tea in the afternoon.' },
+  quarry: { n: 'Quarry and canal', cost: 88000, side: 1, d: 'Stone comes down the canal in narrowboats, through three locks. A road gang with a steam roller lays it on the roads your carts use most, and carts go a third faster there. The rest is sold.' },
   wharf: { n: 'Barge wharf', cost: 7800, side: 1, d: 'A barge brings whatever the yard is short of from the old docks, for two thirds of what the merchant’s carts charge. A crane lifts it out and three porters carry it to the piles.' },
   lifeboat: { n: 'Lifeboat house', cost: 14000, side: 1, d: 'When it blows a gale, ships get into trouble out in the river. The lifeboat goes out, takes them in tow and brings them in behind the island. Their owners pay you for it.' },
   pilot: { n: 'Pilot station', cost: 52000, side: 1, d: 'A pilot lies at the island and goes out to meet each of your ships as she comes home. With someone aboard who knows the river, she comes in nearly half as fast again.' },
@@ -92,7 +95,7 @@ export const PLACES = {
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
 export const GOODS = {
   timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
-  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, loaf: { n: 'Bread' } };
+  scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, stone: { n: 'Stone' }, loaf: { n: 'Bread' } };
 /* the supply chain as it's drawn. by = the place that makes it, from = the links before it, xy = where it sits on the chart, ships = which ships need it */
 export const CHAIN = {
   timber: { n: 'Timber', by: 'forest', xy: [0, 0], ships: i => !SHIPS[i].age || i == AT.town },

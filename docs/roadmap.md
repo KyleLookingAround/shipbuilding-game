@@ -293,7 +293,7 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 - **The lifeboat** goes out in most gales to a ship in trouble and tows her in, and her owners pay.
 - **Buoys, a sailing race every third day, seals on sandbanks** at low water, and white water behind everything that moves.
 
-*Left for later:* ships you built joining the race by name, an owner arriving in their own launch, and the edges of the map, which are now part of release 13.
+*Left for later:* ships you built joining the race by name, an owner arriving in their own launch.
 
 ### 12. The old docks and the line (M): done
 
@@ -305,16 +305,18 @@ Asked for by Kyle on 27 December 2026: the rest of the map should be large, busy
 
 *Done when* you can follow one steel plate from a ship at the old docks to the side of a ship on your slip. (You can.)
 
-### 13. The land behind (M)
+### 13. The land behind (done)
 
-- **Farms**: wheat grows, is cut and goes to a mill, and the flour goes to our bakery. Sheep, cows, hedges and a tractor. The fields change with the seasons.
-- **A canal** with locks and narrowboats, from the hills down to the creek.
-- **A quarry** with a little railway. Its stone builds piers, sea walls and the second slip.
-- **The woods** are replanted after they're felled, and grow back.
-- **A reservoir and a windmill**, and rain that fills one and wind that turns the other.
-- **Seasons**: blossom, dry grass, leaves, snow on the hills. A year lasts about two hours of play.
+- **Home Farm.** Four fields are ploughed, sown and cut, strip by strip, by two horses, then a tractor, then a combine. The wheat goes to a windmill and its flour to your baker, so a loaf no longer waits for flour from town. A milk cart takes milk, eggs and potatoes to the canteen, and after a farm dinner nobody stops for tea in the afternoon. Cows, sheep, and lambs in spring.
+- **The quarry and the canal.** Three narrowboats bring stone down through three locks, with water that really rises and falls and a keeper who works the gates. What the yard doesn't need is sold at the old docks.
+- **Mended roads.** A road gang with a steam roller lays the stone on whichever roads your carts use most. Carts go a third faster there until it wears away.
+- **Seasons.** Ten days make a year, which is two hours. Blossom, dry grass, turning leaves, bare trees and snow, on everything. Coal lasts longer in summer than in winter.
+- **The wood by the sawmill** is felled a tree at a time, replanted, and grows back.
+- **Past the edge of the map** it's fields as far as you can see, and they change with the seasons too.
 
-*Done when* you can tell the season from any picture, and every loaf in the village began in a field you can find.
+*Left for later:* a reservoir, wind and rain that do some work, and the quarry's own little railway.
+
+*Done when* you can tell the season from any picture (you can), and every loaf in the village began in a field you can find (it does, once you own the farm).
 
 ### 14. The city over the water (M)
 

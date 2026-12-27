@@ -13,16 +13,18 @@ export const rise = x => { if (x > -650) return 2.4 * ss(-228, -268, x) * (1 - s
 /* where something on the track is, with way 1 going to the yard and -1 going to town, and which way the yard is. The sidings leave from the line to town, so the goods train crosses over to reach them */
 export function on(d, way, goods) { const j = join(), s = goods && d < j, [x, z, a] = s ? along(side(), j - d) : along(main(), d), o = s ? 0 : apart(d) * (goods ? way < 0 ? 1 : 1 - 2 * ss(j, j + 45, d) : -way), h = s ? a : a + Math.PI; return [x + Math.sin(h) * o, z + Math.cos(h) * o, h, rise(x)]; }
 
+/* which line a train is on, there. One that turned back at the docks crosses over just beyond them */ export const facing = (t, d) => t.over ? 1 - 2 * ss(t.over, t.over + 45, d) : t.dir;
+
 /* ---- one behind another ---- */
 /* how fast a train may go. It keeps clear of the one in front, and stops at the signal by the sidings until the quay's one line is empty and nothing is crossing in front of it */
-const TRAIN = 42, LONG = TRAIN + 12, signal = () => join() + 44, others = who => { const m = me(), T = G.TR, L = [], end = town() - 2; if (S().rail && T.s != 'away' && who != 'steel') L.push([62 - T.x, T.s == 'in' || T.s == 'stop' ? 1 : -1, 0]); for (const k of ['pass', 'load']) if (m[k] && who != k && m[k].s != 'town' && m[k].d < end) L.push([m[k].d, m[k].dir, k == 'load']); return L; };
+const OVER = 70, TRAIN = 42, LONG = TRAIN + 12, signal = () => join() + 44, others = who => { const m = me(), T = G.TR, L = [], end = town() - 2; if (S().rail && T.s != 'away' && who != 'steel') L.push([62 - T.x, T.s == 'in' || T.s == 'stop' ? 1 : -1, 0]); for (const k of ['pass', 'load']) if (m[k] && who != k && m[k].s != 'town' && m[k].d < end) { L.push([m[k].d, m[k].dir, k == 'load', k == 'pass' && !S().pl.station ? OVER : 0]); if (m[k].over) L.push([m[k].over, 1, false, OVER]); } return L; };
 function clear(who, d, way, goods) { let v = 99; const j = join(), stop = signal(), gate = j - TRAIN, hold = at => { v = Math.min(v, Math.max(0, (way > 0 ? d - at : at - d) * .5)); };
-  for (const [D, w, g] of others(who)) { const aside = g && D < gate;
+  for (const [D, w, g, far = 0] of others(who)) { const aside = g && D < gate;
     /* towards the yard: a passenger or steel train waits for the quay, and the goods train waits to cross the other line */
     if (way > 0 && d >= stop && (goods ? w < 0 && D > gate && D < stop + 8 : !g && D < LIMIT + 24)) hold(stop + 1);
     /* towards town: waits for the goods train to cross, or for its turn to come out of the sidings */
     if (way < 0 && d <= gate - 2 && (goods ? !g && w < 0 && D > 190 && D < j + 12 : g && w > 0 && D > gate && D < stop)) hold(gate - 2);
-    if (w == way && !aside && !(goods && d < gate) && (way > 0 ? d >= D : d <= D)) hold(way > 0 ? D + LONG : D - LONG); } return v; }
+    if (w == way && !aside && !(goods && d < gate) && (way > 0 ? d >= D : d <= D)) hold(way > 0 ? D + LONG + far : D - LONG); } return v; }
 G.hooks.rail = (T, way) => { const m = me(); if (!m) return 99; const d = 62 - T.x, v = clear('steel', d, way); return way > 0 && m.deck > 0 && !T.got && d > docks() ? Math.min(v, 1 + (d - docks()) * .42) : v; };
 /* steel landed at the docks goes on the steel train as it passes: three loads more */
 G.hooks.halt = (T, dt) => { const m = me(); if (!m || T.got || T.s != 'in' || 62 - T.x > docks()) return false; if (!(m.deck > 0) || T.load >= 6 || 62 - T.x < docks() - 20) { T.got = 1; return false; } if ((T.w += dt) > 1.6) { T.w = 0; m.deck--; T.load++; } return true; };
@@ -35,9 +37,9 @@ function run(t, to, V, who, goods, dt) { const left = Math.abs(t.d - to); t.dir 
 function passengers(m, dt) { const t = m.pass ??= { d: town(), dir: 1, v: 0, s: 'town', w: 6, n: 0 }, night = clock() > 22.5 || clock() < 5.5;
   if (t.s == 'town') { if (!((t.w -= dt) > 0) && !night) { t.s = 'in'; t.n = 2 + (R() * 5 | 0); } }
   else if (t.s == 'in') { if (run(t, t.half ? YARD : docks(), 25, 'pass', 0, dt)) { if (!t.half) { t.half = 1; t.s = 'halt'; t.w = 7; t.next = S().pl.station ? 'in' : 'out'; } else { t.half = 0; t.s = 'yard'; t.w = 15; G.money(pay(.0014) * t.n, 'station', 'Fares'); comeOff(Math.min(5, t.n), 'station'); if (asking() && clock() > 7.5 && clock() < 17 && (m.word || R() < .35)) { S().sys.orders.sea = 2; m.word = 0; } m.trips = (m.trips || 0) + 1; } } }
-  else if (t.s == 'halt') { if ((t.w -= dt) <= 0) t.s = t.next; }
+  else if (t.s == 'halt') { if ((t.w -= dt) <= 0) { /* without a station it turns back here. It has to cross to the other line, so it waits for a gap, and trains behind it leave room */ if (t.next == 'out' && t.dir > 0) { if (others('pass').some(([D, w]) => w < 0 ? D > t.d - 190 && D < t.d + 60 : D > t.d && D < t.d + 110)) return; t.over = t.d; } t.s = t.next; } }
   else if (t.s == 'yard') { if ((t.w -= dt) <= 0) { t.s = 'out'; t.n = 1 + (R() * 4 | 0); } }
-  else if (run(t, t.half || t.d >= docks() - .5 ? town() : docks(), 25, 'pass', 0, dt)) { if (!t.half && t.d < town() - 9) { t.half = 1; t.s = 'halt'; t.w = 6; t.next = 'out'; } else { t.half = 0; t.s = 'town'; t.w = 12; } } }
+  else if (t.over && t.d > t.over + 92 && (t.over = 0), run(t, t.half || t.d >= docks() - .5 ? town() : docks(), 25, 'pass', 0, dt)) { if (!t.half && t.d < town() - 9) { t.half = 1; t.s = 'halt'; t.w = 6; t.next = 'out'; } else { t.half = 0; t.s = 'town'; t.w = 12; } } }
 
 /* ---- the goods train ---- */
 /* your own carts bring what the works have too much of to the sidings. When there's a load worth coming for, the train comes for it, and pays when it leaves */
@@ -68,7 +70,7 @@ G.hooks.gate = (w, d) => { w.g ??= crossings().flatMap((c, i) => { let b = [6]; 
 /* ---- in words, and for tapping ---- */
 const list = o => { const L = Object.keys(o).filter(g => o[g] > 0).map((g, i) => `${o[g]} ${i ? '' : o[g] > 1 ? 'loads ' : 'load '}of ${GOODS[g].n.toLowerCase()}`); return L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L.at(-1) : L[0]; };
 export function rolling() { const m = me(), L = []; if (!m) return L; const T = G.TR; if (S().rail && T.s != 'away') { const d = 62 - T.x, [x, z, a, h] = on(d, T.s == 'out' ? -1 : 1); L.push({ id: 'steel', m: 'rail', n: 'The steel train', x, z, a, h, t: T.s == 'in' ? 'Bringing steel for the slip.' : T.s == 'stop' ? 'Unloading beside the slip.' : 'Going back for more steel.' }); }
-  if (m.pass) { const t = m.pass, [x, z, a, h] = on(t.d, t.dir); L.push({ id: 'pass', m: 'station', n: 'The passenger train', x, z, a, h, t: t.s == 'town' ? 'In town, taking people on.' : t.s == 'yard' ? 'At your station.' : t.s == 'halt' ? 'Stopped at the old docks.' : t.dir > 0 ? S().pl.station ? `Bringing ${t.n} people to the yard.` : 'On its way to the old docks. It would come on to the yard if you had a station.' : 'On its way back to town.' }); }
+  if (m.pass) { const t = m.pass, [x, z, a, h] = on(t.d, facing(t, t.d)); L.push({ id: 'pass', m: 'station', n: 'The passenger train', x, z, a, h, t: t.s == 'town' ? 'In town, taking people on.' : t.s == 'yard' ? 'At your station.' : t.s == 'halt' ? 'Stopped at the old docks.' : t.dir > 0 ? S().pl.station ? `Bringing ${t.n} people to the yard.` : 'On its way to the old docks. It would come on to the yard if you had a station.' : 'On its way back to town.' }); }
   if (m.load) { const t = m.load, [x, z, a, h] = on(t.d, t.dir, 1); L.push({ id: 'load', m: 'sidings', n: 'The goods train', x, z, a, h, t: t.s == 'town' ? 'In town, until there’s a load worth coming for.' : t.s == 'in' ? 'Coming for what your works can spare.' : t.s == 'fill' ? `Loading. ${list(t.on) || 'Nothing'} aboard so far.` : `Taking ${list(t.on) || 'nothing'} away to be sold.` }); }
   if (m.ship) { const v = m.ship, [x, z] = along(berthing(), v.d); L.push({ id: 'caller', m: 'caller', n: v.n, k: v.k, x, z, a: 0, h: 3, t: `${SHIPS[v.k].n}, built here and sold. ${v.s == 'work' ? 'She’s unloading at the old docks, where people ask who built her.' : v.s == 'in' ? 'She’s coming in to the old docks.' : 'She’s off to sea again.'}` }); } return L; }
 const was = G.hooks.status; G.hooks.status = k => { const m = me(); return !m ? was(k) : k == 'station' ? `${rolling().find(o => o.id == 'pass')?.t || ''} ${G.AG.filter(a => G.hooks.commutes(a)).length || 'No'} of your people live in town.` : k == 'sidings' ? `${rolling().find(o => o.id == 'load')?.t || ''} ${stock() ? `${stock()} loads waiting.` : 'Nothing’s waiting. Carts bring what your works have too much of.'}` : was(k); };
