@@ -6,6 +6,7 @@ const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S;
 export const CLASS = [END, END + 1.9]; const LASTS = 4, ROWS = 24, LESSONS = ['Measure twice, cut once', 'Left-hand threads', 'How to read a drawing', 'Why paint peels', 'Knots', 'What a good weld looks like', 'Asking before you start', 'Adding up'];
 export const taught = a => { const p = S().pl.school && G.TRADES[a?.role] ? life(a) : null; return !!p && p.k != null && S().sys.day.n - p.k < LASTS; };
 const night = a => ((life(a)?.p ?? a.id) + S().sys.day.n) % 3 == 1;
+export const pupil = a => !!S().pl.school && !!G.TRADES[a.role] && night(a);
 /* on the benches first, facing the board, then standing along the back */
 const place = i => { const r = G.placeAt('school'); return i < ROWS ? r.at(-7.14 + i % 4 * 4.76 + (i % 24 > 11 ? .7 : -.7), -.42 + (i / 4 | 0) % 3 * 2.52) : r.at(-7.6 + (i - ROWS) % 9 * 1.9, 5.7); };
 function lesson(a, dt, v, go) { const t = clock(); if (!S().pl.school || !G.TRADES[a.role] || t < CLASS[0] || t >= CLASS[1] || !night(a)) { if (a.sk == 'school') { a.sk = null; a.sit = false; if (a.heard > 6) { const p = life(a); if (p) p.k = S().sys.day.n; } a.heard = 0; } return false; }

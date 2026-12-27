@@ -457,8 +457,9 @@ exec(open(__file__.replace('models.py', 'harbour.py')).read())
 exec(open(__file__.replace('models.py', 'ocean.py')).read())
 exec(open(__file__.replace('models.py', 'ways.py')).read())
 exec(open(__file__.replace('models.py', 'river.py')).read())
+exec(open(__file__.replace('models.py', 'village.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play
-def late(k): return k[0] in 'htlu' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_') or k in ('u_stone', 'pl_quarry', 'u_reel')
+def late(k): return k[0] in 'htlu' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_', 'n_') or k in ('u_stone', 'pl_quarry', 'u_reel')
 LATE = 'y_tram2 y_tug y_trol y_crate y_mast y_cage y_pole y_cab y_stn y_shade y_pod legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
 import pack
 for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): pack.pack(D, name)

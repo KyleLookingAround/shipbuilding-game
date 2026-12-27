@@ -250,7 +250,7 @@ export async function make(host, progress) {
   /* four lamps light the whole yard after dark: whichever street lamps and open workshops are nearest to where you're looking. One that's wanted elsewhere goes out first */
   const LIT = [...lampAt.map(([x, z]) => ({ x, y: 5, z, i: 60, r: 34 })), ...ALL.map(k => ({ x: B[k].x, y: 3.6, z: B[k].z, i: 42, r: 18, k }))]; let litT = 0, best = LIT.slice(0, 4);
   function lightUp(now) {
-    if (now > litT || window.halt) { litT = now + 400; const p = ctl.target, inside = cam.position.distanceTo(p) < 150; best = LIT.filter(q => !q.k || inside && G.owned(q.k)).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, 4); }
+    if (now > litT || window.halt) { litT = now + 400; const p = ctl.target, inside = cam.position.distanceTo(p) < 150; best = [...YD.lit(), ...LIT].filter(q => !q.k || inside && G.owned(q.k)).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, 4); }
     for (const l of lampL) {
       const on = best.includes(l.at); l.f = window.halt ? +on : Math.max(0, Math.min(1, (l.f ?? 0) + (on ? .06 : -.06)));
       if (!on && l.f <= 0) { l.at = best.find(q => !lampL.some(m => m.at == q)); if (l.at) { l.position.set(l.at.x, l.at.y, l.at.z); l.distance = l.at.r; if (window.halt) l.f = 1; } }
