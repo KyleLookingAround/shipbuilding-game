@@ -26,7 +26,7 @@ Written 27 December 2026.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
-- Upgrades you can watch. Idle people make parts at the workshop machines and leave them beside the ship, electric trucks do it when there's power to spare, robots weld new sections on, captains practise at a screen, apprentices stand by someone and pass them things, and floodlights keep both shifts on at dawn and dusk. Tools have names, and people hold them.
+- Upgrades you can watch. Idle people make parts at the workshop machines and leave them beside the ship, electric trucks do it when there's power to spare, robots weld new sections on, captains practise at a screen, apprentices stand by someone and pass them things, and floodlights keep both shifts on at dawn and dusk. The training school runs an evening class, and Lloyd's look over each ship. Each upgrade says how long ships took before it and since. Tools have names, and people hold them.
 - Village shops filled by your carts, new cottages that let trades grow past eight, and carts you can send yourself.
 - People with names: a cottage, a friend from another trade and a seat in the pub, all kept for good. Tap someone to see what they're doing, and follow them from door to bench.
 - Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
@@ -65,6 +65,8 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 
 The rare game that seemed to stop before its end was found with its number (SEED=3073715554, version 2d01119). Nothing was stuck: a finished hull missed high water because her propeller came late, and the bot's alarm went off after 80 quiet seconds. It now allows five minutes for a ship that's waiting on the tide.
 
+**After upgrades that do something (release 9).** 70 minutes up to the last part: measuring upgrades and bot games 30, quick tests 8, pictures 5, reading 5, waiting 3. The measuring was the yard simulation itself, so that got quicker: people with nothing to do looked through every section ten times a second, and now look three times. The crew list is only made again when someone's hired, and finding the way makes no rubbish. A step takes 0.30 thousandths of a second with 79 people instead of 0.43. That also helps bot games, the quick tests (54 seconds instead of 66) and coming back after time away. And `[worth bender power]` in a commit message measures just those, 24 games each, on GitHub.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -73,7 +75,7 @@ The rare game that seemed to stop before its end was found with its number (SEED
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 8 are in, and most of 9, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 9 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

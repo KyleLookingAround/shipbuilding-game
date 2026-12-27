@@ -25,7 +25,7 @@ export const ORDER = Object.keys(TRADES), ASHORE = ['fit', 'wire', 'paint'];
 export const PLACES = {
   canteen: { n: 'Canteen', cost: 420, d: 'Short tea breaks. Two trades at one table sometimes solve a problem before it happens.' },
   power: { n: 'Power house', cost: 1800, d: 'Turns the machines in every workshop, so everyone works 20% faster. Anyone with nothing to do makes parts on them, for whichever trade is furthest behind, and leaves them beside the ship.' },
-  school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
+  school: { n: 'Training school', cost: 7500, d: 'An evening class. A third of the day shift go each night after work, and it stays with them for four days. While it does, they make 40% fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Your own come home too, if they sailed with faults nobody found. You put those right for nothing, then the owner pays what they held back.' },
   /* things that help one step of building a ship. What the board says comes from board.js */
@@ -196,8 +196,8 @@ export const CARDS = {
   winch: { n: 'Cable winch', d: 'Electricians wire two sections at once.', w: 'work', need: s => s.wire },
   spray: { n: 'Spray rig', d: 'Painters work 40% faster, and one pass covers two sections. A thin coat dries in half the time.', w: 'work' },
   xray: { n: 'X-ray scanner', d: 'Checks three sections from one spot, and misses nothing.', w: 'work', need: s => s.check },
-  tugs: { n: 'Two more tugs', d: 'You can launch for twice as long around high water.', w: 'tide' },
-  lloyds: { n: 'Top rating', d: 'Every contract pays 20% more.', w: 'pay' },
+  tugs: { n: 'Two more tugs', d: 'They lie off the slip and hold her against the tide, so you can launch for twice as long around high water.', w: 'tide' },
+  lloyds: { n: 'Top rating', d: 'Every contract pays 20% more. A surveyor from Lloyd’s comes to tap along each ship before she goes, and gives her their best mark.', w: 'pay' },
   cabin: { n: 'Owner’s cabin', d: 'Tea and a view keeps owners sweet. Changes pay double and undo half as much.', w: 'pay' },
   small: { n: 'Small batches', d: 'Smaller pieces, less to undo. Putting things right takes a third as long.', w: 'redo', book: 1 },
   wip: { n: 'Limit work in progress', d: 'Nobody starts a new section while there are plenty half done. With less going on at once, a third fewer mistakes.', w: 'redo', book: 1 },

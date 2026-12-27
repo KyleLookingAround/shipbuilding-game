@@ -190,7 +190,7 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 *Done when* you can follow one person from their door to their bench and back.
 
-### 9. Upgrades that do something (speed is done, mistakes and pay are next)
+### 9. Upgrades that do something (done)
 
 Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that. The same goes for anything that gives a percentage, not only speed: better pay, fewer mistakes and longer launches should ideally have a reason you can watch too. It's an aim and not a rule: a visible change and a number can go together, and where nothing natural fits, a plain number can stay.
 
@@ -241,7 +241,10 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 - *Apprentices* stand by someone and pass them things. *Old hands* have white beards and hardly ever go wrong. *Piece rates*: people run, skip tea and don't ask. *Take your time*: people look their work over. *A bit quicker* is a tool box beside the ship.
 - *Better tools* have twelve names in each trade, and builders, cutters, fitters and painters change what they hold.
 
-**Still to do.** Training school, templates, digital twin and spot it early. Top rating, a better name and deep pockets. The tugs and the radar. Then "Show that it worked".
+- *Training school*: an evening class. A third of the day shift go each night, and only people who've been lately make fewer mistakes. *Top rating*: a surveyor from Lloyd's taps their way along each finished ship. *Hard hats* replace the caps in 1968. *Two more tugs* lie off the slip with steam up.
+- *Did it work?* Each upgrade says how long a ship took before it and how long they've taken since.
+
+**Left as plain numbers**, because nothing natural fits yet: templates, a sharper eye, a better name, deep pockets, no blame, spot it early.
 
 *Done when* every upgrade that could naturally have something to watch has it, none makes the yard slower, and the bot games finish each age within a tenth of today's times.
 

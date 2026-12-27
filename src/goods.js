@@ -1,6 +1,6 @@
 /* Goods, and how they get about. Nothing here is a number ticking up: a thing is made somewhere, stands in a pile, rides on a cart or a boat, and is used up.
    Positions come from layout.js, recipes from PLACES in content.js. World.js draws what this holds. */
-import * as G from './core.js'; import './day.js'; import './stages.js'; import './before.js'; import './cast.js'; import './lives.js'; import './rounds.js'; import './gear.js'; import './orders.js'; import './back.js'; import './town.js'; import './shops.js'; import { bargain, brushed, rush } from './supply.js'; import { ashore, bringing } from './voyages.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
+import * as G from './core.js'; import './day.js'; import './stages.js'; import './before.js'; import './cast.js'; import './lives.js'; import './rounds.js'; import './gear.js'; import './care.js'; import './orders.js'; import './back.js'; import './town.js'; import './shops.js'; import { bargain, brushed, rush } from './supply.js'; import { ashore, bringing } from './voyages.js'; import { LAYOUT as L } from './layout.js'; import { LINKS, GOODS, PLACES, SHIPS, CHAIN, AT, BIG, CLEAN } from './content.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S; let me = null;
 
 /* ---- roads ---- */
