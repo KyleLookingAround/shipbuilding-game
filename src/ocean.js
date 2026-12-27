@@ -56,7 +56,7 @@ function reef(m, dt) { if (!S().pl.reef) { m.glass = null; return; } m.grow = Ma
 export const HAVEN = [-306, -800], ROW = 3, berthed = i => [HAVEN[0] - 132 * (i % ROW), HAVEN[1] - 34 * (i / ROW | 0)], TOW = 90, towns = () => registered().filter(e => e.k == AT.town && e.y == S().yard && (e.f == 0 || e.f == 3)), RAFT = 24;
 function haven(m, dt) { const L = towns(); if (m.towns.length < L.length) { const e = L[m.towns.length]; /* sold in a yard from before there was anywhere to go */ m.towns.push({ n: e.n, t: L.length - m.towns.length > 1 ? TOW : 0 }); if (m.towns.at(-1).t == 0) G.EV.push(['raft', e.n, m.towns.length]); } for (const t of m.towns) if (t.t < TOW) t.t = Math.min(TOW, t.t + dt); if (m.towns.some(t => t.t >= TOW)) ply(m.taxi ??= { d: 0, dir: 1, wait: 5, s: 0 }, line('haven'), 16, 14, dt); }
 /* where each one is. A new one comes up the river behind a tug, under the bridge */
-export const raft = () => (me()?.towns || []).slice(0, RAFT).map((t, i) => { const [x, z] = berthed(i), q = 1 - t.t / TOW, e = q * q; return { n: t.n, i, x: x - 900 * e, z: z - 60 * e, a: 0, in: t.t < TOW, v: q * 14 }; });
+export const raft = () => (me()?.towns || []).slice(0, RAFT).map((t, i) => { const [x, z] = berthed(i), q = Math.max(0, 1 - t.t / TOW), e = q * q; return { n: t.n, i, x: x - 900 * e, z: z - 60 * e, a: 0, in: t.t < TOW, v: q * 14 }; });
 
 /* ---- in words ---- */
 const pl = (n, s) => `${n} ${s}${n == 1 ? '' : 's'}`, tidal = () => flow() < SLACK ? 'Slack water. The blades are up, waiting for the tide to turn.' : `The tide’s ${run() > 0 ? 'coming in' : 'going out'}. Everyone’s working ${Math.round((G.hooks.power() - 1) * 100)}% faster.`;
