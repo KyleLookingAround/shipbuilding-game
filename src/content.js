@@ -11,10 +11,20 @@ export const TRADES = {
   paint: { n: 'Paint store', who: 'Painter', sec: 5, cost: 0, k: 1 },
   check: { n: 'Survey office', who: 'Surveyor', sec: 3, cost: 13000, k: 30 },
   trial: { n: 'Trials quay', who: 'Captain', sec: 4, cost: 36000, k: 70 } };
+/* what better tools are, in the order they come. TIERS says at which level each one arrives. In between it's a better one of the same */
+export const TIERS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 14, 17, 21], TOOLS = {
+  draw: ['Pencils and paper', 'Set squares', 'Drawing boards', 'Slide rules', 'Bending rulers', 'Tracing tables', 'Plan printer', 'Calculators', 'Light pens', 'Drawing screens', 'Headsets', 'Glass tables'],
+  cut: ['Hand saws', 'Pit saw', 'Band saw', 'Steam shears', 'Punching machine', 'Plate rollers', 'Gas cutters', 'Cutting tables', 'Plasma cutters', 'Water jets', 'Laser cutters', 'Light blades'],
+  build: ['Mallets', 'Iron hammers', 'Chain hoists', 'Rivet guns', 'Air riveters', 'Hot rivet chutes', 'Arc welders', 'Wire welders', 'Welding tractors', 'Magnet clamps', 'Laser welders', 'Bonding guns'],
+  fit: ['Spanners', 'Long spanners', 'Block and tackle', 'Pipe threaders', 'Engine jacks', 'Hand benders', 'Air wrenches', 'Torque wrenches', 'Laser levels', 'Pipe scanners', 'Lifting arms', 'Magnetic lifts'],
+  wire: ['Pliers', 'Crimpers', 'Soldering irons', 'Cable rollers', 'Test lamps', 'Cable winders', 'Meters', 'Label printers', 'Fibre joiners', 'Loom boards', 'Cable crawlers', 'Light lines'],
+  paint: ['Brushes', 'Wide brushes', 'Scrapers', 'Long rollers', 'Spinning brushes', 'Sandblasters', 'Spray guns', 'Airless sprayers', 'Thickness meters', 'Ice blasters', 'Heat lamps', 'Film rollers'],
+  check: ['Tape and chalk', 'Plumb lines', 'Calipers', 'Tapping hammers', 'Long levels', 'Dye tests', 'Sound testers', 'Cameras on poles', 'Laser measures', 'Heat cameras', 'Room scanners', 'Flying eyes'],
+  trial: ['Flags and a whistle', 'Compass', 'Log line', 'Sextant', 'Stopwatches', 'Ship’s radio', 'Depth sounder', 'Autopilot', 'Satellite maps', 'Motion sensors', 'Thrust meters', 'Star maps'] };
 export const ORDER = Object.keys(TRADES), ASHORE = ['fit', 'wire', 'paint'];
 export const PLACES = {
   canteen: { n: 'Canteen', cost: 420, d: 'Short tea breaks. Two trades at one table sometimes solve a problem before it happens.' },
-  power: { n: 'Power house', cost: 1800, d: 'Turns a machine in four workshops. Anyone with nothing to do makes parts on them, for whichever trade is furthest behind, and leaves them beside the ship.' },
+  power: { n: 'Power house', cost: 1800, d: 'Turns the machines in every workshop, so everyone works 20% faster. Anyone with nothing to do makes parts on them, for whichever trade is furthest behind, and leaves them beside the ship.' },
   school: { n: 'Training school', cost: 7500, d: 'A quarter fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
   dock: { n: 'Dry dock', cost: 9000, d: 'Ships come in for repair on the tide. Your own come home too, if they sailed with faults nobody found. You put those right for nothing, then the owner pays what they held back.' },
@@ -57,16 +67,16 @@ export const PLACES = {
     more: { n: 'A bigger crane', cost: 1.4e8, age: BIG, d: 'Old ships come apart twice as fast, and come more often.' } },
   landing: { n: 'Passenger landing', cost: 3e7, age: BIG, side: 1, d: 'Cruise ships anchor in the river and send people ashore in boats. They walk round the yard, and spend money at the market, the pub and the old steamer.' },
   museum: { n: 'Museum ship', cost: 5e7, age: CLEAN, side: 1, d: 'An old steamer in the old harbour. Visitors walk down from the bus, buy a ticket and look round.' },
-  kelp: { n: 'Sea farm', cost: 8e7, age: CLEAN, side: 1, d: 'A boat brings in seaweed for the paint shop. While there’s a bale left, painters work 40% faster.',
+  kelp: { n: 'Sea farm', cost: 8e7, age: CLEAN, side: 1, d: 'A boat brings in seaweed for the paint shop. Painters work 40% faster and the paint dries as it goes on. Nothing grows on it, so she slips through the water and trials are quicker too.',
     more: { n: 'A second raft', cost: 1.7e9, age: CLEAN, d: 'Twice the seaweed every trip, and room to store it.' } },
   boxes: { n: 'Container terminal', cost: 900000, age: BOXES, cart: 2, d: 'Ships tie up, cranes unload them, and you’re paid for each box that’s driven away. If the stack is full, everything waits. Comes with two trucks.',
     more: { n: 'Two more cranes', cost: 5e8, age: CLEAN, d: 'Five cranes on the quay. Ships unload twice as fast.' } },
   radar: { n: 'Harbour radar', cost: 400000, age: BOXES, d: 'You can see the river in the dark and in fog. The launch window is half as long again.' },
-  wind: { n: 'Wind farm', cost: 1.8e8, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone’s machines run, up to 30%.' },
+  wind: { n: 'Wind farm', cost: 1.8e8, age: CLEAN, d: 'Turbines out in the river. The harder it blows, the faster everyone works, up to 30%. With power to spare, two electric trucks make parts and take them to the ship by themselves.' },
   drones: { n: 'Drone deck', cost: 1.1e8, age: CLEAN, d: 'Drones fly parts to the job, so people hardly walk for them.' },
   twin: { n: 'Digital twin lab', cost: 2.8e8, age: CLEAN, d: 'Every ship is built on a screen first. A third fewer mistakes, in every trade.' },
   bots: { n: 'Robot house', cost: 1.4e10, age: FAR, d: 'One robot joins every trade. They don’t drink tea.' },
-  fusion: { n: 'Fusion plant', cost: 5e10, age: FAR, d: 'A small star in a box. Every machine runs 40% faster, wind or no wind.' },
+  fusion: { n: 'Fusion plant', cost: 5e10, age: FAR, d: 'A small star in a box. Everyone works 40% faster, wind or no wind, and four electric trucks make parts and take them to the ship.' },
   space: { n: 'Sea spaceport', cost: 1.6e11, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for.' } };
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
 export const GOODS = {
@@ -176,15 +186,15 @@ export const CARDS = {
   whistle: { n: 'Steam whistle', d: 'It blows, they work. Tea breaks nearly vanish.', w: 'idle' },
   phone: { n: 'Speaking tubes', d: 'Nobody crosses the yard to report a problem. A foreman can talk someone through it from wherever he is.', w: 'talk' },
   bike: { n: 'Foreman’s bicycle', d: 'You get everywhere twice as fast.', w: 'talk' },
-  rates: { n: 'Piece rates', d: 'Everyone works 35% faster and makes 40% more mistakes.', w: 'work' },
-  slack: { n: 'Take your time', d: 'Everyone works 10% slower and makes half the mistakes.', w: 'redo' },
+  rates: { n: 'Piece rates', d: 'People are paid for each job they finish. They run, skip their tea and never stop to ask. More goes wrong.', w: 'work' },
+  slack: { n: 'Take your time', d: 'Everyone looks their work over before they leave it, and puts right half of what they got wrong there and then.', w: 'redo' },
   lights: { n: 'Floodlights', d: 'Lit masts along the slip. Each shift starts an hour early and stays an hour late, so at dawn and dusk both are at work.', w: 'work' },
-  appr: { n: 'Apprentices', d: 'One free helper in every trade, at half speed.', w: 'work', rare: 1 },
+  appr: { n: 'Apprentices', d: 'A young helper in every trade, for nothing. They go where someone’s working and pass them things, so it’s done sooner.', w: 'work', rare: 1 },
   templ: { n: 'Templates', d: 'A third fewer mistakes.', w: 'redo' },
   twin: { n: 'Power guillotine', d: 'Cutters do two sections at once.', w: 'work', need: s => s.cut },
-  bender: { n: 'Pipe bender', d: 'Simple enough for anyone. Whoever is idle bends the next pipes, so more than half of a fitter’s job is waiting beside the ship.', w: 'work', need: s => s.fit },
+  bender: { n: 'Pipe bender', d: 'Fitters work 50% faster, and it’s simple enough for anyone. Whoever is idle bends the next pipes and leaves them beside the ship.', w: 'work', need: s => s.fit },
   winch: { n: 'Cable winch', d: 'Electricians wire two sections at once.', w: 'work', need: s => s.wire },
-  spray: { n: 'Spray rig', d: 'One pass covers two sections. Everyone keeps clear until they’re dry.', w: 'work' },
+  spray: { n: 'Spray rig', d: 'Painters work 40% faster, and one pass covers two sections. A thin coat dries in half the time.', w: 'work' },
   xray: { n: 'X-ray scanner', d: 'Checks three sections from one spot, and misses nothing.', w: 'work', need: s => s.check },
   tugs: { n: 'Two more tugs', d: 'You can launch for twice as long around high water.', w: 'tide' },
   lloyds: { n: 'Top rating', d: 'Every contract pays 20% more.', w: 'pay' },
@@ -196,11 +206,11 @@ export const CARDS = {
   crews: { n: 'Teams that finish the job', d: 'When nobody else needs them, people stay with a section and do the next trade’s job too. No handover, and no waiting.', w: 'walk', book: 1 },
   cross: { n: 'Learn each other’s work', d: 'When a trade has more work than people, others come and help. They go back when their own job is near.', w: 'idle', book: 1 },
   noblame: { n: 'No blame', d: 'People own up early. Twice the lessons and a fifth fewer mistakes.', w: 'redo', book: 1 },
-  knack: { n: 'A bit quicker', d: 'Everyone works 6% faster. Can be chosen again and again.', w: 'work', many: 1 },
+  knack: { n: 'Another tool box', d: 'A box beside the ship with the things people keep going back for. Fewer trips, and everyone works 6% faster. Can be chosen again and again.', w: 'work', many: 1 },
   eyes: { n: 'A sharper eye', d: 'Six in a hundred fewer mistakes. Can be chosen again and again.', w: 'redo', many: 1 },
   name: { n: 'A better name', d: 'Every ship pays 8% more. Can be chosen again and again.', w: 'pay', many: 1 },
   cad: { n: 'Computer drawing', d: 'One drawing does for three sections, and it checks itself. Designers with nothing to do draw the next ship before this one has gone.', w: 'work', age: BOXES },
-  yellow: { n: 'Hard hats for all', d: 'Safer work is steadier work. A fifth fewer mistakes.', w: 'redo', age: BOXES },
+  yellow: { n: 'Hard hats for all', d: 'Everyone swaps their cap for a hard hat. Safer work is steadier work, with a fifth fewer mistakes.', w: 'redo', age: BOXES },
   pallets: { n: 'Forklifts and pallets', d: 'Parts are where they should be. Nobody hunts for anything.', w: 'hunt', age: BOXES },
   robots: { n: 'Robot welders', d: 'Two robots cling to the hull and weld each new section on. Builders never have to climb up to do it.', w: 'work', age: BIG },
   mail: { n: 'Electronic mail', d: 'Problems get written down and sent. Whoever has to fix one can finish what they’re doing first.', w: 'talk', age: BIG },
@@ -209,7 +219,7 @@ export const CARDS = {
   headset: { n: 'Smart glasses', d: 'You see what they see. Problems take half as long to talk through.', w: 'talk', age: CLEAN },
   predict: { n: 'Spot it early', d: 'Sensors warn you before things go wrong. A quarter fewer mistakes.', w: 'redo', age: CLEAN },
   print: { n: 'Printed parts', d: 'Every part is made right beside the job. Nobody fetches anything from the stores or the workshops.', w: 'work', age: FAR },
-  swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. Work on the ship goes 60% faster.', w: 'work', age: FAR },
+  swarm: { n: 'Swarm crews', d: 'Thousands of tiny helpers aboard. They gather round whoever’s working on the ship and help, so it goes 60% faster.', w: 'work', age: FAR },
   approve: { n: 'Lighter approvals', d: 'Crews sign off routine work. Half the sections skip the survey.', w: 'wait', need: s => s.check, book: 1 } };
 export const WASTE = { work: 'Building', redo: 'Putting things right', walk: 'Walking', hunt: 'Hunting for parts', talk: 'Talking problems through', wait: 'Waiting for tools', idle: 'Tea breaks', fetch: 'Helping each other' };
 /* seconds between high waters */
@@ -217,7 +227,7 @@ export const TIDE = 75;
 export const WANTS = ['a taller mast', 'a different colour', 'a bigger galley', 'brass portholes', 'a new name on the bow', 'a stronger deck', 'one more cabin'];
 /* what you carry to a new yard */
 export const PERKS = {
-  hands: { n: 'Old hands', d: 'Everyone works 25% faster.' }, purse: { n: 'Deep pockets', d: 'Every ship pays 30% more.' },
+  hands: { n: 'Old hands', d: 'One more person in every workshop, who comes with you from your last yard and hardly ever gets anything wrong.' }, purse: { n: 'Deep pockets', d: 'Every ship pays 30% more.' },
   start: { n: 'Head start', d: 'Begin with a better road, a crane and more cash.' }, folk: { n: 'They followed you', d: 'Begin with one more person in every trade.' },
   book: { n: 'The procedures book', d: 'Every procedure starts one stage further on.' }, tide: { n: 'Local knowledge', d: 'Launch for longer around high water.' } };
 export const NAMES = ['Merrow Lass', 'Kittiwake', 'Tranmoor', 'Lady Orrell', 'Sandpiper', 'Holt Hill', 'Provider', 'Curlew', 'Thirlmere', 'Good Intent', 'Wallasea', 'Perseverance', 'Bidder’s Pride', 'Oystercatcher', 'Rock Ferry Belle', 'Dunlin', 'Constance', 'Morning Star', 'Eastham', 'Redshank', 'Kestrel', 'Lady Winifred', 'Fair Exchange', 'Turnstone', 'Hoylake', 'Steadfast', 'Annie Birch', 'Shelduck', 'Northern Light', 'Resolute', 'Greta Holm', 'Whimbrel', 'Bright Penny', 'Formby', 'Endeavour of Wirral', 'Guillemot', 'Second Wind', 'Martha Lunt', 'Goldeneye', 'Point of Ayr', 'Halcyon'];

@@ -190,9 +190,9 @@ Still to come: owners who bring news to the paper, orders for two sister ships (
 
 *Done when* you can follow one person from their door to their bench and back.
 
-### 9. Upgrades that do something (L)
+### 9. Upgrades that do something (speed is done, mistakes and pay are next)
 
-Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that. The same goes for anything that gives a percentage, not only speed: better pay, fewer mistakes and longer launches need a reason you can watch too.
+Asked for by Kyle, 27 December 2026. Most upgrades are only a bigger number: "everyone works 20% faster". Nothing in the yard looks or happens differently. Each one should change what people or machines do, and the yard should get faster because of that. The same goes for anything that gives a percentage, not only speed: better pay, fewer mistakes and longer launches should ideally have a reason you can watch too. It's an aim and not a rule: a visible change and a number can go together, and where nothing natural fits, a plain number can stay.
 
 It matters more than it sounds. In the steam age a section is only being worked on for about a third of the time. Another third is waiting for someone to walk over. A tool that makes hands quicker can't touch either the walking or the waiting.
 
@@ -219,7 +219,6 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 | A bit quicker, old hands | 6% and 25% faster | People get better at jobs they've done often. You can see it on their page |
 | Piece rates, take your time | Faster or slower | People skip asking first and leave things lying about, or always ask and always tidy up |
 | Training school, templates, hard hats, digital twin, spot it early | Fewer mistakes | Each stops particular mistakes, in a way you can watch: a lesson, a jig, a rehearsal, a warning light |
-
 | Top rating, a better name, deep pockets | Ships pay 20%, 8% and 30% more | A surveyor from Lloyd's comes to look her over and hangs a plate on the yard wall. Owners who hear about it walk in and offer more. Someone who got rich on your old ships comes to order another |
 | Two more tugs, harbour radar, local knowledge | Longer to launch in | The tugs are out on the river and hold her against the tide. The radar mast finds a gap in the fog. An old pilot tells you when it's safe |
 | Steam whistle, canteen | Shorter tea breaks | Already real: people hear it and go back. Keep |
@@ -232,7 +231,19 @@ Measured with eight people in each trade, building ocean liners: with level 4 to
 
 **Show that it worked.** Each upgrade's page says where a section's time went before and after, using the same bar as the chart.
 
-*Done when* no upgrade is described by a speed percentage alone, you can see each one working from across the harbour, and the bot games finish each age within a tenth of today's times.
+**In the game now.** Kyle's rule: a reason you can see is the aim, not a must, and a visible change and a number can go together.
+
+- *Power house* 20% faster, and benches where idle people make parts for the trade that's furthest behind. *Pipe bender* the same for pipes.
+- *Floodlights* keep both shifts on for an hour at dawn and dusk. *Spray rig, scanner, cable winch, guillotine, computer drawing* do two or three sections at once.
+- *Robot welders* cling to the hull and join new sections. *Robot arms* finish a job someone else set off. Both call for a person when something's wrong.
+- *Practice bridge*: captains rehearse while she's being built. *Computer drawing*: the next ship is drawn early. *Printed parts*: nobody fetches.
+- *Wind farm, fusion plant*: two or four electric trucks make parts and drive them to the ship. *Sea farm*: nothing grows on the paint, so trials are quicker. *Swarm*: bright specks gather round whoever's working.
+- *Apprentices* stand by someone and pass them things. *Old hands* have white beards and hardly ever go wrong. *Piece rates*: people run, skip tea and don't ask. *Take your time*: people look their work over. *A bit quicker* is a tool box beside the ship.
+- *Better tools* have twelve names in each trade, and builders, cutters, fitters and painters change what they hold.
+
+**Still to do.** Training school, templates, digital twin and spot it early. Top rating, a better name and deep pockets. The tugs and the radar. Then "Show that it worked".
+
+*Done when* every upgrade that could naturally have something to watch has it, none makes the yard slower, and the bot games finish each age within a tenth of today's times.
 
 ### 10. The second slip (L)
 

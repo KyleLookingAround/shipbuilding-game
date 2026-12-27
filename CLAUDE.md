@@ -50,7 +50,7 @@ In the browser, `SLIPWAY.G` is the simulation, `SLIPWAY.W3` the world and `SLIPW
 ## Rules
 
 - **Nothing earns by itself.** No "+£ per minute", ever. A new place must make, use, carry or attract something you can see, and money arrives through `money()` when a real thing happens there.
-- **No upgrade is only a percentage.** If something makes the yard faster, better paid or less prone to mistakes, there must be a reason in the yard that you can watch: someone or something does its job differently, and the gain comes from that. Say what happens, not "20% faster". `node test/worth.mjs` checks that it really helps.
+- **An upgrade should ideally have a reason you can watch.** If something makes the yard faster, better paid or less prone to mistakes, try to have someone or something in the yard do its job differently, so at least some of the gain comes from that, and say what happens. This is an aim, not a rule. A visible change and a number together are often best, and a plain number is fine where nothing natural fits. When there's a number, the text says it as well as what happens. `node test/worth.mjs` says whether an upgrade really helps.
 - **The look is an old railway poster made as a scale model:** low warm sun, long shadows, hazy distance, painted textures, no black. Colours for the interface are at the top of `index.html`: hull navy, red lead, brass, pale drawing linen.
 - Ids in `content.js` are stored in saves. Add new ones; never rename or remove old ones.
 - When the shape of a save changes, raise `VERSION` in `core.js` and add a migration.

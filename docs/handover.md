@@ -26,6 +26,7 @@ Written 27 December 2026.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
+- Upgrades you can watch. Idle people make parts at the workshop machines and leave them beside the ship, electric trucks do it when there's power to spare, robots weld new sections on, captains practise at a screen, apprentices stand by someone and pass them things, and floodlights keep both shifts on at dawn and dusk. Tools have names, and people hold them.
 - Village shops filled by your carts, new cottages that let trades grow past eight, and carts you can send yourself.
 - People with names: a cottage, a friend from another trade and a seat in the pub, all kept for good. Tap someone to see what they're doing, and follow them from door to bench.
 - Coming back: a day of what you missed goes by in about 12 seconds, then a letter from the foreman with one thing to decide.
@@ -62,7 +63,7 @@ Measured after each release, in minutes of building. The slowest part gets fixed
 
 **After the town (release 8).** 77 minutes in all: pictures and browser checks 20, quick tests 13, looking things up and editing 12, waiting 10, looking at pictures 8, bot games 7. The part worth fixing was checks that failed by bad luck. Three did, each cost a round of four minutes, and none could be made to fail again. Now every game and check prints a number, and `SEED=number` plays it again in seconds. `[hunt]` in a commit message plays forty more games on GitHub, and the quick checks ten more times, so an unlucky one shows up all at once and not one push at a time.
 
-One bot game in about 110 stopped before its end, and it was before the numbers, so it couldn't be played again. If one does it now, its number will be in the log.
+The rare game that seemed to stop before its end was found with its number (SEED=3073715554, version 2d01119). Nothing was stuck: a finished hull missed high water because her propeller came late, and the bot's alarm went off after 80 quiet seconds. It now allows five minutes for a ship that's waiting on the tide.
 
 ## Not checked
 
@@ -72,7 +73,7 @@ One bot game in about 110 stopped before its end, and it was before the numbers,
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 7 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. 8 comes next. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 8 are in, and most of 9, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
