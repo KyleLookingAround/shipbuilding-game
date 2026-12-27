@@ -50,8 +50,8 @@ function milk(dt, m) { const c = m.milk, w = milkway(), n = S().sys.day.n; if (!
   if (S().pl.canteen && c.day !== n && clock() > 6 && clock() < 11) { c.day = n; c.to = 'yard:chip'; c.s = 'out'; c.d = 0; const v = Math.min(8, m.veg); m.veg -= v; c.n = 20 + v * 4; } return; }
   if (c.s == 'out') { if (!G.hooks.gate(w, c.d) && (c.d += CART * dt) >= w.L) { c.s = 'stop'; c.t = 5; if (c.to == 'west') G.money(pay(.01), 'stop:west', 'Corn'); else m.larder = Math.min(80, m.larder + c.n); c.n = 0; } } else if (c.s == 'stop') { if ((c.t -= dt) <= 0) c.s = 'back'; } else if ((c.d -= CART * dt) <= 0) { c.s = null; c.d = 0; } }
 /* a farm dinner keeps you going until the evening */
-const dish = a => { const m = me(); if (S().pl.farm && m.larder > 0 && a.fed !== S().sys.day.n) { m.larder--; a.fed = S().sys.day.n; } }, rest0 = G.hooks.rested; G.hooks.dish = dish;
-const full = a => !!S().pl.farm && a.fed === S().sys.day.n; G.hooks.rested = a => rest0(a) || full(a); G.hooks.vim = a => full(a) ? 1.1 : 1;
+const dish = a => { const m = me(); if ((S().pl.farm || G.hooks.greens()) && m.larder > 0 && a.fed !== S().sys.day.n) { m.larder--; a.fed = S().sys.day.n; } }, rest0 = G.hooks.rested; G.hooks.dish = dish;
+const full = a => (S().pl.farm || G.hooks.greens()) && a.fed === S().sys.day.n; G.hooks.rested = a => rest0(a) || full(a); G.hooks.vim = a => full(a) ? 1.1 : 1;
 
 /* ---- the canal ---- */
 /* it runs straight down from the quarry at TOP to the old dock at END. A lock is a box between lo and hi, and the water in it is between the levels of the two sides. The bottom one goes down to the tide */

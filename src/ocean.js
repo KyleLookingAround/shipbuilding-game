@@ -12,16 +12,17 @@ G.hooks.power = () => S().pl.tide ? 1 + (S().pl.tide > 1 ? .5 : .3) * (flow() < 
 
 /* ---- litter ---- */
 /* bits drift up and down on the tide. A boat goes to the nearest one no other boat's after, and home when it's full. The works presses each one into a part */
-export const WORKS = [-262, -150], BERTHS = [[-252, -168], [-272, -168], [-252, -132], [-272, -132]], FULL = 10, STORE = 14; const MOST = 24;
+/* it lies north and south, with its boats on the west side, so there's room for a gas ship one way and the fishing boats the other */ export const WORKS = [-240, -150], BERTHS = [-165, -153, -141, -129].map(z => [-252.8, z]), FULL = 10, STORE = 14; const MOST = 24;
 /* the island, the reef and the turbines, as x, z and how far each reaches */
 const SHOALS = [[-350, -555, 175, 125], [80, -725, 66, 60], [719, -172, 230, 26]], inside = (x, z, k = 1) => SHOALS.some(([X, Z, a, b]) => ((x - X) / a / k) ** 2 + ((z - Z) / b / k) ** 2 < 1);
 const clear = (x, z, X, Z) => { for (let i = 1; i < 12; i++) if (inside(x + (X - x) * i / 12, z + (Z - z) * i / 12)) return false; return true; };
 function litter(m, dt) { const n = S().pl.litter ? S().pl.litter > 1 ? 4 : 2 : 0, sweep = run() * 2.4; if (S().age < OCEAN) { m.bits.length = 0; return; }
   if (m.bits.length < MOST && (m.drop = (m.drop || 0) - dt) <= 0) { m.drop = 3 + R() * 5; const x = -420 + R() * 780, z = -178 - R() * (x > 40 ? 640 : 250); if (!inside(x, z, 1.1)) m.bits.push({ i: m.bit = (m.bit || 0) + 1, x, z, k: R() * 4 | 0, t: 0 }); }
   for (let i = m.bits.length; i--;) { const b = m.bits[i]; b.t += dt; b.x += (sweep + Math.sin(b.t * .11 + b.i) * .5) * dt; b.z += Math.cos(b.t * .07 + b.i * 2) * .5 * dt; if (Math.abs(b.x) > 560 || inside(b.x, b.z)) m.bits.splice(i, 1); }
-  while (m.boats.length < n) { const [x, z] = BERTHS[m.boats.length]; m.boats.push({ x, z, a: m.boats.length % 2 ? Math.PI : 0, v: 0, n: 0, s: 'in', t: 2 + m.boats.length * 6, to: 0 }); } m.boats.length = Math.min(m.boats.length, n);
+  while (m.boats.length < n) { const [x, z] = BERTHS[m.boats.length]; m.boats.push({ x, z, a: Math.PI / 2, v: 0, n: 0, s: 'in', t: 2 + m.boats.length * 6, to: 0 }); } m.boats.length = Math.min(m.boats.length, n);
   m.boats.forEach((b, i) => { const [hx, hz] = BERTHS[i];
     /* they give way to big ships, though not for ever */ const nose = b.v > .5 && blocked(b.x + Math.cos(b.a) * 34, b.z - Math.sin(b.a) * 34, 6) && !blocked(b.x, b.z, 6) && (b.stop || 0) < 25; b.stop = nose ? (b.stop || 0) + dt : Math.max(0, (b.stop || 0) - dt * .3); const V = nose ? .6 : 12;
+    if (b.s == 'in' && Math.hypot(b.x - hx, b.z - hz) > 9) b.s = 'home';
     if (b.s == 'in') { b.v = 0; if (b.n > 0) { if ((b.t -= dt) <= 0) { b.t = .8; b.n--; m.heap++; } } else if ((b.t -= dt) <= 0 && !stormy() && m.made < STORE) { b.s = 'go'; b.to = 0; } return; }
     if (b.s == 'home') { if (helm(b, hx, hz, V, dt) < 3) { b.s = 'in'; b.t = 1.5; } return; }
     let q = m.bits.find(q => q.i == b.to); if (!q) { let far = 1e9; for (const o of m.bits) { const d = Math.hypot(o.x - b.x, o.z - b.z); if (d < far && !m.boats.some(p => p != b && p.to == o.i) && clear(b.x, b.z, o.x, o.z) && clear(o.x, o.z, hx, hz)) { far = d; q = o; } } b.to = q?.i || 0; }

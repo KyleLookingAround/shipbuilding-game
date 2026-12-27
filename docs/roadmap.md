@@ -464,6 +464,10 @@ When a ship is finished you choose: hand her to her owner, send her to sea to ea
 - **Somebody asks.** The village says what it's missing: "There's been no fish since the *Mary* went for scrap." It's never a must.
 - **Money only when something happens:** a fare paid, a catch sold, a ship towed.
 
+- **All seventeen, done.** More, then "The river". Ask for a boat and the yard builds her next, or keep one that's already in your fleet. The first five work the river from the start. The cargo ship fetches what the yard is short of, the lifting ship lands whole sections made somewhere else, the gas carrier fills two gasholders that heat the frame furnace and the cottages, and the container ship, liner, cruise ship and wing ship take turns at the berths.
+- **The newest five, done.** The wind farm ship puts up eight turbines out past the lanes, and each drives one trade's workshop when it blows. The hydrogen ferry runs all night. The sweeper clears the river over a few days: the water changes colour, fish and seals come back, and dolphins swim ahead of her. Two people go out to the floating farm every morning and carry the crates up to the canteen. The floating town sends people to the shops and the pub twice a day, and two more workers for each trade.
+- **Left for later:** the liner tied up as a hotel, a lifting ship bringing a crane or a bridge span, and tourists for the museum (release 22).
+
 *Done when* you'd build one of every kind because of what she does, and you can tell what a yard has built by looking at its river.
 
 ### 20. Friends (L)

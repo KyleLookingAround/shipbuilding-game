@@ -50,3 +50,8 @@ for z in (8, 11.2, 14.2): a.ring('steel', 0, 0, z, 8.7, .12, HOLD, 'Z', 30)
 a = Asset('j_bell'); a.cyl('steel', 0, 0, 0, 7.6, 9.2, (.62, .36, .26), 32).cyl('steel', 0, 0, 9.2, 7.6, 1, (.56, .33, .25), 32, r2=1.2)
 for z in (2.6, 5.4, 8.2): a.ring('steel', 0, 0, z, 7.62, .07, (.5, .3, .24), 'Z', 32)
 [a.box('steel', math.cos(i * math.pi / 5) * 7.9, math.sin(i * math.pi / 5) * 7.9, 8.6, .7, .5, .6, IRON, rot=i * math.pi / 5) for i in range(10)]; export(a)
+# what the wind farm ship stands on when she's jacked up: her four legs, as they are under her
+a = Asset('j_legs')
+for x in (-34, 16):
+    for y in (-7.4, 7.4): lattice(a, (x, y, -22), (x, y, 1), 2.6, (.95, .78, .2), 10); a.cyl('steel', x, y, -22, 2.2, .8, (.7, .6, .2), 14)
+export(a)
