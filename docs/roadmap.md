@@ -150,7 +150,7 @@ Everything here is live. Kits, with everything for one section on one trolley, w
 
 Turns the biggest earner into the thing you care about.
 
-- **Cargo comes home.** Pick a route for each ship. One brings timber, another ore, another passengers. A small boat rows it ashore and it lands on a real pile.
+- **Cargo comes home.** *In the game.* Pick what each ship brings: timber, steel, engine parts, chips or passengers. Three hands row out to meet her, bring it up the creek to the landing steps and carry it to the pile. Still to come: ore, which would need a cart from the steps to the steelworks.
 - **They wear out.** Gales and years leave rust. A ship limps in, goes through your dry dock and sails out fresh. In the end she goes to the breaker, and her steel goes into the next one.
 - **The register.** *In the game.* Every ship you've built, with her picture, how the build went, how many voyages she made for you and what became of her.
 - **A proper launch.** *In the game.* She's dressed with flags, people gather, someone names her and breaks a bottle on her bow, and everyone cheers.

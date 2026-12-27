@@ -11,6 +11,8 @@ const kneel = P => { P[HL] = 1.4; P[KL] = -1.4; P[HR] = -.05; P[KR] = -1.5; }, b
 const hammer = (P, t, id) => { const f = (t * 1.5 + id * .37) % 1, up = f < .62 ? ease(f / .62) : 1 - ease((f - .62) / .14); P[LEAN] = .34 - up * .16; P[TWIST] = -up * .25; P[SR] = .75 + up * 1.45; P[ER] = .35 + up * 1.25; P[SL] = .85; P[EL] = .55; P[NOD] = .2; id % 3 ? brace(P) : kneel(P); };
 const spanner = (P, t, id) => { const s = sin(t * 3.4 + id), c = cos(t * 3.4 + id); P[LEAN] = .42 + s * .06; P[SR] = .95 + s * .4; P[ER] = .55 + c * .35; P[SL] = .8 + s * .15; P[EL] = .7; P[TWIST] = s * .14; P[NOD] = .15; id % 4 ? brace(P) : kneel(P); };
 const WORK = {
+  /* sat at the oars: reach forward, then lean back and pull */
+  row: (P, t, id) => { const s = sin(t * 2.6), c = cos(t * 2.6); P[HL] = P[HR] = 1.45; P[KL] = P[KR] = -1.1 + s * .15; P[LEAN] = .12 + s * .34; P[SL] = P[SR] = 1.05 + s * .3; P[EL] = P[ER] = .75 - s * .6; P[OUT] = .12; P[NOD] = -.05 - s * .1; P[IN] = .1 + c * .05; },
   draw: (P, t, id) => { P[LEAN] = .34; P[NOD] = .3; P[TURN] = sin(t * .7 + id) * .18; P[SR] = .85 + sin(t * 2.3 + id) * .12; P[ER] = .75 + sin(t * 5 + id) * .1; P[SL] = .75; P[EL] = .8; P[IN] = .25 + sin(t * 1.4 + id) * .2; },
   cut: (P, t, id) => { const s = sin(t * 6.2 + id); P[LEAN] = .42 + s * .07; P[TWIST] = s * .12; P[SR] = .75 + s * .5; P[ER] = .95 - s * .6; P[SL] = .85; P[EL] = .45; P[NOD] = .2; brace(P); },
   /* on one knee, drawing a long curve on the floor */
@@ -61,7 +63,7 @@ export function people({ THREE, geo, mat, scene, mergeGeometries, calm }) {
   function draw(all, dt, now, { S, dist, job }) {
     const big = 1.12 + clamp((dist - 45) / 190, 0, 1) * .75, use = {}, weld = [], t = calm ? 0 : now / 1000; let n = 0;
     for (const a of all) { if (n >= MAX) break; a.v ??= new THREE.Vector3(a.x, a.h, a.z); a.r ??= 0; const px = a.v.x, pz = a.v.z; a.v.lerp(V.set(a.x, a.h + .03, a.z), a.out ? 1 : Math.min(1, dt * 10)); /* someone aboard a moving ship stands still on her deck */ const dx = a.out ? 0 : a.v.x - px, dz = a.out ? 0 : a.v.z - pz, sp = Math.min(14, Math.hypot(dx, dz) / dt); a.sp = (a.sp ?? sp) + (sp - (a.sp ?? sp)) * Math.min(1, dt * 9);
-      let want = a.r; if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work) want = 0; else if (a.sit || a.out) want = a.face; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
+      let want = a.r; if (sp > .5) want = Math.atan2(-dx, -dz); else if (a.work && !a.out) want = 0; else if (a.sit || a.out) want = a.face; const dr = ((want - a.r + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; a.r += dr * Math.min(1, dt * 9); a.ph = (a.ph ?? a.id) + dt * cadence(a.sp, big);
       const cheer = job?.gone != null && a.st > 0, kind = pose(T, a, { t, sp: a.sp, calm, cheer, ph: a.ph }); if (!a.P) { a.P = Float32Array.from(T); a.kind = kind; a.kt = 1; } if (kind != a.kind) { a.kind = kind; a.kt = 0; } a.kt += dt / .35; const k = a.kt >= 1 ? 1 : 1 - Math.exp(-dt * 9) * (1 - a.kt), P = a.P; for (let i = 0; i < N; i++) P[i] += (T[i] - P[i]) * k;
       /* the lower foot stays on the ground, however the knees are bent */
       const hip = Math.max(THIGH * cos(P[HL]) + SHIN * cos(P[HL] + P[KL]), THIGH * cos(P[HR]) + SHIN * cos(P[HR] + P[KR])), hop = cheer && !calm ? Math.abs(sin(now / 140 + a.id)) * .35 : 0;
