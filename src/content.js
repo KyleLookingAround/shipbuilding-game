@@ -174,25 +174,26 @@ export const ASKING = {
   stores: [['Box of rivets, please', 'Got one of these?', 'Same as yesterday', 'The big ones, please'], ['Sign here', 'Last one', 'Bring it back this time', 'Top shelf', 'You again?']],
   loft: [['Which one’s the bow?', 'Is this one ours?', 'The curvy one, please'], ['Second peg along', 'Mind the chalk', 'Bring it back whole']],
   drop: [['There you go', 'Here’s your box', 'That’s the last one', 'Anything else?'], ['Cheers', 'Just in time', 'Pop it there', 'You’re a star']] };
+/* load = how many loads of steel, engines and cable each section takes, long = how much longer she takes than she would if she were small, which is what her pay goes by, min = about how many minutes she takes a yard of her time */
 /* age = when it can be ordered, after = how many of the ship before it must be launched first. Code finds a ship by its id, with AT.liner. Saves use its position */
 export const SHIPS = [
-  { id: 'rowing', n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, need: ['build', 'paint'] },
-  { id: 'dinghy', n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, need: ['draw', 'build', 'paint'] },
-  { id: 'fishing', n: 'Fishing boat', L: 19, B: 5.8, H: 3.3, bl: 6, w: .8, pay: 2100, due: 3, need: ['draw', 'cut', 'build', 'fit', 'paint'] },
-  { id: 'tug', n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
-  { id: 'ferry', n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, beds: 1, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
-  { id: 'cargo', n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, need: ORDER },
-  { id: 'liner', n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 130000, due: 8, beds: 1, need: ORDER },
-  { id: 'container', n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 4.6, pay: 420000, due: 8, need: ORDER, age: BOXES },
-  { id: 'lifter', n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 7, pay: 1.2e6, due: 8, need: ORDER, age: BOXES, after: 3 },
-  { id: 'gas', n: 'Gas carrier', L: 124, B: 23, H: 12, bl: 18, w: 10.5, pay: 3.4e6, due: 8, need: ORDER, age: BIG, after: 4 },
-  { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 15, pay: 9e6, due: 8, beds: 1, need: ORDER, age: BIG, after: 4 },
-  { id: 'wind', n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 22, pay: 2.6e7, due: 8, need: ORDER, age: CLEAN, after: 4 },
-  { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 32, pay: 7.5e7, due: 8, beds: 1, need: ORDER, age: CLEAN, after: 5 },
-  { id: 'sweeper', n: 'Sea sweeper', L: 106, B: 23, H: 10, bl: 16, w: 46, pay: 2.1e8, due: 8, need: ORDER, age: OCEAN, after: 5 },
-  { id: 'raft', n: 'Floating farm', L: 120, B: 25, H: 9, bl: 18, w: 66, pay: 5.8e8, due: 9, need: ORDER, age: OCEAN, after: 6 },
-  { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 96, pay: 1.7e9, due: 9, need: ORDER, age: FAR, after: 6 },
-  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 140, pay: 5.6e9, due: 9, beds: 1, need: ORDER, age: FAR, after: 8 }];
+  { id: 'rowing', n: 'Rowing boat', L: 5.2, B: 1.7, H: .75, bl: 3, w: .8, pay: 150, due: 2, min: 2, need: ['build', 'paint'] },
+  { id: 'dinghy', n: 'Sailing dinghy', L: 7.4, B: 2.4, H: 1, bl: 4, w: 1, pay: 700, due: 2, min: 2, need: ['draw', 'build', 'paint'] },
+  { id: 'fishing', n: 'Fishing boat', L: 19, B: 5.8, H: 3.3, bl: 6, w: .8, pay: 2100, due: 3, min: 4, need: ['draw', 'cut', 'build', 'fit', 'paint'] },
+  { id: 'tug', n: 'Harbour tug', L: 27, B: 8.4, H: 4.3, bl: 8, w: 1.5, pay: 6500, due: 4, min: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint'] },
+  { id: 'ferry', n: 'Mersey ferry', L: 62, B: 14, H: 7.4, bl: 10, w: 2, pay: 17000, due: 5, beds: 1, min: 5, need: ['draw', 'cut', 'build', 'fit', 'wire', 'paint', 'check'] },
+  { id: 'cargo', n: 'Cargo ship', L: 88, B: 15, H: 9, bl: 14, w: 2.6, pay: 42000, due: 6, min: 6, need: ORDER },
+  { id: 'liner', n: 'Ocean liner', L: 124, B: 17, H: 11, bl: 18, w: 3.3, pay: 156000, due: 9, load: 2, long: 1.2, beds: 1, min: 7, need: ORDER },
+  { id: 'container', n: 'Container ship', L: 122, B: 19, H: 12, bl: 18, w: 59.8, pay: 798000, due: 11, load: 4, long: 1.9, min: 9, need: ORDER, age: BOXES },
+  { id: 'lifter', n: 'Lifting ship', L: 108, B: 21, H: 9, bl: 16, w: 105, pay: 2.52e6, due: 12, load: 4, long: 2.1, min: 11, need: ORDER, age: BOXES, after: 2 },
+  { id: 'gas', n: 'Gas carrier', L: 124, B: 23, H: 12, bl: 18, w: 241.5, pay: 1.26e7, due: 12, load: 4, long: 3.7, min: 11, need: ORDER, age: BIG, after: 2 },
+  { id: 'cruise', n: 'Cruise ship', L: 124, B: 21, H: 11, bl: 18, w: 345, pay: 3.6e7, due: 13, load: 5, long: 4, beds: 1, min: 12, need: ORDER, age: BIG, after: 2 },
+  { id: 'wind', n: 'Wind farm ship', L: 96, B: 19, H: 10, bl: 16, w: 682, pay: 1.2e8, due: 13, load: 5, long: 4.6, min: 13, need: ORDER, age: CLEAN, after: 2 },
+  { id: 'hydrogen', n: 'Hydrogen ferry', L: 104, B: 23, H: 9, bl: 16, w: 1056, pay: 4.35e8, due: 14, load: 5, long: 5.8, beds: 1, min: 13, need: ORDER, age: CLEAN, after: 2 },
+  { id: 'sweeper', n: 'Sea sweeper', L: 106, B: 23, H: 10, bl: 16, w: 2162, pay: 1.05e9, due: 15, load: 6, long: 5, min: 14, need: ORDER, age: OCEAN, after: 2 },
+  { id: 'raft', n: 'Floating farm', L: 120, B: 25, H: 9, bl: 18, w: 2442, pay: 3.71e9, due: 16, load: 6, long: 6.4, min: 15, need: ORDER, age: OCEAN, after: 2 },
+  { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 5568, pay: 1.02e10, due: 17, load: 6, long: 6, min: 15, need: ORDER, age: FAR, after: 3 },
+  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 8960, pay: 4.48e10, due: 20, load: 8, long: 8, beds: 1, min: 18, need: ORDER, age: FAR, after: 3 }];
 export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },

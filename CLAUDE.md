@@ -6,7 +6,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 - `src/content.js`: all data (ships, trades, problems, cards, places, goods, ages). No logic.
 - `src/layout.js`: the site plan in metres: land, creek, dry dock, workshops, streets, stops, piles, boat routes. Read by the game and by `tools/map_trace.py`.
-- `src/core.js`: the yard simulation. It never draws or touches the page, so it runs in Node.
+- `src/core.js`: the yard simulation. It never draws or touches the page, so it runs in Node. How long a ship takes is `w`, `load` and `gang()`; `long` in `SHIPS` is how much more she's paid for it. Pay for things that happen by the clock comes from `going()`, never `quote()`, or it would grow with the ship.
 - `src/goods.js`: a plug-in system. Things made, stacked, carted, shipped and used up. It answers the yard through `hooks` in `core.js`.
 - `src/day.js`: another plug-in. One clock for the light, the people and the yard: shifts, the walk to work, meetings, dinner, the pub, and watching a launch. Its times are at the top.
 - `src/stages.js`: another plug-in. People who come and go with each ship: riggers, the owner, the signwriter, the crew. They never hold the yard up.

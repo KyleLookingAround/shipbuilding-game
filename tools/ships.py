@@ -261,9 +261,12 @@ def cut(src, x0, x1, first, last, top=None):
             if k[0] == 'hull':
                 E = [e for e in r['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
                 V = sorted({v for e in E for v in e.verts}, key=lambda v: (v.co.y < 0, v.co.z if v.co.y >= 0 else -v.co.z))
-                if top: V = [v for v in V if v.co.z < top(x) - .06]
-                if len(V) > 3:
-                    q = o.get('bulk'); vs = [q.verts.new(Vector((v.co.x + .03 * (1 if n[0] < 0 else -1), v.co.y * .985, v.co.z + (.06 if v.co.z < 1 else 0)))) for v in V]
+                C = []
+                for v in V:
+                    c_ = Vector((v.co.x, v.co.y, min(v.co.z, top(x) - .05) if top else v.co.z))
+                    if not C or (c_ - C[-1]).length > .02: C.append(c_)
+                if len(C) > 3:
+                    q = o.get('bulk'); vs = [q.verts.new(Vector((v.x + .03 * (1 if n[0] < 0 else -1), v.y * .985, v.z + (.06 if v.z < 1 else 0)))) for v in C]
                     try: q.faces.new(vs)
                     except ValueError: pass
         if len(c.faces): o.bm[k] = c

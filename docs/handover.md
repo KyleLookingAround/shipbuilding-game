@@ -44,6 +44,8 @@ Written 27 December 2026.
 | People at work with nothing to do, late game | 31% to 49%, some of them beside their next job. It was about 85%, counting tea breaks |
 | People standing inside each other | about 1 in 100. It was about 1 in 3 |
 | Later ages | see the table in `roadmap.md` |
+| People at work at once, from the container age on | 12 to 26. It was 2 or 3 before big ships took their time and gangs formed |
+| How long ships take (bot, first of each) | liner 6 to 8 minutes, container ship 9, gas carrier 11, wind farm ship 12, floating farm 15, floating town 17 to 20 |
 | Building ashore | 26% to 38% faster than all on the ship, in the steam and container ages |
 | Work held up for lack of goods | 2% to 9% of the time |
 | Late yard, average frame | 650 to 750 draw calls, about 1.1 million triangles, shadows included (was 1,110 to 1,360 and 1.3 million) |
