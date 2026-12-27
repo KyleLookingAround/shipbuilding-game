@@ -311,6 +311,45 @@ for y in (-D / 2, D / 2):
 for x in (-W / 2, W / 2):
     for z in (.5, 1): a.box('plank', x, 0, z, .05, D, .12, PINE)
 export(a, ao=False)
+def tuft(a, x, y, h, c=(1.05, 1.02, .5)):      # a clump of weeds
+    for i in range(6):
+        r = i * 1.05 + x * 3; u, v, w = math.cos(r) * h * .32, math.sin(r) * h * .32, .06 + h * .05
+        a.poly('leaf', [(x - v * w * 3, y + u * w * 3, 0), (x + v * w * 3, y - u * w * 3, 0), (x + u, y + v, h * (.7 + (i % 3) * .2))], [(0, 1, 2)], (c[0] * (.8 + (i % 3) * .16), c[1] * (.86 + (i % 2) * .2), c[2]))
+for n in (0, 1):                        # a plot nobody has built on yet: marked out with pegs and string, and what the last people left behind
+    random.seed(40 + n); a = Asset('plot%d' % n); X, Y = 8.6, 4.4
+    P = [(-X, -Y), (X, -Y), (X, Y), (-X, Y), (-X * .1, -Y), (-X * .1, Y)]; [a.box('plank', x, y, 0, .09, .09, .62, PINE).box('paint', x, y, .5, .11, .11, .14, RED) for x, y in P]
+    for p, q in ((0, 1), (1, 2), (2, 3), (3, 0), (4, 5)): a.rod('paper', (*P[p], .42), (*P[q], .42), .018, (.93, .9, .8), 4)
+    for i in range(46):                 # weeds round the edges, thinner in the middle
+        x, y = random.uniform(-10.4, 10.4), random.uniform(-5.6, 5.6)
+        if abs(x) < 7 and abs(y) < 3.4 and random.random() < .7: continue
+        tuft(a, x, y, random.uniform(.5, 1.35), random.choice([(1.05, 1.02, .5), (.8, 1, .45), (1.5, 1.2, .6)]))
+    sx = -1 if n else 1
+    for i in range(3):                  # bricks, some of them fallen off the pile
+        for j in range(4 - i): a.box('brick', sx * (5.2 + j * .62 + i * .3), -1.6, i * .34, .58, 1.1, .33, (.95, .9, .86), rot=(random.random() - .5) * .08)
+    for i in range(7): a.box('brick', sx * 5 + random.uniform(-1.6, 2.4), .4 + random.uniform(-.7, .8), 0, .44, .2, .15, (.95, .86, .8), rot=random.uniform(0, 3))
+    a.cyl('wash', sx * -5.4, 1.4, 0, 1.7, .95, (.82, .72, .5), 14, r2=.12).rod('plank', (sx * -4.8, .9, .3), (sx * -4.1, .4, 1.5), .035, OAK, 6)
+    [a.box('plank', sx * (-2.2 + i * .07), -2.2 + i * .34, .02 + i * .03, 3.4, .28, .09, (.7, .64, .55), rot=(random.random() - .5) * .2) for i in range(4)]; barrel(a, sx * 7.4, 2.9, (.6, .5, .4))
+    if n: a.box('plank', -.6, 2.1, .02, 1.5, .8, .4, (.62, .52, .42)).ring('steel', -.6, 1.66, .42, .4, .05, IRON, 'Y', 14).rod('plank', (.1, 1.9, .4), (1.2, 1.8, .1), .04, OAK, 5).rod('plank', (.1, 2.3, .4), (1.2, 2.4, .1), .04, OAK, 5)
+    export(a, ao=False)
+random.seed(11); a = Asset('wreck')      # what was in the dry dock before anyone mended the gate: a sailing ship, forty years rotten. Bow to +X, the water at 0
+WL, WB = 44, 9.6; ST = [(-.5, .7, 5.6), (-.42, .9, 5), (-.25, 1, 4.3), (0, 1, 4), (.22, .97, 4.2), (.36, .74, 4.8), (.45, .38, 5.4), (.5, .05, 6)]; BLK = (.2, .19, .18)
+def side(t, k):        # half her width and the height of the side, t along her and k up it from the keel (0) to the rail (1)
+    j = max(i for i in range(len(ST) - 1) if ST[i][0] <= t + 1e-9); p, q = ST[j], ST[j + 1]; f = (t - p[0]) / (q[0] - p[0]); w = p[1] + (q[1] - p[1]) * f; h = p[2] + (q[2] - p[2]) * f; return w * WB / 2 * (.16 + .84 * min(1, k * 1.55) ** .55) * (1 - .06 * max(0, k - .7)), -2.6 + (h + 2.6) * k
+NS, NK = 22, 9; gone = {(s_, i, k) for s_ in (-1, 1) for i in range(NS) for k in range(3, NK) if (3 < i < 8 and k > 4 + (i + s_) % 3 and s_ > 0) or (12 < i < 16 and k > 6 and s_ < 0) or random.random() < .045}
+for s_ in (-1, 1):
+    for i in range(NS):
+        for k in range(NK):
+            if (s_, i, k) in gone: continue
+            t0, t1, k0, k1 = i / NS - .5, (i + 1) / NS - .5, k / NK, (k + 1) / NK; c = random.uniform(.72, 1.05); (w0, z0), (w1, z1), (w2, z2), (w3, z3) = side(t0, k0), side(t1, k0), side(t1, k1), side(t0, k1)
+            a.poly('plank', [(t0 * WL, s_ * w0, z0), (t1 * WL, s_ * w1, z1), (t1 * WL, s_ * w2, z2), (t0 * WL, s_ * w3, z3)], [(0, 1, 2, 3)], tuple(v * c for v in ((.2, .27, .15) if k < 4 else (.2, .19, .175) if k < 7 else (.27, .255, .235))))
+    for i in range(1, NS):              # her ribs, which show where the planks have gone
+        P = [side(i / NS - .5, k / 6) for k in range(2, 7)]; [a.rod('plank', (WL * (i / NS - .5), s_ * (p[0] - .2), p[1]), (WL * (i / NS - .5), s_ * (q[0] - .2), q[1]), .15, (.24, .2, .165), 4) for p, q in zip(P, P[1:])]
+for i in range(NS):                     # what's left of the deck
+    if i in (4, 5, 6, 13): continue
+    t = (i + .5) / NS - .5; w, z = side(t, .86); a.box('plank', t * WL, 0, z - .1, WL / NS * .98, w * 1.92, .14, (.3, .285, .26), rot=(random.random() - .5) * .02)
+w, z = side(-.5, 1); a.poly('plank', [(-WL / 2, -side(-.5, .2)[0], side(-.5, .2)[1]), (-WL / 2, side(-.5, .2)[0], side(-.5, .2)[1]), (-WL / 2, w, z), (-WL / 2, -w, z)], [(0, 1, 2, 3)], (.27, .24, .2)); [a.box('dark', -WL / 2 - .04, y, 3.2, .06, .8, .8) for y in (-1.9, 0, 1.9)]
+a.cyl('plank', 7, 0, 2, .42, 7.4, (.25, .23, .2), 10, r2=.36).cyl('plank', -8, 0, 2, .42, 2.6, (.25, .23, .2), 10).rod('plank', (-7.6, .4, 4.3), (-3, 5.6, 4.4), .34, (.25, .23, .2), 8).rod('plank', (WL / 2 - 1, 0, 5.4), (WL / 2 + 5, 0, 7.2), .22, (.25, .23, .2), 8).rod('plank', (7, -3.4, 7.6), (7, 3, 8.3), .16, (.25, .23, .2), 6).rod('paper', (7, 0, 9.2), (WL / 2 + 4.6, 0, 7.1), .03, BLK, 4).rod('paper', (7, .1, 9.2), (0, 4.6, 4), .03, BLK, 4)
+export(a, ao=False)
 a = Asset('lamp'); a.cyl('steel', 0, 0, 0, .16, .6, (.12, .2, .2), 10, r2=.1).cyl('steel', 0, 0, .6, .07, 4.2, (.12, .2, .2), 8).box('lamp', 0, 0, 4.8, .4, .4, .55, (1, .93, .75)).cyl('steel', 0, 0, 5.35, .4, .3, (.12, .2, .2), 8, r2=.05).box('steel', 0, 0, 4.3, .9, .06, .06, (.12, .2, .2)); export(a, ao=False)
 a = Asset('bollard'); a.cyl('steel', 0, 0, 0, .28, .7, IRON, 12, r2=.22).cyl('steel', 0, 0, .7, .36, .22, IRON, 12); export(a, reach=1)
 a = Asset('trestle'); a.box('plank', 0, 0, 0, 1, 1, .5, OAK, bev=.02).box('plank', 0, 0, .5, .7, .8, .5, OAK, bev=.02); export(a, reach=1)

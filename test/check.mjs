@@ -245,6 +245,11 @@ part('upgrades that do something else', async () => {
   /* every trade has a name for every level, and no two the same */ for (const k of G.ORDER) { assert.equal(G.TOOLS[k].length, G.TIERS.length, k); const N = Array.from({ length: 30 }, (_, l) => G.toolName(k, l)); assert.equal(new Set(N).size, 30, k); }
 });
 /* nobody floats up to their work: at the slip people go up and down at the ladders */
+part('the old wreck', async () => {
+  const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 3, t: 2 }; s.cash = 1e9; G.load(s); assert(G.wreck() === 0, 'an old wreck lies in the dry dock');
+  const n = JSON.parse(JSON.stringify(G.S)); n.pl.dock = 1; G.load(n); assert(G.wreck() === null, 'a yard that had its dock before this has no wreck in it');
+  G.load(s); assert(G.buy('place:dock'), 'the dock can be bought'); let w = 0, came = 0; for (let i = 0; i < 6000 && !came; i++) { G.step(.1); G.EV.length = 0; const t = G.wreck(); assert(t === null || t >= w, 'she keeps going'); w = t ?? w; if (G.S.dock) came = G.S.clk - G.S.wreck; } assert(came > G.TOW * .49, 'no ship comes in until the wreck is out ' + came); assert(came, 'and then one does');
+});
 part('ladders', async () => {
   const s = G.fresh(); for (const k of G.ORDER) s.st[k] = { own: true, w: 6, t: 4 }; for (const k of ['forest', 'mine', 'steel', 'foundry', 'canteen', 'stores']) s.pl[k] = 1; s.carts = 6; s.crane = 3; s.road = 3; s.want = 5; s.built.fill(2, 0, 6); s.cash = 1e9; G.load(s); let up = 0, air = 0, pads = 0, none = 0, flown = 0, was = new Map();
   for (let i = 0; i < 24000; i++) { G.step(.1); G.EV.length = 0; const j = G.S.job; if (j?.ask) G.answer(true); if (!j || j.gone != null) { was.clear(); continue; } const F = G.berth(j.ship).front, sh = G.SHIPS[j.ship]; for (const a of G.AG) { if (a.ride?.on && a.ride.m == 'bike' && a.h > 1.2) flown++; const h = was.get(a.id) ?? a.h; was.set(a.id, a.h); const pad = a.x < -76 && a.x > -140; if (a.out || a.off || Math.abs(a.h - h) < .05 || !pad && Math.abs(a.x) > sh.L / 2 + 1 || a.z > -4 || a.z < F - sh.B - 12) continue; up++; if (pad) pads++; const off = Math.min(...pad ? [0, 1, 2, 3, 4, 5, 6, 7].map(n => Math.abs(G.PAD(n).x - a.x)) : j.bl.map(b => Math.abs(G.secX(j.ship, b.i) - a.x))); if (off > 1.4) air++; else if (!pad && !j.bl.some(b => Math.abs(G.secX(j.ship, b.i) - a.x) <= 1.5 && G.laddered(j, b))) none++; } }

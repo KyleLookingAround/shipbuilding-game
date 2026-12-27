@@ -425,7 +425,7 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 - **Floodlights, done.** The slip after dark is lit evenly. It used to be nearly white under each one.
 - **Ladders, done.** One ladder in six stays up when the staging comes down, and people who still have work on deck use it. They used to climb where there was nothing. Nobody is left standing in the air when their staging is taken away, and whoever is on deck when she's rolled out rides across with her.
 - **Decks that follow the hull, done.** Cabins, decks and rows of windows get narrower towards the bow and stern with the ship. They used to run straight on and hang over the side.
-- **Left from the look review:** the first plots and the old dock. Greens for each age are in release 24.
+- **The start of the game, done.** Empty plots are cinders and weeds, marked out with pegs and string, with bricks and sand left behind. The dry dock is flooded with green water and has an old sailing ship rotting in it. When you buy the dock a boat tows her out and down the river, and the first repair waits until she's gone.
 
 *Done when* someone new can watch for ten minutes in each age and not find one.
 
