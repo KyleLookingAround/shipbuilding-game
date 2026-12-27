@@ -13,6 +13,7 @@ First, the rule: nothing earns by itself. Before adding a place, decide what it 
 | A problem between trades (`LINKS`) | `a` finds it, `b` puts it right, `s` is what each says, `p` is how likely it is. Its procedure appears by itself. With an `age` it only turns up on ships of that age or later, and the yard’s good habits don’t help until people have met it a few times. |
 | A perk for new yards (`PERKS`) | Add an entry, then use `perk('id')` in `core.js`. |
 | Room to extend a works (`more` in `PLACES`) | Name, price, age and text. It doubles the speed and holds half as much again. Model the extra buildings as `ex_<place>` in `tools/harbour.py`, in the same coordinates as `pl_<place>`. |
+| A place that only makes sense with a trade (`with` in `PLACES`) | `with: 'trial'` hides it until the yard has that workshop. What it does goes in a plug-in like `before.js`, and it says how it's getting on through `hooks.status`. |
 | An age (`AGES`) | Append one, give it a name at the top of the file (`FAR = 4`), then give ships, places, cards, roads and at least three problems its `age`. Use the name everywhere, never the number. `fleet` asks for ships of your own at sea before it opens. Putting one in the middle needs a migration: see number 6 in `core.js`. `names` renames workshops from then on. |
 
 ## A new thing to make, and somewhere to make it
@@ -20,12 +21,12 @@ First, the rule: nothing earns by itself. Before adding a place, decide what it 
 Say a sail loft, making sails.
 
 1. `GOODS`: add `sail: { n: 'Sails', share: .04 }`. `share` is what a merchant charges for one ship's worth, as part of the ship's price.
-2. `PLACES`: add `loft: { n: 'Sail loft', cost, side: 1, makes: 'sail', sec: 9, cap: 10, cart: 1, d }`. Add `eats: ['cloth']` if it uses something.
+2. `PLACES`: add `sails: { n: 'Sail loft', cost, side: 1, makes: 'sail', sec: 9, cap: 10, cart: 1, d }`. Add `eats: ['cloth']` if it uses something.
 3. `CHAIN`: add `sail`, saying which place makes it, which ships need it and where it sits on the chart.
-4. `layout.js`: a spot in `sites`, a road that reaches it if there isn't one, a `stops` entry for it and for `yard:sail`, and `piles` for `loft:sail` and `yard:sail`.
+4. `layout.js`: a spot in `sites`, a road that reaches it if there isn't one, a `stops` entry for it and for `yard:sail`, and `piles` for `sails:sail` and `yard:sail`.
 5. `goods.js`: say which step uses it, in `useOf` and `BY`, and list it in `wants`.
-6. `tools/harbour.py`: a `pl_loft` model and a `u_sail` model of one of them. Add its stacking size to `FIT` in `life.js`.
-7. `tools/pictures.py`: add `loft` to the list, then re-run it.
+6. `tools/harbour.py`: a `pl_sails` model and a `u_sail` model of one of them. Add its stacking size to `FIT` in `life.js`.
+7. `tools/pictures.py`: add `sails` to the list, then re-run it.
 
 The carts, merchants, piles, prices, chart and panels then work by themselves.
 

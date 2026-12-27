@@ -282,3 +282,39 @@ for y, t in ((40, .5), (104, -.5)):
 for i, (x, y, c) in enumerate([(-2, 52, OAK), (-2.2, 54, PINE), (-1.2, 53, PINE), (-2, 83, PINE), (-2.1, 116, OAK), (-1.3, 117.4, PINE)]): a.box('plank', x, y, 0, 1.1, 1.3, .9 + i % 2 * .3, c)
 [a.cyl('plank', -2, y, .9, .9, .9, PINE, 16, 'X').cyl('steel', -2, y, .9, .62, .7, (.2, .22, .24), 14, 'X') for y in (70, 72.4)]
 a.cyl('paint', -1.9, 89, 0, .95, 2.6, (.8, .27, .15), 18); done(a)
+# ---- the mould loft: a boarded floor to chalk on, a wall of pegs for the patterns, and open along the front. The roof lifts off when you look inside
+BW = (.92, .8, .68); a = Asset('pl_loft'); a.box('concrete', 0, 0, -.3, 13.8, 7.2, .5, (.84, .8, .72)).box('planks', 0, 0, .2, 13.2, 6.7, .08, (.66, .52, .38))
+a.box('brick', 0, 3.3, .2, 13.4, .3, 3.7, BW).box('brick', 6.6, 0, .2, .3, 6.9, 3.7, BW).box('concrete', 0, 3.3, 3.86, 13.7, .5, .14, (.9, .87, .8)); [sash(a, x, 3.24, 2.72, 1.5, .95, 'x') for x in (-5.2, -2.6, 0, 2.6, 5.2)]; sash(a, 6.56, -1.4, 1.5, 1.3, 1.6, 'y')
+[a.box('plank', x, -3.25, .2, .26, .26, 3.7, (.3, .44, .4)) for x in (-6.55, -2.2, 2.2, 6.55)]; a.box('plank', 0, -3.25, 3.7, 13.4, .24, .3, (.3, .44, .4)).box('plank', -6.55, 0, 3.7, .24, 6.6, .3, (.3, .44, .4)); [a.rod('plank', (x + s * .1, -3.25, 3), (x + s * .9, -3.25, 3.75), .08, (.3, .44, .4), 5) for x, s in ((-6.55, 1), (-2.2, -1), (-2.2, 1), (2.2, -1), (2.2, 1), (6.55, -1))]
+[a.box('plank', -.6, 3.08, z, 10.6, .1, .14, OAK) for z in (1.35, 2.3)]; [a.rod('steel', (-5.2 + i * 1.02, 3.08, z), (-5.2 + i * 1.02, 2.78, z + .05), .035, IRON, 5) for i in range(10) for z in (1.42, 2.37)]      # the pegs
+a.box('plank', 5.7, .6, 1.05, 1.5, 3.4, .12, PINE); [a.box('plank', 5.7 + i * .6, .6 + j * 1.5, .28, .12, .12, .8, OAK) for i in (-1, 1) for j in (-1, 1)]; a.box('plank', 5.5, 1.5, 1.17, .5, .8, .1, (.86, .62, .4)).box('wash', 5.9, -.3, 1.17, .5, .36, .2, CREAM); [a.cyl('steel', 5.3 + i * .24, .4, 1.17, .08, .14, [(.8, .3, .2), (.85, .7, .3), (.3, .5, .5)][i], 8) for i in range(3)]
+for i in range(6): a.rod('plank', (-6, 2.55 - i * .05, .32 + i * .05), (-1.4, 2.6 - i * .05, .32 + i * .05), .035, PINE, 5)                                                                                  # long bendy battens
+[a.box('plank', 4 + i * .28, 2.3, .28, .1, .9, 1.5 + i % 2 * .5, [PINE, OAK][i % 2]) for i in range(5)]; [a.cyl('lamp', x, 0, 3.1, .2, .26, WHITE, 10).cyl('steel', x, 0, 3.36, .3, .12, (.24, .4, .36), 12, r2=.1).rod('steel', (x, 0, 3.4), (x, 0, 3.9), .02, IRON, 4) for x in (-3.4, 2.4)]; done(a, 1)
+a = Asset('roof_loft'); gable(a, 'slate', -6.75, 6.75, -3.5, 3.5, 4, 2.2, (.95, .8, .72), 'plank', (.42, .58, .54))
+for s in (-1, 1):
+    for i in range(4): x = -4.8 + i * 3.2; q = lambda y: 4 - .1 + 2.3 * (1 - abs(y) / 3.95) + .1; a.poly('glass', [(x - .9, s * 2.9, q(2.9)), (x + .9, s * 2.9, q(2.9)), (x + .9, s * 1.1, q(1.1)), (x - .9, s * 1.1, q(1.1))], [(0, 1, 2, 3)] if s < 0 else [(3, 2, 1, 0)], WHITE); [a.rod('paint', (x + d, s * 2.9, q(2.9)), (x + d, s * 1.1, q(1.1)), .05, CREAM, 4) for d in (-.9, -.3, .3, .9)]
+stackpot(a, 5.4, 2.4, 4.4, 2.2, BW); done(a, 1)
+# ---- the towing tank: a long trough of water with a walkway along the front, a hut at one end, and a flap to make waves at the other
+TK = (.9, .88, .8); a = Asset('pl_tank'); a.box('concrete', 0, -.6, -.3, 27.6, 6, .42, (.8, .77, .7))
+for y in (-1.3, 1.3): a.box('wash', 2, y, .1, 23, .3, 1, TK).box('concrete', 2, y, 1.06, 23.2, .42, .1, (.93, .9, .83))
+for x in (-9.4, 13.4): a.box('wash', x, 0, .1, .3, 2.9, 1, TK).box('concrete', x, 0, 1.06, .42, 3, .1, (.93, .9, .83))
+[a.box('paint', -8 + i * 2, -1.46, .3, .3, .04, .62, (.8, .27, .15) if i % 2 else (.96, .94, .88)) for i in range(11)]                                                                                      # distance marks
+a.box('planks', 2, -2.15, .36, 23, 1.25, .14, (.86, .7, .52)); [a.box('plank', -9 + i * 3.14, y, 0, .16, .16, .38, OAK) for i in range(8) for y in (-1.7, -2.6)]; a.box('plank', -9.9, -2.15, .1, .7, 1.2, .2, OAK)
+a.rod('steel', (-9.3, 1.3, 1.5), (13.3, 1.3, 1.5), .05, (.72, .45, .25), 6); [a.box('steel', -9 + i * 3.14, 1.3, 1.1, .09, .09, .42, IRON) for i in range(8)]
+a.box('steel', 12.6, 0, .5, .12, 2.1, 1.3, (.24, .46, .44)).rod('steel', (12.6, 0, 1.8), (13.6, 0, 2.3), .08, IRON, 6).box('steel', 13.75, 0, .1, .5, .9, 2.3, (.72, .22, .13)).cyl('steel', 13.75, -.6, 1.7, .55, .16, (.82, .3, .18), 18, 'Y')
+[a.box('plank', x, y, .1, .2, .2, 3.9, (.3, .44, .4)) for x in (-9.2, -4.6, 0, 4.6, 9.2, 13.6) for y in (-3.1, 1.75)]; [a.box('plank', 2.2, y, 3.9, 23, .18, .24, (.3, .44, .4)) for y in (-3.1, 1.75)]
+a.box('brick', -11.7, -.65, .1, 3.9, 5, 3.4, (.95, .72, .6)); sash(a, -11.7, -3.12, 1.3, 1.6, 1.5, 'x'); a.box('plank', -13.66, -.6, .1, .08, 1.1, 2.2, (.28, .5, .48)); gable(a, 'slate', -13.7, -9.7, -3.2, 1.9, 3.5, 1.6, (.72, .74, .8), 'brick', (.95, .72, .6), 'y'); stackpot(a, -12.9, .9, 4, 2, (.95, .72, .6), 1)
+a.box('plank', 7, -3.35, .5, 4.6, .5, .08, PINE); [a.box('plank', x, -3.35, .1, .1, .44, .42, OAK) for x in (5, 9)]; HU = [(.7, .24, .16), (.2, .4, .46), (.88, .74, .4)]
+for i, c in enumerate(HU): x = 5.5 + i * 1.5; a.poly('paint', [(x - .6, -3.52, .72), (x + .4, -3.52, .72), (x + .72, -3.35, .74), (x + .4, -3.18, .72), (x - .6, -3.18, .72), (x - .5, -3.42, .58), (x + .35, -3.42, .58), (x + .35, -3.28, .58), (x - .5, -3.28, .58)], [(4, 3, 2, 1, 0), (0, 1, 6, 5), (1, 2, 6), (2, 3, 7), (2, 7, 6), (3, 4, 8, 7), (4, 0, 5, 8)], c)      # models waiting their turn
+done(a, 1)
+a = Asset('roof_tank'); gable(a, 'corr', -9.5, 13.9, -3.3, 1.95, 4.1, 1.5, (.72, .86, .86))
+for s in (-1, 1):
+    for i in range(6): x = -7 + i * 3.7; ym = -.675; q = lambda d: 4 + 1.6 * (1 - d / 3.075) + .08; a.poly('glass', [(x - .7, ym + s * 2.4, q(2.4)), (x + .7, ym + s * 2.4, q(2.4)), (x + .7, ym + s * .8, q(.8)), (x - .7, ym + s * .8, q(.8))], [(0, 1, 2, 3)] if s < 0 else [(3, 2, 1, 0)], WHITE)
+done(a, 1)
+# a wooden pattern: a curved rib with a straight back, seen from the front
+def mould(a, w=.8, h=.9, t=.05):
+    n = 7; P = [(w * (i / n), h * (i / n) ** 2.4) for i in range(n + 1)]
+    for (x0, z0), (x1, z1) in zip(P, P[1:]):
+        F = [(x0, -t, z0), (x1, -t, z1), (x1 - .13, -t, z1 + .1), (x0 - .1, -t, z0 + .17)]; B = [(x, t, z) for x, _, z in F]; a.poly('plank', F + B, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], (.93, .76, .52))
+    a.box('plank', w * .45, 0, h * .62, w * .95, t * 1.6, .1, PINE).box('plank', .02, 0, .08, .1, t * 1.6, h * .95, PINE)
+part('i_mould', lambda a: mould(a, .8, .8)); part('u_mould', lambda a: mould(a))

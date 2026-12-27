@@ -14,6 +14,7 @@ Written 26 December 2026.
 - Stores with a storekeeper. Anyone with nothing to do fetches for the next job, waits beside it, or comes to watch the launch.
 - People ask the trade that would find a mistake before they start. A rigger guides each lift, the owner puts a coin under the keel, a signwriter paints the ship's name on her bow, and the crew climb aboard before she goes.
 - A fitting-out quay. Bare hulls go down the slip, a tug brings them round to a pier, and they're finished there while the slip builds the next ship.
+- A mould loft, where every section is chalked full size and made into a pattern that the cutters come and collect. A towing tank, where two people test a model of the next ship.
 - Guarantee work. Ships that sailed with faults nobody found come home to the dry dock. The owner then pays what they held back.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
@@ -41,7 +42,7 @@ Written 26 December 2026.
 
 ## Next
 
-`roadmap.md` has the plan. Release 3 is mostly in. Left in it: staging, water tests, the leaning test, sea trials, and the tea trolley. From release 4, the fitting-out quay and guarantee work are in. The mould loft and the towing tank are next there. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Release 3 is mostly in. Left in it: staging, water tests, the leaning test, sea trials, and the tea trolley. Release 4 is in too, except big castings and kits. Before that, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

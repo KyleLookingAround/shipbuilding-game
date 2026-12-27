@@ -22,6 +22,8 @@ export const PLACES = {
   board: { n: 'Progress board', cost: 900, d: 'Shows how long each trade still needs, so you can see who’s holding the ship up, and why.' },
   stores: { n: 'Stores', cost: 700, d: 'Rivets, valves, lamps and brushes, and someone who knows where everything is. People walk less and fit fewer wrong parts. Until then, they dig through a heap by the creek.' },
   quay: { n: 'Fitting-out quay', cost: 90000, d: 'Launch ships as bare hulls, painted but empty. They’re finished afloat, alongside the pier, while the slip starts the next one. From the next ship.' },
+  loft: { n: 'Mould loft', cost: 3800, with: 'cut', d: 'Chalks every section full size on the floor and makes a wooden pattern of it. Plates cut to a pattern fit first time, and the next ship of that kind is quicker still.' },
+  tank: { n: 'Towing tank', cost: 140000, with: 'trial', d: 'People pull a small model of the next ship through a long tank of water. More than half the surprises at her trials are found here first.' },
   bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
   /* the supply chain. sec = seconds to make one, eats = what it needs, cap = how many can stand outside.
@@ -122,6 +124,7 @@ export const ASKING = {
   draw: [['Is this the latest?', 'Which way up?', 'Got the next sheet?'], ['Mind, it’s still wet', 'Hot off the board', 'That way up']],
   cut: [['Is that ours?', 'Plate for the ship?', 'Any more like this?'], ['Careful, it’s sharp', 'Take the top one', 'Just finished it']],
   stores: [['Box of rivets, please', 'Got one of these?', 'Same as yesterday', 'The big ones, please'], ['Sign here', 'Last one', 'Bring it back this time', 'Top shelf', 'You again?']],
+  loft: [['Which one’s the bow?', 'Is this one ours?', 'The curvy one, please'], ['Second peg along', 'Mind the chalk', 'Bring it back whole']],
   drop: [['There you go', 'Here’s your box', 'That’s the last one', 'Anything else?'], ['Cheers', 'Just in time', 'Pop it there', 'You’re a star']] };
 /* age = when it can be ordered, after = how many of the ship before it must be launched first. Code finds a ship by its id, with AT.liner. Saves use its position */
 export const SHIPS = [

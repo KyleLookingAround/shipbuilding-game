@@ -103,11 +103,11 @@ Later, if the day works well:
 | Stage | What you'd see | State |
 |---|---|---|
 | Asking price | An owner walks in, looks round and talks to the office | Release 7 |
-| Model test | A small model is pulled through a tank of water | Release 4 |
+| Model test | A small model is pulled through a tank of water | In the game |
 | Drawing | Designers draw each section and answer questions | In the game |
 | Approval | The surveyor stamps the drawings before steel is cut | New |
 | Buying | A buyer goes to the merchant, the foundry and the ropeworks | New |
-| Patterns | Full-size shapes chalked on the mould loft floor | Release 4 |
+| Patterns | Full-size shapes chalked on the mould loft floor | In the game |
 | Stockyard | Plates arrive, are counted, stacked and cleaned | New |
 | Cutting and bending | Plates cut in the shed, frames bent hot in a furnace | Bending is new |
 | Laying the keel | The first piece goes down and the owner puts a coin under it | In the game |
@@ -136,8 +136,8 @@ Kyle asked what could help with shipbuilding itself, all along the chain. Each o
 
 | Step | What to add | How it helps | Needs |
 |---|---|---|---|
-| Before drawing | **Towing tank.** People pull a small model through a long tank of water. | The first ship of a new kind has fewer surprises at trials. | `trial` problems on a ship's first build |
-| Drawing to cutting | **Mould loft.** Full-size patterns chalked on a floor, then hung on the wall. | The same ship again is much quicker to draw and cut. | Patterns kept per ship |
+| Before drawing (done) | **Towing tank.** People pull a small model of the next ship through a long tank of water. | About half as many problems at trials. | Six runs for each kind of ship, remembered |
+| Drawing to cutting (done) | **Mould loft.** Full-size patterns chalked on a floor, then hung on the wall. | About 5% more ships and up to a quarter fewer problems. | Patterns kept for each kind of ship |
 | Materials | **Big castings.** One propeller and one main engine for each ship, slow to make and carried whole. | Order early, or a finished hull waits for its propeller. | A good that's used once, at launch, like rope |
 | Stores | **Kits.** Everything for one section on one trolley, from a stockyard with a magnet crane. | Nobody walks back for a missing pipe. | Trolleys that go to the job |
 | Checking (done) | **Engine test bed.** Run the engine ashore before it goes in. | "Engine runs hot" is found in the workshop, where it's cheap to fix. | Problems found one step earlier |
@@ -145,7 +145,7 @@ Kyle asked what could help with shipbuilding itself, all along the chain. Each o
 | After delivery (done) | **Guarantee work.** Faults you missed come home as a ship in trouble. | You mend her in the dry dock, the yard learns, and the owner pays what they held back. | The dry dock |
 | Over all of it (done) | **What's holding her up?** A board that names the slowest step right now. | You can tell which of the others to buy. | Time each step spends waiting |
 
-The board, the test bed, the fitting-out quay and guarantee work are live. Next come the mould loft and the towing tank, then the rest. The first two teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
+Everything here is live except big castings and kits. The board and the test bed teach what the game is about: find the slow step, and catch problems early. The quay changes the rhythm most: there are two ships on the go, and trades that finish early have somewhere to be.
 
 *Done when* the board names a step, you buy the thing that fixes it, and the board moves on to another step.
 

@@ -118,6 +118,8 @@ export async function make(host, progress) {
 
   /* workshops */
   const ALL = Object.keys(G.SPOT), B = {}; for (const k of ALL) { const r = G.room(k), b = B[k] = { x: r.x, z: r.z, s: r.s, lift: 1 }; b.room = put('room_' + k, r.x, .02, r.z); b.roof = put('roof_' + k, r.x, .02, r.z); b.fence = put('fence', r.x, 0, r.z); b.weeds = flat(22, 12.2, 'grass', r.x, .06, r.z, '#efe6b8'); b.weeds.still = false; for (const o of [b.room, b.roof, b.fence, b.weeds]) o.rotation.y = r.r; }
+  /* places with a roof that lifts off when you look inside */
+  const TOPS = ['loft', 'tank'].map(k => { const p = G.placeAt(k), roof = put('roof_' + k, p.x, 0, p.z); roof.rotation.y = p.r; return { k, roof, lift: 1 }; });
   B.power.top = G.room('power').at(-6.8, -2.6);
   const MACH = { paint: 'spray', draw: 'copies', cut: 'twin', fit: 'bender', wire: 'winch', check: 'xray' }; for (const k in MACH) B[k].mach = put('mach_' + k, 6.7, .02, 3.4, B[k].room);
   /* crane and train */
@@ -200,6 +202,7 @@ export async function make(host, progress) {
     if (!calm) tt.value += dt; level = -3.5 + G.tideNow() * 1.65; sea.position.y = level + (calm ? 0 : Math.sin(now / 1700) * (.05 + .12 * rough)); sea.material.normalScale.setScalar(.5 + .75 * rough);
     /* yard */
     for (const k of ALL) { const b = B[k], own = G.owned(k), row = G.SPOT[k][1], show = !own && row <= rowMax(); b.lift += ((D < 175 ? 1 : 0) - b.lift) * Math.min(1, dt * 4); b.room.visible = own; b.roof.visible = own && b.lift < .97; b.roof.position.y = .02 + b.lift ** 2 * 10; b.fence.visible = show; b.weeds.visible = !own; if (b.mach) b.mach.visible = own && G.has(MACH[k]); }
+    for (const b of TOPS) { b.lift += ((D < 175 ? 1 : 0) - b.lift) * Math.min(1, dt * 4); b.roof.visible = !!S.pl[b.k] && b.lift < .97; b.roof.position.y = b.lift ** 2 * 10 - (b.k == 'loft' ? .2 : 0); }
     roads.forEach((m, i) => m.visible = i == S.road); rails2.visible = S.road == 4; YD.age(S.age, now); weeds.visible = !S.rail; railM.color.set(S.rail ? '#9a9fa2' : '#7a4630'); railM.metalness = S.rail ? .7 : .1;
     /* the ship on the berth */
     pier(dt, now); const j = S.job; if (ship && ship.j != j) { if (!ship.gone) { scene.remove(ship); ship.blocks.forEach(b => { scene.remove(b); b.dispose(); }); } ship = null; } if (j && !ship && ready(j.ship)) ship = build(j); if (ship) { look(ship, dt, now); if (j.gone != null && !ship.gone) { ship.gone = true; ship.blocks.forEach(b => { scene.remove(b); b.dispose(); }); ship.sec.forEach(s => s.st && (s.st.visible = false)); away.push({ g: ship, t: 0 }); if (now - auto > 6000) { const k = ship.k, L = G.SHIPS[k].L, d = Math.max(34, L * .95) * wide(); launchCam = now; to(V(0, 0, -44), V(-d * .75, d * .3 + 4, -44 + d * .72), 1.6); } } }
