@@ -106,6 +106,21 @@ export const PLACES = {
   fusion: { n: 'Fusion plant', cost: 3.5e11, age: FAR, d: 'A small star in a box. Everyone works 40% faster, wind or no wind, and four electric trucks make parts and take them to the ship.' },
   space: { n: 'Sea spaceport', cost: 1.1e12, age: FAR, d: 'Bring it six engine parts and six chips, and it launches a rocket. Each launch is paid for. Your own ships bring some of it from Hamburg and Port Said, and a cargo drone lifts it off their decks.' } };
 /* things that get carried about. share = what one ship's worth costs from a merchant, as a part of the ship's price */
+/* the buildings the trades work in. pace is how fast people work in one, set against a brick shed. c is what it costs, more for the later trades */
+export const LOOKS = [
+  { n: 'Lean-to', d: 'Rough posts and old canvas, open to the weather.', pace: .95 },
+  { n: 'Brick shed', d: 'Walls, windows and a door that shuts. Nobody has to stop and blow on their hands.', pace: 1, c: 180 },
+  { n: 'Long shop', d: 'Steel windows from end to end and daylight through the roof, so people can see what they’re doing.', pace: 1.06, age: BOXES, c: 2.2e5 },
+  { n: 'Glass hall', d: 'Two floors, trees in tubs, and a roof that makes its own power.', pace: 1.12, age: CLEAN, c: 1.6e7 },
+  { n: 'Grown hall', d: 'Bent timber and glass, with a meadow on top. Warm in winter and cool in summer.', pace: 1.2, age: OCEAN, c: 2.6e8 }];
+/* what can be added to one: from which look, for which trades, and what it costs in each look */
+export const ADDS = {
+  front: { n: 'A yard out front', d: 'Two benches, a kettle, a tap and some flowers. They have their dinner and their tea here on dry days, and don’t walk to the canteen for it.', look: 0, for: ['build', 'paint', 'draw', 'cut', 'fit', 'wire', 'check', 'trial'], c: [70, 700, 4e4, 3e6, 5e7] },
+  bay: { n: 'A second bay', d: 'Two more benches through the back wall. Two more people can work at once, and two more can make parts ahead.', look: 1, for: ['build', 'cut', 'fit', 'wire', 'paint'], c: [0, 1500, 9e4, 6e6, 1e8] },
+  doors: { n: 'Big doors and a trolley', d: 'Parts made ahead go on a trolley at the door. It takes them to the ship, and whoever made them goes straight back to work.', look: 1, age: BOXES, for: ['cut', 'fit', 'wire', 'paint'], c: [0, 6e4, 8e4, 5e6, 8e7] },
+  gallery: { n: 'A gallery', d: 'A designer sits up here all day. When a drawing’s wrong they put it right on the spot, and nobody walks to the drawing office.', look: 2, for: ['build', 'cut', 'fit'], c: [0, 0, 1.1e5, 7e6, 1.2e8] } };
+/* what a workshop can be painted */
+export const COATS = [{ n: 'Red lead', c: '#a8452f' }, { n: 'Bottle green', c: '#3f6b4d' }, { n: 'Navy', c: '#2f4f6d' }, { n: 'Mustard', c: '#c4953a' }, { n: 'Cream', c: '#ddd0ad' }, { n: 'Sea blue', c: '#4d8f95' }, { n: 'Plum', c: '#7a4a5e' }, { n: 'Slate', c: '#66757a' }];
 export const GOODS = {
   timber: { n: 'Timber', share: .04 }, ore: { n: 'Iron ore', share: .05 }, plate: { n: 'Steel plate', share: .1 }, engine: { n: 'Engine parts', share: .07 }, rope: { n: 'Rope', share: .03 }, chip: { n: 'Chips', share: .06 },
   scrap: { n: 'Old steel' }, panel: { n: 'Panels' }, fish: { n: 'Fish' }, kelp: { n: 'Seaweed' }, reel: { n: 'Printed parts from the sea' }, box: { n: 'Boxes' }, coal: { n: 'Coal' }, flour: { n: 'Flour' }, stone: { n: 'Stone' }, loaf: { n: 'Bread' } };

@@ -151,10 +151,11 @@ def lattice(a, p, q, w, c, n):
         for j in range(4): a.rod('steel', u + C[j], v + C[(j + 1) % 4], .055, c, 4)
 exec(open(__file__.replace('models.py', 'roofs.py')).read())
 BLIND = {'school': (1, 2, 3), 'office': (0, 1, 2), 'check': (0, 1, 2, 3, 4)}
+TRADE = 'build paint draw cut fit wire check trial'.split()
 def shed(k, side):
     """side -1: west of the road, open to the east. +1: the other way round"""
-    a = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3
-    a.box('planks' if k in ('draw', 'school', 'office', 'canteen', 'check') else 'concrete', 0, 0, -.12, W, D, .16)
+    a = Asset('wall_' + k); room = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3
+    room.box('planks' if k in ('draw', 'school', 'office', 'canteen', 'check') else 'concrete', 0, 0, -.12, W, D, .16)
     for y in (D / 2, -D / 2):
         a.box(m, 0, y, 0, W, t, 1.1, c); a.box(m, 0, y, 3.1, W, t, Hh - 3.1, c)
         for i in range(6): a.box(m, -W / 2 + W * i / 5 * .93 + W * .035, y, 1.1, 1.5, t, 2, c)
@@ -162,10 +163,14 @@ def shed(k, side):
             x = -W / 2 + W * (i + .5) / 5 * .93 + W * .035
             if y > 0 and i in BLIND.get(k, ()): a.box(m, x, y, 1.1, W / 5 * .93 - 1.4, t, 2, c)
             else: window(a, x, y, 1.15, W / 5 * .93 - 1.5, 1.9)
-    a.box(m, side * W / 2, 0, 0, t, D, Hh, c)
+    if k in TRADE:           # a doorway through the back, for a second bay
+        for s in (-1, 1): a.box(m, side * W / 2, s * (D / 4 + .75), 0, t, D / 2 - 1.5, Hh, c)
+        a.box(m, side * W / 2, 0, 2.9, t, 3, Hh - 2.9, c)
+    else: a.box(m, side * W / 2, 0, 0, t, D, Hh, c)
     for y in (-D / 2, -D / 6, D / 6, D / 2): a.box('steel' if m == 'corr' else m, -side * W / 2, y, 0, .45, .45, Hh, IRON if m == 'corr' else c)
     a.box('steel', -side * W / 2, 0, Hh - .5, .3, D, .5, (.3, .34, .36))
     for y in (-D / 2, D / 2): a.box('concrete', 0, y, Hh, W + .3, .45, .14)
+    export(a, sub=1.6, name='wall_' + k); a = room
     X, Y = lx, ly
     if k == 'build':
         for i in range(3): bench(a, X(24 + i * 36), Y(50), 3, .9)
@@ -458,8 +463,10 @@ exec(open(__file__.replace('models.py', 'ocean.py')).read())
 exec(open(__file__.replace('models.py', 'ways.py')).read())
 exec(open(__file__.replace('models.py', 'river.py')).read())
 exec(open(__file__.replace('models.py', 'village.py')).read())
+exec(open(__file__.replace('models.py', 'works.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play
-def late(k): return k[0] in 'htlu' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_', 'n_') or k in ('u_stone', 'pl_quarry', 'u_reel')
+def late(k): return k[0] in 'htlu' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_', 'n_') or k[:2] == 'k_' and k not in EARLY or k in ('u_stone', 'pl_quarry', 'u_reel')
 LATE = 'y_tram2 y_tug y_trol y_crate y_mast y_cage y_pole y_cab y_stn y_shade y_pod legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
+EARLY = 'k_wall0 k_roof0 k_front k_post k_scaf k_shut k_bay1 k_bayr1 k_m_draw k_m_cut k_m_build k_m_fit k_m_wire k_m_paint k_m_check k_m_trial'.split()
 import pack
 for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): pack.pack(D, name)
