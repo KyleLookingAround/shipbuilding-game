@@ -150,6 +150,7 @@ def lattice(a, p, q, w, c, n):
         u, v = p + d * L * i / n, p + d * L * (i + 1) / n
         for j in range(4): a.rod('steel', u + C[j], v + C[(j + 1) % 4], .055, c, 4)
 exec(open(__file__.replace('models.py', 'roofs.py')).read())
+BLIND = {'school': (1, 2, 3), 'office': (0, 1, 2), 'check': (0, 1, 2, 3, 4)}
 def shed(k, side):
     """side -1: west of the road, open to the east. +1: the other way round"""
     a = Asset('room_' + k); m, c = SKIN[k], TINT[k]; t = .3
@@ -157,7 +158,10 @@ def shed(k, side):
     for y in (D / 2, -D / 2):
         a.box(m, 0, y, 0, W, t, 1.1, c); a.box(m, 0, y, 3.1, W, t, Hh - 3.1, c)
         for i in range(6): a.box(m, -W / 2 + W * i / 5 * .93 + W * .035, y, 1.1, 1.5, t, 2, c)
-        for i in range(5): window(a, -W / 2 + W * (i + .5) / 5 * .93 + W * .035, y, 1.15, W / 5 * .93 - 1.5, 1.9)
+        for i in range(5):       # no window where something stands or hangs against the back wall
+            x = -W / 2 + W * (i + .5) / 5 * .93 + W * .035
+            if y > 0 and i in BLIND.get(k, ()): a.box(m, x, y, 1.1, W / 5 * .93 - 1.4, t, 2, c)
+            else: window(a, x, y, 1.15, W / 5 * .93 - 1.5, 1.9)
     a.box(m, side * W / 2, 0, 0, t, D, Hh, c)
     for y in (-D / 2, -D / 6, D / 6, D / 2): a.box('steel' if m == 'corr' else m, -side * W / 2, y, 0, .45, .45, Hh, IRON if m == 'corr' else c)
     a.box('steel', -side * W / 2, 0, Hh - .5, .3, D, .5, (.3, .34, .36))
@@ -236,7 +240,7 @@ def shed(k, side):
         for i in range(4): a.rod('plank', (X(30) - .95 * math.cos(i * .785), Y(16), 1.5 - .95 * math.sin(i * .785)), (X(30) + .95 * math.cos(i * .785), Y(16), 1.5 + .95 * math.sin(i * .785)), .035, OAK)
         a.box('plank', X(30), Y(16) + .15, 0, .4, .4, 1.5, OAK)
         for i in range(3): a.box('paint', X(74), Y(8 + i * 7), 0, 3.6, 1, .6, [(.85, .3, .12), CREAM, (.85, .3, .12)][i], bev=.1)
-        for i in range(7): a.ring('paint', X(100 + i * 7), Y(5), 1.7, .36, .08, (.9, .35, .15), 'Y', 14)
+        for i in range(7): a.ring('paint', side * (W / 2 - .24), -3.6 + i * 1.2, 1.9, .42, .09, (.9, .35, .15), 'X', 14)
         for i in range(4): bench(a, X(24 + i * 36), Y(50), 2.2, .9, .8)
     export(a, sub=1.6)
     roof(k, m, c, side)

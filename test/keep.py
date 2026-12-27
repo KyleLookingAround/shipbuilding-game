@@ -38,8 +38,16 @@ with sync_playwright() as p:
         h.evaluate("SLIPWAY.show('')"); h.evaluate("SLIPWAY.show('more')"); ok('the letter can be found again', h.query_selector('[data-p=letter]') is not None); h.click('[data-p=letter]'); h.click('[data-reply=a]'); ok('an answer is taken once', h.evaluate('SLIPWAY.G.S.sys.back.ask'), None); ok('and the letter is put away', h.is_hidden('#panel'))
         # tapping someone on the map says who they are, and the camera can go along with them
         h.evaluate("()=>{const {G,W3}=SLIPWAY;W3.follow(G.AG.find(a=>a.v&&!a.off&&!a.bot&&a.role!='you'&&G.TRADES[a.role]),.5)}"); h.wait_for_timeout(3000); h.evaluate('SLIPWAY.W3.follow(null)')
-        at = h.evaluate("()=>{const {G,W3}=SLIPWAY;let b=null;for(const a of G.AG){if(!a.v||a.off||a.role=='you'||a.bot)continue;const q=W3.project(a.v.x,a.v.y+1.2,a.v.z);if(q.on&&q.d<185&&q.x>20&&q.x<330&&q.y>200&&q.y<620&&document.elementFromPoint(q.x,q.y)?.id=='gl')b=[q.x,q.y]}return b}")
-        ok('someone is in view', at is not None); h.mouse.click(*at); h.wait_for_selector('.me'); ok('a tap on someone says who they are', len(h.inner_text('#panel h2')) > 4)
+        # someone can walk behind a crane between looking and tapping, so it gets four goes
+        at = None
+        for go in range(4):
+            at = h.evaluate("()=>{const {G,W3}=SLIPWAY;let b=null;for(const a of G.AG){if(!a.v||a.off||a.role=='you'||a.bot)continue;const q=W3.project(a.v.x,a.v.y+1.2,a.v.z);if(q.on&&q.d<185&&q.x>20&&q.x<330&&q.y>200&&q.y<620&&document.elementFromPoint(q.x,q.y)?.id=='gl'&&(!b||Math.random()<.4))b=[q.x,q.y]}return b}")
+            if at:
+                h.mouse.click(*at)
+                try: h.wait_for_selector('.me', timeout=8000); break
+                except Exception: h.evaluate("SLIPWAY.show('')")
+            h.wait_for_timeout(1500)
+        ok('someone is in view', at is not None); ok('a tap on someone says who they are', len(h.inner_text('#panel h2')) > 4)
         n = h.inner_text('#panel h2'); h.click('[data-follow]'); h.wait_for_selector('#goal .por'); ok('and you can go along with them', n in h.inner_text('#goal') and h.evaluate('!!SLIPWAY.W3.trailing()')); h.click('#goal [data-follow]'); ok('until you stop', h.evaluate('SLIPWAY.W3.trailing()'), None)
         h = back(8); h.click('#go'); h.click('#lapse'); h.wait_for_selector('.let'); ok('a tap skips it, and nothing is lost', h.evaluate('SLIPWAY.G.S.bank') > 8 * 3600 - 700)
         h = back(.01); h.click('#go'); h.wait_for_timeout(1500); ok('a minute away is nothing to write about', h.query_selector('.let'), None); g.context.close(); h.context.close()

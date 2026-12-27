@@ -413,6 +413,8 @@ Kyle's idea. **Nothing should make you stop and think "that's not right".** Go t
 - **Bicycles and winter, done.** Nobody rides indoors any more: bicycles are left at the door. Long things are tied along the side of the bicycle, not held across the handlebars. When it snows, everyone who's out of doors has a heavy coat and a scarf on.
 - **Windows after dark, done.** You see a lit room through the glass, brighter near the lamps. A big pane used to be a slab of plain yellow.
 - **More things standing in each other, done.** Every lamp, tree, bush, bench and bollard was checked against everything else. Bushes were growing through the drone deck and trees through the solar panels, lamps stood in a floodlight, a tram stop and the bandstand, and grass grew inside the paint shop.
+- **Inside the workshops, done.** With the roof off after dark, a workshop is lit inside: the nearest street lamps move in to whichever ones you're looking at. Windows no longer hide behind the blackboard, the wall chart and the filing shelves. The coal is outside the power house, not in the classroom.
+- **Trees in winter, done.** Bare trees have twigs with snow on them. They used to have scraps of leaf.
 - **Leftovers from the look review:** greens for each age, the first plots and the dock, the title screen and the drawing at the top.
 
 *Done when* someone new can watch for ten minutes in each age and not find one.

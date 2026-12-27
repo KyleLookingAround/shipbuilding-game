@@ -12,14 +12,20 @@ export const DRIFT = 'float drift(float y,float n){return smoothstep(.25,.75,se.
 const chain = (m, f) => { const was = m.onBeforeCompile; m.onBeforeCompile = (q, r) => { was?.call(m, q, r); f(q); }; m.customProgramCacheKey = () => m.uuid; return m; };
 /* snow on whatever faces the sky: roofs, walls, barn tops */
 export const snowy = (m, k = 1) => chain(m, q => { add(q); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <lights_physical_fragment>', `{float up=inverseTransformDirection(normal,viewMatrix).y;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.67,.74),smoothstep(.35,.7,up)*smoothstep(.15,.6,se.z)*${k.toFixed(2)});}\n#include <lights_physical_fragment>`); });
+/* a card of leaves with the leaves gone: a spray of twigs from the middle, each with a few smaller ones coming off it */
+const TWIG = `float twig(vec2 q,vec3 p){float r=length(q),s=.7854,a=atan(q.y,q.x)+3.1416,h=fract(sin(floor(a/s)*7.31+floor(p.x)*3.7)*437.5);a=mod(a,s)-s*.5+(h-.5)*.3;
+  float d=a*r,f=fwidth(r)*.6,w=max(.03*(1.15-r),f),m=step(abs(d),w)*step(r,.7+.3*h);
+  for(int i=0;i<3;i++){float o=.2+.2*float(i)+.08*h,t=r-o;m=max(m,step(abs(abs(d)-t*.55),max(.017,f*.7))*step(0.,t)*step(t,.34));}return m;}
+`;
 /* leaves. The left half of the picture is broad leaves and the right half is needles, which stay green. One tree in four blossoms, and each turns its own colour */
 export const leafy = m => chain(m, q => { add(q); q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying float vT;varying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;\n#ifdef USE_INSTANCING\nvT=fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*4375.85);\n#else\nvT=.6;\n#endif');
-  q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vT;varying vec3 vL;\n' + HEAD).replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
-    {float leaf=step(vMapUv.x,.5),n=fract(sin(dot(floor(vL*2.3),vec3(12.7,78.1,37.7)))*4375.5),l=dot(diffuseColor.rgb,vec3(.4));
-    if(leaf>.5&&n<bare*.82)discard;
+  q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vT;varying vec3 vL;\n' + HEAD + TWIG).replace('#include <alphatest_fragment>', `float leaf=step(vMapUv.x,.5),n=fract(sin(dot(floor(vL*2.3),vec3(12.7,78.1,37.7)))*4375.5),wood=leaf*step(n,bare*.98);
+    if(wood>.5)diffuseColor=vec4(.33,.26,.2,twig(vMapUv*vec2(4.,2.)-1.,vL));
+    #include <alphatest_fragment>
+    {float l=dot(diffuseColor.rgb,vec3(.4));if(wood>.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.67,.74),smoothstep(.2,.65,se.z)*step(.62,n)*.6);}else{
     vec3 fall=mix(vec3(1.9,.92,.14),vec3(1.75,.42,.12),smoothstep(.35,.9,vT));if(vT<.3)fall=vec3(1.75,1.35,.22);diffuseColor.rgb=mix(diffuseColor.rgb,fall*l*1.15,leaf*max(se.x,bare*.8)*(.6+.4*n));
     if(vT<.27)diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(1.,.72,.78),vec3(1.,.95,.92),n)*(.35+l*1.3),leaf*se.y*step(.3,n));
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.67,.74),smoothstep(.2,.65,se.z)*step(.45,n)*.75);}`); });
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.67,.74),smoothstep(.2,.65,se.z)*step(.45,n)*.75);}}`); });
 /* the land. Past the edge of the map, and round the farm, it's fields as far as you can see. Where the canal is dug, there's a hole */
 export const CUT = 'if(dug>.5&&(abs(vW.x-372.)<2.15&&(vW.z>95.&&vW.z<119.5||vW.z>227.5&&vW.z<250.5||vW.z>285.5&&vW.z<308.5)||abs(vW.x-372.)<4.9+6.*clamp((vW.z-316.)/8.,0.,1.)&&vW.z>308.5&&vW.z<347.||abs(vW.x-372.)<4.9&&(vW.z>119.5&&vW.z<227.5||vW.z>250.5&&vW.z<285.5)||abs(vW.x-372.)<5.5&&vW.z>36.&&vW.z<98.))discard;\n';
 export const landed = m => { chain(m, q => { add(q); q.uniforms.dug = dug; q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nuniform float dug;\n' + HEAD + TURF + DRIFT + `float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
