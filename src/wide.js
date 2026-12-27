@@ -1,16 +1,16 @@
 /* The river beyond the yard: the ferry, the barge from the old docks, the pilot, the dredger and the lifeboat. Each is a real boat with somewhere to go, and what it does for you happens when it gets there.
    WAYS are the ways they follow and ply() moves a boat along one, there and back. Boats that go where they like are steered by helm(). river.js draws them. Everything keeps out of the way of big ships. */
-import * as G from './core.js'; import { AT, BOXES, GOODS, SHIPS } from './content.js'; import { GUESTS, along, curve, land, measure, need, pay, unit } from './goods.js'; import { LANES, anchor, sailed } from './voyages.js'; import { make, say, show } from './stages.js'; import { open as asking } from './orders.js'; import { clock } from './day.js'; import { trek } from './rounds.js'; import { registered } from './lives.js';
+import * as G from './core.js'; import { AT, BOXES, GOODS, SHIPS } from './content.js'; import { GUESTS, along, curve, land, measure, need, pay, unit, rowing } from './goods.js'; import { LANES, anchor, course, sailed } from './voyages.js'; import { make, say, show } from './stages.js'; import { open as asking } from './orders.js'; import { clock } from './day.js'; import { trek } from './rounds.js'; import { registered } from './lives.js';
 const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = () => G.S.sys.wide, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const LANDING = [128, -62], CITY = [66, -1405], ISLAND = [-226, -548], WAYS = {
   ferry: [[128, -83], [146, -126], [214, -196], [250, -330], [240, -520], [160, -900], [84, -1300], CITY],
   isle: [[128, -83], [146, -126], [214, -196], [250, -330], [210, -500], [40, -640], [-120, -610], [-218, -570]],
-  barge: [[-69.3, 13], [-69.6, -20], [-70.4, -52], [-76, -120], [-98, -196], [-190, -232], [-330, -210], [-436, -168]] };
+  barge: [[-68.4, 13], [-69.4, 0], [-72.7, -15], [-72.7, -48], [-71, -70], [-71, -96], [-80, -132], [-104, -178], [-130, -192], [-190, -191], [-330, -190], [-436, -168]] };
 const LINES = {}, line = k => LINES[k] ??= measure(curve(WAYS[k], 6));
 
 /* ---- keeping out of the way ---- */
 /* every big ship that's moving or at anchor, as [x, z, half her length] */
-let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) big.push([sailed(f, i), LANES[i], SHIPS[f.ship].L / 2]); }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
+let big = [], bigAt = -9; function ships() { if (Math.abs(S().clk - bigAt) < .5) return big; bigAt = S().clk; big = []; S().fleet.slice(0, LANES.length).forEach((f, i) => { if (!f.away && f.sea == null) { const x = sailed(f, i); big.push([x, course(i, x)[0], SHIPS[f.ship].L / 2]); } }); const q = S().quay; if (q && (G.atSea(q) || G.calling(q))) { const t = G.trip(q); if (t) big.push([t.x, t.z, SHIPS[q.ship].L / 2]); } if (S().sys.goods.visit) big.push([143, -172, 62]); return big; }
 export const blocked = (x, z, half = 8) => ships().some(([X, Z, l]) => Math.abs(x - X) < l + half + 8 && Math.abs(z - Z) < half + 16);
 /* along a line and back. It slows down to stop, waits at each end, and stops for a ship crossing its bows, though not for ever */
 export function ply(v, w, V, stay, dt) { if (v.wait > 0) { v.wait -= dt; v.s = 0; if (v.wait > 0) return 0; v.dir = v.d > w.L / 2 ? -1 : 1; return 0; }
@@ -44,11 +44,12 @@ G.hooks.barged = g => !!S().pl.wharf && CARGO.includes(g); G.hooks.afloat = g =>
 function wanting() { let best = null, most = 1.5; for (const g of CARGO) { const w = need(g); if (w && w.like - w.have > most) { most = w.like - w.have; best = g; } } return best && [best, Math.min(HOLD, Math.ceil(most))]; }
 /* two loads at a time, and whatever the yard has least of goes first */
 const first = m => Object.keys(m.stack).filter(q => m.stack[q] > 0).sort((a, b) => S().sys.goods.yard[a] - S().sys.goods.yard[b])[0];
+/* how far out the creek starts, along her way. Rowing boats wait while she's in it, and she waits for any that are */ const MOUTH = 95; { const old = G.hooks.creek; G.hooks.creek = () => { const v = S().pl.wharf && me()?.barge; return old() || !!v && (!!v.row || v.d > 0 && v.d <= MOUTH && !(v.wait > 0)); }; }
 function barge(m, dt) { const on = !!S().pl.wharf; if (!on) { m.barge = null; } else { const v = m.barge ??= { d: line('barge').L, dir: 1, wait: 3, s: 0, n: 0, g: null, t: 0 }, w = line('barge');
     if (v.d >= w.L && !v.n) { v.wait = 5; const q = (m.look = (m.look || 0) - dt) <= 0 && (m.look = 1.5, wanting()); if (q) { [v.g, v.n] = q; } }
     else if (v.d <= 0 && v.n) { v.wait = 4; if (sum(m.stack) < 20 && (v.t += dt) > 1.8) { v.t = 0; v.n--; v.o = (v.o || 0) + 1; m.stack[v.g] = (m.stack[v.g] || 0) + 1; if (!v.n) { const c = Math.round(unit(v.g) * v.o * DEAL); v.o = 0; S().cash = Math.max(0, S().cash - c); S().sys.goods.bill += c; G.EV.push(['money', -c, 'wharf', GOODS[v.g].n]); } } }
     /* she only fits under the footbridge when the tide is down a bit, so she waits for it on either side */
-    else { const next = v.d + v.dir * 4; v.low = G.tideNow() > .45 && (v.dir > 0 ? v.d < 1 && !(v.wait > 0) : next < 34 && v.d > 30); if (!v.low) ply(v, w, 11, 5, dt); else v.s = 0; } }
+    else { const by = v.dir > 0 ? v.d < 1 && !(v.wait > 0) : v.d < MOUTH + 4 && v.d > MOUTH; v.low = by && G.tideNow() > .45; v.row = by && !v.low && rowing(); if (!v.low && !v.row) ply(v, w, 11, 5, dt); else v.s = 0; } }
   porters.forEach((g, i) => { if (!on) { if (GUESTS.includes(g)) { show(g, false); g.goal = null; g.g = null; } return; } if (!GUESTS.includes(g)) { [g.x, g.z] = rest(i); g.goal = null; g.v = null; if (g.g) { m.stack[g.g] += g.n; g.g = null; } g.carry = null; g.s = 'rest'; show(g, true); }
     if (g.s == 'rest') { const q = first(m); if (q) { if (trek(g, STAND, dt, 5)) { g.n = Math.min(2, m.stack[q]); m.stack[q] -= g.n; g.g = q; g.carry = ITEM[q]; g.s = 'go'; } } else trek(g, rest(i), dt, 5); }
     else if (g.s == 'go') { if (trek(g, pile(g.g), dt, 4.8)) { land(g.g, g.n); g.g = null; g.carry = null; g.s = 'back'; if (R() < .15) say(g, pick(['Off the barge', 'Cheap as chips', 'Plenty more in the hold'])); } } else if (trek(g, rest(i), dt, 5.6)) g.s = 'rest'; }); }
@@ -56,7 +57,7 @@ function barge(m, dt) { const on = !!S().pl.wharf; if (!on) { m.barge = null; } 
 /* ---- the pilot ---- */
 /* lies at the island until one of your ships comes in, then goes out to her and stays alongside until she's anchored. A ship with a pilot doesn't have to feel her way in */
 function pilot(m, dt) { if (!S().pl.pilot) { m.pilot = null; return; } const b = m.pilot ??= { x: ISLAND[0], z: ISLAND[1], a: 0, v: 0, f: null }, F = S().fleet, inbound = (f, i) => f && !f.away && i < LANES.length && f.t < G.hooks.passage(i) * .41; let i = F.findIndex(f => f.name == b.f); if (i < 0 || !inbound(F[i], i)) { if (i >= 0) F[i].pil = 0; i = F.findIndex((f, i) => inbound(f, i) && sailed(f, i) > -560 && !f.pil); b.f = i < 0 ? null : F[i].name; }
-  if (i < 0) { helm(b, ...ISLAND, 17, dt); return; } const f = F[i], x = sailed(f, i), half = SHIPS[f.ship].L / 2; f.pil = 1; const d = helm(b, x + half * .5 + 8, LANES[i] - SHIPS[f.ship].B / 2 - 9, 34, dt); b.on = d < 26; }
+  if (i < 0) { helm(b, ...ISLAND, 17, dt); return; } const f = F[i], x = sailed(f, i), half = SHIPS[f.ship].L / 2; f.pil = 1; const d = helm(b, x + half * .5 + 8, course(i, x + half * .5 + 8)[0] - SHIPS[f.ship].B / 2 - 9, 34, dt); b.on = d < 26; }
 /* silt slows ships coming in. A pilot knows where the deep water is, which is half the trouble gone and more */
 G.hooks.going = f => (1 - .35 * (me()?.silt || 0) * (f.pil ? .3 : 1)) * (f.pil ? 1.45 : 1);
 G.hooks.depth = ship => ship < AT.cargo ? 1 : 1 - .4 * (me()?.silt || 0);

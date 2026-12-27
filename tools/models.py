@@ -170,7 +170,7 @@ def shed(k, side):
     if k == 'build':
         for i in range(3): bench(a, X(24 + i * 36), Y(50), 3, .9)
         stack(a, 'plank', X(22), Y(20), 5, 1.4, 6, .12, PINE); stack(a, 'plank', X(66), Y(18), 5, 1.2, 4, .12, OAK)
-        a.box('plank', X(118), Y(30), .45, 4, .16, .16, PINE)
+        a.box('plank', X(118), Y(30), .45, 4, .16, .16, PINE); [a.box('plank', X(118) + x, Y(30), .3, .16, 1.1, .16, OAK).box('plank', X(118) + x, Y(30) - .42, 0, .14, .14, .32, OAK).box('plank', X(118) + x, Y(30) + .42, 0, .14, .14, .32, OAK) for x in (-1.3, 1.3)]
         for i in range(9): a.rod('plank', (X(118) - 1.8 + i * .45, Y(30) - .75 * math.sin((i + .6) / 9.2 * math.pi), 1.1), (X(118) - 1.8 + i * .45, Y(30), .55), .04, PINE).rod('plank', (X(118) - 1.8 + i * .45, Y(30) + .75 * math.sin((i + .6) / 9.2 * math.pi), 1.1), (X(118) - 1.8 + i * .45, Y(30), .55), .04, PINE)
         barrel(a, X(150), Y(12)); barrel(a, X(145), Y(20))
     if k == 'paint':
@@ -458,6 +458,6 @@ exec(open(__file__.replace('models.py', 'ocean.py')).read())
 exec(open(__file__.replace('models.py', 'ways.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play
 def late(k): return k[0] in 'htlu' and k[1:].split('_')[0].isdigit() and int(k[1:].split('_')[0]) > 6 or k.startswith('ribs') and int(k[4:]) > 6 or k in LATE or k.startswith('ex_') or k[:2] in ('r_', 'f_', 'c_', 'a_', 'o_') or k in ('u_stone', 'pl_quarry', 'u_reel')
-LATE = 'y_tram2 y_tug y_trol y_crate y_mast y_cage y_pole y_cab y_stn y_pod legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
+LATE = 'y_tram2 y_tug y_trol y_crate y_mast y_cage y_pole y_cab y_stn y_shade y_pod legs2 crawler etruck mach_sim v1 v2 hulk u_chip u_scrap u_kelp pl_steel pl_breaker pl_museum pl_kelp sts boxes p_box pl_boxes pl_radar dish pl_wind blades pl_drones drone pl_twin pl_chips solar pl_bots pl_fusion pl_space rocket kit1 kit2 kit3 city3a pl_hall arm u_panel pl_landing pier gangway launch'.split()
 import pack
 for name, D in (('models', {k: v for k, v in OUT.items() if not late(k)}), ('later', {k: v for k, v in OUT.items() if late(k)})): pack.pack(D, name)

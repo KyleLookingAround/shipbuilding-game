@@ -6,6 +6,13 @@ const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = ()
 
 /* ---- at sea ---- */
 export const LANES = [-206, -235, -264, -306, -352, -400, -450, -500], anchor = i => -10 + i * 53 % 130, span = i => 96 + i % 5 * 13; G.hooks.passage = span;
+/* the lanes aren't straight. In the west they swing north to keep off the shore: south of the island, then the inner four under the bridge's side span and the others through the middle. In the east they leave room for the tide turbines */
+const BENDS = [[-1500, -570, -600, -630, -660, -715, -750, -785, -825], [-1100, -545, -575, -605, -635, -690, -725, -760, -800], [-703, -338, -368, -398, -430, -532, -565, -600, -640], [-330, -225, -252, -279, -310, -345, -384, -416, -446], [-40, ...LANES], [200, ...LANES], [430, -240, -267, -294, -326, -362, -405, -452, -500], [1600, -240, -267, -294, -326, -362, -405, -452, -500]];
+const knot = (n, i) => { const j = Math.max(0, Math.min(6, Math.floor(i))); return BENDS[n][j + 1] + (BENDS[n][j + 2] - BENDS[n][j + 1]) * (i - j); }, slope = (n, i) => (knot(n + 1, i) - knot(n, i)) / (BENDS[n + 1][0] - BENDS[n][0]), lean = (n, i) => { if (!n || n == BENDS.length - 1) return 0; const a = slope(n - 1, i), b = slope(n, i); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+/* how far across the river lane i is at x, and which way a ship going east along it points. i can be between two lanes */
+export const course = (i, x) => { x = Math.max(-1500, Math.min(1599, x)); let n = 0; while (x >= BENDS[n + 1][0]) n++; const h = BENDS[n + 1][0] - BENDS[n][0], t = (x - BENDS[n][0]) / h, a = knot(n, i), b = knot(n + 1, i), p = lean(n, i) * h, q = lean(n + 1, i) * h, z = a * (1 + 2 * t) * (1 - t) ** 2 + p * t * (1 - t) ** 2 + b * t * t * (3 - 2 * t) + q * t * t * (t - 1), d = (6 * t * (t - 1) * (a - b) + p * (1 - t) * (1 - 3 * t) + q * t * (3 * t - 2)) / h; return [z, Math.atan2(-d, 1)]; };
+/* which lane something off the yard at z is in, counting the gaps between */
+export const inLane = z => { let j = 0; while (j < 6 && LANES[j + 1] > z) j++; return j + (LANES[j] - z) / (LANES[j] - LANES[j + 1]); };
 /* where one of them is in her lane: in from the west, at anchor, then out to sea */
 export const sailed = (f, i) => { const t = (f.t || 0) / span(i), X = anchor(i); return t < .42 ? X - 1150 * (1 - t / .42) ** 2 : t < .52 ? X : X + 1250 * ((t - .52) / .48) ** 2; };
 const MOUTH = -378, clear = () => { const q = S().quay; return !(G.calling(q) || G.atSea(q)); };

@@ -7,14 +7,14 @@ const R = Math.random, pick = a => a[R() * a.length | 0], S = () => G.S, me = ()
 /* it runs hardest half way between high and low water, and hardly at all at either. run() is which way: over 0 it's coming in, and the river goes east */
 export const run = () => -Math.sin(S().clk / G.TIDE * 2 * Math.PI), flow = () => Math.abs(run()), SLACK = .34;
 /* four of the ten come with the extension */
-export const TURBINES = [420, 462, 504, 546, 588, 630, 672, 714, 756, 798].map(x => [x, -172]);
+export const TURBINES = [530, 572, 614, 656, 698, 740, 782, 824, 866, 908].map(x => [x, -172]);
 G.hooks.power = () => S().pl.tide ? 1 + (S().pl.tide > 1 ? .5 : .3) * (flow() < SLACK ? 0 : flow()) : 1;
 
 /* ---- litter ---- */
 /* bits drift up and down on the tide. A boat goes to the nearest one no other boat's after, and home when it's full. The works presses each one into a part */
 export const WORKS = [-262, -150], BERTHS = [[-252, -168], [-272, -168], [-252, -132], [-272, -132]], FULL = 10, STORE = 14; const MOST = 24;
 /* the island, the reef and the turbines, as x, z and how far each reaches */
-const SHOALS = [[-350, -555, 175, 125], [80, -725, 66, 60], [610, -172, 230, 26]], inside = (x, z, k = 1) => SHOALS.some(([X, Z, a, b]) => ((x - X) / a / k) ** 2 + ((z - Z) / b / k) ** 2 < 1);
+const SHOALS = [[-350, -555, 175, 125], [80, -725, 66, 60], [719, -172, 230, 26]], inside = (x, z, k = 1) => SHOALS.some(([X, Z, a, b]) => ((x - X) / a / k) ** 2 + ((z - Z) / b / k) ** 2 < 1);
 const clear = (x, z, X, Z) => { for (let i = 1; i < 12; i++) if (inside(x + (X - x) * i / 12, z + (Z - z) * i / 12)) return false; return true; };
 function litter(m, dt) { const n = S().pl.litter ? S().pl.litter > 1 ? 4 : 2 : 0, sweep = run() * 2.4; if (S().age < OCEAN) { m.bits.length = 0; return; }
   if (m.bits.length < MOST && (m.drop = (m.drop || 0) - dt) <= 0) { m.drop = 3 + R() * 5; const x = -420 + R() * 780, z = -178 - R() * (x > 40 ? 640 : 250); if (!inside(x, z, 1.1)) m.bits.push({ i: m.bit = (m.bit || 0) + 1, x, z, k: R() * 4 | 0, t: 0 }); }
