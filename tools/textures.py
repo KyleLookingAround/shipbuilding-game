@@ -1,5 +1,6 @@
-"""Tiling surface textures and a sky, all generated. <name>.jpg is colour, <name>_n.jpg is the matching normal map."""
-import numpy as np, os, cv2
+"""Tiling surface textures and a sky, all generated. <name>.jpg is colour, <name>_n.jpg is the matching normal map.
+python3 tools/textures.py slate concrete   makes only those"""
+import numpy as np, os, cv2, sys
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, map_coordinates
 R=np.random.default_rng(3);N=512;out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../assets/tex');os.makedirs(out,exist_ok=True)
@@ -22,6 +23,7 @@ def brush(a,r=4,k=2):
         a=best[0][p:-p,p:-p]
     return a
 def save(name,rgb,h=None,s=2.,q=88,paint=3):
+    if sys.argv[1:] and name not in sys.argv[1:]+['water']:return
     if paint:rgb=brush(np.asarray(rgb),paint)
     Image.fromarray(np.clip(rgb*255,0,255).astype('u1')).save(f'{out}/{name}.jpg',quality=q)
     if h is not None:
@@ -39,13 +41,16 @@ save('brick',b*e[...,None]+m*(1-e[...,None]),gf(e,.7,mode='wrap')*.6+n2*.25,1.3)
 w=np.sin(X*2*np.pi*20/N);st1=gf(R.random((1,N)),(0,3),mode='wrap');st1=(st1-st1.min())/(st1.max()-st1.min());fall=np.abs((Y/N*2)%1-.0)
 ru=np.clip((np.repeat(st1,N,0)*1.1+n1*.5-.95)*3,0,1)*np.clip(1.15-fall*1.25,0,1);lap=np.clip(1-np.abs((Y/N*2)%1-.02)*40,0,1);ru=ru[...,None]
 save('corr',(C(.74,.75,.74)*(.84+.15*w[...,None])*(.93+.14*n3[...,None]))*(1-ru*.45)*(1-.35*lap[...,None])+C(.5,.32,.2)*ru*.42,w*.5+lap*.4,1.6)
-e,v=bricks(8,8,1.0);sh=(Y*8/N%1);save('slate',C(.27,.29,.33)*(.75+.5*v[...,None])*(.8+.4*n2[...,None])*(.55+.45*e[...,None]),sh*.6+e*.3+n2*.15,1.4)
+# slates, 2 m tile. From far off a roof should read as rows, so slates hardly differ from each other and the shadow under each row does the work
+e,v=bricks(8,8,1.0);Q=np.random.default_rng(11);ro=(Y*10//N).astype(int);co=np.floor((X*10/N+(ro%2)*.5)%10).astype(int);sh=Y*10/N%1;v=Q.random((10,10))[ro,co];hue=Q.random((10,10))[ro,co]
+gx=(X*10/N+(ro%2)*.5)%1;gap=np.clip((np.minimum(gx,1-gx)*N/10-.4)/1.2,0,1);und=np.clip((1-sh)/.16,0,1)
+save('slate',C(.30,.32,.355)*(.93+.13*v[...,None])*(1+(hue[...,None]>.86)*C(.10,.0,.04)-(hue[...,None]<.1)*C(.06,-.02,.03))*(.95+.1*n2[...,None])*(.8+.2*gap[...,None])*(.62+.38*und[...,None]),sh*.7+gap*.12+n2*.06,1.5,paint=2)
 def wood(k,base):
     i=(Y*k//N).astype(int);v=R.random(k)[i];s=(X+v*900)%N;gr=map_coordinates(fbm(o=6,b=6),[(Y*5.)%N,s*.5],order=1,mode='grid-wrap');f=(Y*k/N%1)*N/k;e=np.clip((np.minimum(f,N/k-f)-.8)/1.6,0,1)
     return C(*base)*(.72+.4*v[...,None]*.6+.5*(gr[...,None]-.3))*(.4+.6*e[...,None]),e*.5+gr*.35
 c,h=wood(10,(.84,.74,.62));save('plank',c,h,1.2);c,h=wood(8,(.42,.33,.26));save('planks',c*(.8+.4*n1[...,None]),h,1.2)
 e,v=bricks(4,6,1.6,.5);w2=R.random((6,4))[(Y*6//N).astype(int),np.floor(X*4/N+((Y*6//N)%2)*.5).astype(int)%4]
-save('concrete',C(.60,.575,.53)*(.86+.2*v[...,None])*(.93+.14*n2[...,None])*(.5+.5*gf(e,1.2,mode='wrap')[...,None])*(1+(w2[...,None]-.5)*C(.05,.0,-.06)),e*.5+n2*.12,.9)
+save('concrete',C(.60,.575,.53)*(.86+.2*v[...,None])*(.93+.14*n2[...,None])*(.68+.32*gf(e,1.2,mode='wrap')[...,None])*(1+(w2[...,None]-.5)*C(.05,.0,-.06)),e*.5+n2*.12,.9)
 e,v=bricks(10,14,2.0);e=gf(e,2.2,mode='wrap');save('cobble',C(.42,.41,.39)*(.65+.6*v[...,None])*(.75+.4*n2[...,None])*(.3+.7*e[...,None]),e*1.1+n2*.15,1.8)
 # grass starts from a photograph: ambientCG Grass001, CC0
 src=os.path.join(os.path.dirname(os.path.abspath(__file__)),'src/');g=cv2.resize(cv2.imread(src+'grass_ambientcg.jpg'),(768,768),interpolation=cv2.INTER_AREA)[...,::-1]/255.;Image.fromarray((brush(g,4)*255).astype('u1')).save(out+'/grass.jpg',quality=88)

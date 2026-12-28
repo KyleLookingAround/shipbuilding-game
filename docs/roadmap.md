@@ -597,7 +597,7 @@ What makes it last for months. Today, moving yards gives you perks and the same 
 
 **What was built.** The fjord freezes in winter and only an icebreaker lets a ship out, but there's never a tide to wait for. The delta floods, and a big ship only floats off on every fourth high water, but everything's a third cheaper. The warm island has no winter and twice the visitors, but dear goods and long gales. Each has one ship of its own, which puts the hard part right once she's working there. The yard, village and farm stand on the same ground everywhere, and everything round them is different. More, then "Your yards".
 
-**Later:** cottages, boats and clothes that belong to each river. That starts in 27.
+**Later:** boats and clothes that belong to each river. The cottages came in 27.
 
 ### 26. Review every feature (L): done
 
@@ -623,7 +623,11 @@ Each feature gets six questions:
 
 *Done when* every feature has an answer and a reason, and the ones that needed work have had it.
 
-### 27. Everything looks right (L)
+### 27. Everything looks right (L): done
+
+Every part of the map was photographed again and thirteen things that didn't match were put right: the shore, the far town, the church, the fort, the quarry, the furnaces, the ground round the big works, the city, the sea in bad weather, and the village on each river. The list and the rules for new things are at the end of `docs/look.md`. It costs no more to draw than before.
+
+**Later:** houses on legs on the delta, shutters on the island, and boats and clothes that belong to each river.
 
 Asked for by Kyle, 28 December 2026: every building, near and far, should look right and belong with the rest, the shops and houses included. The whole game should look like one thing. Anything can change to get there, how it plays included.
 
@@ -643,7 +647,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 26 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, came before the graphics because Kyle asked for it. 27, everything looks right, is next, so it only polishes what's staying, and covers the other rivers too.
+1 to 27 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, came before the graphics because Kyle asked for it. 27, everything looks right, is next, so it only polishes what's staying, and covers the other rivers too.
 
 ## Two sessions at once
 

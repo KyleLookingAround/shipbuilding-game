@@ -4,7 +4,7 @@ Written 26 December 2026 from 93 pictures of a whole game, phone and computer si
 
 ## Do these first
 
-All five are done: cranes (1), the two phone cameras (9 and 10), people standing inside each other (2), and the idle late yard (17). Left: 18, 20, 23 and 24.
+All five are done: cranes (1), the two phone cameras (9 and 10), people standing inside each other (2), and the idle late yard (17). 18, 20, 23 and 24 followed.
 
 ## Broken or wrong
 
@@ -57,3 +57,38 @@ All five are done: cranes (1), the two phone cameras (9 and 10), people standing
 - **Finished ships at anchor.** Three liners over a brick harbour feel like a reward.
 - **Night:** lit windows and lamp pools on blue, still readable.
 - **The supply chain panel:** red for bought, green for made.
+
+## Second look: does it all belong together?
+
+28 December 2026, for release 27. Every place, the village, the city, the old docks and the far land, close up and from above, by day and night, in rain and snow, in every age and on all four rivers.
+
+| What didn't match | What was done |
+| --- | --- |
+| The shore was a blurred edge with sharp steps in it | A stone edge that follows the real coast, square at the corners, with paving behind it |
+| The far town was the same brick mill over and over, on grey ground with nothing between | Brick and painted houses, mills with paving round them, streets that join up, and grass between |
+| Every window out there was lit at night | Only some are, like the village |
+| Far roofs never changed | Solar panels from 1995, and grass later, like the village |
+| The church was two boxes and a cone | A stone church with a tower, arched windows and a walled yard |
+| The old battery was blocks and cylinders | A stone fort |
+| Slate looked like stripes, and paving had no joints | Both textures painted again |
+| Furnace doors were flat orange boards | Brick round them, an iron beam, a sliding door and a fire that moves |
+| The quarry was a pile of cubes | Three broken steps of rock, with grass on the ledges and a dusty floor |
+| Big works stood on the lawn like toys | Each stands on its own worn ground: cinders, paving or earth |
+| The assembly hall had blank walls | Brick to lorry height, a long band of glass, doors and drainpipes |
+| The city was one tower many times | Three designs of offices and two of flats |
+| The sea stayed bright in a gale | It goes slate in a gale and pale in fog |
+| The village was English on every river | Painted timber on the fjord, plaster and clay tiles on the delta, pastel walls and tin roofs on the island |
+
+Left: houses on legs on the delta, shutters on the island, and boats and clothes that belong to each river.
+
+## Rules for new things
+
+- **Size.** Everything's in metres. Look at a new building with somebody standing beside it: they should fit the door with a little to spare. Offices and flats are about 3.5 m a floor.
+- **Walls** meet the ground: a stone or brick foot, then the wall. A long wall needs windows, pipes, doors or a change of material along it.
+- **Roofs** stick out past the wall and have a pale edge. Slate, clay or tin near the village, corrugated for works.
+- **Windows** come from `window()` or `sash()`, so they light up at night with the rest. Far buildings light only some.
+- **Colour** is muted. Pure white and full strength are for small things like signs and boats. No black.
+- **Ground.** Nothing big stands straight on grass. Add its place to `WORN` in `ground.js`, or put a paved edge round it.
+- **Far off** is simpler than near, but made of the same materials, and it changes with the same ages.
+- **On another river**, walls and roofs of houses come from `BUILT` in `shores.js`, through `wear()` in `world.js`.
+- `python3 test/sheet.py out k_ pl_church` photographs any models side by side, which is the quickest way to see one that doesn't fit.

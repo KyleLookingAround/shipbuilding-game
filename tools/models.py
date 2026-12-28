@@ -393,22 +393,90 @@ def house(name, w, n, c, h=5.4, roofc=WHITE):
     export(a, sub=3, reach=3)
 house('terrace1', 5, 6, (1, .85, .78)); house('terrace2', 5, 6, (.82, .7, .66), 5.6, (.85, .88, .95)); house('terrace3', 6, 4, (1.0, .95, .85), 5.8)
 def mill(name, w, d, fl, c, chim):
-    a = Asset(name); h = fl * 3.6; a.box('brick', 0, 0, 0, w, d, h, c).box('concrete', 0, 0, h, w + .5, d + .5, .4)
+    """a cotton mill: rows of windows between brick piers, stone along the top, a stair tower with the water tank, and a banded chimney"""
+    a = Asset(name); H = fl * 3.6; a.box('brick', 0, 0, 0, w, d, H + .9, c).box('concrete', 0, 0, 0, w + .3, d + .3, .7, (.7, .67, .62)).box('concrete', 0, 0, H - .1, w + .6, d + .6, .35, (.95, .9, .8)).box('concrete', 0, 0, H + .9, w + .5, d + .5, .25, (.95, .9, .8)).box('slate', 0, 0, H + .9, w - 1, d - 1, .32)
     for f in range(fl):
+        z = 1 + f * 3.6
         for y in (-d / 2, d / 2):
-            for i in range(int(w / 3)): a.box('glass', -w / 2 + 1.5 + i * 3, y, 1 + f * 3.6, 1.7, .16, 2.1)
+            a.box('concrete', 0, y, z - .18, w - .6, .3, .16, (.95, .9, .8))
+            for i in range(int(w / 3)): x = -w / 2 + 1.5 + i * 3; a.box('glass', x, y, z, 1.8, .16, 2.2).box('paint', x, y, z, .1, .24, 2.2, CREAM).box('paint', x, y, z + 1.45, 1.8, .24, .1, CREAM).box('concrete', x, y, z + 2.2, 2.2, .28, .26, (.95, .9, .8))
         for x in (-w / 2, w / 2):
-            for i in range(int(d / 3)): a.box('glass', x, -d / 2 + 1.5 + i * 3, 1 + f * 3.6, .16, 1.7, 2.1)
-    a.box('slate', 0, 0, h + .4, w - 1, d - 1, .3)
-    if chim: a.cyl('brick', w / 2 + 4, 0, 0, 2.2, 42, c, 16, r2=1.3).cyl('brick', w / 2 + 4, 0, 41, 1.7, 1.4, (.6, .5, .45), 16)
+            for i in range(int(d / 3)): y = -d / 2 + 1.5 + i * 3; a.box('glass', x, y, z, .16, 1.8, 2.2).box('paint', x, y, z, .24, .1, 2.2, CREAM).box('concrete', x, y, z + 2.2, .28, 2.2, .26, (.95, .9, .8)).box('concrete', x, y, z - .18, .28, 2.2, .16, (.95, .9, .8))
+    for i in range(int(w / 12) + 1): [a.box('brick', -w / 2 + i * w / int(w / 12), y, 0, .8, .7, H, c) for y in (-d / 2, d / 2)]
+    # the roof's worked on too: rows of north lights, and vents
+    n = int((w - 14) / 6)
+    for i in range(n): x = -w / 2 + 11 + i * 6; a.poly('slate', [(x, -d / 2 + 2, H + .9), (x + 4.6, -d / 2 + 2, H + .9), (x, -d / 2 + 2, H + 3), (x, d / 2 - 2, H + .9), (x + 4.6, d / 2 - 2, H + .9), (x, d / 2 - 2, H + 3)], [(2, 1, 4, 5)]).poly('brick', [(x, -d / 2 + 2, H + .9), (x + 4.6, -d / 2 + 2, H + .9), (x, -d / 2 + 2, H + 3), (x, d / 2 - 2, H + .9), (x + 4.6, d / 2 - 2, H + .9), (x, d / 2 - 2, H + 3)], [(0, 1, 2), (3, 5, 4)], c).box('glass', x - .02, 0, H + 1, .1, d - 4.4, 1.9)
+    x = -w / 2 + 3.6; y = -d / 2 - 1.2; a.box('brick', x, y, 0, 6.4, 6.4, H + 6, c).box('concrete', x, y, H + 3, 6.9, 6.9, .3, (.95, .9, .8)).box('concrete', x, y, H + 6, 7, 7, .35, (.95, .9, .8)).cyl('slate', x, y, H + 6.3, 4.7, 3.6, WHITE, 4, r2=.05, rot=math.pi / 4)
+    for f in range(fl + 1): a.box('glass', x, y - 3.2, 1.6 + f * 3.6, 1.2, .2, 2.1).box('concrete', x, y - 3.2, 3.7 + f * 3.6, 1.7, .3, .25, (.95, .9, .8)).box('concrete', x, y - 3.2, 1.42 + f * 3.6, 1.7, .3, .18, (.95, .9, .8))
+    if chim: a.box('concrete', w / 2 + 4, 0, 0, 5.4, 5.4, 1, (.7, .67, .62)).cyl('brick', w / 2 + 4, 0, .8, 2.3, 41, c, 16, r2=1.35); [a.cyl('brick', w / 2 + 4, 0, z, r, h, (.62, .5, .45), 16) for z, r, h in ((30, 1.72, .5), (38.6, 1.6, .5), (40.4, 1.9, 1.6))]
     export(a, sub=5, reach=3)
-mill('mill', 48, 18, 5, (.95, .74, .66), True); mill('warehouse', 36, 16, 3, (.85, .7, .64), False)
-a = Asset('church'); st = (.78, .74, .66)
-a.box('concrete', 0, 0, 0, 22, 9, 8, st).poly('slate', [(-11.3, -5, 7.8), (11.3, -5, 7.8), (11.3, 0, 13), (-11.3, 0, 13), (11.3, 5, 7.8), (-11.3, 5, 7.8)], [(0, 1, 2, 3), (3, 2, 4, 5)]).poly('concrete', [(11, -4.5, 8), (11, 4.5, 8), (11, 0, 12.8)], [(0, 1, 2)], st)
-a.box('concrete', -13, 0, 0, 5.5, 5.5, 18, st).cyl('slate', -13, 0, 18, 3.6, 13, WHITE, 4, r2=.05, rot=math.pi / 4)
-for i in range(6):
-    for y in (-4.5, 4.5): a.box('glass', -8 + i * 3.4, y, 2.4, 1.2, .2, 4)
-export(a, sub=3, reach=4)
+mill('mill', 48, 18, 5, (.95, .74, .66), True)
+a = Asset('church'); st = (.86, .83, .76); dr = (1.12, 1.07, .95); DK = (.16, .15, .14)
+def ch_arch(w, h, n=5):
+    """a pointed window: its outline, from the bottom left"""
+    s = h - w * .87; L = [(-w / 2, 0), (w / 2, 0), (w / 2, s)] + [(w / 2 - w + w * math.cos(k * math.pi / 3 / n), s + w * math.sin(k * math.pi / 3 / n)) for k in range(1, n + 1)]; return L + [(-x, z) for x, z in L[-2:1:-1]]
+def ch_light(a, x, y, z, w, h, side, m='glass', c=WHITE, bars=True):
+    """one in a wall: dressed stone round it and glass in it. side is the way the wall faces: +y, -y, +x or -x"""
+    d, u = {'y': ((0, 1), (-1, 0)), '-y': ((0, -1), (1, 0)), 'x': ((1, 0), (0, 1)), '-x': ((-1, 0), (0, -1))}[side]
+    for g, o, mm, cc in ((.24, .05, 'concrete', dr), (0, .09, m, c)): P = ch_arch(w + g * 2, h + g * 2.2); a.poly(mm, [(x + u[0] * q + d[0] * o, y + u[1] * q + d[1] * o, z - g + v) for q, v in P], [tuple(range(len(P)))], cc)
+    if bars: a.box('concrete', x + d[0] * .1, y + d[1] * .1, z, .13, .13, h - w * .3, dr)
+def ch_gable(a, m, x, w, z, r, s, c): a.poly(m, [(x, -w / 2, z), (x, w / 2, z), (x, 0, z + r)], [(0, 1, 2) if s > 0 else (0, 2, 1)], c)
+def ch_pitch(a, x0, x1, w, z, r, o=.35, c=WHITE): k = o * r / (w / 2); a.poly('slate', [(x0, -w / 2 - o, z - k), (x1, -w / 2 - o, z - k), (x1, 0, z + r), (x0, 0, z + r), (x1, w / 2 + o, z - k), (x0, w / 2 + o, z - k)], [(0, 1, 2, 3), (3, 2, 4, 5)], c).box('concrete', (x0 + x1) / 2, 0, z + r - .08, x1 - x0, .3, .2, dr)
+a.box('concrete', 0, 0, 0, 20.5, 9.5, .7, dr).box('concrete', 0, 0, 0, 20, 9, 5.6, st); [ch_gable(a, 'concrete', s * 10, 9, 5.6, 5.2, s, st) for s in (-1, 1)]; ch_pitch(a, -10.2, 10.2, 9, 5.7, 5.2)
+a.box('concrete', 13, 0, 0, 6.4, 6.8, .7, dr).box('concrete', 13, 0, 0, 6, 6.4, 4.4, st); ch_gable(a, 'concrete', 16, 6.4, 4.4, 3.8, 1, st); ch_pitch(a, 10, 16.3, 6.4, 4.5, 3.8); ch_light(a, 16, 0, 1.7, 2, 3.9, 'x'); a.box('concrete', 16.1, 0, 8.3, .22, .22, 1.3, dr).box('concrete', 16.1, 0, 8.9, .22, .8, .22, dr)
+for i in range(5):
+    x = -7.6 + i * 3.8
+    for y, s in ((-4.5, '-y'), (4.5, 'y')):
+        if not (i == 0 and s == 'y'): ch_light(a, x, y, 1.6, 1.25, 3.3, s)
+        if i: a.box('concrete', x - 1.9, y * 1.06, 0, .6, .8, 3.6, st).box('concrete', x - 1.9, y * 1.03, 3.6, .6, .5, 1, st)
+[ch_light(a, 13, s * 3.2, 1.5, 1, 2.4, 'y' if s > 0 else '-y') for s in (-1, 1)]
+a.box('concrete', -7.6, 5.9, 0, 3, 2.8, 2.7, st); a.poly('concrete', [(-9.1, 7.3, 2.7), (-6.1, 7.3, 2.7), (-7.6, 7.3, 4.5)], [(0, 2, 1)], st).poly('slate', [(-9.4, 4.4, 2.4), (-9.4, 7.6, 2.4), (-7.6, 7.6, 4.6), (-7.6, 4.4, 4.6), (-5.8, 7.6, 2.4), (-5.8, 4.4, 2.4)], [(0, 1, 2, 3), (3, 2, 4, 5)]); ch_light(a, -7.6, 7.3, 0, 1.4, 2.5, 'y', 'planks', (.8, .6, .45), False)
+# the tower: a step in at each stage, a clock, slats where the bells are, and a small spire behind the battlements
+T = -12.9
+for z, w, h in ((0, 6, .8), (.8, 5.6, 6.2), (7, 5.3, 5), (12, 5.1, 3.6)): a.box('concrete', T, 0, z, w, w, h, dr if z == 0 else st)
+[a.box('concrete', T, 0, z, w, w, .28, dr) for z, w in ((6.9, 5.9), (11.9, 5.6), (15.5, 5.6))]; [a.box('concrete', T + sx * 2.6, sy * 2.6, 0, .8, .8, 9.5, st).box('concrete', T + sx * 2.42, sy * 2.42, 15.7, .7, .7, 1.5, dr).cyl('concrete', T + sx * 2.42, sy * 2.42, 17.2, .42, 1, dr, 4, r2=.03, rot=math.pi / 4) for sx in (-1, 1) for sy in (-1, 1)]
+for k in range(3):
+    for s in (-1, 1): a.box('concrete', T - 1.2 + k * 1.2, s * 2.6, 15.7, .62, .3, .85, dr).box('concrete', T + s * 2.6, -1.2 + k * 1.2, 15.7, .3, .62, .85, dr)
+for s, x, y in (('y', T, 2.55), ('-y', T, -2.55), ('-x', T - 2.55, 0), ('x', T + 2.55, 0)):
+    [ch_light(a, x + (q if 'y' in s else 0), y + (q if 'x' in s else 0), 12.7, .85, 2.3, s, 'planks', (.55, .5, .45), False) for q in (-.85, .85)]
+    if s != 'x': u = 'Y' if 'y' in s else 'X'; k = 1.045; X, Y = T + (x - T) * k, y * k; a.cyl('paint', X, Y, 9.6, 1.05, .16, (.92, .88, .76), 20, axis=u).cyl('paint', X, Y, 9.6, .12, .24, DK, 8, axis=u); a.box('paint', X + (.02 if u == 'X' else 0) * (1 if x > T else -1), Y + (.1 * (1 if y > 0 else -1) if u == 'Y' else 0), 9.6, .1 if u == 'Y' else .22, .1 if u == 'X' else .06, .85, DK).box('paint', X + (.25 if u == 'Y' else 0), Y + (.1 * (1 if y > 0 else -1) if u == 'Y' else .25), 9.55, .55 if u == 'Y' else .22, .55 if u == 'X' else .06, .1, DK)
+ch_light(a, T - 2.8, 0, .8, 1.7, 3.2, '-x', 'planks', (.8, .6, .45), False); ch_light(a, T, 2.8, 3.4, .8, 2.2, 'y', bars=False); ch_light(a, T, -2.8, 3.4, .8, 2.2, '-y', bars=False)
+a.cyl('slate', T, 0, 15.7, 2.3, 7.2, WHITE, 8, r2=.04).cyl('bronze', T, 0, 22.7, .04, 1.5, WHITE, 5).box('bronze', T + .25, 0, 23.7, .9, .05, .22, (1.3, 1, .5)).ball('bronze', T, 0, 22.9, .16, (1.3, 1, .5), n=1)
+export(a, sub=1.5, reach=3)
+# the yard round it: a low wall, a roofed gate, the path, stones that have leaned over the years, and two old yews
+a = Asset('kirkyard'); X, Y = 25, 16
+def ch_wall(a, p, q, c=(.82, .8, .74)): L = math.dist(p, q); r = math.atan2(q[1] - p[1], q[0] - p[0]); m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); a.box('concrete', *m, -.6, L, .42, 1.55, c, rot=r).box('concrete', *m, .95, L + .1, .58, .16, dr, rot=r)
+G = -7.6; [ch_wall(a, p, q) for p, q in (((-X, Y), (G - 1.5, Y)), ((G + 1.5, Y), (X, Y)), ((X, Y), (X, -Y)), ((X, -Y), (-X, -Y)), ((-X, -Y), (-X, Y)))]
+[a.box('concrete', G + s * 1.5, Y, -.5, .7, .7, 1.9, dr).box('plank', G + s * 1.35, Y - .8, 0, .2, .2, 2.5, (.55, .42, .3)).box('plank', G + s * 1.35, Y + .8, 0, .2, .2, 2.5, (.55, .42, .3)) for s in (-1, 1)]
+a.poly('slate', [(G - 2, Y - 1.4, 2.35), (G - 2, Y + 1.4, 2.35), (G, Y + 1.4, 3.9), (G, Y - 1.4, 3.9), (G + 2, Y + 1.4, 2.35), (G + 2, Y - 1.4, 2.35)], [(0, 1, 2, 3), (3, 2, 4, 5)]); [a.poly('plank', [(G - 1.6, Y + s * 1.2, 2.5), (G + 1.6, Y + s * 1.2, 2.5), (G, Y + s * 1.2, 3.7)], [(0, 2, 1) if s > 0 else (0, 1, 2)], (.75, .6, .45)) for s in (-1, 1)]
+a.box('concrete', G, 11.6, -.1, 1.9, 8.8, .17, (.8, .78, .72)).box('concrete', G, Y + 5.6, -.5, 2.2, 11.4, .55, (.8, .78, .72)).box('concrete', -10.8, 9.1, -.1, 7, 1.5, .165, (.8, .78, .72))
+g = random.Random(5)
+for i in range(46):
+    x, y = -22 + (i % 12) * 4 + g.uniform(-.6, .6), (13.2, 10.2, -8.2, -12)[i // 12] + g.uniform(-.4, .4)
+    if abs(x - G) < 2 and y > 0 or -15 < x < -6 and 7 < y < 11 or g.random() < .16: continue
+    c = [(.8, .8, .78), (.66, .68, .64), (.9, .85, .74), (.6, .62, .62)][g.randrange(4)]; h = g.uniform(.65, 1.15); k = g.randrange(4); r = g.uniform(-.12, .12); tl = ('X', g.uniform(-.12, .12))
+    if k == 0: a.box('concrete', x, y, -.1, .22, .16, h + .5, c, rot=r, tilt=tl).box('concrete', x, y, h * .72, .72, .15, .2, c, rot=r)
+    else: a.box('concrete', x, y, -.2, .66, .14, h + .2, c, rot=r, tilt=tl).cyl('concrete', x, y, h - .01, .33 if k == 1 else .24, .13, c, 10, axis='Y', rot=r)
+    if g.random() < .2: a.ball('paint', x, y + .5, .1, .14, [(.8, .2, .15), (.95, .85, .4), (.9, .88, .85)][g.randrange(3)], n=1)
+for x, y, s in ((-19.5, -4, 1), (20, 9.6, .85)):
+    a.cyl('plank', x, y, -.2, .42 * s, 2, (.42, .3, .22), 8, r2=.3 * s)
+    for q in range(9): t = q * 2.4; r = (1.5 - q * .12) * s; a.ball('leaf', x + math.cos(t) * r * .8, y + math.sin(t) * r * .8, (1.7 + q * .42) * s, (1.55 - q * .08) * s, (.34, .42, .34), (1, 1, .8), 1)
+[v.co.__iadd__(Vector((random.Random(int(v.co.x * 97 + v.co.y * 53)).uniform(-.16, .16), 0, 0))) for (m, c), b in a.bm.items() if m == 'leaf' for v in b.verts]
+export(a, sub=5, reach=3)
+# the old battery on the island: a round tower at each corner, guns along the front, and grass on the walls where nobody walks now
+a = Asset('fort'); st = (.86, .83, .76); FX, FY = 17, 12
+for s in (-1, 1):
+    a.box('concrete', 0, s * FY, -1, 2 * FX, 3.2, 6.4, st).box('concrete', 0, s * (FY + 1.35), 5.4, 2 * FX, .6, .9, dr).box('grass', 0, s * FY - s * .3, 5.3, 2 * FX - 4, 2, .14, (1.05, 1, .9)).box('concrete', s * FX, 0, -1, 3.2, 2 * FY, 6.4, st).box('concrete', s * (FX + 1.35), 0, 5.4, .6, 2 * FY, .9, dr).box('grass', s * FX - s * .3, 0, 5.3, 2, 2 * FY - 4, .14, (1.05, 1, .9))
+    for i in range(7): a.box('concrete', -12 + i * 4, s * (FY + 1.35), 6.3, 2.1, .6, .8, st)
+    for i in range(5): a.box('concrete', s * (FX + 1.35), -8 + i * 4, 6.3, .6, 2.1, .8, st)
+    for t in (-1, 1):
+        x, y = s * FX, t * FY; a.cyl('concrete', x, y, -1, 4.6, 8.6, st, 16, r2=4.1).cyl('concrete', x, y, 7.4, 4.5, .4, dr, 16).cyl('concrete', x, y, 7.8, 4.2, .15, (.7, .68, .62), 16)
+        for i in range(8): q = i * math.pi / 4; a.box('concrete', x + math.cos(q) * 4.15, y + math.sin(q) * 4.15, 7.8, .55, 1.7, 1.25, st, rot=q)
+        for i in range(3): q = (0 if s > 0 else math.pi) + t * s * (i - .2) * .7; a.box('dark', x + math.cos(q) * 4.36, y + math.sin(q) * 4.36, 3.4, .12, .32, 1.5, rot=q)
+a.box('concrete', 0, 0, -.3, 2 * FX - 3, 2 * FY - 3, .4, (.72, .7, .64)).box('concrete', -4, 2, 0, 13, 6, 3.6, st); a.poly('slate', [(-10.8, -1.3, 3.5), (2.8, -1.3, 3.5), (2.8, 2, 6.1), (-10.8, 2, 6.1), (2.8, 5.3, 3.5), (-10.8, 5.3, 3.5)], [(0, 1, 2, 3), (3, 2, 4, 5)]); [a.poly('concrete', [(x, -1, 3.6), (x, 5, 3.6), (x, 2, 6)], [(0, 1, 2) if x > 0 else (0, 2, 1)], st) for x in (-10.5, 2.5)]; [a.box('glass', -9 + i * 2.6, -1.02, 1.1, 1, .1, 1.5) for i in (0, 1, 3, 4)]; a.box('planks', -3.8, -1.05, 0, 1.2, .12, 2.3, (.8, .6, .45))
+a.box('planks', 5, -FY - 1.62, 0, 3.2, .14, 3.6, (.8, .6, .45)).box('concrete', 5, -FY - 1.6, 3.6, 4.2, .4, .5, dr); [a.box('concrete', 5 + s * 1.9, -FY - 1.6, 0, .6, .4, 3.7, dr) for s in (-1, 1)]
+for i in range(5): x = -10 + i * 4; a.cyl('steel', x, FY + .1, 6.15, .3, 2.7, (.2, .22, .23), 10, axis='Y', r2=.2).box('planks', x, FY - .7, 5.4, .75, 1.6, .5, (.7, .5, .35)); [a.cyl('planks', x + s * .5, FY - .2, 5.75, .32, .16, (.6, .42, .3), 10, axis='X') for s in (-1, 1)]
+a.cyl('paint', 10, 4, 0, .13, 13, CREAM, 8, r2=.07).poly('sail', [(10.1, 4, 12.6), (13, 4.2, 12.3), (13, 4.2, 10.6), (10.1, 4, 10.8)], [(0, 1, 2, 3)], (.7, .16, .12)); export(a, sub=5, reach=3)
 a = Asset('tree'); a.cyl('plank', 0, 0, 0, .28, 3, (.4, .3, .22), 8, r2=.16)
 for x, y, z, r in ((0, 0, 4.6, 2), (1.2, .4, 3.9, 1.4), (-1.1, .6, 4, 1.5), (.2, -1.2, 3.8, 1.4), (.3, .5, 6, 1.3)): a.ball('leaf', x, y, z, r, WHITE, (1, 1, .85), 1)
 rnd = random.Random(2)

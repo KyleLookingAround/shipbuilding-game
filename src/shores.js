@@ -7,7 +7,12 @@ const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
 /* sharp ridges, from 0 to 1 */ const ridge = (x, z) => { let s = 0, k = 1, t = 0; for (const [w, o] of [[880, 3], [410, 17], [190, 41], [95, 67]]) { const n = 1 - Math.abs(2 * lump(x / w + o, z / w - o) - 1); s += n * n * k; t += k; k *= .5; } return s / t; };
 /* 1 where the ground has to stay as it is, falling to 0 over the next w metres */
 const box = (x, z, x0, x1, z0, z1, w) => 1 - ss(0, w, Math.hypot(Math.max(x0 - x, x - x1, 0), Math.max(z0 - z, z - z1, 0)));
-export const kept = (x, z, w = 150) => Math.max(box(x, z, -620, 640, -340, 385, w), box(x, z, -1300, -560, -240, 420, w), box(x, z, -660, 350, -1665, -1405, w * .5));
+/* the ground that's the same on every river: x from and to, z from and to, and how gently it meets the rest */ export const SAME = [[-620, 640, -340, 385, 1], [-1300, -560, -240, 420, 1], [-660, 350, -1665, -1405, .5]];
+export const kept = (x, z, w = 150) => Math.max(...SAME.map(([a, b, c, d, k]) => box(x, z, a, b, c, d, w * k)));
+/* what houses are built of on each river: a texture and a colour for the brick, the plaster, the slates, the tiles and the stone of the church, and what each one's painted */
+export const BUILT = { fjord: { brick: ['plank', .74, .2, .15], wash: ['plank', 1.12, 1.08, 1], tile: ['slate', 1.25, .62, .5], concrete: ['plank', 1.15, 1.13, 1.08], hues: ['#ffffff', '#ffffff', '#f2c070', '#c9d8dc', '#ffffff'] },
+  delta: { brick: ['wash', .98, .62, .42], wash: ['wash', 1.12, .98, .74], slate: ['tile'], concrete: ['wash', 1.05, .82, .56], hues: ['#ffffff', '#ffe0b0', '#f3c3a4', '#e8f0dc', '#ffffff'] },
+  isle: { brick: ['wash', 1.05, .56, .46], wash: ['wash', 1.15, 1.15, 1.12], slate: ['corr', .62, .2, .16], tile: ['corr', .5, .72, .66], concrete: ['wash', 1.18, 1.17, 1.12], hues: ['#ffffff', '#ffe49a', '#a9dfda', '#ffc2b4', '#cfe6b4'] } };
 const cone = (x, z, X, Z, r, h, hole) => { const d = Math.hypot(x - X, z - Z), a = Math.atan2(z - Z, x - X), g = 1 + .1 * Math.sin(a * 9 + Math.sin(a * 4) * 2) * ss(.1, .5, d / r); let y = h * Math.pow(clamp(1 - d / (r * g), 0, 1), 1.55); const rim = h * Math.pow(1 - hole / r, 1.55); return d < hole ? rim - (hole - d) * .7 : Math.min(y, rim); };
 /* how high the land is on this river, from how high it is at home */
 export const LANDS = {
@@ -27,7 +32,7 @@ export const COAT = {
   delta: `{${N_}vec3 mud=mix(vec3(.27,.2,.115),vec3(.38,.3,.18),clamp(n,0.,1.));vec3 c=mix(patchwork(vW.xz*1.7).rgb*vec3(.8,1.02,.75),vec3(.09,.17,.04)*(.6+n2),.35);c=mix(mud,c,smoothstep(-.35,.45,vW.y+n*.3-.15));c=mix(c*.42,c,smoothstep(-7.,-3.2,vW.y));diffuseColor.rgb=mix(diffuseColor.rgb,c,own);}`,
   isle: `{${N_}vec3 sand=vec3(.74,.62,.4)*(.86+.18*n);vec3 wood=mix(vec3(.05,.13,.03),vec3(.16,.26,.05),clamp(n2*.8,0.,1.));vec3 c=mix(sand,wood,smoothstep(1.7,4.6,vW.y+n*1.6));vec3 lava=mix(vec3(.1,.075,.07),vec3(.22,.15,.12),clamp(n,0.,1.));c=mix(c,lava,smoothstep(190.,330.,vW.y+n*90.));vec3 sea=mix(vec3(.02,.13,.19),vec3(.2,.6,.52),smoothstep(-13.,-3.6,vW.y));c=mix(sea,c,smoothstep(-3.7,-2.2,vW.y));diffuseColor.rgb=mix(diffuseColor.rgb,c,max(own,1.-smoothstep(-5.,-3.6,vW.y)));}` };
 /* the water, clean and dirty, and how far you can see */
-export const WATER = { home: ['#17686f', '#0f7d87', 1], fjord: ['#0a3d50', '#08495c', 1], delta: ['#7a5a26', '#6f6430', 1], isle: ['#118f96', '#0aa5a6', .74] };
+/* two colours for the river, dirty and clean, how much of it hides what's under it, and the bed */ export const WATER = { home: ['#1a5f68', '#13727d', 1], fjord: ['#0a3d50', '#08495c', 1], delta: ['#7a5a26', '#6f6430', 1], isle: ['#118f96', '#0aa5a6', .74, '#8f8a6c'] };
 export const AIR = { home: [420, 2600], fjord: [1000, 5200], delta: [450, 2800, '#e2cf9c', .3], isle: [700, 4600, '#cfe6e6', .3] };
 
 /* ---- what's on it ---- */
