@@ -463,6 +463,7 @@ exec(open(__file__.replace('models.py', 'ocean.py')).read())
 exec(open(__file__.replace('models.py', 'ways.py')).read())
 exec(open(__file__.replace('models.py', 'river.py')).read())
 exec(open(__file__.replace('models.py', 'village.py')).read())
+exec(open(__file__.replace('models.py', 'gangs.py')).read())
 exec(open(__file__.replace('models.py', 'works.py')).read())
 exec(open(__file__.replace('models.py', 'museum.py')).read())
 # the first age ships with the game; everything later is fetched quietly while you play

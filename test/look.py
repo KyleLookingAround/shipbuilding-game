@@ -10,7 +10,7 @@ Changed files are picked up by themselves. The browser closes after 20 minutes w
 import http.client, http.server, json, os, re, subprocess, sys, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8931; SHOTS = ROOT + '/shots'
 GAME = "S=>{const {G}=SLIPWAY;G.load(S?G.upgrade(S):G.fresh())}"
-RUN = "([w,x])=>{const {G}=SLIPWAY,f=w?(0,eval)('S=>'+w):()=>1;let n=0;while(!f(G.S)&&n<40000){G.step(.1);n++}for(let i=0;i<x*10;i++)G.step(.1);G.EV.length=0;return n<40000?n/10:-1}"
+RUN = "([w,x])=>{const {G}=SLIPWAY,f=w?(0,eval)('S=>'+w):()=>1;let n=0;while(!f(G.S)&&n<(+window.LONG||15000)){G.step(.1);n++}for(let i=0;i<x*10;i++)G.step(.1);G.EV.length=0;return n<(+window.LONG||15000)?n/10:-1}"
 AIM = "async([S0,l,e])=>{const {G}=SLIPWAY,{GUESTS}=await import('/src/goods.js'),S=G.S,who=k=>{const a=[...GUESTS,...G.AG].find(a=>a.id==k||a.role==k);return a?[a.x,a.h+1.2,a.z]:[0,0,0]};const p=/^[-\\d., ]+$/.test(l)?l.split(',').map(Number):eval(l);const r=e.startsWith('+'),q=e.replace(/^\\+/,'').split(',').map(Number);return [p,r?q.map((v,i)=>v+p[i]):q]}"
 DRAW = """([t,c,n])=>{const {G,W3}=SLIPWAY;for(const a of G.AG)a.v=null;if(t){W3.ctl.maxPolarAngle=3;W3.ctl.minPolarAngle=0;W3.to(W3.V(...t),W3.V(...c),.03)}window.tick(n)}"""
 def stamp(): return max(os.stat(os.path.join(d, f)).st_mtime for r in ('src', 'lib', 'assets') for d, _, F in os.walk(f'{ROOT}/{r}') for f in F) + os.stat(ROOT + '/index.html').st_mtime

@@ -553,18 +553,23 @@ Kyle's idea. **A museum of your own yard, and you can walk round it as one of th
 
 **Later:** the derrick, the first bicycle and the old board from the quay as things to show. Things nobody looks at going into the store. An old brick shed or the old steamer becoming part of it. A gallery on the water. Names of people who've retired, once people retire.
 
-### 23. A gang for every job (M)
+### 23. A gang for every job (done)
 
-**The ship should look busy, and hiring should matter all game.**
+**The ship looks busy, and hiring matters all game.**
 
-- **Gangs.** A rivet squad is four people: one heats, one throws, one holds, one hammers. Lifts have someone waving the crane in. Up to four can share any job, and it goes faster with each.
-- **Cranes that differ.** Each lifts faster than the last, and the Goliath can carry two sections at once. A second crane later. This is the only thing found so far that speeds up the last age.
-- **Site huts.** People wait beside the ship with a brazier and a kettle, not back at their workshop.
-- **Labourers with a round:** sweeping, stacking, moving staging, pushing the handcart, painting lines. Now they stand still for four fifths of the day.
-- **Apprentices** who follow one person about, carry for them and take over when they retire.
-- **At a launch,** people nearby come and the rest lean out of windows and wave.
+- **Gangs.** Every section of a big ship wants a gang: four to build or paint, three to cut, fit or wire, two for the rest. Whoever's free joins one before doing anything else, stays with it from job to job, and lends a hand to other trades out on the ship. A full gang works at more than twice the pace of one person.
+- **A rivet squad** on the steam age ships: one heats, one throws, one holds a bar behind the rivet and one hammers. You can see the hot rivet go through the air. Later one holds the plate and one grinds the welds.
+- **A hut by the ship** with benches round a drum of hot coals. People have their tea there when it's nearer than the canteen, and wait there for their next job. It saves 5 to 10% of the time a ship takes in the first two hours.
+- **Labourers with a round.** They join gangs that are short, bring what the next jobs need on a handcart, and sweep when there's nothing to bring. Before this they stood still four fifths of the day.
+- **Apprentices** go to the same person every time.
+- **At a launch** everyone who isn't down there watching stops and cheers.
+- **"What's holding her up?"** says when a job is short of hands.
 
-*Done when* at least twenty people are on the ship at any moment from 1968, and sending half the yard home costs you a third of your ships.
+*What it came to:* 19 to 21 people up on the ships at once in the last age, where there were 14, and 7 to 8 in 1968, which only has about 30 on a shift. Sending half the yard home costs up to a quarter of the ships, where it used to cost almost nothing. The aims were twenty from 1968 and a third.
+
+*Not done, because it wouldn't have helped:* a second big crane. Sections only wait for the crane one or two seconds in a hundred now, so two at once would be a lot of money for nothing. What a yard is short of is people.
+
+**Later:** retiring, so an apprentice can take over. Moving the staging and painting lines on the ground, which suits 24.
 
 ### 24. The ground and the village (M)
 
@@ -614,7 +619,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 22 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
+1 to 23 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
 
 ## Two sessions at once
 

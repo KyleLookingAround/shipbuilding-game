@@ -3,11 +3,12 @@
 import * as G from './core.js'; import { GOODS, PLACES, LINKS } from './content.js';
 const S = () => G.S, HALF = 45, fresh = () => ({ on: 0, at: {}, worst: null });
 /* what a section can be waiting for. work: someone's on it. walk: someone's on the way. wait: everyone's busy. tea: they're on a break. home: that trade has nobody on nights */
+/* fewer than half the hands the job wants */ const short = (a, j) => { const n = j != S().dock && !a.robot && !a.bot ? G.squad(j.ship, a.t) : 0; return n && (a.aid > S().clk - .5 ? a.aids : 0) < n / 2; };
 const boss = (j, id) => G.AG.find(a => a.id == id && a.j == j);
 /* sections nobody has begun only count when there's little else on the go: a queue at the start of a ship holds nothing up */
 function seen(j) { const L = [], full = G.AG.filter(a => a.j == j && a.at == 'ship' && a.b && !a.fx && !a.stp?.join).length >= G.aboard(j.ship), used = new Set(j.bl.map(b => b.pad)), pads = [...Array(G.pads()).keys()].every(i => used.has(i)), busy = G.open(j), tea = {};
   const on = {}; for (const a of G.AG) if (G.TRADES[a.role] && !a.free) { on[a.role] = 1; if (a.use == 'idle') tea[a.role] = 1; }
-  const who = (t, id, n = 1) => { const a = boss(j, id); L.push([t, a?.work ? a.fx ? 'redo' : 'work' : 'walk', n]); }, none = (t, st, b, n = 1) => L.push([t, G.hooks.short(t) && !b.mat ? 'goods' : st?.at == 'ship' && !st.join && full ? 'room' : st?.at == 'pad' && b.pad == null && pads ? 'pads' : !on[t] && S().st[t].w ? 'home' : tea[t] ? 'tea' : 'wait', n]);
+  const who = (t, id, n = 1) => { const a = boss(j, id); L.push([t, a?.work ? a.fx ? 'redo' : short(a, j) ? 'gang' : 'work' : 'walk', n]); }, none = (t, st, b, n = 1) => L.push([t, G.hooks.short(t) && !b.mat ? 'goods' : st?.at == 'ship' && !st.join && full ? 'room' : st?.at == 'pad' && b.pad == null && pads ? 'pads' : !on[t] && S().st[t].w ? 'home' : tea[t] ? 'tea' : 'wait', n]);
   for (const b of j.bl) { const st = j.ch[b.s]; if (b.told) L.push([LINKS[b.told].b, 'talk', 1]); else if (b.fix) b.fix.c ? who(b.fix.t, b.fix.c) : none(b.fix.t, null, b); else if (!st || G.later(j, b.s)) continue; else if (st.t == 'lift') L.push(['crane', j.lift?.i == b.i ? 'work' : 'wait', 1]);
     else if (st.set) { const K = Object.keys(b.todo || {}); for (const k of K) b.todo[k].c ? who(k, b.todo[k].c, 1 / K.length) : none(k, { at: 'pad' }, { pad: 0, mat: b.todo[k].mat }, 1 / K.length); } else if (b.c) who(st.t, b.c); else if (b.dry > S().clk) L.push([st.t, 'dry', 1]); else if (b.s || b.p || busy < 3) none(st.t, st, b); }
   return L; }
@@ -31,5 +32,6 @@ function why({ t, p }, j) { const s = S(), k = Object.keys(p).sort((a, b) => p[b
   if (k == 'tea') return { k, s: `Work is waiting while the ${who} are on a break.`, ...s.pl.canteen ? { open: 'changes' } : { buy: 'place:canteen' } };
   if (k == 'home') return { k, s: `The ${who} have gone home for the night.` + (st.w < 3 ? ' The third one you hire works nights.' : ''), ...st.w < 3 ? { buy: 'hire:' + t } : { buy: 'tool:' + t } };
   if (k == 'walk') return { k, s: `The ${who} spend longer getting there than doing the job.`, buy: ['place:lane', 'road:', 'place:trike', 'place:hoist', 'place:cable', 'place:pods'].find(a => got(a) && !(a[0] == 'p' && s.pl[a.slice(6)])) || null, open: 'day' };
+  if (k == 'gang') { const n = G.gang(j.ship, t); return { k, s: `A section this size is a job for ${['', 'one', 'two', 'three', 'four'][n]}, and there’s often only one ${G.TRADES[t].who.toLowerCase()} on it. Anyone who’s free joins in.`, buy: st.w < G.most() ? 'hire:' + t : !s.pl.row ? 'place:row' : got('more:row') ? 'more:row' : 'tool:' + t }; }
   if (k == 'wait') return st.w < G.most() ? { k, s: st.w ? `There aren’t enough ${who} to go round.` : `There are no ${who} yet, so you do it all yourself.`, buy: 'hire:' + t } : { k, s: `Every one of the ${who} is busy` + (got('place:row') && !s.pl.row || got('more:row') ? ', and there’s nowhere for anyone else to live.' : '.'), buy: !s.pl.row ? 'place:row' : got('more:row') ? 'more:row' : 'tool:' + t };
   return { k, s: 'The job itself takes a long time.', buy: 'tool:' + t }; }

@@ -3,14 +3,14 @@
 /* the ages by name, as places in AGES. Use these rather than numbers, so that another age can be put in between */
 export const STEAM = 0, BOXES = 1, BIG = 2, CLEAN = 3, OCEAN = 4, FAR = 5;
 export const TRADES = {
-  draw: { n: 'Drawing office', who: 'Designer', sec: 5, cost: 140, k: 1.4 },
-  cut: { n: 'Cutting shed', who: 'Cutter', sec: 4, cost: 420, k: 3 },
-  build: { n: 'Boatshed', who: 'Boatbuilder', sec: 9, cost: 0, k: 1 },
-  fit: { n: 'Engine shop', who: 'Fitter', sec: 7, cost: 900, k: 5 },
-  wire: { n: 'Electrical shop', who: 'Electrician', sec: 6, cost: 4200, k: 11 },
-  paint: { n: 'Paint store', who: 'Painter', sec: 5, cost: 0, k: 1 },
-  check: { n: 'Survey office', who: 'Surveyor', sec: 3, cost: 13000, k: 30 },
-  trial: { n: 'Trials quay', who: 'Captain', sec: 4, cost: 36000, k: 70 } };
+  draw: { n: 'Drawing office', who: 'Designer', sec: 5, gang: 1, cost: 140, k: 1.4 },
+  cut: { n: 'Cutting shed', who: 'Cutter', sec: 4, gang: 2, cost: 420, k: 3 },
+  build: { n: 'Boatshed', who: 'Boatbuilder', sec: 9, gang: 3, cost: 0, k: 1 },
+  fit: { n: 'Engine shop', who: 'Fitter', sec: 7, gang: 2, cost: 900, k: 5 },
+  wire: { n: 'Electrical shop', who: 'Electrician', sec: 6, gang: 2, cost: 4200, k: 11 },
+  paint: { n: 'Paint store', who: 'Painter', sec: 5, gang: 3, cost: 0, k: 1 },
+  check: { n: 'Survey office', who: 'Surveyor', sec: 3, gang: 1, cost: 13000, k: 30 },
+  trial: { n: 'Trials quay', who: 'Captain', sec: 4, gang: 1, cost: 36000, k: 70 } };
 /* what better tools are, in the order they come. TIERS says at which level each one arrives. In between it's a better one of the same */
 export const TIERS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 14, 17, 21], TOOLS = {
   draw: ['Pencils and paper', 'Set squares', 'Drawing boards', 'Slide rules', 'Bending rulers', 'Tracing tables', 'Plan printer', 'Calculators', 'Light pens', 'Drawing screens', 'Headsets', 'Glass tables'],
@@ -24,6 +24,7 @@ export const TIERS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 14, 17, 21], TOOLS = {
 export const ORDER = Object.keys(TRADES), ASHORE = ['fit', 'wire', 'paint'];
 export const PLACES = {
   canteen: { n: 'Canteen', cost: 420, d: 'Short tea breaks. Two trades at one table sometimes solve a problem before it happens.' },
+  hut: { n: 'Hut by the ship', cost: 1100, with: 'canteen', d: 'A stove, a kettle, and benches round a drum of hot coals. Most people have their tea here, instead of walking up to the canteen, and wait here for their next job.' },
   power: { n: 'Power house', cost: 1800, d: 'Turns the machines in every workshop, so everyone works 20% faster. Anyone with nothing to do makes parts on them, for whichever trade is furthest behind, and leaves them beside the ship.' },
   school: { n: 'Training school', cost: 7500, d: 'An evening class. A third of the day shift go each night after work, and it stays with them for four days. While it does, they make 40% fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go.' },
