@@ -599,7 +599,9 @@ What makes it last for months. Today, moving yards gives you perks and the same 
 
 **Later:** cottages, boats and clothes that belong to each river. That starts in 27.
 
-### 26. Review every feature (L)
+### 26. Review every feature (L): done
+
+`docs/review.md` has an answer and a reason for all 285. Eight kinds of problem that had quietly stopped happening were fixed. Everything that needed work has had it, apart from the villages on the other rivers, which are part of 27. The foreman's bicycle, the pallets and selling up went, once Kyle had read it.
 
 Kyle's idea: stop adding, and look at everything that's already there. It comes before 27, so nothing gets polished that's about to go.
 
@@ -641,7 +643,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 25 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, is next because Kyle asked for it before the graphics. 27, everything looks right, follows it, so it only polishes what's staying, and covers the other rivers too.
+1 to 26 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, came before the graphics because Kyle asked for it. 27, everything looks right, is next, so it only polishes what's staying, and covers the other rivers too.
 
 ## Two sessions at once
 

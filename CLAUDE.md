@@ -58,7 +58,7 @@ An idle shipyard game: vanilla ES modules, three.js 0.170 kept in `lib/`, no bui
 
 **Before every commit, run `node tools/offline.mjs`.** People who have played before get the version that list describes, so if it's behind they never see the change. `check.mjs` fails when it's behind. After changing saving, updating or the file list, also run `python3 test/keep.py`.
 
-Every push to a `claude/` branch runs all of the checks below at once on GitHub (`.github/workflows/checks.yml`): quick tests, twelve bot games and the browser checks, in about five minutes. Run `bash test/results.sh` in the background: it waits, says how each went, and sets this version's bot games beside the live one's. Move `main` only when they pass.
+Every push to a `claude/` branch runs all of the checks below at once on GitHub (`.github/workflows/checks.yml`): quick tests, twelve bot games and the browser checks, in about five minutes. Run `bash test/results.sh` in the background: it stops at the first failure and says why (`ALL=1` waits for the rest), or says how each went and sets this version's bot games beside the live one's. Move `main` only when they pass.
 
 **Don't run all of `check.mjs` here.** Run the parts a change touches by name, push, and carry on while GitHub runs everything. The full set takes two and a half minutes and the whole computer.
 

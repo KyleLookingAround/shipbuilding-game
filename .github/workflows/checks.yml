@@ -24,7 +24,9 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save --no-audit --no-fund eslint@9 typescript@5.6
       - run: node test/names.mjs
-      - run: node test/check.mjs ${{ matrix.part }}/4
+      # a name used twice shouldn't hide what the rest would have found
+      - if: ${{ !cancelled() }}
+        run: node test/check.mjs ${{ matrix.part }}/4
   games:
     runs-on: ubuntu-latest
     timeout-minutes: 25

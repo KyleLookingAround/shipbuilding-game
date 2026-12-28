@@ -1,6 +1,6 @@
 # Every feature, reviewed
 
-28 December 2026. Kyle asked for this: is each thing good, do we need it, can it be better, should it go, should it work with more of the rest, should something change? **Nothing has been taken out. That waits for Kyle's yes.**
+28 December 2026. Kyle asked for this: is each thing good, do we need it, can it be better, should it go, should it work with more of the rest, should something change? Everything it asked for has been done since, apart from what's under "What's left".
 
 **How it was judged.** Eighteen saved yards, from five minutes in to the last age, were each played for an hour and a half while everything that happened was counted (`node test/use.mjs`). Most upgrades were played with and without, on the same numbered games (`node test/worth.mjs`). Money was split by where it came from, the panels were looked at on a phone, and the code was searched for which parts of the game use each thing. "Time saved" is how much sooner a ship is finished, and "none" means under 2% either way. Blank means it wasn't measured, or was already in the yard used for measuring. The computer that plays these games never keeps a ship for a job on the river, so those answers rest on the tests and on watching them.
 
@@ -10,29 +10,35 @@
 2. **The Build list was too long:** 17 buttons at 45 minutes and 47 later on, over four screens. It's in groups now.
 3. **Fifty minutes with little new, just before the container age.** From about 100 to 150 minutes three games had only 5, 8 and 12 new things in all. Before that they had about ten every ten minutes. The museum's first room now opens before then, which is a start.
 4. **Eight kinds of problem had stopped happening** once work moved to the ground. They're back.
-5. **Two ways to start again.** "A new yard" loses everything. "Your yards" keeps it.
-6. **Seven things only changed a number.** Six now have something to look at: templates, spotting it early, the digital twin, the radar, a better name and the posters. A sharper eye is left.
-7. **Some things only worked with one other.** The lifeboat, the pilot, the radar and the postwoman now do more. The hut, the old docks and the towing tank are left.
+5. **There were two ways to start again.** "A new yard" lost everything and "Your yards" keeps it, so only that one stayed.
+6. **Seven things only changed a number.** Six now have something to look at: templates, spotting it early, the digital twin, the radar, a better name and the posters. A sharper eye joined the tool box.
+7. **Some things only worked with one other.** The lifeboat, the pilot, the radar and the postwoman now do more, and so do the hut, the old docks and the towing tank.
 
-"Done" below means it was changed after the review, without taking anything away.
+"Done" below means it was changed after the review, and "Gone" that it was taken out.
 
-## What I'd take out, if Kyle agrees
+## What was taken out
 
-| | Why | What happens to it |
+Kyle read this on 28 December 2026 and said it was good, so these went. Their names are still in the code, because old saves have them.
+
+| | Why | What happened to it |
 |---|---|---|
-| Foreman's bicycle | Everyone gets a bicycle with the cobbles | Anyone who chose it gets the lesson points back |
-| Forklifts and pallets | Does what the shadow boards already did | The same |
-| "A new yard" (selling up) | "Your yards" does the job and you keep the old one | Plans and everything bought with them stay |
+| Foreman's bicycle | Everyone gets a bicycle with the cobbles | The lessons came back |
+| Forklifts and pallets | Did what the shadow boards already do | The same |
+| "A new yard" (selling up) | "Your yards" does the job and you keep the old one | Plans, and everything bought with them, moved to that page |
 
-## What I'd put together
+## What was put together
 
-| These | Become |
+| These | Became |
 |---|---|
 | The lane, and the path over the grass | Paths, bought once |
-| Tricycles, trolleys, drones | One line in the Build list, showing the next step |
+| Tricycles, trolleys, drones | Three steps, one at a time |
 | A sharper eye and another tool box | The tool box: 6% faster and 6% fewer mistakes |
 | Smart glasses and electronic mail | Two steps of one change |
 | The museum and the old steamer | One visit and one ticket, with the steamer last |
+
+## What's left
+
+The villages on the other three rivers still look like home, which is in release 27. Recorded sounds are on the roadmap by themselves.
 
 ## Ships, and the job each can stay and do
 
@@ -53,11 +59,11 @@
 | Hydrogen ferry, *the night ferry* | Keep |  | Runs all night. Close to the ferry, but later and cleaner. |
 | Sea sweeper, *cleaning the river* | Keep |  | The water clears and the dolphins come. |
 | Floating farm, *a farm on the water* | Keep |  | Feeds the canteen. |
-| Crewless wing ship, *fetching under sail* | **Change** |  | Does the cargo ship’s job over again. Send her further out, for the things only far ports have. |
+| Crewless wing ship, *fetching under sail* | Done |  | She did the cargo ship’s job over again. Now she calls at a port on every trip, the one that knows you least, and ports that know you pay your ships more. |
 | Floating town, *a town on the water* | Keep |  | The last ship. Two more people in every trade. |
 | Icebreaker, *breaking the ice* | Keep |  | Ends the fjord’s hard part. |
 | Bucket dredger, *digging the channel* | Keep |  | Ends the delta’s. |
-| Clipper, *running before the wind* | **Change** |  | The third ship that fetches. She should race the gales, which are the island’s hard part. |
+| Clipper, *running before the wind* | Done |  | The third ship that fetches. Now a gale is when she earns her keep: when she rides one home, her crew bring back a lesson. |
 
 ## Trades
 
@@ -77,10 +83,10 @@
 | | Answer | Time saved | Why |
 |---|---|---|---|
 | Canteen | Keep |  | Eight other parts of the game use it, more than anything else. |
-| Hut by the ship | **Join up** |  | Only the gangs use it. Riggers and the crew should wait there too, and the foreman’s letter could be written in it. |
+| Hut by the ship | Done |  | Only the gangs used it. The riggers have their tea there now, when there’s nothing to lift. |
 | Power house | Keep | 8% | Real machines and parts made ahead. |
 | Training school | Keep | none | Fewer mistakes, and people walk to it after work. |
-| Works office | **Improve** |  | It buys things for you, but you never see who or why. The clerk should carry the order out to the workshop. |
+| Works office | Done |  | It bought things for you, but you never saw who. A clerk now carries each order round to the workshop. |
 | Dry dock | Keep |  | Repairs, refits and guarantee work. |
 | Progress board | Keep | none | Answers the question everyone asks. |
 | Stores | Keep |  | Half the walking in the yard starts or ends here. |
@@ -91,7 +97,7 @@
 | Posters by the gate | **Done** |  | It was only a number. Now your last ship is painted on it. |
 | Visitors’ room | Keep |  | You can see who’s waiting and how long. |
 | Frame furnace | Keep |  | Good to watch, and uses gas and coal. |
-| Towing tank | **Join up** |  | Only touches trials. It could tell you what the next ship will be bad at, before you build her. |
+| Towing tank | Done |  | It only touched trials. Now it also finds what’s likeliest to go wrong on the next ship, and with everyone looking out for it, that happens a third less often. |
 | Propeller foundry | Keep |  | It costs money while you keep your ships, and pays when you sell them. |
 | Engine test bed | Keep | 2% | Three fewer mistakes a ship. |
 | Forest | Keep |  | The first thing that feeds the yard. |
@@ -99,14 +105,14 @@
 | Engine foundry | Keep |  | The same chain. |
 | Chip works | Keep |  | The same chain, later. |
 | Block hall | Keep |  | Sections start half built. |
-| The lane by the cutting shed | **Change** |  | Two tiny paths, bought once and forgotten. Sell both as one: “Paths”. |
-| A path over the grass | **Change** |  | See the lane. |
-| Carrier tricycles | **Change** |  | Part of a ladder: tricycles, trolleys, drones. Show one step at a time, like the roads. |
-| Trolley round | **Change** |  | See the tricycles. |
+| The lane by the cutting shed | Done |  | Two tiny paths, bought once and forgotten. They’re one now, called Paths. |
+| A path over the grass | Done |  | Comes with the lane. |
+| Carrier tricycles | Done |  | First of a ladder: tricycles, trolleys, drones. The Build list shows one step at a time. |
+| Trolley round | Done |  | Second step. Offered once there are tricycles. |
 | Lifts up the ship | Keep |  | Climbing takes a third as long. |
 | Cable cars | Keep |  | People use it, and it looks splendid. |
 | Pods | Keep |  | The last word in getting about. |
-| Fish market | **Improve** | 1% | Earns more than the museum, the terminal or the trains in the last age. A fish supper shouldn’t. Pay less for the catch late on and let it do more for people. |
+| Fish market | Done | 1% | It earned more than the museum, the terminal or the trains in the last age. The catch pays less from each age to the next. |
 | The Launching Arms | Keep |  | Friends, ideas, evenings and money. |
 | Village shops | Keep | 2% | Loaves and coal that change the next day’s work. |
 | Ropeworks | Keep |  | A finished ship waits if there isn’t any. |
@@ -114,7 +120,7 @@
 | Ship-breaker’s beach | Keep |  | Old ships become new ones. |
 | Passenger landing | Keep |  | Crowds in boats. |
 | Museum | **Done** |  | The best quiet place in the game, and it came too late. The first room now opens in the age of steam. |
-| Museum ship | **Join up** |  | Two things called a museum. Make the old steamer the last stop on the museum’s way round, with one ticket. |
+| Museum ship | Done |  | Now “The old steamer”: the last stop on the way round the museum, on the same ticket. |
 | Sea farm | Keep | 23% | Faster paint and quicker trials. One of the best. |
 | Container terminal | Keep |  | Busy, and it can jam. |
 | Ferry landing | Keep |  | Six other parts of the game use it. |
@@ -128,7 +134,7 @@
 | Dredger | Keep |  | The channel fills if you don’t. |
 | Harbour radar | **Done** |  | Its words promised fog and the game had none. Now there’s fog some mornings, and the radar lets ships go anyway. |
 | Wind farm | Keep | 17% | Works with the weather, and saves a lot. |
-| Drone deck | **Change** | none | Saves nothing by then, because parts are already made ahead. It’s the last step of the fetching ladder: see the tricycles. |
+| Drone deck | Done | none | Third step. Offered once there’s a trolley round. It still saves nothing by then, because parts are already made ahead. |
 | Digital twin lab | **Done** | 1% | There was nothing to look at. Now the ship on your slip turns in the middle of the room, made of light, with the trouble in red. |
 | Tide turbines | Keep |  | Works with the tide. |
 | Sorting works | Keep |  | Rubbish becomes parts. |
@@ -146,7 +152,7 @@
 | Shadow boards | Keep |  | Every game takes it. |
 | Steam whistle | Keep | 5% | You hear it and see them move. |
 | Speaking tubes | Keep | 5% | The foreman stays put. |
-| Foreman’s bicycle | **Remove** | none | Everyone gets a bicycle with the cobbles, so this stops meaning anything. |
+| Foreman’s bicycle | Gone | none | Everyone gets a bicycle with the cobbles, so this stopped meaning anything. Anyone who had it got the lessons back. |
 | Piece rates | Keep | 3% | A real choice, with a bad side. |
 | Take your time | Keep | 1% | The other side of the same choice. Five fewer mistakes a ship. |
 | Floodlights | Keep | 9% | Two shifts at dawn and dusk. |
@@ -168,16 +174,16 @@
 | Learn each other’s work | Keep | slower by 2% | Within the luck of the games. It helps a yard that’s short in one trade. |
 | No blame | Keep | 1% | Twice the lessons. |
 | Another tool box | Keep | 2% | A box you can see. Something to choose when everything’s chosen. |
-| A sharper eye | **Join up** | none | Nothing to see, and too small to notice. Put it into the tool box: 6% faster and 6% fewer mistakes. |
+| A sharper eye | Done | none | Nothing to see, and too small to notice. It’s part of the tool box: 6% faster and 6% fewer mistakes. |
 | A better name | **Done** |  | Now there’s a sign over the way in, and it gets grander each time. |
 | Computer drawing | Keep | 1% | The next ship’s drawn early. |
 | Hard hats for all | Keep | none | Everyone’s hat changes. |
-| Forklifts and pallets | **Remove** | 1% | Does what the shadow boards already did. |
+| Forklifts and pallets | Gone | 1% | Did what the shadow boards already do. The boards do a little more now, and the lessons came back. |
 | Robot welders | Keep | none | They cling to the hull and weld. |
 | Electronic mail | Keep | none | People finish what they’re doing first. |
 | Practice bridge | Keep | 22% | Saves more than any other change. |
 | Robot arms | **Done** | none | They waited for somebody to set them off. Now they start by themselves and make half as many mistakes. No faster, because there are nearly always people free. |
-| Smart glasses | **Join up** | none | A few seconds a ship. Add it to electronic mail as a second step. |
+| Smart glasses | Done | none | Now the step after electronic mail. |
 | Spot it early | **Done** | none | Now a light comes on over the section, and somebody goes to look. |
 | Seaweed glue | Keep | 5% | No sparks, half the time. |
 | Ships write home | Keep | none | Your own ships teach you. |
@@ -194,7 +200,7 @@
 | Head start | Keep |  | Skips the slowest ten minutes. |
 | They followed you | Keep | none | One more in each trade. |
 | The procedures book | Keep |  | Old lessons still count. |
-| Local knowledge | **Improve** |  | Means nothing on the fjord, where there’s no tide to wait for. It should help with ice there. |
+| Local knowledge | Done |  | Meant nothing on the fjord, where there’s no tide to wait for. The ice opens more often there now. |
 
 ## How a workshop looks
 
@@ -368,7 +374,7 @@
 | What flies over | Keep |  | Each one brings somebody who wants a ship. |
 | Seals, dolphins, the race | Keep |  | They tell you how clean the river is. |
 | The postwoman and the cat | **Done** |  | She now brings orders from owners who were very happy last time. |
-| The old docks | **Join up** |  | Ships you’ve sold unload there, but nobody from the yard ever goes. It should be somewhere to work, drink or look round. |
+| The old docks | Done |  | Nobody from the yard ever went. Some evenings they take the train to the sailors’ pub there, and if a ship you built is in, her crew tell them what’s wrong with her. |
 
 ## On the river and the line
 
@@ -376,9 +382,9 @@
 |---|---|---|---|
 | The ferry | Keep |  | Six other parts of the game use it. |
 | The barge | Keep |  | What you’re short of. |
-| The pilot | **Join up** |  | See the pilot station. |
+| The pilot | Done |  | Takes new ships out as soon as fog starts to thin. |
 | The dredger | Keep |  | Keeps the channel clear. |
-| The lifeboat | **Join up** |  | See the lifeboat house. |
+| The lifeboat | Done |  | Now and then somebody it brings in turns out to be an owner, who comes to say thank you. |
 | Steel train | Keep |  | Cut steel. |
 | Workers’ train | Keep |  | People you know get off it. |
 | Goods train | Keep |  | Takes what you can’t use. |
@@ -393,23 +399,23 @@
 |---|---|---|---|
 | Build | **Done** |  | It was up to 47 buttons and four screens. Now it’s in groups, with the cheapest of each showing. |
 | Orders | Keep |  | Clear. Narrow text beside the button on a phone needs more room. |
-| Changes | **Change** |  | Four and a half screens late on. Put what you’ve already chosen behind a button. |
+| Changes | Done |  | Was four and a half screens late on. What you’ve already chosen is behind a button. |
 | Chart | Keep |  | Shows where every minute went. |
-| More | **Change** |  | Fifteen rows. Split it into places to look and settings. |
-| A new yard | **Remove** |  | Selling up loses everything. “Your yards” does the same job and keeps it. Plans and what you buy with them stay. |
+| More | Done |  | Fifteen rows. Places come first and settings last. |
+| A new yard | Gone |  | Selling up lost everything. “Your yards” does the same job and keeps it. Plans, and what you buy with them, are on that page. |
 | Your yards | Keep |  | New. |
-| Your fleet and The river | **Join up** |  | Two pages for your own ships. They’re already tabs of one page, so More only needs one row. |
+| Your fleet and The river | Done |  | One row, for one page with two tabs. |
 | The village | Keep |  | What everyone’s doing tonight. |
 | The sea | Keep |  | Ports that ask for ships. |
 | The city | Keep |  | One button that looks at it. |
-| The bridge | **Join up** |  | Belongs on the city’s page. |
+| The bridge | Done |  | On the city’s row. |
 | Supply chain | Keep |  | Shows what’s stuck. |
 | Look ahead | Keep |  | What the next age brings. |
-| Time in the bank and Speed | **Improve** |  | Coming back already plays what you missed. The words need to say what’s left over. |
+| Time in the bank and Speed | Done |  | The words now say what’s left over after a day of what you missed has been played. |
 | The foreman’s letter | Keep |  | One thing to decide. |
 | Somebody’s own page | Keep |  | Where they live, who they like, what their day went on. |
 | See through their eyes | Keep |  | The best thing in the museum. It could work anywhere. |
 | Keep a copy | Keep |  | Your yard, safe. |
-| Picture speed | **Change** |  | For testing. Move it to the bottom. |
+| Picture speed | Done |  | For testing. It’s at the bottom. |
 | Sound | **Improve** |  | Still made by the computer. Recorded sounds are on the roadmap. |
 | Start from nothing | Keep |  | It asks first. |

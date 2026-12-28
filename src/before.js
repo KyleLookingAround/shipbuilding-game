@@ -32,11 +32,14 @@ function tank(m, dt) { const here = post(tow, 'tank', TOW.u - TOW.half, TOW.v, T
   if (m.pause > 0) { m.pause -= dt; go(tow, at(2.9), dt, 2.4); go(note, at(-.4), dt, 2.4); return; } if (!m.k || m.k.done) return;
   m.x += m.dir * 1.9 * dt; const end = Math.abs(m.x) >= TOW.half && Math.sign(m.x) == m.dir; if (end) m.x = TOW.half * m.dir; go(tow, at(2.9), dt, 3); go(note, at(-.4), dt, 3); if (!end) return;
   const q = key(m.k.ship, m.k.mk), n = m.run[q] = (m.run[q] || 0) + 1, L = Object.keys(LINKS).filter(l => LINKS[l].a == 'trial' && G.applies(l, m.k.ship)); m.dir *= -1; m.pause = 2.6;
-  if (R() < .34 && L.length) { S().ins++; G.learn(pick(L)); say(note, pick(finds)); } else say(note, pick(fine)); if (n >= RUNS) { m.k.done = 1; G.EV.push(['towed', m.k.ship]); } }
+  if (R() < .34 && L.length) { S().ins++; G.learn(pick(L)); say(note, pick(finds)); } else say(note, pick(fine)); if (n >= RUNS) { m.k.done = 1; const w = worst(m.k.ship); if (w) (m.weak ??= {})[q] = w; G.EV.push(['towed', m.k.ship, w]); } }
 
 G.hooks.shape = (ship, i) => !!S().pl.loft && patterns(ship) > i;
+/* a model shows where a ship will give trouble: whatever goes wrong most on her, with what the yard knows now. Everybody keeps an eye out for it, so it happens a third less often on her */
+const worst = ship => Object.keys(LINKS).filter(l => G.applies(l, ship) && G.known(LINKS[l]) && S().st[LINKS[l].a]?.own).sort((a, b) => G.fault(b) - G.fault(a))[0] || null;
+export const weak = j => j && S().pl.tank && me()?.weak?.[key(j.ship, j.mk)] || null; G.hooks.warned = l => weak(S().job) == l ? .66 : 1;
 G.hooks.towed = (ship, mk) => S().pl.tank ? Math.min(1, runs(ship, mk) / RUNS) : 0;
 const list = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1], low = n => /^Mersey/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
 const words = G.hooks.status; G.hooks.status = k => { const m = me(); if (k == 'loft') { const w = m.on?.ship ?? S().job?.ship, n = patterns(w), all = Object.keys(m.pat).filter(q => m.pat[q] >= SHIPS[q].bl).map(q => low(SHIPS[q].n)); return w > 1 && n < SHIPS[w].bl ? `${n} of ${SHIPS[w].bl} patterns made for the ${low(SHIPS[w].n)}.` + (all.length ? ` Finished: ${list(all)}.` : '') : all.length ? `Every pattern is on the wall for these: ${list(all)}.` : 'Waiting for a ship with drawings.'; }
-  if (k == 'tank') { const o = m.k; return !o ? 'Waiting for a new kind of ship.' : o.done ? `The ${low(SHIPS[o.ship].n)} is tested. Waiting for a new kind of ship.` : `Testing a model of the ${low(SHIPS[o.ship].n)}. ${runs(o.ship, o.mk)} of ${RUNS} runs done.`; } return words(k); };
+  if (k == 'tank') { const o = m.k; const w = weak(S().job), said = w ? ` It says to watch ${S().job.name} for this: ${low(LINKS[w].n)}.` : ''; return !o ? 'Waiting for a new kind of ship.' : o.done ? `The ${low(SHIPS[o.ship].n)} is tested. Waiting for a new kind of ship.${said}` : `Testing a model of the ${low(SHIPS[o.ship].n)}. ${runs(o.ship, o.mk)} of ${RUNS} runs done.`; } return words(k); };
 G.systems.push({ id: 'before', fresh: () => ({ pat: {}, on: null, p: 0, hang: 0, run: {}, k: null, x: -TOW.half, dir: 1, pause: 0 }), step(dt, m) { loft(m, dt); tank(m, dt); } });

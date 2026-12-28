@@ -17,7 +17,8 @@ const ride = (g, j) => { const m = G.moored(j.ship); if (!g.out) g.out = [m.z - 
 const ground = make(8001, 'rig', 0, -60, -9), quay = make(8002, 'rig', 2, -40, -9); let last = null;
 function rigging(j, dt) { const on = S().crane > 0 && j?.ship > 1 && j.gone == null; if (!show(ground, on) | !show(quay, on)) return; const s = G.SHIPS[j.ship], l = j.lift, b = l && j.bl[l.i], f = l ? l.t / l.d : 0, front = G.berth(j.ship, j).front;
   const next = b || j.bl.find(b => b.pad != null && j.ch[b.s + 1]?.t == 'lift') || j.bl.find(b => b.pad != null); ground.wave = !!l && f < .45; quay.wave = !!l && f >= .35;
-  if (next) { const p = G.PAD(next.pad ?? 0); go(ground, [p.x + 4.6, p.z + s.B / 2 + 4], dt, l ? 11 : 6); go(quay, [G.secX(j.ship, next.i) + 2.4, front + 2.9], dt, l ? 12 : 6); }
+  if (next) { const p = G.PAD(next.pad ?? 0); go(ground, [p.x + 4.6, p.z + s.B / 2 + 4], dt, l ? 11 : 6); go(quay, [G.secX(j.ship, next.i) + 2.4, front + 2.9], dt, l ? 12 : 6); ground.idle = 0; ground.cup = quay.cup = false; }
+  /* nothing to lift for a while: a mug of tea by the coals */ else if (S().pl.hut && (ground.idle = (ground.idle || 0) + dt) > 9) { const h = G.placeAt('hut'); [ground, quay].forEach((g, i) => { if (go(g, h.at(i ? 4.2 : -4.2, 2), dt, 5)) { g.cup = true; g.face = Math.atan2(g.x - h.at(0, 2.8)[0], g.z - h.at(0, 2.8)[1]); if (!g.say && R() < dt * .02) say(g, pick(['Quiet, isn’t it?', 'Any more in that pot?', 'They’ll shout'])); } }); }
   if (l && last != l) { last = l; if (R() < .6) say(ground, pick(['Take her up', 'Hooked on', 'Mind your heads', 'Up… up…'])); } if (l && f > .5 && !quay.say && l != quay.l) { quay.l = l; if (R() < .6) say(quay, pick(['Left a bit', 'Down… down… stop', 'Lovely', 'Gently now', 'Just like that'])); } }
 /* the owner puts a coin under the first piece, for luck */
 const owner = make(8003, 'owner', 1, ...GATE);

@@ -30,6 +30,8 @@ Written 28 December 2026.
 - People work in gangs on big ships: a rivet squad in the age of steam, welders and grinders later. There's a hut by the ship to wait in, and labourers with a handcart and a broom.
 - A village that keeps up. Every launch pays for five cottages to be done up, and the green by the canteen, the cars and the street lamps change with each age. There's a cat and a postwoman, and you can plant trees.
 - Yards on other rivers: a fjord that freezes, a delta that floods and a warm island with long gales. Each has something good, something hard, and one ship only it can build. The yards you aren't at wait for you and send ships with goods. More, then "Your yards".
+- Fog on some mornings. Nothing is launched into it without a radar, and a pilot goes sooner. Ships the lifeboat saves can bring an owner over, very happy owners order by post, and the crew of a ship you sold will tell your people what's wrong with her, over a drink at the old docks.
+- A Build list in groups, with the cheapest of each showing. The Changes page shows the last three, and the rest are behind a button. What plans buy is on "Your yards".
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
@@ -106,6 +108,8 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 **After other rivers (release 25).** 77 minutes: pictures and browser checks 21, looking at pictures and reading 20, models and photographs 11, editing and looking things up 11, quick tests 8, waiting 3. The slowest single thing was `tools/pictures.py`, at four and a half minutes. It was drawing every frame of four different rivers while they loaded. It only draws the ones it needs now, and all of it takes 1 minute 48 seconds. Two bugs would have reached players if the tests hadn't measured every ship: people working on the three new ships had nowhere to stand, and selling one stopped the game. A list with a line for each ship is easy to miss, so a check now plays a late yard on every river with its own ship.
 
+**After the review (release 26).** About 105 minutes, the longest yet: bot games 32, waiting 15, pictures and browser checks 17, quick tests 17, looking and editing 14. Measuring 285 features is what the games were for, and that won't be needed again. The waste was in waiting. A push had two uses of one name, which stopped GitHub's quick checks in 15 seconds, and `test/results.sh` waited nearly nine minutes for everything else before it said so. It stops at the first failure now and says why, and a name used twice no longer keeps the quick checks from running. Run `node test/names.mjs` last, after the final edit, not before it.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -114,7 +118,7 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 25 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 26 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 

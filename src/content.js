@@ -24,7 +24,7 @@ export const TIERS = [0, 1, 2, 3, 4, 5, 6, 9, 11, 14, 17, 21], TOOLS = {
 export const ORDER = Object.keys(TRADES), ASHORE = ['fit', 'wire', 'paint'];
 export const PLACES = {
   canteen: { n: 'Canteen', cost: 420, d: 'Short tea breaks. Two trades at one table sometimes solve a problem before it happens.' },
-  hut: { n: 'Hut by the ship', cost: 1100, with: 'canteen', d: 'A stove, a kettle, and benches round a drum of hot coals. Most people have their tea here, instead of walking up to the canteen, and wait here for their next job.' },
+  hut: { n: 'Hut by the ship', cost: 1100, with: 'canteen', d: 'A stove, a kettle, and benches round a drum of hot coals. Most people have their tea here, instead of walking up to the canteen, and wait here for their next job. So do the riggers when there’s nothing to lift.' },
   power: { n: 'Power house', cost: 1800, d: 'Turns the machines in every workshop, so everyone works 20% faster. Anyone with nothing to do makes parts on them, for whichever trade is furthest behind, and leaves them beside the ship.' },
   school: { n: 'Training school', cost: 7500, d: 'An evening class. A third of the day shift go each night after work, and it stays with them for four days. While it does, they make 40% fewer mistakes.' },
   office: { n: 'Works office', cost: 15000, d: 'Runs the money side. It hires people and buys tools for you as you go, and a clerk takes each order round to the workshop.' },
@@ -39,7 +39,7 @@ export const PLACES = {
   poster: { n: 'Posters by the gate', cost: 950, d: 'A big hoarding where people come in, with the last ship you launched painted on it. Half as many again stop to ask about a ship.' },
   front: { n: 'Visitors’ room', cost: 5200, d: 'Somewhere warm to wait, with tea and a model ship in a glass case. It has its own clerk, and people wait twice as long before they go elsewhere.' },
   frames: { n: 'Frame furnace', cost: 6800, with: 'cut', d: 'Two smiths heat steel bars until they glow and bend them into a ship’s ribs. Two more carry them down to her. A section with its ribs waiting goes together a third faster.' },
-  tank: { n: 'Towing tank', cost: 140000, with: 'trial', d: 'People pull a small model of the next ship through a long tank of water. More than half the surprises at her trials are found here first.' },
+  tank: { n: 'Towing tank', cost: 140000, with: 'trial', d: 'People pull a small model of the next ship through a long tank of water. More than half the surprises at her trials are found here first. It also shows what’s likeliest to go wrong as she’s built, and with everyone looking out for it, that happens a third less often.' },
   prop: { n: 'Propeller foundry', cost: 150000, with: 'fit', d: 'Casts a bronze propeller for each ship, some of them three times your height. Five people pour it, polish it and haul it round to her stern. Owners pay 8% more for a ship with her own propeller.' },
   bed: { n: 'Engine test bed', cost: 26000, d: 'Runs every engine ashore before it goes in. Three in four engine faults are found here, not on the ship.' },
   /* the harbour. age = when it can be built. What each one really does is in goods.js */
@@ -85,7 +85,7 @@ export const PLACES = {
   ferry: { n: 'Ferry landing', cost: 3200, side: 1, d: 'A ferry across to the city. People come over to look round, spend money at the pub and the shops, and some of them want a ship. They pay a fare each time she comes in. Once you’ve built a ferry, she’s the one that runs.',
     more: { n: 'A boat to the island', cost: 1.1e6, age: BOXES, d: 'A second ferry, out to the island and back.' } },
   /* the railway. See line.js */
-  station: { n: 'Yard station', cost: 36000, side: 1, d: 'A train from town, past the old docks and over the water. One more person can join every trade, and they come to work on it. It brings visitors as well, and people who’ve seen your ships at the docks.' },
+  station: { n: 'Yard station', cost: 36000, side: 1, d: 'A train from town, past the old docks and over the water. One more person can join every trade, and they come to work on it. It brings visitors as well, and people who’ve seen your ships at the docks. Some evenings your own people go the other way, to the sailors’ pub there.' },
   sidings: { n: 'Goods sidings', cost: 62000, side: 1, d: 'When your forest, mine or works fill up, carts bring what you can’t use here. A goods train comes for it and it’s sold in town, so the works never stand idle.' },
   /* the land behind. See land.js */
   farm: { n: 'Home Farm', cost: 9400, side: 1, d: 'Four fields, some cows and sheep, and a windmill. The flour goes to your baker and the milk cart goes to your canteen each morning. After a farm dinner people walk and work a tenth faster until bedtime, and nobody stops for tea.' },
@@ -348,7 +348,7 @@ export const WANTS = ['a taller mast', 'a different colour', 'a bigger galley', 
 export const PERKS = {
   hands: { n: 'Old hands', d: 'One more person in every workshop, who comes with you from your last yard and hardly ever gets anything wrong.' }, purse: { n: 'Deep pockets', d: 'Every ship pays 30% more.' },
   start: { n: 'Head start', d: 'Begin with a better road, a crane and more cash.' }, folk: { n: 'They followed you', d: 'Begin with one more person in every trade.' },
-  book: { n: 'The procedures book', d: 'Every procedure starts one stage further on.' }, tide: { n: 'Local knowledge', d: 'Launch for longer around high water.' } };
+  book: { n: 'The procedures book', d: 'Every procedure starts one stage further on.' }, tide: { n: 'Local knowledge', d: 'Launch for longer around high water. On the fjord, the ice opens more often.' } };
 export const NAMES = ['Merrow Lass', 'Kittiwake', 'Tranmoor', 'Lady Orrell', 'Sandpiper', 'Holt Hill', 'Provider', 'Curlew', 'Thirlmere', 'Good Intent', 'Wallasea', 'Perseverance', 'Bidder’s Pride', 'Oystercatcher', 'Rock Ferry Belle', 'Dunlin', 'Constance', 'Morning Star', 'Eastham', 'Redshank', 'Kestrel', 'Lady Winifred', 'Fair Exchange', 'Turnstone', 'Hoylake', 'Steadfast', 'Annie Birch', 'Shelduck', 'Northern Light', 'Resolute', 'Greta Holm', 'Whimbrel', 'Bright Penny', 'Formby', 'Endeavour of Wirral', 'Guillemot', 'Second Wind', 'Martha Lunt', 'Goldeneye', 'Point of Ayr', 'Halcyon'];
 
 /* ports your own ships sail to. at and via are latitude and longitude, via being the way round by sea. sec is how long it takes there and back, g what the yard could use from there, likes the ships they pay more for */
