@@ -1,6 +1,6 @@
 # Handover
 
-Written 27 December 2026.
+Written 28 December 2026.
 
 ## What works
 
@@ -26,6 +26,7 @@ Written 27 December 2026.
 - Lining up: every section is so many millimetres out, somebody measures it on the ground, and it's trimmed to fit on the ship. The yard gets better at drawing, cutting, joining or lifting, one at a time, and the charts show it.
 - The working ocean, 2055: turbines that work with the tide, boats that pick up litter and a works that makes parts of it, a reef people pay to see, and the floating towns you've sold, tied together past the island.
 - Workshops that grow, from a lean-to to a hall with a meadow on the roof. A second bay, big doors with a trolley, a gallery for a designer and a yard out front can be added. Each has its own colour, and an old shed can be kept for people to photograph.
+- A museum of your own yard, which starts as one room and grows. You can go round it with any visitor and see it through their eyes. School parties, other shipbuilders, owners and your own people come, and each leaves something behind.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.

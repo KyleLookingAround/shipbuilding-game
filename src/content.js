@@ -74,6 +74,7 @@ export const PLACES = {
   breaker: { n: 'Ship-breaker’s beach', cost: 500000, age: BOXES, side: 1, makes: 'scrap', cap: 14, cart: 1, d: 'Old ships are run ashore and cut up. The steel goes back to the furnace. Comes with a truck.',
     more: { n: 'A bigger crane', cost: 1.4e8, age: BIG, d: 'Old ships come apart twice as fast, and come more often.' } },
   landing: { n: 'Passenger landing', cost: 3e7, age: BIG, side: 1, d: 'Cruise ships anchor in the river and send people ashore in boats. They walk round the yard, and spend money at the market, the pub and the old steamer.' },
+  relics: { n: 'Museum', cost: 2.4e6, age: BOXES, d: 'One room in an old workshop, west of the ropeworks, with your first boats in glass cases and your worst mistake on the wall. People come to see it on a day out, with the school, or from other yards. It can grow.' },
   museum: { n: 'Museum ship', cost: 5e7, age: CLEAN, side: 1, d: 'An old steamer in the old harbour. Visitors walk down from the bus, buy a ticket and look round.' },
   kelp: { n: 'Sea farm', cost: 8e7, age: CLEAN, side: 1, d: 'A boat brings in seaweed for the paint shop. Painters work 40% faster and the paint dries as it goes on. Nothing grows on it, so she slips through the water and trials are quicker too.',
     more: { n: 'A second raft', cost: 1.7e9, age: CLEAN, d: 'Twice the seaweed every trip, and room to store it.' } },
@@ -149,6 +150,22 @@ export const SPOT = { build: [-1, 0], paint: [1, 0], draw: [-1, 1], cut: [1, 1],
 export const NEXT = ['draw', 'cut', 'fit', 'wire', 'check', 'trial'];
 /* a = who finds it, b = who has to put it right, p = how likely in a section, ask = the question that stops it, and the answer, age = when it starts to happen.
    Each age brings its own. The yard's good habits don't help with those until it has met them a few times (see fault in core.js) */
+/* the rest of the museum. Each part needs the money, the age, and sometimes another part first */
+export const WINGS = {
+  hall: { n: 'The glass hall', cost: 4e7, age: BIG, d: 'A big room under a curved glass roof, with the first of every kind of ship you’ve built and something splendid in the middle. You choose what.' },
+  hard: { n: 'A ship ashore', cost: 7e7, age: BIG, d: 'One of your old ships stands on blocks behind the museum, with stairs up to her deck. You choose which.' },
+  craft: { n: 'The makers’ wing', cost: 3e8, age: CLEAN, needs: 'hall', d: 'How it was done: a diver’s suit, half a container, everyone’s names in brass, and every lesson the yard has learnt. Shipbuilders copy them down.' },
+  seas: { n: 'The new seas wing', cost: 4e9, age: OCEAN, needs: 'hall', d: 'Grass on the roof, a wall of glass, and the whole sea floating in the middle of the room. For the ships nobody had thought of when the museum opened.' }
+};
+/* what can stand in the middle of the hall. m is its model and s how big it is there */
+export const MIDS = {
+  anchor: { n: 'Anchor', d: 'Off one of your early ships. It took six people to move it.', m: 'p_anchor', s: 1.3 },
+  screw: { n: 'Propeller', d: 'The first one the foundry cast, polished every Friday.', m: 'p_screw', s: 1.4, with: 'prop' },
+  engine: { n: 'Ship’s engine', d: 'It still turns over, if you ask the curator nicely.', m: 'u_engine', s: 1.5, with: 'bed' },
+  arm: { n: 'Robot arm', d: 'The first robot to weld a ship here. Children wave at it.', m: 'arm', s: .9, age: BIG },
+  bell: { n: 'Diving bell', d: 'Two people sat in this at the bottom of the river.', m: 'j_bell', s: .8, age: CLEAN },
+  drone: { n: 'Sea drone', d: 'It flew eleven thousand miles looking for litter.', m: 'o_drone', s: 1.3, age: OCEAN }
+};
 export const LINKS = {
   pb: { a: 'paint', b: 'build', n: 'Rough seams', s: ["There's a gap here", 'I’ll smooth it down'], ask: ['Smooth enough for you?', 'A bit more just there'], p: .62 },
   bd: { a: 'build', b: 'draw', n: 'Parts don’t fit', s: ["This part won't fit", 'Let me redraw it'], ask: ['Can you build this?', 'If you make it wider'], p: .46 },

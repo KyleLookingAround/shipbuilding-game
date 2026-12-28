@@ -466,7 +466,7 @@ When a ship is finished you choose: hand her to her owner, send her to sea to ea
 
 - **All seventeen, done.** More, then "The river". Ask for a boat and the yard builds her next, or keep one that's already in your fleet. The first five work the river from the start. The cargo ship fetches what the yard is short of, the lifting ship lands whole sections made somewhere else, the gas carrier fills two gasholders that heat the frame furnace and the cottages, and the container ship, liner, cruise ship and wing ship take turns at the berths.
 - **The newest five, done.** The wind farm ship puts up eight turbines out past the lanes, and each drives one trade's workshop when it blows. The hydrogen ferry runs all night. The sweeper clears the river over a few days: the water changes colour, fish and seals come back, and dolphins swim ahead of her. Two people go out to the floating farm every morning and carry the crates up to the canteen. The floating town sends people to the shops and the pub twice a day, and two more workers for each trade.
-- **Left for later:** the liner tied up as a hotel, a lifting ship bringing a crane or a bridge span, and tourists for the museum (release 22).
+- **Left for later:** the liner tied up as a hotel, a lifting ship bringing a crane or a bridge span.
 
 *Done when* you'd build one of every kind because of what she does, and you can tell what a yard has built by looking at its river.
 
@@ -532,27 +532,26 @@ You can tell the age, and whose yard it is, from the rooftops: the colours and r
 
 **Later:** looks for the canteen, the power station, the school and the offices.
 
-### 22. The museum (L)
+### 22. The museum (done)
 
-Kyle's idea. **A museum of your own yard, and you can walk round it as one of the visitors.**
+Kyle's idea. **A museum of your own yard, and you can walk round it as one of the visitors.** It stands on the grass west of the ropeworks, from 1968, with a path up to it from the village.
 
-- **What's in it is what you did.** A model of the first ship of each kind, in a glass case. The derrick, when you replace it. The first bicycle, a rivet hammer, the old board from the quay. A wall of names of people who've retired. A corner for the worst mistake, and what the yard learnt from it.
-- **It grows.** One room in an old workshop, then a hall, then a wing for each age, then a dry dock with a whole ship in it, then a gallery on the water. The old steamer that's tied up now becomes part of it. If you kept an old brick shed (release 21), it can go in there.
-- **See it through their eyes.** Tap a visitor and choose "See what they see". The view drops to their eye level and walks with them: through the door, past the desk, from one thing to the next. Drag to look round. A line of words says what they think, and it depends on who they are.
+- **What's in it is what you did.** A model of the first ship of each kind you built, in a glass case with her own name on the card and her own colour. The mistake your yard has made most, with how many times. Drawings by the school. What's gone wrong and how much of it you've learnt to stop. Your people's names on brass.
+- **It grows.** One room in an old workshop, then a glass hall, one of your own ships standing ashore behind it with stairs up to her deck, a makers' wing, and a wing for the new seas with the whole world turning in the middle. You choose what stands in the middle of the hall (an anchor, a propeller, an engine, a robot arm, a diving bell or a drone) and which ship comes ashore.
+- **See it through their eyes.** Tap a visitor, or pick one from the museum's page, and choose "See what they see". The view is theirs: through the door, past the desk, from one thing to the next, and up on deck. Drag to look round. A line of words says what they think. The same button is there when you follow anyone else.
 - **Who comes, and what they leave behind:**
 
 | Visitor | How they come | What happens after |
 |---|---|---|
-| Tourists | Ferry, cruise ship, tram | They buy a ticket and a cup of tea, and tell people at home, so more come |
-| Shipbuilders from other yards | By sea, in twos and threes | They stop at the tools, talk to your people, and both sides learn something |
-| School parties | The tram, holding hands | One of them comes back years later as an apprentice |
-| Owners | The visitor boat | They look at a model for a long time, then ask for one like it |
-| Your own old hands | On foot | They stand by the ship they built |
+| People on a day out | The lane, the ferry, the train, your cruise ships | They buy a ticket and a cup of tea. If they liked it, more come |
+| Shipbuilders from other yards | In twos, early | They stop at the tools and the mistakes, then go to a workshop, and your people learn something |
+| The school, every third day | In a line behind the teacher | New drawings on the board, and a few days later one of them asks for a job |
+| Owners | On their own | They stop at a model they like, then walk to the office and ask for one |
+| Your own people | After work, with friends | They stand by the ship they built |
 
-- **It needs looking after.** A curator dusts, mends and swaps what's on show. Things nobody looks at go into the store. A tired museum gets quieter.
-- **Money only when someone walks in,** the same as everywhere else.
+- **Curators carry each new thing in** from a crate by the door, and dust. A ticket costs more when there's more to see, and a bigger place holds more people, so the whole museum earns about four times what one room does.
 
-*Done when* you can follow three different visitors round and each walk is worth watching, and you can tell one yard's museum from another's.
+**Later:** the derrick, the first bicycle and the old board from the quay as things to show. Things nobody looks at going into the store. An old brick shed or the old steamer becoming part of it. A gallery on the water. Names of people who've retired, once people retire.
 
 ### 23. A gang for every job (M)
 
@@ -615,7 +614,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 17 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
+1 to 22 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
 
 ## Two sessions at once
 
