@@ -110,6 +110,8 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 **After the review (release 26).** About two hours, the longest yet: bot games 35 minutes, quick tests 17, pictures and browser checks 16, waiting 15, looking and editing 15, writing the rest. Measuring 285 features is what the games were for, and that won't be needed again. The waste was in waiting. A push had two uses of one name, which stopped GitHub's quick checks in 15 seconds, and `test/results.sh` waited nearly nine minutes for everything else before it said so. It stops at the first failure now and says why, and a name used twice no longer keeps the quick checks from running. Run `node test/names.mjs` last, after the final edit, not before it. One more lesson: four days of `test/pace.mjs` hid a change that cost early yards 8% of their ships. `DAYS=8` showed it, and trying each push in turn found it in two minutes.
 
+**After everything looks right (release 27).** Much of it was done while release 26 was being checked, so nothing was spent waiting. After that, 33 minutes: 21 of pictures and browser checks, 9 of looking, the rest editing. The slowest step was `test/perf.py`, ten minutes for three yards in two versions, because it waited in real time while the browser drew frames nobody counted. It stops the clock now and takes 36 seconds a yard where it took 104. `AGAINST=folder` counts another copy of the game beside this one, with the same dice, so the two can be compared fairly. `RIVER=home,fjord,isle` does several rivers.
+
 ## Not checked
 
 - **Smoothness on a real phone.** It loads and runs on Kyle's, but nothing has been timed since the harbour grew. More, then "Picture speed", now shows the number. The drawing work has been roughly halved since then, but only counted, not felt. The game lowers its own resolution when it's slow.
@@ -118,7 +120,7 @@ Four times now, one plug-in had silently thrown away another's answer to the sam
 
 ## Next
 
-`roadmap.md` has the plan. Releases 1 to 26 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
+`roadmap.md` has the plan. Releases 1 to 27 are in, but release 1 still wants a number from a real phone and a try in Safari, and release 2 a shorter wait late on. First, play it on a phone. If it's slow, run `python3 test/perf.py late why`. The biggest costs left are the workshops and their roofs, at about eight materials each, drawn again for shadows.
 
 Avoid Mixamo: its raw files may not be passed on, and this repo is public.
 
