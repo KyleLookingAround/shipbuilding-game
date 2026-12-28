@@ -1,7 +1,7 @@
 /* The village keeps up with the yard. Every ship you launch pays for a few cottages to be done up, and two handymen go round with a ladder and do them one at a time.
    They also make the green by the canteen into something new in each age, and plant trees, which take an hour to grow up. The postwoman goes to every door in the morning, and there's a cat. lanes.js draws all of it.
    COTS in layout.js is every cottage: which of the five kinds, x, height, z, which way round, and size. If the lanes ever move, make that list again */
-import * as G from './core.js'; import { LAYOUT as L } from './layout.js'; import { curve, GUESTS } from './goods.js'; import { clock } from './day.js'; import { GATE, make, say, show } from './stages.js'; import { trek } from './rounds.js';
+import * as G from './core.js'; import { LAYOUT as L } from './layout.js'; import { curve, GUESTS } from './goods.js'; import { clock } from './day.js'; import { GATE, make, say, show } from './stages.js'; import { trek } from './rounds.js'; import { byPost, posted } from './orders.js';
 const S = () => G.S, me = () => G.S?.sys.cottages, R = Math.random, pick = a => a[R() * a.length | 0], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const COTS = L.cots, /* how wide, deep and tall each kind is, how high its roof goes above that, and where the door is */ KIND = [null, { w: 9, d: 6.5, h: 4.9, r: 2.6, o: 0 }, { w: 8, d: 6.2, h: 4.7, r: 3, o: 2 }, { w: 11, d: 6.6, h: 5.2, r: 2.6, o: 1.375 }, { w: 7, d: 6, h: 3, r: 3.2, o: 1.75 }, { w: 13, d: 7, h: 5.4, r: 2.8, o: 1.625 }];
 /* somewhere beside a cottage, in metres: along it, and away from the lane */
@@ -35,9 +35,10 @@ function handymen(dt, m) { const t = clock(), o = t > 6 && t < 20.5 && m.q[0]; m
 /* ---- the post. Every door on the lanes, nearest first, starting from the shops ---- */
 export const post = make(8510, 'post', 1, 0, 0); post.carry = 'clip'; const DEPOT = G.placeAt('street').at(3, 6.6), DOORS = (() => { const A = [...L.homes], P = []; let p = [-120, 118]; while (A.length) { const i = A.reduce((b, q, i) => far(q, p) < far(A[b], p) ? i : b, 0); p = A.splice(i, 1)[0]; P.push(p); } return P; })();
 let round = { n: -1, i: 0, w: 0 };
-function letters(dt) { const t = clock(), n = S().sys.day.n; if (round.n != n && t > 7.4 && t < 9) round = { n, i: 0, w: 0 }; const out = round.n == n && t < 15;
+function letters(dt) { const t = clock(), n = S().sys.day.n; if (round.n != n && t > 7.4 && t < 9) round = { n, i: 0, w: 0, o: R() < .4 ? byPost() : null }; const out = round.n == n && t < 15;
   if (!out || round.i > DOORS.length) { if (GUESTS.includes(post) && trek(post, DEPOT, dt, 6)) show(post, false); return; }
   if (!GUESTS.includes(post)) { [post.x, post.z] = DEPOT; post.goal = null; show(post, true); }
+  /* an order goes up to the yard first */ if (round.o) { const r = G.room(S().pl.office ? 'office' : 'draw'); if (!trek(post, r.at(0, 7.4), dt, 6.6)) return; if ((round.w += dt) < 1.4) { if (!post.say) say(post, pick(['One for the yard', 'It’s got a ship on the stamp', 'Somebody wants a boat'])); return; } posted(round.o); round.o = null; round.w = 0; }
   const last = round.i == DOORS.length, to = last ? G.placeAt('street').at(3, 7) : DOORS[round.i]; if (!trek(post, to, dt, 6.6)) return; if ((round.w += dt) < .9) return; round.w = 0; round.i++; if (!last && !post.say && R() < .22) say(post, pick(['A parcel for you!', 'Only bills', 'One from your mother', 'Lovely morning', 'Sign here, please', 'A postcard! Lucky you'])); }
 /* ---- the cat. It sleeps where it's warm, and goes to see about the fish ---- */
 export const cat = { x: -48.6, z: 5, h: 0, s: 'sleep', t: 20, on: -1 }; const PERCH = [{ x: -44, z: 5.2, y: .02, warm: 1 }, { x: 7, z: 70, y: .55 }, { x: 18, z: 33, y: .55 }, { x: -86.6, z: 80.4, y: .02, fish: 1 }, { x: 24.5, z: 60.6, y: .02 }, { x: -55, z: 66, y: .55 }];

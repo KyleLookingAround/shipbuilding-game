@@ -36,4 +36,7 @@ function step(dt, m) { const t = clock(), day = t > 7.5 && t < 17.5, j = S().job
   clients.forEach((g, i) => { if (!m.c.some(c => c.g == i) && GUESTS.includes(g)) hide(g); }); }
 /* how far the last forty got: how many reached each step, and why the others didn't */
 export const funnel = () => { const L = me()?.log || []; return STEPS_.map((n, i) => ({ n, k: L.filter(([f]) => f > i || i == 0).length, why: L.filter(([f]) => f == i).reduce((o, [, w]) => (o[w] = (o[w] || 0) + 1, o), {}) })); };
+/* a letter. Somebody who was very happy with their last ship writes for another, and the postwoman brings it up to the office in the morning */
+export function byPost() { const m = me(); if (!m || !open() || m.table.length >= TABLE) return null; const busy = [...m.c, ...m.table, S().job, S().two, S().quay].map(o => o?.who), L = Object.keys(m.own).filter(k => OWNERS[k] && !OWNERS[k].odd && like(k) > 1 && !busy.includes(k)); if (!L.length) return null; const who = pick(L); return { who, ship: wish(), tr: OWNERS[who].tr, mk: S().mk, deal: 1 + .04 * Math.min(5, like(who)) }; }
+export function posted(o) { const m = me(); if (m.table.length >= TABLE || m.table.some(q => q.who == o.who)) return; m.table.push({ ...o, at: S().clk }); G.EV.push(['letter', OWNERS[o.who].n, o.ship]); }
 G.systems.push({ id: 'orders', fresh: () => ({ c: [], table: [], next: null, own: {}, log: [], fame: 0, pace: 200, last: 0, t: 8, quiet: 0, buzz: 0, friend: 0 }), step });

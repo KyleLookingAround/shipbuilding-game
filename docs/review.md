@@ -6,13 +6,15 @@
 
 ## What matters most
 
-1. **Getting ready to launch beats working faster.** The fitting-out quay saves 20% and the practice bridge 22%. About twenty upgrades that sound good save nothing you'd notice, though many of them stop mistakes or are worth watching.
-2. **The Build list is too long.** 17 buttons at 45 minutes, 47 later on, over four screens. "Long shop for the…" appears eight times.
-3. **Fifty minutes with little new, just before the container age.** From about 100 to 150 minutes three games had only 5, 8 and 12 new things in all. Before that they had about ten every ten minutes. The museum's first room should open there.
-4. **Eight kinds of problem had stopped happening** once work moved to the ground. Fixed.
+1. **A few things do most of the work.** The sea farm (23%), glass workshops (23%), the practice bridge (22%), the fitting-out quay (20%), the wind farm (17%) and big doors (13%) save far more than anything else. About twenty upgrades save nothing you'd notice, though many of them stop mistakes or are worth watching.
+2. **The Build list was too long:** 17 buttons at 45 minutes and 47 later on, over four screens. It's in groups now.
+3. **Fifty minutes with little new, just before the container age.** From about 100 to 150 minutes three games had only 5, 8 and 12 new things in all. Before that they had about ten every ten minutes. The museum's first room now opens before then, which is a start.
+4. **Eight kinds of problem had stopped happening** once work moved to the ground. They're back.
 5. **Two ways to start again.** "A new yard" loses everything. "Your yards" keeps it.
-6. **Seven things only change a number.** Each needs something to look at: templates, spotting it early, the digital twin, the radar, a better name, the posters and a sharper eye.
-7. **Some things only work with one other.** The lifeboat, the pilot, the hut, the old docks and the towing tank would all be better joined to more.
+6. **Seven things only changed a number.** Six now have something to look at: templates, spotting it early, the digital twin, the radar, a better name and the posters. A sharper eye is left.
+7. **Some things only worked with one other.** The lifeboat, the pilot, the radar and the postwoman now do more. The hut, the old docks and the towing tank are left.
+
+"Done" below means it was changed after the review, without taking anything away.
 
 ## What I'd take out, if Kyle agrees
 
@@ -28,7 +30,6 @@
 |---|---|
 | The lane, and the path over the grass | Paths, bought once |
 | Tricycles, trolleys, drones | One line in the Build list, showing the next step |
-| Eight rebuilds, eight front yards | One line that opens a list of workshops |
 | A sharper eye and another tool box | The tool box: 6% faster and 6% fewer mistakes |
 | Smart glasses and electronic mail | Two steps of one change |
 | The museum and the old steamer | One visit and one ticket, with the steamer last |
@@ -77,7 +78,7 @@
 |---|---|---|---|
 | Canteen | Keep |  | Eight other parts of the game use it, more than anything else. |
 | Hut by the ship | **Join up** |  | Only the gangs use it. Riggers and the crew should wait there too, and the foreman’s letter could be written in it. |
-| Power house | Keep |  | Real machines and parts made ahead. |
+| Power house | Keep | 8% | Real machines and parts made ahead. |
 | Training school | Keep | none | Fewer mistakes, and people walk to it after work. |
 | Works office | **Improve** |  | It buys things for you, but you never see who or why. The clerk should carry the order out to the workshop. |
 | Dry dock | Keep |  | Repairs, refits and guarantee work. |
@@ -87,7 +88,7 @@
 | Fitting-out quay | Keep | 20% | Saves more than any other upgrade. |
 | Mould loft | Keep |  | Better drawings, and it remembers each kind of ship. |
 | New cottages | Keep |  | Two more people in each trade. |
-| Posters by the gate | **Join up** |  | Only a number. The poster could show the last ship you launched. |
+| Posters by the gate | **Done** |  | It was only a number. Now your last ship is painted on it. |
 | Visitors’ room | Keep |  | You can see who’s waiting and how long. |
 | Frame furnace | Keep |  | Good to watch, and uses gas and coal. |
 | Towing tank | **Join up** |  | Only touches trials. It could tell you what the next ship will be bad at, before you build her. |
@@ -112,9 +113,9 @@
 | Steelworks | Keep |  | The middle of the chain. |
 | Ship-breaker’s beach | Keep |  | Old ships become new ones. |
 | Passenger landing | Keep |  | Crowds in boats. |
-| Museum | **Change** |  | The best quiet place in the game, and it comes too late. Open the first room in the age of steam, where there’s least to do. |
+| Museum | **Done** |  | The best quiet place in the game, and it came too late. The first room now opens in the age of steam. |
 | Museum ship | **Join up** |  | Two things called a museum. Make the old steamer the last stop on the museum’s way round, with one ticket. |
-| Sea farm | Keep |  | Faster paint, quicker trials. |
+| Sea farm | Keep | 23% | Faster paint and quicker trials. One of the best. |
 | Container terminal | Keep |  | Busy, and it can jam. |
 | Ferry landing | Keep |  | Six other parts of the game use it. |
 | Yard station | Keep |  | Workers and visitors. |
@@ -122,18 +123,18 @@
 | Home Farm | Keep | none | Bread and milk that people work on. |
 | Quarry and canal | Keep | none | Mended roads you can see. |
 | Barge wharf | Keep | none | Two thirds of the price. |
-| Lifeboat house | **Join up** |  | Pays, and that’s all. The owner of a ship you save should come and order one. |
-| Pilot station | **Join up** | none | Only your own ships use it. Terminal ships should too. |
+| Lifeboat house | **Done** |  | It paid, and that was all. Now the owner of a ship you save comes over to see the yard, and pays a bit more. |
+| Pilot station | **Done** | none | Only your own ships used it. Now a pilot takes new ships out in thin fog too. Terminal ships come from the other end, so they’re left out. |
 | Dredger | Keep |  | The channel fills if you don’t. |
-| Harbour radar | **Improve** |  | Only a number. Its words mention fog, and the game has none. With fog, it would be what lets a launch go ahead at all. |
-| Wind farm | Keep |  | Works with the weather. |
-| Drone deck | **Change** |  | The last step of the fetching ladder. See the tricycles. |
-| Digital twin lab | **Improve** | 1% | A third fewer mistakes and nothing to look at. Show the next ship in light on its floor, with the trouble spots in red. |
+| Harbour radar | **Done** |  | Its words promised fog and the game had none. Now there’s fog some mornings, and the radar lets ships go anyway. |
+| Wind farm | Keep | 17% | Works with the weather, and saves a lot. |
+| Drone deck | **Change** | none | Saves nothing by then, because parts are already made ahead. It’s the last step of the fetching ladder: see the tricycles. |
+| Digital twin lab | **Done** | 1% | There was nothing to look at. Now the ship on your slip turns in the middle of the room, made of light, with the trouble in red. |
 | Tide turbines | Keep |  | Works with the tide. |
 | Sorting works | Keep |  | Rubbish becomes parts. |
 | Reef garden | Keep |  | Fish, dolphins and trips. |
-| Robot house | Keep |  | They don’t drink tea. |
-| Fusion plant | Keep |  | The end of waiting for wind. |
+| Robot house | Keep | 2% | They don’t drink tea. |
+| Fusion plant | Keep | 9% | The end of waiting for wind. |
 | Sea spaceport | Keep |  | Uses engines and chips you’d have too many of. |
 
 ## Changes
@@ -144,45 +145,45 @@
 | Parts carts | Keep |  | Early, clear, and you see them. |
 | Shadow boards | Keep |  | Every game takes it. |
 | Steam whistle | Keep | 5% | You hear it and see them move. |
-| Speaking tubes | Keep |  | The foreman stays put. |
-| Foreman’s bicycle | **Remove** |  | Everyone gets a bicycle with the cobbles, so this stops meaning anything. |
-| Piece rates | Keep |  | A real choice, with a bad side. |
+| Speaking tubes | Keep | 5% | The foreman stays put. |
+| Foreman’s bicycle | **Remove** | none | Everyone gets a bicycle with the cobbles, so this stops meaning anything. |
+| Piece rates | Keep | 3% | A real choice, with a bad side. |
 | Take your time | Keep | 1% | The other side of the same choice. Five fewer mistakes a ship. |
-| Floodlights | Keep |  | Two shifts at dawn and dusk. |
-| Apprentices | Keep |  | Real youngsters. |
-| Templates | **Improve** | none | Three fewer mistakes, and nothing to see. Hang wooden shapes by each door, and have people hold them up against their work. |
+| Floodlights | Keep | 9% | Two shifts at dawn and dusk. |
+| Apprentices | Keep | 5% | Real youngsters. |
+| Templates | **Done** | none | Now there are wooden shapes by every door, and people hold them up against the work. |
 | Power guillotine | Keep | none | Two at once. |
 | Pipe bender | Keep | 3% | Idle people bend pipes. |
 | Cable winch | Keep | 3% | Two at once. |
 | Spray rig | Keep | none | Two at once. |
 | X-ray scanner | Keep | 1% | Three at once, and misses nothing. |
-| Two more tugs | Keep |  | You can see them hold her. |
+| Two more tugs | Keep | 3% | You can see them hold her. |
 | Top rating | Keep |  | A surveyor comes and taps. |
 | Owner’s cabin | Keep |  | Works with owners who change their mind. |
 | Small batches | Keep | none | Quicker to put right. |
-| Limit work in progress | Keep |  | A real idea from real yards. |
-| Build quality in | Keep |  | The same. |
+| Limit work in progress | Keep | 3% | A real idea from real yards. |
+| Build quality in | Keep | 3% | The same. |
 | Fix problems first | Keep | slower by 2% | Red lamps and running. |
-| Teams that finish the job | **Improve** | slower by 4% | Slows an ordinary yard down a little. People should only stay on if nobody else is near. |
-| Learn each other’s work | **Improve** | slower by 2% | The same. |
+| Teams that finish the job | **Done** | slower by 4% | It slowed an ordinary yard by 4%. People now only stay on if nobody else is free, and it costs nothing. |
+| Learn each other’s work | Keep | slower by 2% | Within the luck of the games. It helps a yard that’s short in one trade. |
 | No blame | Keep | 1% | Twice the lessons. |
 | Another tool box | Keep | 2% | A box you can see. Something to choose when everything’s chosen. |
 | A sharper eye | **Join up** | none | Nothing to see, and too small to notice. Put it into the tool box: 6% faster and 6% fewer mistakes. |
-| A better name | **Improve** |  | Something to choose for ever, but only a number. The sign over the gate should get grander each time. |
-| Computer drawing | Keep |  | The next ship’s drawn early. |
-| Hard hats for all | Keep |  | Everyone’s hat changes. |
+| A better name | **Done** |  | Now there’s a sign over the way in, and it gets grander each time. |
+| Computer drawing | Keep | 1% | The next ship’s drawn early. |
+| Hard hats for all | Keep | none | Everyone’s hat changes. |
 | Forklifts and pallets | **Remove** | 1% | Does what the shadow boards already did. |
-| Robot welders | Keep |  | They cling to the hull and weld. |
-| Electronic mail | Keep |  | People finish what they’re doing first. |
+| Robot welders | Keep | none | They cling to the hull and weld. |
+| Electronic mail | Keep | none | People finish what they’re doing first. |
 | Practice bridge | Keep | 22% | Saves more than any other change. |
-| Robot arms | **Improve** | none | Measured, and it saves nothing. Find out why, then make the robot start the next piece by itself. |
+| Robot arms | **Done** | none | They waited for somebody to set them off. Now they start by themselves and make half as many mistakes. No faster, because there are nearly always people free. |
 | Smart glasses | **Join up** | none | A few seconds a ship. Add it to electronic mail as a second step. |
-| Spot it early | **Improve** | none | Two fewer mistakes, and nothing to see. A light should come on over the section that’s about to go wrong, and someone should go and look. |
+| Spot it early | **Done** | none | Now a light comes on over the section, and somebody goes to look. |
 | Seaweed glue | Keep | 5% | No sparks, half the time. |
 | Ships write home | Keep | none | Your own ships teach you. |
-| Printed parts | Keep |  | Nobody fetches. |
-| Swarm crews | Keep |  | Bright specks round whoever’s working. |
-| Lighter approvals | Keep |  | Half the sections skip the survey. |
+| Printed parts | Keep | 4% | Nobody fetches. |
+| Swarm crews | Keep | 9% | Bright specks round whoever’s working. |
+| Lighter approvals | Keep | 6% | Half the sections skip the survey. |
 
 ## Things you keep for ever
 
@@ -191,7 +192,7 @@
 | Old hands | Keep | 5% | White beards, and hardly ever wrong. |
 | Deep pockets | Keep |  | A number, but a welcome one. |
 | Head start | Keep |  | Skips the slowest ten minutes. |
-| They followed you | Keep |  | One more in each trade. |
+| They followed you | Keep | none | One more in each trade. |
 | The procedures book | Keep |  | Old lessons still count. |
 | Local knowledge | **Improve** |  | Means nothing on the fjord, where there’s no tide to wait for. It should help with ice there. |
 
@@ -201,18 +202,18 @@
 |---|---|---|---|
 | Lean-to | Keep | slower by 5% | Everyone starts in a lean-to. |
 | Brick shed | Keep |  | What most people think of. |
-| Long shop | **Change** | 3% | Eight rows that look the same in the Build list, and again for every look after it. Use one row, “Rebuild a workshop”, that opens a list. |
-| Glass hall | **Change** |  | See the long shop. |
-| Grown hall | **Change** |  | See the long shop. |
+| Long shop | **Done** | 3% | It was eight rows that look the same. They’re one group now. |
+| Glass hall | Keep | 15% | Saves 15%, and you can see why. |
+| Grown hall | Keep | 23% | Saves 23%. The best thing in its age. |
 
 ## Things to add to a workshop
 
 | | Answer | Time saved | Why |
 |---|---|---|---|
-| A yard out front | **Change** |  | Eight more rows. One row for the lot, and it could be bought for every workshop at once. |
+| A yard out front | Keep | none | Somewhere to sit with a mug of tea. |
 | A second bay | Keep | 2% | Two more can work. |
-| Big doors and a trolley | Keep |  | The trolley saves a walk. |
-| A gallery | Keep |  | Mistakes put right on the spot. |
+| Big doors and a trolley | Keep | 13% | Parts go straight to the ship. Worth far more than it looks. |
+| A gallery | Keep | 3% | Mistakes put right on the spot. |
 
 ## The museum’s wings
 
@@ -359,14 +360,14 @@
 | Lining up | Keep |  | Kyle’s own layer. It’s on every chart. |
 | Rust and refits | Keep |  | Your fleet needs you. |
 | Gales | Keep |  | Boats stay in, ships get into trouble, turbines spin. |
-| Fog | **Improve** |  | The radar’s words promise it, and the game hasn’t got any. Add it: no launches without radar. |
+| Fog | **Done** |  | New. It lies on the river some mornings, mostly in autumn. The ferries feel their way and nothing’s launched without a radar. |
 | Seasons | Keep |  | Snow, harvest, blossom. |
 | The village growing with the age | Keep |  | Five cottages for every launch. |
 | The city | Keep |  | Buildings with your ships’ names on. |
 | The bridge | Keep |  | You carry the deck out yourself. |
 | What flies over | Keep |  | Each one brings somebody who wants a ship. |
 | Seals, dolphins, the race | Keep |  | They tell you how clean the river is. |
-| The postwoman and the cat | **Join up** |  | She should bring owners’ letters and orders. |
+| The postwoman and the cat | **Done** |  | She now brings orders from owners who were very happy last time. |
 | The old docks | **Join up** |  | Ships you’ve sold unload there, but nobody from the yard ever goes. It should be somewhere to work, drink or look round. |
 
 ## On the river and the line
@@ -390,7 +391,7 @@
 
 | | Answer | | Why |
 |---|---|---|---|
-| Build | **Change** |  | Up to 47 buttons and four screens long. Put it in groups, one step at a time: the ship, getting parts there, getting about, people, supplies, the harbour. |
+| Build | **Done** |  | It was up to 47 buttons and four screens. Now it’s in groups, with the cheapest of each showing. |
 | Orders | Keep |  | Clear. Narrow text beside the button on a phone needs more room. |
 | Changes | **Change** |  | Four and a half screens late on. Put what you’ve already chosen behind a button. |
 | Chart | Keep |  | Shows where every minute went. |
