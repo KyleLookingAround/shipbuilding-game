@@ -8,7 +8,7 @@ const FOR = { bender: 'fit', winch: 'wire', spray: 'paint', xray: 'check', sim: 
 const /* start at a later number, so that several computers can play different games */ FROM = +(process.env.FROM || 0), HOURS = +(process.env.HOURS || 2), GAMES = +(process.env.GAMES || 4), [, , ...want] = process.argv;
 if (want[0] == '#') { process.env.SEED = want[3]; const short = process.env.SHORT; await import('./seed.mjs'); const G = await import('../src/core.js'), [, what, age] = want; await import('../src/goods.js'); const Y = await import('../src/works.js');
   /* yards like the ones bots have halfway through each age: how many people and what tools in each trade */
-  const s = G.fresh(), A = +age, SHIP = [5, 8, 10, 12, 14][A], T0 = [[8, 6], [8, 5], [8, 6], [7, 4], [5, 3], [8, 6], [3, 2], [2, 1]]; s.age = A; G.ORDER.forEach((k, i) => { const [w, t] = T0[i]; s.st[k] = { own: true, w: A ? 8 : w, t: t + [0, 3, 7, 10, 14][A] }; });
+  const s = G.fresh(), A = +age, SHIP = [5, 8, 10, 12, 14, 16][A], T0 = [[8, 6], [8, 5], [8, 6], [7, 4], [5, 3], [8, 6], [3, 2], [2, 1]]; s.age = A; G.ORDER.forEach((k, i) => { const [w, t] = T0[i]; s.st[k] = { own: true, w: A ? 8 : w, t: t + [0, 3, 7, 10, 14, 18][A] }; });
   for (const k of ['pub', 'canteen', 'stores', 'forest', 'mine', 'foundry', 'steel', 'rope', 'loft', 'frames']) s.pl[k] = 1; if (A > 2) s.pl.chips = 1; if (A > 1) s.pl.hall = 1; s.cards.carts = s.cards.boards = 1;
   s.ashore = A ? ['fit', 'wire', 'paint'] : ['paint']; s.carts = A ? 6 : 4; s.crane = A ? 4 : 2; s.road = A ? 4 + (A > 1) + (A > 3) : 3; s.rail = 2; s.men = A ? 6 : 2; s.want = SHIP; s.built.fill(2, 0, SHIP + 1); s.cash = 1e12;
   const [kind, k] = what.split(/[:@]/); /* 'short': the trade it's for has far too few people, and is what holds every ship up */
@@ -18,7 +18,7 @@ if (want[0] == '#') { process.env.SEED = want[3]; const short = process.env.SHOR
     for (const j of [q, G.S.quay]) if (j) { const f = far(j), o = was.get(j.id) || 0; if (f > o) { made += f - o; was.set(j.id, f); } wrong += j.back - (back.get(j.id) || 0); back.set(j.id, j.back); }
     for (const a of G.AG) if (!a.free && !a.off && !a.bot && G.TRADES[a.role]) { const u = a.b ? (a.q[0]?.t == 'work' ? 'work' : a.q[0]?.t == 'go' ? 'walk' : 'job') : a.use == 'wait' || !a.q.length ? 'wait' : a.use || 'other'; U[u] = (U[u] || 0) + 1; } }
   console.log(JSON.stringify({ made, wrong, U })); process.exit(0); }
-const G = await import('../src/core.js'), L = [['nothing', 0], ['nothing', 1], ['nothing', 2], ['nothing', 3], ['nothing', 4], ['tool:', 0], ['hand:', 0]];
+const G = await import('../src/core.js'), L = [['nothing', 0], ['nothing', 1], ['nothing', 2], ['nothing', 3], ['nothing', 4], ['nothing', 5], ['tool:', 0], ['hand:', 0]];
 for (const k in G.CARDS) L.push(['card:' + k, G.CARDS[k].age || 0]); for (const k of ['hands', 'folk']) L.push(['perk:' + k, 0]); for (const k of ['power', 'school', 'board', 'fish', 'street', 'quay', 'bed', 'kelp', 'wind', 'fusion', 'twin', 'drones', 'bots', 'farm', 'quarry', 'wharf', 'pilot']) if (G.PLACES[k]) L.push(['place:' + k, G.PLACES[k].age || 0]);
 G.LOOKS.forEach((l, i) => i != 1 && L.push(['look:look' + i, l.age || 0])); for (const k in G.ADDS) L.push(['add:' + k, Math.max(1, G.ADDS[k].age || 0)]);
 /* PART=3/10 does the third tenth of the list, so that ten computers can share it */
