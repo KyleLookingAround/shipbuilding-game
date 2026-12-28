@@ -50,6 +50,8 @@ export const WAITS = [840, 480]; function ask(m, dt) { for (const a of m.asks) a
 export function send(f, id, how) { f.once = how == 1 ? id : 0; if (how == 2) f.port = id; else if (f.port == id || how == 0) f.port = 0; f.next = null; }
 export const orders = (f, id) => f.once == id ? 1 : f.port == id ? 2 : 0;
 
+/* the wing ship goes where you're known least, and each visit is worth a quarter of what answering a port's call is */
+G.hooks.nextPort = () => PORTS.filter(p => friend(p.id) < FRIENDS).sort((a, b) => friend(a.id) - friend(b.id) || a.sec - b.sec)[0]?.id || PORTS[0].id; G.hooks.portName = k => port(k)?.n || k; G.hooks.called = (b, k) => { const m = me(); if (!m) return; const was = friend(k); m.fr[k] = Math.min(FRIENDS, was + .25); if (Math.floor(m.fr[k]) > Math.floor(was)) G.EV.push(['known', b.name, port(k).n]); };
 G.systems.push({ id: 'sea', fresh: () => ({ asks: [], n: 90, fr: {}, st: null, wait: 1, done: 0, last: -1 }), step(dt, m) { blow(m, dt); ask(m, dt); } });
 
 /* ---- in words ---- */

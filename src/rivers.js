@@ -16,7 +16,7 @@ export const frozen = () => ice() > SOLID && !(cut() > .8);
 /* the way the board's icebreaker comes: in from the sea, along the front of the yard, round, and out again */
 let W = null; export const way = () => W ||= measure(curve([[985, -330], [560, -250], [300, -196], [60, -182], [-70, -186], [-112, -214], [-70, -240], [80, -236], [330, -262], [600, -330], [985, -352]], 4)); const V = 15;
 function icy(dt, m) { m.cut = Math.max(0, (m.cut || 0) - dt); if (m.brk) { const a = m.brk.d; m.brk.d += V * dt; if (a < way().L * .45 && m.brk.d >= way().L * .45) { m.cut = OPEN; G.EV.push(['ice', 'cut']); } if (m.brk.d >= way().L) m.brk = null; return; }
-  const on = ice() > SOLID; if (on != !!m.froze) { m.froze = on; G.EV.push(['ice', on ? own() ? 'held' : 'set' : 'gone']); m.next = 30; } if (!on || own()) return; if ((m.next = (m.next ?? EVERY) - dt) <= 0) { m.next = EVERY; m.brk = { d: 0 }; } }
+  const on = ice() > SOLID; if (on != !!m.froze) { m.froze = on; G.EV.push(['ice', on ? own() ? 'held' : 'set' : 'gone']); m.next = 30; } if (!on || own()) return; if ((m.next = (m.next ?? EVERY) - dt * (1 + .2 * G.perk('tide'))) <= 0) { m.next = EVERY; m.brk = { d: 0 }; } }
 export const cutter = () => { const b = me()?.brk; if (!b) return null; const [x, z, a] = along(way(), b.d); return { x, z, a, v: V }; };
 
 /* ---- the delta: spring tides, floods and mud ---- */
