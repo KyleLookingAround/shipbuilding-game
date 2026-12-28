@@ -226,7 +226,17 @@ export const SHIPS = [
   { id: 'sweeper', n: 'Sea sweeper', L: 106, B: 23, H: 10, bl: 16, w: 2162, pay: 1.05e9, due: 15, load: 6, long: 5, min: 14, need: ORDER, age: OCEAN, after: 2 },
   { id: 'raft', n: 'Floating farm', L: 120, B: 25, H: 9, bl: 18, w: 2442, pay: 3.71e9, due: 16, load: 6, long: 6.4, min: 15, need: ORDER, age: OCEAN, after: 2 },
   { id: 'wing', n: 'Crewless wing ship', L: 124, B: 19, H: 11, bl: 18, w: 5568, pay: 1.02e10, due: 17, load: 6, long: 6, min: 15, need: ORDER, age: FAR, after: 3 },
-  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 8960, pay: 4.48e10, due: 20, load: 8, long: 8, beds: 1, min: 18, need: ORDER, age: FAR, after: 3 }];
+  { id: 'town', n: 'Floating town', L: 124, B: 25, H: 12, bl: 18, w: 8960, pay: 4.48e10, due: 20, load: 8, long: 8, beds: 1, min: 18, need: ORDER, age: FAR, after: 3 },
+  /* the ones only a yard on another river builds. What they're worth and how long they take go with the best of the others you can build, so they're always worth building. core.js works that out */
+  { id: 'ice', n: 'Icebreaker', L: 92, B: 22, H: 11, bl: 14, due: 11, need: ORDER, river: 'fjord' },
+  { id: 'digger', n: 'Bucket dredger', L: 86, B: 20, H: 8, bl: 14, due: 11, need: ORDER, river: 'delta' },
+  { id: 'clipper', n: 'Clipper', L: 112, B: 16, H: 10, bl: 16, due: 11, need: ORDER, river: 'isle' }];
+/* the rivers you can have a yard on. good and hard are what's different there, ship is the one that puts the hard part right, and sends is what a yard there sends your others */
+export const RIVERS = {
+  home: { n: 'The home river', at: 'on the home river', d: 'Wide and busy, with a city on the other side.', good: 'Trains, trams, a city full of people who want ships, and a port in every direction.', hard: 'You can only launch at high water.', sends: 'engine' },
+  fjord: { n: 'The fjord', at: 'on the fjord', d: 'Deep water with mountains straight up on both sides.', good: 'It’s deep right up to the slip, so a ship can go the moment she’s ready, whatever the tide. Timber costs half as much.', hard: 'The water freezes every winter. Then nothing can be launched or landed until somebody cuts a way through.', ship: 'ice', sends: 'timber' },
+  delta: { n: 'The delta', at: 'on the delta', d: 'Flat land, brown water, sandbanks and enormous tides.', good: 'Barges come in from everywhere, so whatever you buy costs a third less.', hard: 'A big ship only floats off on a spring tide, which is every fourth high water. It comes over the quay as well, and leaves the steel rusty.', ship: 'digger', sends: 'plate' },
+  isle: { n: 'The warm island', at: 'on the warm island', d: 'Palm trees, clear water and a volcano.', good: 'There’s no winter, paint dries in half the time, and twice as many people come to visit.', hard: 'Everything comes a long way by sea, so whatever you buy costs half as much again. Gales last twice as long.', ship: 'clipper', sends: 'timber' } };
 export const AT = Object.fromEntries(SHIPS.map((s, i) => [s.id, i]));
 /* what each kind does if you keep her to work on the river. n is the job, d what she does, c what changes because she's there, most how many there's work for, at a place she needs first, miss what somebody in the village says when there isn't one */
 export const TASKS = {
@@ -246,6 +256,9 @@ export const TASKS = {
   sweeper: { n: 'Cleaning the river', d: 'Goes round and round the river, taking out whatever’s floating in it.', c: 'The water clears over a few days. Fish and seals come back, and then the dolphins, and people come over to look for them.', most: 1, miss: 'You can’t see your own oar in that water.' },
   raft: { n: 'A farm on the water', d: 'Lies at anchor out in the river. Two people go out to her every morning and bring back what’s ripe.', c: 'Half goes to the canteen, and a good dinner makes people work 10% faster until evening. The rest is sold.', most: 1, miss: 'Fresh lettuce in January. Imagine that.' },
   town: { n: 'A town on the water', d: 'Lies at anchor beyond the lanes with people living on her. Her boat brings them over to the shops and the pub, twice a day.', c: 'Two more people can work in each trade.', most: 1, miss: 'I’d live out there if I could. You’d wake up to nothing but water.' },
+  ice: { n: 'Breaking the ice', d: 'Goes up and down in front of the yard all winter, smashing the ice before it can set.', c: 'There’s always a way through, so ships are launched and landed all winter.', most: 1, miss: 'Frozen in again. Somebody ought to do something about that ice.' },
+  digger: { n: 'Digging the channel', d: 'Brings mud up from the bed of the river off the slip, one bucket after another, and lands it along the edge of the yard.', c: 'After two days the channel’s deep enough for any ship on any high water, and the bank she’s made keeps the river out.', most: 1, miss: 'I had fish in my kitchen this morning. Live ones.' },
+  clipper: { n: 'Running before the wind', d: 'The wind never drops out here. She goes over the sea for whatever the yard is shortest of, for half what the merchant asks.', c: 'The harder it blows, the sooner she’s back, and nobody has to buy a lump of coal.', most: 2, miss: 'My grandmother came here under sail. You never see one now.' },
   wing: { n: 'Fetching under sail', d: 'Sails by herself, day and night, and fetches like the cargo ship. The harder it blows, the sooner she’s back.', c: 'Even a gale doesn’t keep her out.', most: 2, miss: 'That wind’s going to waste.' } };
 export const TRAITS = {
   plain: { n: 'No fuss', d: 'A straightforward job.', pay: 1, due: 0 },

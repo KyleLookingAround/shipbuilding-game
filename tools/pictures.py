@@ -24,8 +24,20 @@ SET.update(lane=[['street', 0, 0, 0, 3, [3, 5]], *bikes((-.7, .7, .1, '#c8412f')
 SET.update(look0=[['k_wall0'], ['k_roof0']], look1=[['wall_cut'], ['roof_cut']], look2=[['k_wall2'], ['k_roof2a'], ['k_shut']], look3=[['k_wall3'], ['k_roof3c'], ['k_shut']], look4=[['k_wall4'], ['k_roof4b'], ['k_shut']], add_front=[['k_front']], add_bay=[['room_wire'], ['k_wall2'], ['k_bay2']], add_doors=[['room_fit'], ['k_wall2'], ['k_doors'], ['k_shut'], ['etruck', -13.5, .1, 0]], add_gallery=[['room_cut'], ['k_wall2'], ['k_shut'], ['k_gal']])
 SET.update(relics=[['q_a'], ['q_ar']], wing_hall=[['q_b'], ['q_br']], wing_craft=[['q_c'], ['q_cr']], wing_seas=[['q_d'], ['q_dr']], wing_hard=[['q_e'], *[['q_block', x, 0, -22] for x in (-9, -5, -1, 3, 7)], ['q_stair', -14, 0, -13]])
 CW, CH, COLS = 240, 168, 8
+# the four rivers, for the page of your yards: a yard of 1968 on each, from where it shows best
+YARD = """k=>{const {G}=SLIPWAY,S=G.fresh();for(const t of G.ORDER)S.st[t]={own:true,w:3,t:2};for(const p of ['canteen','school','quay','stores','landing','ferry','pub','station'])if(p in G.PLACES)S.pl[p]=1;S.age=1;S.road=3;S.crane=3;S.rail=1;S.built=G.SHIPS.map((_,i)=>i<8?2:0);S.n=20;S.cash=1e5;S.sys.day.n=3;S.sys.day.h=.2;S.sys.rivers.at=k;S.at=Date.now();return JSON.stringify(S)}"""
+SEE = dict(home=((0, 30, -300), (70, 62, 150)), fjord=((0, 60, -300), (70, 62, 150)), delta=((-120, 0, 720), (-290, 80, 480)), isle=((-40, 50, -300), (70, 62, 150)))
+def rivers(b):
+    out = Image.new('RGB', (560, 280 * 4)); url = f'http://127.0.0.1:{srv.server_port}/'; g = b.new_page(); g.goto(url); g.wait_for_function('window.SLIPWAY', timeout=180000); made = {k: g.evaluate(YARD, k) for k in SEE}; g.close()
+    for i, k in enumerate(SEE):
+        g = b.new_context(viewport={'width': 1120, 'height': 560}).new_page(); g.add_init_script("localStorage.setItem('slipway-6', %s)" % json.dumps(made[k])); g.goto(url); g.wait_for_function('window.SLIPWAY&&SLIPWAY.W3.ready(14)', timeout=180000)
+        g.add_style_tag(content='body>*:not(#host){display:none!important}'); g.evaluate("([t,c])=>{const {G,W3}=SLIPWAY;for(let i=0;i<300;i++)G.step(.1);W3.ctl.maxPolarAngle=3;W3.to(W3.V(...t),W3.V(...c),.03)}", [list(v) for v in SEE[k]]); g.wait_for_timeout(6000); out.paste(Image.open(io.BytesIO(g.screenshot())).convert('RGB').resize((560, 280), Image.LANCZOS), (0, 280 * i)); g.close()
+    out.save(ROOT + '/assets/ui/rivers.webp', quality=80, method=6); print('rivers', out.size)
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'
+    b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    if 'places' not in sys.argv: rivers(b)
+    if 'rivers' in sys.argv: b.close(); sys.exit()
+    g = b.new_page(viewport={'width': 400, 'height': 300}); local = ROOT + '/node_modules/three/'
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY&&SLIPWAY.W3.ready(14)', timeout=180000); shot = lambda *a: g.evaluate('a=>SLIPWAY.W3.snap(...a)', list(a)); img = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA')
     # one sheet of ships as each is usually painted, then one for each hull colour, so a picture can match the real ship. The game fetches those as it needs them
     if 'places' in sys.argv:   # the ships haven't changed, so keep their sheets: python3 tools/pictures.py places

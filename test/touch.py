@@ -39,7 +39,7 @@ STILL = "{let w=[],t0=performance.now();const r=window.requestAnimationFrame.bin
 kind, saves = sys.argv[1], sys.argv[2:]; srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Files); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    g = b.new_page(viewport={'width': 300, 'height': 200}); g.on('pageerror', lambda e: print('ERROR', e)); g.add_init_script(STILL)
+    g = b.new_page(viewport={'width': 300, 'height': 200}); g.on('pageerror', lambda e: print('ERROR', e)); g.add_init_script(STILL); g.add_init_script("localStorage.setItem('slipway-6', %s)" % json.dumps(open(saves[0]).read()))   # the land is made as the page opens, so every save given has to be on the same river as the first
     g.goto(f'http://127.0.0.1:{srv.server_address[1]}/'); g.wait_for_function('window.SLIPWAY&&SLIPWAY.W3.ready(3)&&SLIPWAY.W3.ready(16)', timeout=90000)
     for f in saves:
         g.evaluate('()=>{window.halt=0}'); g.evaluate("S=>{const {G}=SLIPWAY;G.load(G.upgrade(S));document.getElementById('go')?.click()}", json.load(open(f))); g.wait_for_timeout(4500); g.evaluate('()=>{window.halt=1}'); g.wait_for_timeout(300); print(os.path.basename(f))

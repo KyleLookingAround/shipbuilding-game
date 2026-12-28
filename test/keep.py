@@ -1,4 +1,4 @@
-"""Can anyone lose a yard, or be left with half an update? python3 test/keep.py [copies|offline|back]
+"""Can anyone lose a yard, or be left with half an update? python3 test/keep.py [copies|rivers|offline|back]
 Serves a copy of the game, then tries copies in files, a damaged save, no signal, an update on the title screen, an update while playing, and an update that only half arrived.
 Set CHROME to use an installed Chrome."""
 import http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
@@ -51,6 +51,23 @@ with sync_playwright() as p:
         n = h.inner_text('#panel h2'); h.click('[data-follow]'); h.wait_for_selector('#goal .por'); ok('and you can go along with them', n in h.inner_text('#goal') and h.evaluate('!!SLIPWAY.W3.trailing()')); h.click('#goal [data-follow]'); ok('until you stop', h.evaluate('SLIPWAY.W3.trailing()'), None)
         h = back(8); h.click('#go'); h.click('#lapse'); h.wait_for_selector('.let'); ok('a tap skips it, and nothing is lost', h.evaluate('SLIPWAY.G.S.bank') > 8 * 3600 - 700)
         h = back(.01); h.click('#go'); h.wait_for_timeout(1500); ok('a minute away is nothing to write about', h.query_selector('.let'), None); g.context.close(); h.context.close()
+    if only in ('', 'rivers'):
+        g = person(False); g.goto(U); opened(g); g.click('#go'); halt(g); g.evaluate("()=>{const {G}=SLIPWAY;G.S.cash=555555;G.S.earned=4e8;G.S.built[6]=1;G.S.n=20}"); here = lambda g: g.evaluate("SLIPWAY.G.S.sys.rivers.at"); plans = lambda g: g.evaluate("SLIPWAY.G.S.plans")
+        def go(g, k):
+            g.evaluate("SLIPWAY.show('yards')")
+            with g.expect_navigation(): g.click(f'[data-river={k}]')
+            opened(g); g.click('#go'); halt(g)
+        go(g, 'fjord'); ok('a yard on the fjord is new', here(g) == 'fjord' and g.evaluate('SLIPWAY.G.S.cash') < 5000); n = plans(g); ok('your plans came too', n > 0)
+        g.evaluate("SLIPWAY.G.S.cash=4321"); g.evaluate("SLIPWAY.show('copy')")
+        with g.expect_download() as d: g.click('[data-copy=save]')
+        f = W + '/both.txt'; d.value.save_as(f); ok('a copy has both yards in it', list(json.load(open(f)).get('kept', {})), ['home'])
+        go(g, 'home'); ok('the first one is as you left it', here(g) == 'home' and g.evaluate('SLIPWAY.G.S.cash') >= 555555); ok('and the plans aren’t paid twice', plans(g), n); go(g, 'fjord'); ok('so is the second', here(g) == 'fjord' and 4300 < g.evaluate('SLIPWAY.G.S.cash') < 9000)
+        g.goto(U); opened(g); g.click('#go'); g.evaluate("()=>{const f=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.includes('-at-'))throw 0;f.call(this,k,v)};SLIPWAY.show('yards')}"); g.click('[data-river=home]'); g.wait_for_timeout(1500); ok('with no room it stays where it is', here(g), 'fjord'); ok('and the other yard is still there', g.evaluate("!!localStorage.getItem('slipway-6-at-home')")); g.context.close()
+        h = person(False); h.goto(U); opened(h); h.click('#go'); halt(h); h.evaluate("SLIPWAY.show('copy')")
+        with h.expect_file_chooser() as c: h.click('[data-copy=pick]')
+        c.value.set_files(f); h.wait_for_selector('[data-copy=open]')
+        with h.expect_navigation(): h.click('[data-copy=open]')
+        opened(h); h.click('#go'); halt(h); ok('it opens on another device, on the fjord', here(h) == 'fjord'); go(h, 'home'); ok('and home is there too', h.evaluate('SLIPWAY.G.S.cash') >= 555555); h.context.close()
     if only in ('', 'copies'):
         g = person(False); g.goto(U); opened(g); g.evaluate("SLIPWAY.G.S.cash=123456"); g.click('#go'); g.evaluate("SLIPWAY.show('copy')"); halt(g)
         with g.expect_download() as d: g.click('[data-copy=save]')

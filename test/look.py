@@ -23,11 +23,13 @@ def serve():
     files = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Files); threading.Thread(target=files.serve_forever, daemon=True).start(); pages = {}; errs = []; last = [time.time()]
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        def page(phone):
-            now = stamp(); g, was = pages.get(phone, (None, 0))
+        def page(phone, save):
+            at = ((save or {}).get('sys', {}).get('rivers') or {}).get('at', 'home'); key = (phone, at)                # the land is made as the page opens, so there's a page for each river
+            now = stamp(); g, was = pages.get(key, (None, 0))
             if not g:
                 g = b.new_context(viewport={'width': 390, 'height': 844} if phone else {'width': 760, 'height': 560}).new_page(); g.on('pageerror', lambda e: errs.append(str(e)[:300])); g.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' else None)
                 g.add_init_script("{let w=[],t0=performance.now();const r=window.requestAnimationFrame.bind(window);window.halt=1;window.requestAnimationFrame=f=>window.halt?(w.push(f),0):r(t=>{t0=t;window.halt?w.push(f):f(t)});window.tick=n=>{for(let i=0;i<n;i++){t0+=33;const q=w;w=[];for(const f of q)f(t0)}};window.quiet=n=>{const R=SLIPWAY.W3.R,d=R.render;R.render=()=>{};try{window.tick(n)}finally{R.render=d}};window.pass=s=>{window.quiet(s*30);return 1}}")
+                if at != 'home': g.add_init_script(f"localStorage.setItem('slipway-6', {json.dumps(json.dumps(save))})")
             if was != now:
                 g.goto(f'http://127.0.0.1:{files.server_port}/'); 
                 for _ in range(600):                                                       # a mistake in the code shows at once, so don't wait two minutes for a page that won't come
@@ -40,14 +42,14 @@ def serve():
                     g.wait_for_timeout(50)
                 g.evaluate("()=>{window.halt=1;document.getElementById('go').click()}"); g.wait_for_timeout(300)
                 if not phone: g.add_style_tag(content='#tags,#top,#bar,#views,#goal,#say{display:none!important}')
-                pages[phone] = (g, now)
+                pages[key] = (g, now)
             return g
         class Ask(http.server.BaseHTTPRequestHandler):
             def log_message(s, *a): pass
             def do_POST(s):
                 last[0] = time.time(); q = json.loads(s.rfile.read(int(s.headers['content-length']))); out = []; errs.clear(); t = time.time()
                 try:
-                    g = page(q['phone']); g.evaluate(GAME, q['save']); out.append(f'ready in {time.time() - t:.1f}s')
+                    g = page(q['phone'], q['save']); g.evaluate(GAME, q['save']); out.append(f'ready in {time.time() - t:.1f}s')
                     for v in q['views']:
                         t = time.time(); n, w, x, look, eye = (v + [''] * 5)[:5]
                         if q['phone']: g.evaluate("c=>{const {G,W3,show}=SLIPWAY;window.tick(2);eval(c)}", w); g.evaluate(RUN, ['', float(x or 0)]); g.evaluate(DRAW, [None, None, 3]); ran = 0

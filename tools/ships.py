@@ -18,8 +18,11 @@ SHIP = [
     dict(L=106, B=23, H=10, T=5.0, n=16, bow=3.4, st=7.0, sh=(1.6, .1), art=15),
     dict(L=120, B=25, H=9, T=4.4, n=18, bow=4.6, st=6.0, sh=(.5, .3), art=16),
     dict(L=124, B=19, H=11, T=5.4, n=18, bow=2.2, st=3.4, sh=(.6, .2), art=11),
-    dict(L=124, B=25, H=12, T=6.0, n=18, bow=5.0, st=6.0, sh=(.4, .4), art=12)]
-HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.12, .36, .55), (.08, .26, .5), (.75, .73, .66), (.12, .36, .55), (.06, .34, .33), (.36, .5, .26), (.75, .73, .66), (.86, .62, .24)]
+    dict(L=124, B=25, H=12, T=6.0, n=18, bow=5.0, st=6.0, sh=(.4, .4), art=12),
+    dict(L=92, B=22, H=11, T=5.6, n=14, bow=3.0, st=4.6, sh=(2.2, .3)),
+    dict(L=86, B=20, H=8, T=4, n=14, bow=6.0, st=7.0, sh=(.5, .2)),
+    dict(L=112, B=16, H=10, T=5, n=16, bow=2.2, st=2.8, sh=(3.0, 1.4))]
+HULL = [(.86, .62, .24), (.12, .36, .55), (.08, .36, .32), (.07, .1, .12), (.08, .26, .5), (.42, .1, .08), (.05, .07, .1), (.1, .3, .18), (.5, .12, .1), (.12, .36, .55), (.08, .26, .5), (.75, .73, .66), (.12, .36, .55), (.06, .34, .33), (.36, .5, .26), (.75, .73, .66), (.86, .62, .24), (.72, .16, .06), (.62, .44, .1), (.05, .09, .12)]
 def half(s, t, v):
     """half breadth at station t (0 stern, 1 bow), v up the side"""
     f = min(1, (1 - (1 - min(1, t * s['st'])) ** 2.2)) * (.62 + .38 * min(1, t * s['st'])); g = 1 - max(0, 1 - (1 - t) * s['bow']) ** (1.6 + 1.1 * v)
@@ -238,6 +241,39 @@ def later(a, i, s):
             for k in range(3): q = k * 2.094 + sg * .5; a.rod('wash', (-36.8, sg * 8.4, H + 20.2), (-36.8, sg * 8.4 + math.cos(q) * 7, H + 20.2 + math.sin(q) * 7), .2, WHITE, 6)
         for r in range(4): cabin(a, -47, H + .9 + r * 2.9, 11 - r * .8, 15 - r * 1.6, 2.8, [(.96, .94, .86), (.93, .82, .6)][r % 2], 1, 1.9, .9, .9)
         cabin(a, -46, H + 12.5, 7.4, 11, 2.6, W_, 1, 1.2, 1, 1.2); a.box('panel', -46.6, 0, H + 15.2, 6.4, 9, .12, WHITE).cyl('steel', -44, 0, H + 15.2, .2, 5, W_, 8); glowline(a, -1, H + .3, 108.1, B - 1.7, .2, G_); rails(a, s, .92, .98, 1)
+    if i == 17:                                                           # icebreaker: a high bridge well forward, a crane, and a deck for a helicopter
+        CR = (.95, .9, .78); a.box('deck', -6, 0, H + .02, 74, B - 2.4, .12)
+        for r in range(5): cabin(a, 12 - r * .4, H + r * 2.9, 24 - r * 2.6, B - 4 - r * 1.1, 2.8, CR, 1, 1.9, .9, .9)
+        cabin(a, 13, H + 14.5, 9, B + 1.6, 2.9, CR, 1, 1.2, 1, 1.2); a.box('paint', 12, 0, H + 17.4, 6, 8, .5, (.72, .16, .06), bev=.1); a.cyl('steel', 10, 0, H + 17.6, .3, 9, W_, 8).box('paint', 10, 0, H + 22, .3, 5, .5, W_).ball('wash', 14, 3, H + 18.6, 1.1, WHITE)
+        [funnel(a, -6, H, 2, 14, (.72, .16, .06), 0, y) for y in (-5.4, 5.4)]; a.cyl('concrete', -33, 0, H + 2.6, 9, .4, (.2, .42, .34), 28).ring('paint', -33, 0, H + 3.05, 6, .16, W_, 'Z', 28); [a.box('paint', -33, s * 1.6, H + 3, 5, .7, .06, W_) for s in (-1, 1)]; a.box('paint', -33, 0, H + 3, .8, 3, .06, W_); [a.cyl('steel', -33 + math.cos(k) * 7, math.sin(k) * 7, H, .3, 2.7, IRON, 7) for k in (.8, 2.3, 4, 5.5)]
+        a.cyl('steel', 34, 0, H + .6, 1, 5, (.95, .72, .12), 14); lattice(up(34), (34, 0, H + 6), (18, 5, H + 11), 1, (.95, .72, .12), 9); a.box('corr', 29, -4, H + .4, 6, 2.5, 2.5, (.12, .36, .46)).box('corr', 29, 4, H + .4, 6, 2.5, 2.5, (.32, .42, .38))
+        [lifeboat(a, -2, 9.4 * sg, H + 5.4, 6.4) for sg in (1, -1)]; [a.box('steel', x, sg * (half(s, x / L + .5, 1) - .4), H - 2.4, 3.2, .5, .5, (.5, .1, .05)) for x in range(-34, 36, 5) for sg in (1, -1)]; rails(a, s, .02, .98, 1)
+    if i == 18:                                                           # bucket dredger: a ladder of buckets down through the middle, a gantry to hold it, and chutes over the side
+        YL, IR, RD = (.86, .56, .1), (.3, .33, .34), (.55, .14, .08); a.box('deck', 0, 0, H + .02, 78, B - 2, .12)
+        for sg in (1, -1):
+            for x in (-3, 9): a.box('steel', x, sg * 5.4, H, 1.1, 1.1, 21, YL); a.rod('steel', (x, sg * 5.4, H + 1), (3 - (x - 3), sg * 5.4, H + 20), .22, YL, 5)
+            for z in (7, 14, 20.4): a.box('steel', 3, sg * 5.4, H + z, 13, .9, .8, YL)
+            a.box('steel', 28, sg * 4.6, H, 1, 1, 13, YL); a.poly('steel', [(-2, sg * 2.6, H + 14), (3, sg * 2.6, H + 14), (2.4, sg * 12.6, H + 5), (-1.4, sg * 12.6, H + 5)], [(0, 1, 2, 3)], RD)
+            lattice(up(20), (2, sg * 2.4, H + 18.4), (39, sg * 2.4, H - 1.6), 1.3, IR, 13)
+        for z in (14, 20.4): a.box('steel', 3, 0, H + z, 13, 11.4, .8, YL)
+        a.box('steel', 28, 0, H + 12.4, 1, 10, 1, YL); a.cyl('steel', 2, -2.6, H + 18.4, 1.7, 5.2, IR, 8, 'Y'); [up(20).rod('steel', (28, y, H + 13), (36, y, H), .1, IRON, 4) for y in (-2, 2)]
+        for k in range(17): t = k / 16; x, z = 3 + t * 37, H + 20 - t * 19.6; up(20).box('steel', x, 0, z, 1.5, 3.4, 1.3, [(.62, .36, .16), (.5, .3, .15)][k % 2], tilt=('Y', .49), bev=.1); up(20).box('steel', x - 1, 0, z - 3, 1.4, 3, 1, (.4, .25, .14), tilt=('Y', .49))
+        for r in range(2): cabin(a, -26, H + r * 2.9, 22 - r * 7, 14 - r * 2, 2.8, (.93, .86, .7), 1, 1.9, .9, .9)
+        cabin(a, -21, H + 5.8, 7, 11, 2.7, W_, 1, 1.2, 1, 1.2); funnel(a, -33, H + 2.6, 1.3, 15, RD, 0); a.cyl('steel', -22, 0, H + 8.4, .2, 6, W_, 8); [a.cyl('steel', x, y, H, .9, 1.4, RD, 12, 'Z') for x in (-41, 36) for y in (-6, 6)]; lifeboat(a, -34, 8.2, H + 3.2, 5); rails(a, s, .02, .9, 1)
+    if i == 19:                                                           # clipper: three masts, each with five square sails, and three more running down to the bow
+        OK, CV = (.6, .42, .24), (.96, .9, .76); a.box('deck', 0, 0, H + .02, 96, B - 2.4, .12); a.box('plank', 0, 0, H + .1, .1, .1, .1, OK)
+        for x, w in ((-34, 13), (6, 12), (30, 9)): a.box('wash', x, 0, H + .1, w, 6.6, 2.6, CV).box('plank', x, 0, H + 2.7, w + .8, 7.4, .25, OK); [a.box('glass', x - w / 2 + 1.6 + k * 2.6, sg * 3.32, H + 1, 1.1, .06, 1) for k in range(int(w / 2.6)) for sg in (1, -1)]
+        for x, h in ((-33, 39), (-3, 45), (27, 42)):
+            u = up(x); br = lambda dx, y, z, c_=math.cos(.62), s_=math.sin(.62): (x + dx * c_ - y * s_, y * c_ + dx * s_, z); u.cyl('plank', x, 0, H, .75, h * .55, OK, 10, r2=.55).cyl('plank', x + .3, 0, H + h * .5, .5, h * .5, OK, 8, r2=.16); n = 5; z = H + 7
+            for k in range(n):
+                t = h * (.21 - k * .022); w = 11.6 - k * 1.75; w2 = w - 1.6; u.rod('plank', br(.8, -w - .5, z), br(.8, w + .5, z), .2, OK, 6); Q = []
+                for a_ in range(5): f = a_ / 4 * 2 - 1; Q += [br(1 + 1.9 * (1 - f * f) * b * (2 - b) * 1.3, f * (w + (w2 - w) * b), z + .2 + (t - .7) * b) for b in (0, .5, 1)]
+                u.poly('sail', Q, [(c * 3 + b, c * 3 + 3 + b, c * 3 + 4 + b, c * 3 + 1 + b) for c in range(4) for b in (0, 1)], CV if k % 2 else (.98, .94, .84)); z += t
+            [u.rod('rope', (x, 0, H + h * .72), (x - 3, sg * (B / 2 - .7), H + .4), .05) for sg in (1, -1)]; [u.rod('rope', (x, 0, H + h * .72), (x - 5.4, sg * (B / 2 - .8), H + .4), .05) for sg in (1, -1)]
+        u = up(50); u.rod('plank', (50, 0, H + 3.4), (69, 0, H + 9), .42, OK, 8)
+        for k, (p, q, r) in enumerate((((67, 0, H + 8.6), (29, 0, H + 36), (47, 1.5, H + 10)), ((61, 0, H + 6.8), (29, 0, H + 28), (42, 1.5, H + 7)), ((55, 0, H + 5.2), (29, 0, H + 21), (37, 1.4, H + 5)))): u.poly('sail', [p, q, r], [(0, 1, 2)], (.97, .92, .8))
+        u = up(-34); u.rod('plank', (-34, 0, H + 6), (-52, 0, H + 7.6), .28, OK, 7).rod('plank', (-34, 0, H + 19), (-47, 0, H + 26), .22, OK, 6).poly('sail', [(-34, 0, H + 6.4), (-51, .3, H + 8), (-46, .9, H + 25.4), (-34, 0, H + 18.8)], [(0, 1, 2, 3)], CV)
+        [lifeboat(a, -18, 5.4 * sg, H + 1.6, 5.6) for sg in (1, -1)]; rails(a, s, .02, .98, .6)
 # what she carries once she's working. She's built and launched without it
 def load(a, i, s):
     H, L, B = s['H'], s['L'], s['B']; rr = random.Random(5 if i == 5 else i); CS = [(.68, .16, .1), (.12, .36, .46), (.8, .5, .14), (.32, .42, .38), (.72, .72, .68), (.2, .28, .5)]

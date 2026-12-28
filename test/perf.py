@@ -1,7 +1,7 @@
 """Counts what each frame asks of the graphics chip: the picture every frame, and the shadows every second frame. python3 test/perf.py [new|late] [width] [height]
 A software renderer says nothing about frame rate, so this counts draw calls and triangles instead. Needs the same set-up as shot.py.
-Add `why` at the end to list what the calls are spent on."""
-import http.server, os, sys, threading
+RIVER=fjord does the same on another river. Add `why` at the end to list what the calls are spent on."""
+import http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); why = 'why' in sys.argv; A = [a for a in sys.argv if a != 'why']; mode = (A + ['late'])[1]; w, h = int((A + [0] * 3)[2] or 390), int((A + [0] * 4)[3] or 844)
 LATE = [l for l in open(ROOT + '/test/shot.py') if l.startswith('LATE = ')][0].split('"""')[1]
@@ -16,8 +16,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet); threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_context(viewport={'width': w, 'height': h}).new_page(); g.set_default_timeout(180000)
+    if os.environ.get('RIVER'): g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.add_init_script("localStorage.setItem('slipway-6', %s)" % json.dumps(g.evaluate("k=>{const s=JSON.parse(JSON.stringify(SLIPWAY.G.S));s.sys.rivers.at=k;return JSON.stringify(s)}", os.environ['RIVER'])))
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_function('window.SLIPWAY', timeout=120000); g.click('#go'); g.wait_for_function('SLIPWAY.W3.ready(9)', timeout=120000)
     if mode == 'late': g.evaluate(LATE)
+    if os.environ.get('RIVER'): g.evaluate('k=>{SLIPWAY.G.S.sys.rivers.at=k}', os.environ['RIVER'])
     for view in ['ship', 'yard', 'all']:
         g.evaluate(f"SLIPWAY.W3.setHour(.2);SLIPWAY.W3.view('{view}')"); g.wait_for_timeout(9000); r = g.evaluate(COUNT, why)
         print(f"{mode:5}{view:5} picture {r['main']:4} calls {r['tm']:9,} triangles   shadows {r['shadow']:4} calls {r['ts']:9,} triangles   average frame {r['main'] + r['shadow'] // 2} calls")

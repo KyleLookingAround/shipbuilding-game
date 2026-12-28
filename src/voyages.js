@@ -37,7 +37,7 @@ G.hooks.refit = () => S().fleet.find(f => f.due); G.hooks.booked = () => S().fle
 
 /* ---- the boat ---- */
 /* the steps go down the creek wall, half a metre for every metre along */
-export const STEPS = { x: -66.25, z: -16, n: 11 }, level = () => -3.5 + G.tideNow() * 1.65, V = 9;
+export const STEPS = { x: -66.25, z: -16, n: 11 }, level = () => G.level(), V = 9;
 const stair = z => z > STEPS.z ? 0 : (z - STEPS.z) * .5, off = () => STEPS.z + (level() + .5) * 2, TOP = [[-66.2, -15.6], [-64, -13.5], [-64, -6]], REST = [[-63.2, -19.5], [-61.6, -18.6], [-62.2, -21]], SEAT = [[-2.6, 0], [.2, 0], [1.9, 0]];
 const PATH = []; export const lane = i => PATH[i] ??= measure(curve([...L.boats.hands, [anchor(i) - 30, LANES[i] + 24], [anchor(i) + 6, LANES[i] + 15]], 3));
 /* where she is and which way she points. She backs down the creek and swings round in open water */

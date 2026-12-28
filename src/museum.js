@@ -2,7 +2,7 @@
    What's in it comes from what you've done: a model of the first ship of each kind, your worst mistake, the thing you choose for the middle of the hall. Curators carry each one in and keep the dust off.
    Five sorts of people come, and each looks at different things and thinks something different: people on a day out, shipbuilders from other yards, a school, owners, and your own people of an evening.
    Everything here is measured from the middle of the hall, x east and y north, as in tools/museum.py. halls.js draws it, and tour.js is its page and the bar that follows someone round. */
-import * as G from './core.js'; import { GUESTS, pay } from './goods.js'; import { LINKS, MIDS, SHIPS, TRADES, WINGS } from './content.js'; import { clock, LEN } from './day.js'; import { make, say, show } from './stages.js'; import { trek } from './rounds.js'; import { registered } from './lives.js'; import { season } from './land.js'; import { hour } from './friends.js';
+import * as G from './core.js'; import { GUESTS, pay } from './goods.js'; import { LINKS, MIDS, SHIPS, TRADES, WINGS } from './content.js'; import { clock, LEN } from './day.js'; import { make, say, show } from './stages.js'; import { trek } from './rounds.js'; import { registered } from './lives.js'; import { season } from './land.js'; import { hour } from './friends.js'; import { lure } from './rivers.js';
 export const me = () => G.S?.sys.museum; const S = () => G.S, R = Math.random, pick = a => a[R() * a.length | 0], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), HALF = Math.PI / 2, day = () => S().clk / LEN | 0;
 export const at = (x, y) => { const p = G.placeAt('relics'); return [p.x + x, p.z - y]; }, of = (x, z) => { const p = G.placeAt('relics'); return [x - p.x, p.z - z]; };
 export const open = () => !!S()?.pl.relics && !!me(), wing = k => open() && !!me().w[k], HOURS = [9.5, 17.6], isOpen = () => { const t = clock(); return open() && t > HOURS[0] && t < HOURS[1]; };
@@ -148,7 +148,7 @@ export const fee = k => pay((.0014 + .00016 * onShow().length) * (k == 'kid' ? .
 /* how many can look round at once without standing on each other's feet */
 const most = () => 8 + (wing('hall') ? 6 : 0) + (wing('hard') ? 3 : 0) + (wing('craft') ? 3 : 0) + (wing('seas') ? 4 : 0);
 /* how many people a day hear about it and come */
-export const draw = () => { const m = me(), n = onShow().length; return (5 + 1.5 * n) * (.55 + .8 * m.word) * [1.1, 1.3, 1, .7][season()] * (S().clk - m.news < LEN * 2 ? 1.4 : 1); };
+export const draw = () => { const m = me(), n = onShow().length; return (5 + 1.5 * n) * (.55 + .8 * m.word) * [1.1, 1.3, 1, .7][season()] * (S().clk - m.news < LEN * 2 ? 1.4 : 1) * lure(); };
 
 function arrive(dt, m) { const t = clock(), n = day(), room = seats.filter(g => GUESTS.includes(g)).length;
   if (t > 9 && t < 15.6 && onShow().length > 1 && (m.t -= dt) <= 0) { const p = draw(), c = 1 + R() * R() * 4 | 0; m.t = clamp(LEN * .3 / p * c, 2, 60) * (.6 + R() * .8); for (let i = 0; i < c && room + i < most(); i++) come('guest', 'trip', { w: i * .7 }); }

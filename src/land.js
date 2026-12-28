@@ -4,7 +4,7 @@
 import * as G from './core.js'; import { GUESTS, along, curve, measure, now, pay, stopAt, way, whereCart } from './goods.js'; import { LEN, clock } from './day.js'; import { LAYOUT as L } from './layout.js';
 const R = Math.random, S = () => G.S, me = () => G.S.sys.land, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[R() * a.length | 0];
 export const YEAR = 10, SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
-export const yearAt = () => { const d = S()?.sys.day; return d ? ((d.n || 0) + (d.h || 0)) / YEAR % 1 : 0; }, season = () => yearAt() * 4 | 0, light = () => clock() > 6 && clock() < 19.5;
+export const yearAt = () => { const d = S()?.sys.day; return d ? ((d.n || 0) + (d.h || 0)) / YEAR % 1 : 0; }, /* it's always summer on the warm island */ season = () => G.hooks.river() == 'isle' ? 1 : yearAt() * 4 | 0, light = () => clock() > 6 && clock() < 19.5;
 const say = (a, s, t = 2.2) => { a.say = s; a.st = t; }, hop = (g, [x, z], d) => { const m = Math.hypot(x - g.x, z - g.z); if (m <= d) { g.x = x; g.z = z; return true; } g.x += (x - g.x) / m * d; g.z += (z - g.z) / m * d; return false; };
 const body = (id, role, look, x, z) => ({ id, role, look, mine: 1, land: 1, x, z, h: 0, hold: 0, st: 0, carry: null }), about = (g, on) => { const i = GUESTS.indexOf(g); if (on && i < 0) GUESTS.push(g); else if (!on && i >= 0) GUESTS.splice(i, 1); if (g.st > 0 && (g.st -= dt0) <= 0) g.say = null; }; let dt0 = 0;
 
@@ -55,7 +55,7 @@ const full = a => (S().pl.farm || G.hooks.greens()) && a.fed === S().sys.day.n; 
 
 /* ---- the canal ---- */
 /* it runs straight down from the quarry at TOP to the old dock at END. A lock is a box between lo and hi, and the water in it is between the levels of the two sides. The bottom one goes down to the tide */
-export const CX = 372, TOP = 335, WHARF = 205, END = 54, LOCKS = [{ lo: 97, hi: 119 }, { lo: 228, hi: 250 }, { lo: 286, hi: 308 }], LEVEL = [.75, 3.9, 6.9], LOAD = 10, STACK = 30, tide = () => -3.5 + G.tideNow() * 1.65;
+export const CX = 372, TOP = 335, WHARF = 205, END = 54, LOCKS = [{ lo: 97, hi: 119 }, { lo: 228, hi: 250 }, { lo: 286, hi: 308 }], LEVEL = [.75, 3.9, 6.9], LOAD = 10, STACK = 30, tide = () => G.level();
 const HALF = 8, below = k => k ? LEVEL[k - 1] : tide(), SPEED = 2.4, FILL = 9;
 export const water = k => below(k) + (LEVEL[k] - below(k)) * me().lock[k].u, waterAt = z => z < LOCKS[0].lo ? tide() : (k => k < 0 ? LEVEL[LOCKS.findIndex((l, i) => z > l.hi && (!LOCKS[i + 1] || z < LOCKS[i + 1].lo))] : water(k))(LOCKS.findIndex(l => z >= l.lo && z <= l.hi));
 const others = (m, b, f) => m.boats.some(o => o != b && f(o));

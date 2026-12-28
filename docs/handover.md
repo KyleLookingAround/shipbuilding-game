@@ -29,6 +29,7 @@ Written 28 December 2026.
 - A museum of your own yard, which starts as one room and grows. You can go round it with any visitor and see it through their eyes. School parties, other shipbuilders, owners and your own people come, and each leaves something behind.
 - People work in gangs on big ships: a rivet squad in the age of steam, welders and grinders later. There's a hut by the ship to wait in, and labourers with a handcart and a broom.
 - A village that keeps up. Every launch pays for five cottages to be done up, and the green by the canteen, the cars and the street lamps change with each age. There's a cat and a postwoman, and you can plant trees.
+- Yards on other rivers: a fjord that freezes, a delta that floods and a warm island with long gales. Each has something good, something hard, and one ship only it can build. The yards you aren't at wait for you and send ships with goods. More, then "Your yards".
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.
