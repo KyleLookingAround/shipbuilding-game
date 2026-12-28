@@ -28,6 +28,7 @@ Written 28 December 2026.
 - Workshops that grow, from a lean-to to a hall with a meadow on the roof. A second bay, big doors with a trolley, a gallery for a designer and a yard out front can be added. Each has its own colour, and an old shed can be kept for people to photograph.
 - A museum of your own yard, which starts as one room and grows. You can go round it with any visitor and see it through their eyes. School parties, other shipbuilders, owners and your own people come, and each leaves something behind.
 - People work in gangs on big ships: a rivet squad in the age of steam, welders and grinders later. There's a hut by the ship to wait in, and labourers with a handcart and a broom.
+- A village that keeps up. Every launch pays for five cottages to be done up, and the green by the canteen, the cars and the street lamps change with each age. There's a cat and a postwoman, and you can plant trees.
 - A progress board that names the slowest step and suggests what to buy. An engine test bed.
 - Four different cranes. Ships keep their hull colour from the slip to the sea.
 - Saving, time away, old saves brought up to date. Copies of a yard in files, and a way back after opening one, wiping or moving. The whole game is kept on the device, so it opens without a signal, and updates arrive whole or not at all.

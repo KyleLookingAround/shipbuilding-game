@@ -571,15 +571,19 @@ Kyle's idea. **A museum of your own yard, and you can walk round it as one of th
 
 **Later:** retiring, so an apprentice can take over. Moving the staging and painting lines on the ground, which suits 24.
 
-### 24. The ground and the village (M)
+### 24. The ground and the village (done)
 
-- **The green has its own look in every age:** a paddock and pond, a bandstand, a car park with one brave tree, a wild meadow, then an orchard with lights in it. The start is cinders, weeds and pegs, not lawn.
-- **The empty half of the yard fills up:** a football pitch, allotments, washing lines, a works garden, and bikes, then cars, then chargers. People use them after work, and what they grow goes to the canteen.
-- **The village keeps up.** Cottages get porches and extensions, then flats over the shops, then timber terraces. Gas lamps, then electric, then lights that follow you home. Shop fronts change with what they sell.
-- **A footbridge over the creek,** from the old plan for getting about.
-- **Small things that move:** a cat on the canteen roof, post, a window cleaner, puddles after rain, and trees you plant that take an hour to grow up.
+**The same corner looks different in every age.**
 
-*Done when* pictures of the same corner in all six ages are easy to put in order.
+- **Every ship you launch pays for five cottages to be done up.** Two handymen go round with a ladder, along one lane and then the next, so there's always a mix. Porches and windows in the roof in 1968, a conservatory, a dish and bins in 1995, panels and vegetables after that, then roofs with grass on, then a glass lantern on the ridge that's lit at night, and roses.
+- **The green by the canteen** is made into something new in each age: a paddock with two horses, a garden with an anchor made of flowers, a car park with one brave tree, a wild meadow with hives, a pond for the rain, and an orchard with lights in it. A new yard starts on cinders, and grass comes up over the first four ships.
+- **Cars, then ones that plug in, then none.** Four kinds of street lamp. The last kind floats, and rises for anybody going by.
+- **Small things that move:** a cat, a postwoman who goes to every door in the morning, washing that comes in when it rains, and puddles.
+- **You can plant fourteen trees.** Each takes an hour to grow up, and blossoms and turns with the rest.
+
+*Dropped:* the footbridge over the creek. The road along the quay already crosses ten metres away, so nobody would have used it. The football pitch and the allotments came with 20.
+
+**Later:** flats over the shops, a window cleaner, cars that drive off to work, and people who sit in the garden for dinner.
 
 ### 25. Other rivers (L)
 
@@ -619,7 +623,7 @@ Recorded rivets, steam, gulls, horns and rain, which gets quieter as you zoom ou
 
 ## Order
 
-1 to 23 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
+1 to 24 are done. The wide world, 11 to 15, came before the working ocean and other rivers, because both are better with a busy world round them. Lining up came before 16 because Kyle asked for it. The land and its people, 17 to 24, moved ahead of other rivers because Kyle asked for them and because the tests say they matter most: a new river would have the same crowd standing about in it. 18, small details, is next because Kyle asked for it next. 19 follows it because it makes every ship worth building, which is the heart of the game, and the museum and the village both need what it brings. 20, friends, comes next because it gives the people already there more to do before more of anything is built. The museum follows workshops that grow, because it uses the same way of growing a building and can take in an old one. 26, the review of every feature, comes last because Kyle asked for it once the rest is done.
 
 ## Two sessions at once
 
