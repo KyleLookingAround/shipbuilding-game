@@ -170,7 +170,7 @@ The villages on the other three rivers still look like home, which is in release
 | Limit work in progress | Keep | 3% | A real idea from real yards. |
 | Build quality in | Keep | 3% | The same. |
 | Fix problems first | Keep | slower by 2% | Red lamps and running. |
-| Teams that finish the job | **Done** | slower by 4% | It slowed an ordinary yard by 4%. People now only stay on if nobody else is free, and it costs nothing. |
+| Teams that finish the job | **Done** | slower by 4% | It slowed an ordinary yard by 4%. People now stay on unless somebody of the right trade is already close by, which costs nothing and still helps a yard with few people. |
 | Learn each other’s work | Keep | slower by 2% | Within the luck of the games. It helps a yard that’s short in one trade. |
 | No blame | Keep | 1% | Twice the lessons. |
 | Another tool box | Keep | 2% | A box you can see. Something to choose when everything’s chosen. |
